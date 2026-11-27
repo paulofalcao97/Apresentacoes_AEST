@@ -1,0 +1,62 @@
+/* Tokens da marca das apresentações AEST (v0).
+   Fonte da verdade: marca/manual.md. Caminhos relativos à raiz do repositório;
+   o empacotador do motor embute as fontes no arquivo único. */
+
+@font-face {
+  font-family: "League Spartan";
+  src: url("fontes/league-spartan/league-spartan-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "League Spartan";
+  src: url("fontes/league-spartan/league-spartan-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fontes/nunito/nunito-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 1000; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fontes/nunito/nunito-latin-wght-italic.woff2") format("woff2-variations");
+  font-weight: 200 1000; font-style: italic; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Cores: ver manual §2 */
+  --azul-titulo:   #0295DE; /* título da capa do modelo */
+  --azul-ses:      #097CC0; /* cards, ícones, moldura */
+  --azul-profundo: #0C6BAA;
+  --azul-claro:    #009EE9;
+  --laranja:       #FF8900;
+  --laranja-ini:   #FA921F;
+  --laranja-fim:   #FF6006;
+  --verde-ses:     #5BBC0F;
+  --verde-escuro:  #0C6E27;
+  --cinza-texto:   #606060;
+  --fundo:         #FFFFFF;
+  --fundo-gelo:    #F4F9FC;
+
+  --grad-ses: linear-gradient(90deg, #12A1D4 0%, #A9D632 60%, #C6A01A 100%);
+  --grad-laranja: linear-gradient(135deg, var(--laranja-ini), var(--laranja-fim));
+
+  /* Tipografia */
+  --fonte-titulo: "League Spartan", system-ui, sans-serif;
+  --fonte-texto:  "Nunito", system-ui, sans-serif;
+
+  /* Escala no quadro 1920×1080 */
+  --t-capa: 120px;
+  --t-titulo: 76px;
+  --t-subtitulo: 36px;
+  --t-card-titulo: 30px;
+  --t-texto: 22px;
+  --t-minimo: 20px; /* nada menor que isso é legível projetado */
+  --t-numero-heroi: 180px;
+
+  --raio-card: 16px;
+}

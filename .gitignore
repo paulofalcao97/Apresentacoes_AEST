@@ -1,0 +1,9 @@
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+# Configuração local do Claude
+.claude/settings.local.json
+# Temporários
+*.tmp
+~$*
