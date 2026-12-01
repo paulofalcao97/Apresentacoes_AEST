@@ -89,6 +89,81 @@
     });
   }
 
+  /* Rodízio: <div class="rodizio" data-intervalo="12"> com filhos .painel.
+     Troca sozinho enquanto o slide está ativo; para no modo edição. ?painel=N fixa um painel (conferência). */
+  const rodizios = Array.from(deck.querySelectorAll(".rodizio")).map((el) => {
+    const paineis = Array.from(el.querySelectorAll(":scope > .painel"));
+    const seg = parseFloat(el.dataset.intervalo) || 12;
+    const slide = el.closest(".slide");
+    const barra = document.createElement("div");
+    barra.className = "rodizio-barra";
+    barra.dataset.gerado = "";
+    barra.innerHTML = "<i></i>";
+    barra.style.setProperty("--dur", seg + "s");
+    const cont = document.createElement("div");
+    cont.className = "rodizio-cont";
+    cont.dataset.gerado = "";
+    slide.append(barra, cont);
+    paineis.forEach((p) => p.querySelectorAll(".num-card, .lista li, .foto").forEach((c, i) => c.style.setProperty("--i", i)));
+    return { el, paineis, seg, slide, fill: barra.firstElementChild, cont, idx: -1, timer: null };
+  });
+  function mostrarPainel(r, i, animar) {
+    i = (i + r.paineis.length) % r.paineis.length;
+    if (r.idx >= 0) finalizarContadores(r.paineis[r.idx]);
+    r.paineis.forEach((p, k) => p.classList.toggle("ativo", k === i));
+    r.idx = i;
+    r.cont.textContent = `${i + 1} / ${r.paineis.length}`;
+    r.fill.classList.remove("correndo");
+    if (animar) {
+      void r.fill.offsetWidth;
+      r.fill.classList.add("correndo");
+      r.paineis[i].querySelectorAll("[data-contar]").forEach(contar);
+    } else finalizarContadores(r.paineis[i]);
+  }
+  function rodar(r, ligado) {
+    clearInterval(r.timer);
+    r.timer = null;
+    const fixo = params.get("painel");
+    if (fixo) { mostrarPainel(r, parseInt(fixo, 10) - 1, false); return; }
+    const parado = !ligado || editando || document.body.classList.contains("estatico");
+    if (parado) { mostrarPainel(r, Math.max(r.idx, 0), false); return; }
+    mostrarPainel(r, r.idx < 0 ? 0 : r.idx, !reduzido);
+    r.timer = setInterval(() => mostrarPainel(r, r.idx + 1, !reduzido), r.seg * 1000);
+  }
+  const atualizarRodizios = () => rodizios.forEach((r) => rodar(r, r.slide.classList.contains("ativo")));
+
+  /* Cronômetro: <button class="cronometro" data-segundos="300"> */
+  const cronos = Array.from(deck.querySelectorAll(".cronometro")).map((el) => {
+    const total = parseInt(el.dataset.segundos, 10) || 300;
+    let tempo = el.querySelector(".tempo");
+    if (!tempo) { tempo = document.createElement("span"); tempo.className = "tempo"; el.appendChild(tempo); }
+    const c = { el, tempo, total, resta: total * 1000, fim: 0, timer: null };
+    pintarCrono(c);
+    return c;
+  });
+  function pintarCrono(c) {
+    const s = Math.ceil(c.resta / 1000);
+    c.tempo.textContent = s <= 0 ? "Tempo!" : `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    c.el.classList.toggle("alerta", s > 0 && s <= 60);
+    c.el.classList.toggle("fim", s <= 0);
+    c.el.classList.toggle("pausado", !c.timer && s > 0 && s < c.total);
+  }
+  function alternarCrono(c) {
+    if (c.timer) { clearInterval(c.timer); c.timer = null; c.resta = Math.max(0, c.fim - Date.now()); }
+    else if (c.resta > 0) {
+      c.fim = Date.now() + c.resta;
+      c.timer = setInterval(() => {
+        c.resta = Math.max(0, c.fim - Date.now());
+        if (c.resta <= 0) { clearInterval(c.timer); c.timer = null; }
+        pintarCrono(c);
+      }, 200);
+    }
+    pintarCrono(c);
+  }
+  function zerarCrono(c) { clearInterval(c.timer); c.timer = null; c.resta = c.total * 1000; pintarCrono(c); }
+  const cronoAtivo = () => cronos.find((c) => c.el.closest(".slide").classList.contains("ativo"));
+  cronos.forEach((c) => c.el.addEventListener("click", (e) => { e.stopPropagation(); if (!editando) alternarCrono(c); }));
+
   /* Navegação */
   let atual = -1;
   const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -101,10 +176,40 @@
     history.replaceState(null, "", "#" + (n + 1));
     contador.textContent = `${n + 1} / ${slides.length}`;
     const estatico = reduzido || document.body.classList.contains("estatico") || editando;
-    slides[n].querySelectorAll("[data-contar]").forEach((el) => (estatico ? finalizarContadores(slides[n]) : contar(el)));
+    slides[n].querySelectorAll("[data-contar]").forEach((el) => {
+      if (el.closest(".painel")) return;
+      estatico ? finalizarContadores(slides[n]) : contar(el);
+    });
+    slides[n].querySelectorAll("video[data-reiniciar]").forEach((v) => { try { v.currentTime = 0; } catch (_) {} });
+    atualizarRodizios();
+    sincronizarVideos();
+    // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
+    cronos.forEach((c) => {
+      if (c.el.closest(".slide") === slides[n] && "iniciar" in c.el.dataset && !c.iniciado && !estatico) {
+        c.iniciado = true;
+        if (!c.timer) alternarCrono(c);
+      }
+    });
   }
-  const prox = () => ir(atual + 1);
-  const ant = () => ir(atual - 1);
+  /* Avançar e voltar: num slide com rodízio, passa os painéis primeiro (passador incluído);
+     do último painel segue para o próximo slide, e do primeiro volta para o anterior. */
+  function andar(d) {
+    const r = rodizios.find((x) => x.slide === slides[atual]);
+    if (r && !editando && !params.get("painel")) {
+      const alvo = r.idx + d;
+      if (alvo >= 0 && alvo < r.paineis.length) {
+        mostrarPainel(r, alvo, !reduzido && !document.body.classList.contains("estatico"));
+        rodar(r, true);
+        return;
+      }
+    }
+    const antes = atual;
+    ir(atual + d);
+    const r2 = rodizios.find((x) => x.slide === slides[atual]);
+    if (r2 && atual !== antes) { mostrarPainel(r2, d > 0 ? 0 : r2.paineis.length - 1, false); rodar(r2, true); }
+  }
+  const prox = () => andar(1);
+  const ant = () => andar(-1);
 
   /* Controles flutuantes */
   const ctr = document.createElement("div");
@@ -141,7 +246,7 @@
   }
 
   /* Modo edição */
-  const EDITAVEIS = "h1, h2, h3, h4, p, li, td, th, figcaption, kbd, .num, .rotulo, .chip, .etapa, .selo-decide, .sub, .logo-slot, [data-editavel]";
+  const EDITAVEIS = "h1, h2, h3, h4, p, li, td, th, figcaption, kbd, .num, .rotulo, .chip, .etapa, .selo-decide, .selo, .det, .sub, .logo-slot, [data-editavel]";
   let editando = false;
   function alternarEdicao() {
     editando = !editando;
@@ -153,6 +258,7 @@
       deck.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
       document.activeElement?.blur();
     }
+    atualizarRodizios();
   }
   deck.addEventListener("input", (e) => {
     const c = e.target.closest?.("[data-contar]");
@@ -164,7 +270,8 @@
     finalizarContadores(deck);
     const clone = doc.cloneNode(true);
     clone.querySelectorAll("[data-gerado]").forEach((el) => el.remove());
-    clone.querySelectorAll(".slide").forEach((s) => s.classList.remove("ativo"));
+    clone.querySelectorAll(".slide, .painel").forEach((s) => s.classList.remove("ativo"));
+    clone.querySelectorAll(".cronometro").forEach((c) => c.classList.remove("alerta", "fim", "pausado"));
     clone.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
     clone.querySelectorAll("[data-final]").forEach((el) => el.removeAttribute("data-final"));
     clone.querySelectorAll("[data-icone]").forEach((el) => (el.innerHTML = ""));
@@ -217,6 +324,20 @@
       case "End": ir(slides.length - 1); break;
       case "f": case "F": telaCheia(); break;
       case "e": case "E": alternarEdicao(); break;
+      // Cronômetro: C, ou o botão de "tela preta" (. ou B) e o de "apresentar" (F5) do passador
+      case "c": case "C": case ".": case "b": case "B": case "F5": {
+        const c = cronoAtivo();
+        if (!c) { if (e.key === "F5") break; return; } // F5 nunca recarrega o deck no meio da apresentação
+        alternarCrono(c);
+        break;
+      }
+      case "r": case "R": { const c = cronoAtivo(); if (!c) return; zerarCrono(c); break; }
+      case "k": case "K": {
+        const v = slides[atual].querySelector("video");
+        if (!v) return;
+        v.paused ? v.play().catch(() => {}) : v.pause();
+        break;
+      }
       default: return;
     }
     e.preventDefault();
@@ -234,13 +355,21 @@
     x0 = null;
   });
 
-  /* Vídeos só tocam no slide ativo */
-  new MutationObserver(() => {
-    slides.forEach((s) => s.querySelectorAll("video").forEach((v) => {
-      if (s.classList.contains("ativo")) { if (v.autoplay) v.play?.().catch(() => {}); }
-      else v.pause?.();
+  /* Vídeos só tocam no slide ativo. Use data-autoplay (e não o atributo autoplay, que faz o
+     navegador soltar o vídeo sozinho quando termina de carregar, mesmo com o slide escondido). */
+  deck.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.dataset.autoplay = ""; v.pause(); });
+  function sincronizarVideos() {
+    slides.forEach((s, i) => s.querySelectorAll("video").forEach((v) => {
+      if (i === atual && "autoplay" in v.dataset && !editando) v.play?.().catch(() => {});
+      else if (!v.paused) v.pause();
     }));
-  }).observe(deck, { subtree: true, attributeFilter: ["class"] });
+  }
+  deck.querySelectorAll("video").forEach((v) => v.addEventListener("play", () => {
+    if (!v.closest(".slide").classList.contains("ativo")) v.pause();
+  }));
+  /* <video data-ao-fim="avancar">: ao terminar, passa para o próximo slide */
+  deck.querySelectorAll('video[data-ao-fim="avancar"]').forEach((v) =>
+    v.addEventListener("ended", () => { if (v.closest(".slide").classList.contains("ativo") && !editando) prox(); }));
 
   const inicial = parseInt(location.hash.slice(1), 10);
   ir(Number.isFinite(inicial) ? inicial - 1 : 0);

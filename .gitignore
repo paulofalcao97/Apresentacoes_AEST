@@ -7,5 +7,7 @@ desktop.ini
 # Temporários
 *.tmp
 ~$*
-# Pacotes gerados (node motor/construir.mjs)
+# Pacotes gerados (node motor/construir.mjs): ficam só na máquina
 decks/*/dist/
+# Vídeos acima do limite do GitHub (100 MB)
+decks/2026-12-10-subgf-encontro-gerencial/assets/videos/02-hospitais-regionais.mp4
