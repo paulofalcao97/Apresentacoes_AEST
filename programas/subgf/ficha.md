@@ -1,0 +1,35 @@
+# SUBGF: Subsecretaria de Gestão e Finanças (SES/MG)
+
+## Estrutura (como aparece nos decks)
+
+| Sigla | Nome usado | Observação |
+|---|---|---|
+| SPF | Superintendência de Planejamento e Finanças | Diretorias: DPO, DCR, DCF, DPC (nomes por extenso ainda não confirmados) |
+| SILC | Infraestrutura, Logística e Contratações | Nome por extenso da superintendência a confirmar |
+| SGDP | Superintendência de Gestão e Desenvolvimento de Pessoas | Diretorias: DRH (Recursos Humanos) e DPDH (Planejamento e Desenvolvimento Humano) |
+| NIP | Núcleo de Infraestrutura e Patrimônio | Confirmado pelo Paulo em 30/11/2026 |
+
+## Mensagens-chave (roteiro da Entrega de Fim de Ano 2026)
+
+- A SUBGF é a força institucional que opera nos bastidores, muito antes do primeiro atendimento.
+- Os 3 pilares do ano: CORE Saúde MG, Hospitais Regionais e a Rota do Medicamento.
+
+## Números usados
+
+Fonte de todos: roteiro "Entrega de Fim de Ano SUBGF 2026", recebido do Paulo em 30/11/2026. Usados no deck `decks/2026-12-10-subgf-encontro-gerencial/`, nos 23 painéis do rodízio do slide 9.
+Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". Os valores em reais aparecem arredondados no número grande, com o valor exato logo abaixo.
+
+**Divergências na fonte, mantidas "como enviaram" por decisão do Paulo (30/11/2026):**
+- DRH: os atos funcionais somam 41.854, mas o total informado é 42.766.
+- DCR: R$ 5,37 bi + R$ 741 mi dão cerca de R$ 6,11 bi, e o total informado é R$ 6,18 bi.
+- DPC: as TCEs de 2025 e de 2026 aparecem com o mesmo valor (R$ 21.154.201,75).
+- DPO: "Descentralizações de cota" aparece duas vezes (3.155 e 118).
+- DPO: "436 milhões" e "420 milhões" estão sem moeda; no deck ficaram sem "R$".
+- DPC: "baixa de 400 milhões" (FUNDEP) também veio sem moeda; no deck aparece como R$ 400 mi.
+
+## Mídias
+
+- Vídeo CORE (3:33, 832×464, veio pelo WhatsApp): `decks/2026-12-10-subgf-encontro-gerencial/assets/videos/01-core.mp4`.
+- Vídeo Hospitais Regionais (4:27, 261 MB): fica **fora do Git** (passa do limite de 100 MB) e precisa ser comprimido.
+- Vídeo Rota do Medicamento: a receber.
+- Fotos das entregas: a receber.

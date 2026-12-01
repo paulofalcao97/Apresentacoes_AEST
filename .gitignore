@@ -7,3 +7,11 @@ desktop.ini
 # Temporários
 *.tmp
 ~$*
+
+# Vídeos e pacotes acima do limite do GitHub (100 MB): ficam só na máquina
+decks/*/dist/*.zip
+decks/*/dist/*/
+decks/2026-12-10-subgf-encontro-gerencial/assets/videos/02-hospitais-regionais.mp4
+# Prévias enviadas por fora (sem vídeo)
+decks/*/dist/*-previa.html
+decks/*/dist/Pr*via*.html

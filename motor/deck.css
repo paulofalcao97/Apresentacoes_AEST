@@ -112,6 +112,11 @@ html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
 }
 .m-rodape .logos .logo-slot { color: #fff; opacity: .8; }
 .logos img { height: 56px; width: auto; display: block; }
+.m-canto .logos { gap: 34px; }
+.m-canto .logos img { height: 84px; }
+/* Sobre a onda do rodapé os logos ficam brancos, como no modelo */
+.m-rodape .logos { gap: 26px; }
+.m-rodape .logos img { height: 62px; filter: brightness(0) invert(1); }
 
 /* ---------- Tipografia de slide ---------- */
 .titulo { position: absolute; left: 110px; top: 96px; right: 110px; }
@@ -152,6 +157,8 @@ html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
   background: url(elementos/hex-duplo-azul.svg) 0 0 / 100% 100% no-repeat;
 }
 .card.laranja::before { background-image: url(elementos/hex-duplo-laranja.svg); }
+.card.verde { background: linear-gradient(180deg, #6CC416, #3E9A1A); }
+.card.verde::before { background-image: url(elementos/hex-duplo-verde.svg); }
 .card > .ic.hex-ic { position: absolute; left: -27px; top: 13px; width: 54px; height: 54px; color: #fff; z-index: 1; --traco: 2.2; }
 .card-cab { padding: 34px 36px 0 92px; min-height: 104px; }
 .card-cab h3 { margin: 0; font: 600 var(--t-card-titulo)/1.1 var(--fonte-titulo); }
@@ -270,3 +277,108 @@ kbd {
   box-shadow: 0 12px 28px rgba(255,106,0,.25);
 }
 .faixa .ic { width: 36px; height: 36px; }
+
+/* ---------- Vídeo em tela cheia ---------- */
+.slide.video { background: #000; }
+.slide.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.video-pendente {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 22px; text-align: center;
+  color: #fff; font: 700 72px/1.05 var(--fonte-titulo);
+}
+.video-pendente small { font: 600 32px/1.3 var(--fonte-texto); opacity: .65; }
+
+/* ---------- Cronômetro (botão: clique ou C inicia/pausa; R zera) ---------- */
+.cronometro {
+  all: unset; box-sizing: border-box; cursor: pointer; z-index: 3;
+  display: inline-flex; align-items: center; gap: 18px; padding: 14px 34px 12px 26px; border-radius: 999px;
+  font: 800 96px/1 var(--fonte-titulo); font-variant-numeric: tabular-nums; color: #fff;
+  background: linear-gradient(135deg, #0AA0E6, #0C6BAA); box-shadow: 0 14px 30px rgba(9,124,192,.28);
+}
+.cronometro .ic { width: 66px; height: 66px; --traco: 2.2; margin-top: -8px; }
+.cronometro .tempo { min-width: 3.1em; text-align: center; }
+.cronometro.pausado { background: linear-gradient(135deg, #8FA3B5, #5E7487); box-shadow: none; }
+.cronometro.alerta { background: linear-gradient(135deg, #FFA53A, #FF6006); box-shadow: 0 14px 30px rgba(255,106,0,.3); }
+.cronometro.fim { background: linear-gradient(135deg, #FF8900, #E8450A); animation: aest-pulsar 1s ease-in-out infinite; }
+@keyframes aest-pulsar { 50% { transform: scale(1.06); } }
+
+/* ---------- Rodízio de painéis (troca sozinho no slide ativo) ---------- */
+.rodizio { position: absolute; inset: 0; }
+.painel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.painel.ativo { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.painel.ativo .num-card, .painel.ativo .lista li, .painel.ativo .foto {
+  animation: aest-entrar .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+.estatico .painel, .editando .painel { transition: none; }
+.estatico .painel *, .editando .painel * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .painel { transition: none; } .painel * { animation: none !important; } }
+
+/* Cor do painel: azul (padrão), .laranja, .verde ou .profundo no <article class="painel"> */
+.painel { --cor: var(--azul-ses); --cor-clara: #E6F3FB; }
+.painel.laranja { --cor: #F07800; --cor-clara: #FFF1E3; }
+.painel.verde { --cor: #3E9A1A; --cor-clara: #EDF8E6; }
+.painel.profundo { --cor: var(--azul-profundo); --cor-clara: #E5EEF6; }
+
+.painel-cab { position: absolute; left: 110px; top: 86px; right: 640px; }
+.painel-cab h2 { margin: 16px 0 0; font: 700 60px/1.02 var(--fonte-titulo); letter-spacing: -.012em; color: var(--azul-titulo); }
+.painel-cab h2 .b { color: var(--azul-profundo); }
+.painel-cab h2 small { display: block; margin-top: 8px; font: 600 28px/1.2 var(--fonte-texto); letter-spacing: 0; color: var(--cinza-texto); }
+.selo {
+  display: inline-block; font: 700 22px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: var(--cor, var(--azul-ses)); padding: 11px 18px 8px; border-radius: 999px;
+}
+.painel-corpo { position: absolute; left: 110px; right: 110px; top: 270px; bottom: 210px; display: flex; flex-direction: column; gap: 22px; }
+
+.painel .numeros { position: static; display: grid; grid-template-columns: repeat(var(--col, 3), 1fr); gap: 22px; }
+.painel .num-card { padding: 24px 30px 26px; min-height: 0; }
+.painel .num-card .ic { width: 54px; height: 54px; right: 22px; top: 22px; }
+.painel .num-card .num { font-size: 84px; padding-right: 56px; }
+.painel .num-card .rotulo { font-size: 25px; margin-top: 8px; }
+.painel .num-card .det { display: block; margin-top: 8px; font-size: 20px; line-height: 1.3; opacity: .9; }
+.painel .numeros.c4 .num { font-size: 70px; }
+.painel .numeros.c4 .rotulo { font-size: 23px; }
+.painel .num-card .num.txt { font-size: 44px; line-height: 1.05; }
+.painel .num-card .num.m { font-size: 66px; }
+.painel .numeros.c4 .num.m { font-size: 56px; }
+/* Painel só de números: os cards ocupam a altura toda, com o conteúdo centrado */
+.painel-corpo > .numeros:only-child { flex: 1; grid-auto-rows: 1fr; }
+.painel-corpo > .numeros:only-child .num-card { display: flex; flex-direction: column; justify-content: center; }
+.painel-corpo > .numeros:only-child .rotulo { font-size: 28px; }
+.painel-corpo > .numeros:only-child .det { font-size: 22px; }
+.painel-corpo > .numeros.c4:only-child .rotulo { font-size: 25px; }
+.num-card.verde { background: linear-gradient(135deg, #6CC416 0%, #3E9A1A 100%); box-shadow: 0 16px 34px rgba(62,154,26,.24); }
+
+/* Entregas em texto: uma por linha, na largura toda, abaixo dos números do painel */
+.lista { margin: 0; padding: 0; list-style: none; flex: none; display: flex; flex-direction: column; gap: 10px; }
+.lista li {
+  display: flex; align-items: center; gap: 22px; padding: 13px 30px 13px 20px; border-radius: 14px;
+  background: linear-gradient(90deg, var(--cor-clara, #E6F3FB) 0%, #FFFFFF 75%);
+  border-left: 8px solid var(--cor, #097CC0);
+  font-size: 27px; line-height: 1.28; font-weight: 600; color: #33414E;
+}
+.lista li::before {
+  content: ""; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--cor, #097CC0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+.lista li strong { color: var(--cor, var(--azul-profundo)); font-weight: 800; }
+.lista.densa { flex: 1 1 0; min-height: 0; gap: 9px; }
+.lista.densa li { flex: 1 1 0; min-height: 0; font-size: 25px; padding-top: 4px; padding-bottom: 4px; }
+.lista.densa li::before { width: 34px; height: 34px; background-size: 19px; }
+
+/* Números acima da lista: ocupam o espaço que sobra. Com lista longa, use .faixa-num (cards baixos, número ao lado do texto) */
+.painel-corpo > .numeros:not(:only-child):not(.faixa-num) { flex: 1 1 0; min-height: 0; max-height: 330px; grid-auto-rows: 1fr; }
+.painel-corpo > .numeros:not(:only-child):not(.faixa-num) .num-card { display: flex; flex-direction: column; justify-content: center; }
+.numeros.faixa-num { flex: none; }
+.faixa-num .num-card { display: flex; align-items: center; gap: 22px; padding: 14px 28px; }
+.faixa-num .num-card .ic { position: static; order: -1; flex: none; width: 50px; height: 50px; }
+.painel .faixa-num .num-card .num { font-size: 62px; padding-right: 0; white-space: nowrap; }
+.painel .faixa-num .num-card .rotulo { margin: 0; font-size: 25px; }
+
+.rodizio-barra { position: absolute; left: 110px; right: 110px; top: 248px; height: 6px; border-radius: 3px; background: #E3EEF6; overflow: hidden; }
+.rodizio-barra i { display: block; height: 100%; width: 100%; background: var(--azul-ses); transform-origin: left; transform: scaleX(0); }
+.rodizio-barra i.correndo { animation: aest-barra var(--dur, 12s) linear both; }
+@keyframes aest-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rodizio-cont { position: absolute; right: 110px; top: 214px; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .08em; color: #9AA7B4; }
+.painel .numeros.c4 .num-card { padding-top: 18px; padding-bottom: 18px; }
+.lista.baixa { gap: 8px; }
+.lista.baixa li { font-size: 24px; padding-top: 6px; padding-bottom: 6px; }
+.lista.baixa li::before { width: 32px; height: 32px; background-size: 18px; }

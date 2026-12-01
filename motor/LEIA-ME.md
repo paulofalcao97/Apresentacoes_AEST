@@ -57,9 +57,14 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | `.status` + `.st` (`.pendente`, `.andamento`) | Situação com chips | 11 |
 | `.faixa` | Mensagem de destaque em pílula laranja | 9 |
 | `.logos` + `.logo-slot` | Faixa de logos (espaço reservado até chegarem os oficiais) | todos |
+| `.card.verde` / `.num-card.verde` | Variação verde dos cards (hexágono verde) | deck SUBGF, slide 8 |
+| `.slide.video` + `<video data-autoplay>` | Vídeo em tela cheia. Só toca com o slide na tela: use `data-autoplay`, **nunca** o atributo `autoplay`, que faz o vídeo escondido tocar sozinho. `data-reiniciar` volta ao início ao entrar; `data-ao-fim="avancar"` passa ao próximo slide ao terminar; **K** pausa e retoma. `.video-pendente` é o espaço reservado | deck SUBGF, 4–6 |
+| `.cronometro[data-segundos]` | Cronômetro regressivo. `data-iniciar` faz começar sozinho na primeira entrada no slide. Pausa e retoma: clique, **C**, ou os botões do passador de "tela preta" (**.** ou **B**) e **F5**, que nunca recarrega o deck. **R** zera. Fica laranja no último minuto e mostra "Tempo!" no fim | deck SUBGF, 9 |
+| `.rodizio[data-intervalo]` + `.painel` | Painéis que trocam sozinhos no slide ativo, com barra e contador. Avançar e voltar (passador, setas, clique) passam os painéis; depois do último, segue para o próximo slide. Cor: `.painel.laranja`, `.verde` ou `.profundo`. Dentro: `.painel-cab` (`.selo` + `h2`, com `<small>` opcional) e `.painel-corpo` com `.numeros` (`--col`, `.c4`) e `.lista`, com uma entrega por linha na largura toda (`.densa` preenche a altura com listas longas, `.baixa` deixa as linhas mais baixas; o texto de cada item vai dentro de um `<span>`). Com lista longa, os números ficam numa faixa baixa: `.numeros.faixa-num`. Para conferir um painel: `?estatico&painel=N#slide` | deck SUBGF, 9 |
 
 ## Pendências conhecidas
 
 - Logos: hoje aparecem como espaço reservado tracejado.
-- Ainda faltam componentes de gráfico, mapa, foto e vídeo; eles entram quando o primeiro deck real precisar.
+- Ainda faltam componentes de gráfico, mapa e foto; eles entram quando um deck real precisar.
+- Vídeo acima de 100 MB não entra no Git: liste-o no `.gitignore` e comprima (H.264) antes de versionar. A pasta e o `.zip` do `dist/` de decks com vídeo também ficam fora do Git.
 - Só existe o tema `institucional` (animação sutil). O tema de evento, mais cinematográfico, fica para o caso grande.
