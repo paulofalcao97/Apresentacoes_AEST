@@ -43,6 +43,18 @@ function expandir(txt) {
       <span class="ic" data-icone="${ic}" style="margin-top:-45px"></span>
     </div>`;
     }
+    if (t.startsWith("@INCLUI ")) {
+      // @INCLUI arquivo.html#chave → trecho entre <!-- @@chave --> e o próximo <!-- @@ (ou o fim) do arquivo em dados/
+      const [arq, chave] = t.slice(8).trim().split("#");
+      let txt = fs.readFileSync(path.join(AQUI, arq), "utf8");
+      if (chave) {
+        const ini = txt.indexOf(`<!-- @@${chave} -->`);
+        if (ini < 0) throw new Error(`trecho não encontrado: ${arq}#${chave}`);
+        const prox = txt.indexOf("<!-- @@", ini + 8);
+        txt = txt.slice(ini, prox < 0 ? undefined : prox);
+      }
+      return expandir(txt.trimEnd());
+    }
     if (t.startsWith("@PEND ")) {
       const [tipo, ic, titulo, texto] = t.slice(6).split("|").map((s) => s.trim());
       return `  <section class="slide pendente" data-pendente="${tipo}">

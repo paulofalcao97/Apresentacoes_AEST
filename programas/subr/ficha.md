@@ -1,0 +1,27 @@
+# SUBR: Subsecretaria de Regionalização
+
+**Subsecretário:** Luiz.
+**Usado em:** Encontro Gerencial 2026, dia 2 (11/12/2026), deck `decks/2026-12-11-encontro-gerencial-dia-2/` (`dados/fonte-subr.html`), e participações regionais do dia 1 (`decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-regionais.html`).
+**Fonte:** Canva "SUBR | Encontro Gerencial 2026" (`DAHbS0zs4kY`), recebido em 01/12/2026. A parte da própria subsecretaria (páginas 1 a 10) ainda não chegou.
+
+## Projetos
+
+- **MIS (Macrorregiões Interestaduais de Saúde)**, gerente Guilherme Eterovik. Projeto descontinuado; o legado é o diagnóstico dos fluxos, as experiências (PEBA, Vitória da Conquista) e as articulações. MG tem 16 macrorregiões de saúde, 11 na divisa com outra UF.
+- **Regionaliza SES**, Renata Abreu (Diretora de Monitoramento de Políticas de Saúde). **Apresentadora a confirmar:** o roteiro diz Ana Julia. Mensagem: "853 municípios e 28 URS, mas as políticas nasciam longe delas". 4 frentes: governança (decreto), pessoas, comunicação e processos. Novo foco: SIR, DARPS e DMPS. Vídeo "Protagonismo regional em rede" em `assets/videos/regionaliza-protagonismo.mp4`.
+  - Cita **89 microrregiões** (número da própria SUBR; o Paulo autorizou usar, ainda sem conferência com o arquivo oficial do PDR).
+
+## Participações regionais (slides das URS, no Canva da SUBR)
+
+| Dia | URS | Projeto |
+|---|---|---|
+| 1 | Coronel Fabriciano | Opera Mais |
+| 1 | Divinópolis | Hospitais de Pequeno Porte (+18% na taxa de ocupação: manter exatamente assim) |
+| 1 | Teófilo Otoni | Hospital Regional |
+| 1 | Diamantina | Cuidar na Hora Certa |
+| 1 | Juiz de Fora | Doenças Raras |
+| 1 | Patos de Minas e Unaí (Noroeste) | Linhas de Resposta Rápida (mapas 2022: 55,68% e 2026: 84,7%, sem legenda no original) |
+| 1 | Uberaba | TeleMais Saúde (o original era uma imagem; foi redesenhado em HTML) |
+| 1 | Pouso Alegre | SUS Digital (A-B-SES-Dados) |
+| 1 | Governador Valadares | Vacina Mais Minas (o original era uma imagem; foi redesenhado em HTML) |
+| 2 | Uberlândia | Farmácia Aqui Pertim |
+| 2 | Sete Lagoas e Juiz de Fora | Regulação 4.0 (um slide no Canva, dividido em dois: desafios e estratégias / resultados) |

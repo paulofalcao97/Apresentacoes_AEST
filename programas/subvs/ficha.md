@@ -1,0 +1,30 @@
+# SUBVS: Subsecretaria de Vigilância em Saúde
+
+**Subsecretário:** Eduardo Campos Prosdocimi.
+**Usado em:** Encontro Gerencial 2026, dia 1 (10/12/2026), deck `decks/2026-12-10-encontro-gerencial-dia-1/` (`dados/fonte-subvs.html`).
+**Fonte:** Canva "SUBVS | Encontro Gerencial 2026" (`DAHcfEw31WM`), recebido em 01/12/2026.
+
+## Estrutura da fala (30 min)
+
+Capa, vídeo "Pelas estradas de Minas", boas-vindas e 7 frentes, cada uma com divisória, por quê, resultados e próximo ciclo: Vacinação, Arboviroses, Condições crônicas, VISA Digital e VISA-CIS, Emergências em Saúde Pública, Reparação em Saúde e RELSP. Fecha com a síntese (Prevenir, Detectar e cuidar, Responder, Reparar) e o encerramento.
+
+## Números usados (fonte: Canva da SUBVS, 01/12/2026)
+
+| Frente | Número | Observação |
+|---|---|---|
+| Vacinação | 0 de 19 vacinas na meta (ponto de partida); 252 Vacimóveis (mais de R$ 100 mi); +11 p.p. de cobertura 2022–2025; ~19 mi de doses em 2025 (parcial); +R$ 500 mi desde 2023; 79,95% dos municípios vacinam nas escolas (meta 90%, faltam 86) | |
+| Arboviroses | 1,6 milhão de casos prováveis e 1,2 mil óbitos (2024); −92% de dengue em 2025 frente a 2024; ~R$ 300 mi desde 2023; 497 mil ha por drones; 612.997 doses até out/2026; R$ 35,1 mi a consórcios | Gráfico de casos confirmados com legenda incoerente: **a confirmar** |
+| Condições crônicas | 18,3% com grau 2 (2022); série 17,5 / 18,3 / 12,9* / 13,0* (meta 5%); 87,8% de TB testados para HIV; 29.120 testes de IST em Montes Claros (2025); 27 municípios do Triângulo do Sul; R$ 1,7 mi em Uberaba; cura 58,88% (337 em acompanhamento); sífilis congênita 9,54/mil (meta 6,50) | **440 municípios do Centro-Sul: a confirmar** |
+| VISA | 88% = 752 de 853 municípios com interesse (confirmado pelo Paulo); 37 consórcios; ~R$ 40 mi; 92,52% dos alvarás em até 45 dias úteis (433 de 468, jan–ago/2026; meta 95%) | |
+| Emergências | R$ 58 mi+ após as chuvas (Zona da Mata, fev/2026); ≤ 3 dias para repor insumos em Ubá; Cievs 24h | **440 eventos no Cievs de Montes Claros: a confirmar** |
+| Reparação | 38 municípios; 34 de 38 com plano (jul/2025); R$ 220 mi planejados (30 UBS e 9 CAPS); R$ 424 mi em andamento | **Texto do card de R$ 424 mi repete o da VISA: a confirmar** |
+| RELSP | −73% no tempo de laudo (259 h → 70 h); 98,04% no prazo (meta 90%); R$ 33 mi+/ano; ~10% do GAL sem integração (out/2025) | |
+
+Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
+
+## Mídias
+
+- `assets/videos/subvs-pelas-estradas.mp4`: vídeo da página 2 do Canva, recortado da moldura de monitor.
+- `assets/videos/subvs-emergencias-uba.mp4`: depoimento de Ubá (página 22).
+- `assets/subvs/eduardo.jpg`, `assets/subvs/vacimovel.jpg`.
+- **Músicas:** a fala tem várias músicas ao longo da apresentação; o Paulo vai mandar os áudios e os pontos de início e fim.
