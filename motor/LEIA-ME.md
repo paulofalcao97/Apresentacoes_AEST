@@ -101,6 +101,23 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | `.cronometro[data-segundos]` | Cronômetro regressivo. `data-iniciar` faz começar sozinho na primeira entrada no slide. Pausa e retoma: clique, **C**, ou os botões do passador de "tela preta" (**.** ou **B**) e **F5**, que nunca recarrega o deck. **R** zera. Fica laranja no último minuto e mostra "Tempo!" no fim | deck SUBGF, 9 |
 | `.rodizio[data-intervalo]` + `.painel` | Painéis que trocam sozinhos no slide ativo, com barra e contador. Avançar e voltar (passador, setas, clique) passam os painéis; depois do último, segue para o próximo slide. Cor: `.painel.laranja`, `.verde` ou `.profundo`. Dentro: `.painel-cab` (`.selo` + `h2`, com `<small>` opcional) e `.painel-corpo` com `.numeros` (`--col`, `.c4`) e `.lista`, com uma entrega por linha na largura toda (`.densa` preenche a altura com listas longas, `.baixa` deixa as linhas mais baixas; o texto de cada item vai dentro de um `<span>`). Com lista longa, os números ficam numa faixa baixa: `.numeros.faixa-num`. Para conferir um painel: `?estatico&painel=N#slide` | deck SUBGF, 9 |
 
+**Criados para SUBVS, SUBR e participações regionais (Encontro 2026)** (exemplo vivo: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-subvs.html` e `fonte-regionais.html`):
+
+| Classe | Uso |
+|---|---|
+| `.etiqueta-reg` | Pílula laranja "Participação regional" acima do título. |
+| `.blocos` + `.bloco` (`.cor`, `.laranja`, `.compacto`; `.blocos.amplo` = texto maior) | Bloco de texto com cabeçalho e ícone em bolinha; `.grande` = número dentro do bloco. |
+| `.destaque` (`.rot`, `.num`, `.num.medio`, `.frase-grande`, `.laranja`) | Número ou frase de destaque solta, com rótulo em pílula. |
+| `.barra-meta` (`.trilho i` = valor, `.trilho b` = meta; `.laranja`) | Barra de progresso até a meta. |
+| `.barras` + `.b` (`--v`, `.clara`) + `.barras-leg` + `.legenda-cor` | Gráfico de barras simples em HTML. |
+| `.ciclo` + `.lin` (`.prioridade`; `.ciclo.laranja`) | Próximo ciclo: Aprimorar / Expandir / Prioridade. |
+| `.frente` (`.n`, `h1`, `.part`) + `.circulo-ic` (`.laranja`) | Divisória de frente de uma fala, com participações e ícone em círculo. |
+| `.retrato` | Foto de pessoa em círculo (boas-vindas). |
+| `.tabela` | Tabela simples com cabeçalho azul. |
+| `.titulo.longo` | Título-mensagem longo: fonte menor e mais largura sobre a onda. |
+
+Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` para puxar um trecho marcado com `<!-- @@chave -->`.
+
 ## Navegação extra
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).

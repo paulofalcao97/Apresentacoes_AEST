@@ -637,3 +637,106 @@ kbd {
 .lista.baixa { gap: 8px; }
 .lista.baixa li { font-size: 24px; padding-top: 6px; padding-bottom: 6px; }
 .lista.baixa li::before { width: 32px; height: 32px; background-size: 18px; }
+
+/* ======================================================================
+   Criados para SUBVS, SUBR e participações regionais (Encontro 2026)
+   ====================================================================== */
+
+/* Bloco de texto com cabeçalho e ícone (participações regionais). .cor = azul cheio, .laranja = laranja cheio */
+.blocos { position: absolute; display: grid; gap: 26px; align-items: stretch; }
+.bloco { background: #fff; border: 2px solid #D6EAF7; border-radius: 22px; padding: 24px 28px 22px; box-shadow: 0 14px 32px rgba(12,107,170,.10); color: var(--cinza-texto); }
+.bloco h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font: 700 31px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.bloco h3 .bola { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; }
+.bloco h3 .bola .ic { width: 28px; height: 28px; --traco: 2.3; }
+.bloco ul { margin: 0; padding-left: 24px; font-size: 22px; line-height: 1.34; }
+.bloco li { margin: 0 0 8px; }
+.bloco p { margin: 0 0 10px; font-size: 22px; line-height: 1.34; }
+.bloco strong { color: var(--azul-profundo); }
+.bloco.cor { background: linear-gradient(160deg, #0AA0E6, #0C6BAA); border: 0; color: rgba(255,255,255,.94); box-shadow: 0 16px 34px rgba(9,124,192,.24); }
+.bloco.laranja { background: linear-gradient(160deg, #FFA53A, #FF6A00); border: 0; color: rgba(255,255,255,.96); box-shadow: 0 16px 34px rgba(255,106,0,.24); }
+.bloco.cor h3, .bloco.laranja h3, .bloco.cor strong, .bloco.laranja strong { color: #fff; }
+.bloco.cor h3 .bola, .bloco.laranja h3 .bola { background: rgba(255,255,255,.22); }
+.bloco .grande { display: block; font: 800 64px/1 var(--fonte-titulo); color: var(--azul-ses); margin: 4px 0 6px; }
+.bloco.cor .grande, .bloco.laranja .grande { color: #fff; }
+.bloco.compacto ul, .bloco.compacto p { font-size: 20px; }
+
+/* Número de destaque solto (rótulo pequeno em cima, número grande, texto embaixo) */
+.destaque { position: absolute; }
+.destaque .rot { display: inline-block; margin-bottom: 14px; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--azul-profundo); background: #E6F3FB; border-radius: 999px; padding: 10px 16px 8px; }
+.destaque .num { display: block; font: 800 128px/1 var(--fonte-titulo); letter-spacing: -.02em; color: var(--azul-ses); }
+.destaque .num.medio { font-size: 96px; }
+.destaque p { margin: 12px 0 0; font-size: 30px; line-height: 1.3; color: var(--cinza-texto); }
+.destaque p strong { color: var(--azul-profundo); }
+.destaque.laranja .num { color: #F07800; }
+.destaque.laranja .rot { color: #C25E00; background: #FFF1E3; }
+.destaque .frase-grande { display: block; font: 700 64px/1.08 var(--fonte-titulo); color: var(--azul-ses); }
+.destaque.laranja .frase-grande { color: #F07800; }
+
+/* Barra de progresso até a meta */
+.barra-meta { position: absolute; }
+.barra-meta .trilho { position: relative; height: 30px; border-radius: 15px; background: #E3EBF2; }
+.barra-meta .trilho i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 15px; background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
+.barra-meta.laranja .trilho i { background: linear-gradient(90deg, #FFA53A, #F07800); }
+.barra-meta .trilho b { position: absolute; top: -14px; bottom: -14px; width: 5px; margin-left: -2px; border-radius: 3px; background: var(--azul-profundo); }
+.barra-meta .leg { display: flex; justify-content: space-between; margin-top: 16px; font-size: 21px; color: #7A8794; }
+.barra-meta .leg strong { color: var(--azul-profundo); }
+
+/* Gráfico de barras simples em HTML (altura da barra = --v em %) */
+.barras { display: flex; align-items: flex-end; gap: 26px; height: 330px; padding: 0 6px; border-bottom: 3px solid #D6E2EC; }
+.barras .b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.barras .b i { display: block; width: 100%; height: var(--v); border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #0AA0E6, #0C6BAA); }
+.barras .b.clara i { background: linear-gradient(180deg, #9ED6F5, #6DBDEB); }
+.barras .b span { margin-bottom: 8px; font: 700 26px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.barras-leg { display: flex; gap: 26px; padding: 10px 6px 0; }
+.barras-leg span { flex: 1; text-align: center; font-size: 21px; color: #6B7A88; }
+.legenda-cor { display: flex; gap: 26px; margin: 0 0 14px; font-size: 20px; color: #6B7A88; }
+.legenda-cor i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; background: #0C6BAA; }
+.legenda-cor i.clara { background: #6DBDEB; }
+
+/* Próximo ciclo: APRIMORAR / EXPANDIR / PRIORIDADE */
+.ciclo { position: absolute; display: grid; gap: 26px; }
+.ciclo .lin { display: grid; grid-template-columns: 92px 1fr; gap: 22px; align-items: center; background: #fff; border: 2px solid #D6EAF7; border-radius: 20px; padding: 20px 28px 20px 20px; box-shadow: 0 12px 28px rgba(12,107,170,.10); }
+.ciclo .lin .bola { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; }
+.ciclo .lin .bola .ic { width: 46px; height: 46px; }
+.ciclo .lin small { display: block; font: 700 21px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--azul-ses); margin-bottom: 8px; }
+.ciclo .lin p { margin: 0; font: 700 31px/1.18 var(--fonte-titulo); color: var(--azul-profundo); }
+.ciclo .lin p span { display: block; margin-top: 4px; font: 400 23px/1.3 var(--fonte-texto); color: var(--cinza-texto); }
+.ciclo .lin.prioridade { background: linear-gradient(160deg, #0AA0E6, #0C6BAA); border: 0; }
+.ciclo .lin.prioridade .bola { background: rgba(255,255,255,.22); }
+.ciclo .lin.prioridade small, .ciclo .lin.prioridade p, .ciclo .lin.prioridade p span { color: #fff; }
+.ciclo.laranja .lin .bola { background: #FF8900; }
+.ciclo.laranja .lin small { color: #E8650A; }
+.ciclo.laranja .lin.prioridade { background: linear-gradient(160deg, #FFA53A, #FF6A00); }
+.ciclo.laranja .lin.prioridade .bola { background: rgba(255,255,255,.22); }
+.ciclo.laranja .lin.prioridade small { color: #fff; }
+
+/* Divisória de frente (fala da subsecretaria): número-fantasma, título, participações e ícone em círculo */
+.frente { position: absolute; left: 190px; right: 640px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.frente .n { font: 800 260px/.8 var(--fonte-titulo); color: #FFD9A8; margin-bottom: 10px; }
+.frente h1 { margin: 0; font: 700 112px/1.02 var(--fonte-titulo); color: var(--azul-titulo); }
+.frente .part { margin: 36px 0 0 4px; font-size: 28px; line-height: 1.35; color: var(--cinza-texto); }
+.frente .part b { color: #E8650A; }
+.circulo-ic { position: absolute; right: 230px; top: 50%; width: 360px; height: 360px; margin-top: -180px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #1A6FB0, #134F88); box-shadow: 0 24px 50px rgba(19,79,136,.30); }
+.circulo-ic .ic { width: 180px; height: 180px; --traco: 1.7; }
+.circulo-ic.laranja { background: linear-gradient(160deg, #FFA53A, #F07800); box-shadow: 0 24px 50px rgba(240,120,0,.30); }
+
+/* Foto de pessoa em círculo (boas-vindas) */
+.retrato { position: absolute; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; border: 14px solid #fff; box-shadow: 0 0 0 10px var(--azul-ses), 0 24px 50px rgba(12,40,70,.25); }
+.retrato img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Etiqueta de participação regional (canto superior, acima do título) */
+.etiqueta-reg { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #FF8900; border-radius: 999px; padding: 11px 18px 8px; }
+.etiqueta-reg .ic { width: 22px; height: 22px; --traco: 2.4; }
+
+/* Tabela simples */
+.tabela { border-collapse: collapse; width: 100%; font-size: 24px; }
+.tabela th { font: 700 20px/1.1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--azul-ses); padding: 14px 16px 11px; text-align: center; }
+.tabela th:first-child { border-radius: 12px 0 0 0; } .tabela th:last-child { border-radius: 0 12px 0 0; }
+.tabela td { padding: 12px 16px; text-align: center; border-bottom: 2px solid #E3EBF2; color: var(--cinza-texto); }
+.tabela td strong { color: var(--azul-profundo); }
+
+/* Título longo (mensagem como título): mais estreito em altura, avança sobre a onda do canto */
+.m-canto .titulo.longo { right: 360px; }
+.titulo.longo h2 { font-size: 62px; }
+.blocos.amplo .bloco h3 { font-size: 36px; }
+.blocos.amplo .bloco ul, .blocos.amplo .bloco p { font-size: 27px; }
