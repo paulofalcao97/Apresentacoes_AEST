@@ -44,6 +44,7 @@
 
   --grad-ses: linear-gradient(90deg, #12A1D4 0%, #A9D632 60%, #C6A01A 100%);
   --grad-laranja: linear-gradient(135deg, var(--laranja-ini), var(--laranja-fim));
+  --grad-titulo: linear-gradient(90deg, #0295DE 0%, #0C6BAA 62%, #134F88 100%); /* títulos de slide, medido no modelo do Encontro 2026 */
 
   /* Tipografia */
   --fonte-titulo: "League Spartan", system-ui, sans-serif;

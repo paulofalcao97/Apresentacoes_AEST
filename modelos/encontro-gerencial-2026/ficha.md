@@ -44,7 +44,29 @@ Sem contorno. Ondas no canto superior direito e no inferior esquerdo, com logos 
 
 ## Hierarquia do título
 
-"Tí**tulo**" com duas cores (`#097CC0` + `#0C6BAA`) e "Fonte" (subtítulo) em cinza `#606060` logo abaixo. Ao que parece, o subtítulo indica a **fonte dos dados** do slide. [confirmar]
+Título em **gradiente** da esquerda para a direita (`#0295DE` → `#0C6BAA` → `#134F88`, token `--grad-titulo`; corrigido pelo Paulo em 30/11/2026: não são duas cores por palavra) e "Fonte" (subtítulo) em cinza `#606060` logo abaixo. Ao que parece, o subtítulo indica a **fonte dos dados** do slide. [confirmar]
+
+## Como o evento usa o modelo (confirmado em 30/11/2026)
+
+O Canva do evento separa o modelo em dois arquivos:
+
+- **Apresentação da subsecretaria** (fala do subsecretário): usa a **Moldura A**, com onda no rodapé e "Tornar real o SUS ideal". Canva: `DAHb75cVqWo`.
+- **Projetos** (5 a 8 min cada): usam a **Moldura B**, com ondas de canto. Canva: `DAHbS2jKxd8`.
+  - **Laranja** = projeto de **objetivo SES**.
+  - **Azul** = projeto de **objetivo SUS**.
+
+A capa dos projetos é a mesma `ondas-canto-00-capa`, com o nome do projeto em laranja e o ícone do projeto ao lado.
+
+**Projeção no evento:** 2 painéis de LED com a mesma imagem, 1680×1008 px (5:3). Os layouts de 16:9 precisam caber em 1800×1080 no motor: a área útil perde 60 px de cada lado.
+
+## Regras aprovadas no piloto (Inteligência do Gasto, 30/11/2026)
+
+- **Título** em gradiente azul no título inteiro (ver acima), nunca duas cores por palavra.
+- **Não numerar entregas** ("Entrega 1", "Entrega 2 de 4"…): era texto do modelo do Canva que ficou nos slides.
+- **Slide de entregas** = título com o nome do projeto + período no subtítulo (ex.: "2023–2025") + trilha em onda (`.onda-trilha`).
+- **Print de sistema ou painel** em janela de navegador (`.janela`), não em monitor.
+- **Capa de projeto** (`.capa.projeto`): selo do objetivo estratégico (ex.: "Objetivo Estratégico SES 6"), nome em laranja, área · apresentador, hexágono com ícone.
+- **Ícones do Canva** trocados por Lucide no mesmo estilo (branco em hexágono ou círculo sólido).
 
 ## O que falta para o modelo ficar completo
 

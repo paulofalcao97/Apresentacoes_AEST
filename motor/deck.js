@@ -34,6 +34,19 @@
     else console.warn("Ícone não encontrado:", el.dataset.icone);
   });
 
+  /* Trilha em onda: posiciona cada .no[data-t] ao longo do path.guia e mede o path para a animação */
+  deck.querySelectorAll(".onda-trilha").forEach((tr) => {
+    const guia = tr.querySelector("path.guia");
+    if (!guia) return;
+    const L = guia.getTotalLength();
+    tr.style.setProperty("--comp", Math.ceil(L) + 1);
+    tr.querySelectorAll(".no[data-t]").forEach((no) => {
+      const p = guia.getPointAtLength(parseFloat(no.dataset.t) * L);
+      no.style.left = p.x + "px";
+      no.style.top = p.y + "px";
+    });
+  });
+
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
   slides.forEach((s) => {
     s.querySelectorAll("[data-anim]").forEach((el, i) => {
@@ -170,6 +183,7 @@
   }
 
   /* Teclado, clique e toque */
+  let salto = "", tSalto;
   addEventListener("keydown", (e) => {
     if (editando) {
       if (e.key === "Escape") { alternarEdicao(); e.preventDefault(); }
@@ -177,6 +191,25 @@
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Pular para um slide: digite o número e Enter (ex.: 1 2 Enter vai para o 12)
+    if (/^[0-9]$/.test(e.key)) {
+      salto += e.key;
+      clearTimeout(tSalto);
+      tSalto = setTimeout(() => { salto = ""; contador.textContent = `${atual + 1} / ${slides.length}`; }, 2500);
+      contador.textContent = `ir para ${salto}…`;
+      ctr.classList.add("visivel");
+      e.preventDefault();
+      return;
+    }
+    if (e.key === "Enter" && salto) {
+      const n = parseInt(salto, 10);
+      salto = ""; clearTimeout(tSalto);
+      if (n >= 1) ir(n - 1);
+      contador.textContent = `${atual + 1} / ${slides.length}`;
+      e.preventDefault();
+      return;
+    }
+    if (e.key === "Escape" && salto) { salto = ""; contador.textContent = `${atual + 1} / ${slides.length}`; return; }
     switch (e.key) {
       case "ArrowRight": case "ArrowDown": case "PageDown": case " ": case "Enter": prox(); break;
       case "ArrowLeft": case "ArrowUp": case "PageUp": case "Backspace": ant(); break;

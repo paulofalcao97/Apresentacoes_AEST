@@ -77,6 +77,25 @@ html = html.replace(/<script\b([^>]*)\bsrc=["']([^"']+)["']([^>]*)><\/script>/g,
   const js = fs.readFileSync(arq, "utf8").replace(/<\/script/gi, "<\\/script");
   return `<script${a}${b}>/* ${path.relative(RAIZ, arq).replace(/\\/g, "/")} */\n${js}</script>`;
 });
+// Imagens repetidas (ex.: logos em todo slide) entram uma vez só: o <img> aponta para uma
+// classe cujo CSS `content: url(...)` traz a imagem (Chrome e Edge aceitam).
+const contagem = {};
+for (const m of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/g)) if (ehLocal(m[1])) contagem[m[1]] = (contagem[m[1]] || 0) + 1;
+const refs = Object.keys(contagem).filter((u) => contagem[u] > 1);
+if (refs.length) {
+  const GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  const css = refs.map((u, i) => `img.ref-${i}{content:url("${dataUri(resolver(DECK, u))}")}`).join("\n");
+  html = html.replace(/<img\b([^>]*)>/g, (tag, attrs) => {
+    const u = attrs.match(/\bsrc=["']([^"']+)["']/)?.[1];
+    const i = refs.indexOf(u);
+    if (i < 0) return tag;
+    let a = attrs.replace(/\bsrc=["'][^"']+["']/, `src="${GIF}"`);
+    a = /\bclass=["']/.test(a) ? a.replace(/\bclass=(["'])/, `class=$1ref-${i} `) : a + ` class="ref-${i}"`;
+    return `<img${a}>`;
+  });
+  html = html.replace(/<\/head>/, `<style>/* imagens repetidas */\n${css}</style>\n</head>`);
+  console.log(`Imagens repetidas embutidas uma vez: ${refs.length}`);
+}
 // src / poster / href de imagem; vídeo fica como arquivo no modo pasta
 html = html.replace(/\b(src|poster)=["']([^"']+)["']/g, (m, attr, u) => {
   if (!ehLocal(u)) return m;
@@ -108,7 +127,10 @@ if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
     fs.copyFileSync(arq, destino);
   }
   const zip = path.join(dist, nome + ".zip");
-  const r = spawnSync("tar", ["-a", "-c", "-f", zip, "-C", dist, nome], { stdio: "inherit" });
+  // No Windows, usa o tar do sistema (bsdtar, gera .zip); o tar do Git Bash não gera zip e confunde "C:" com host.
+  const tarWin = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
+  const tar = process.platform === "win32" && fs.existsSync(tarWin) ? tarWin : "tar";
+  const r = spawnSync(tar, ["-a", "-c", "-f", nome + ".zip", nome], { cwd: dist, stdio: "inherit" });
   const motivo = forcarPasta ? "--pasta" : temVideo ? "tem vídeo" : `passou de ${LIMITE_MB} MB`;
   console.log(`Pasta (${motivo}): ${path.relative(RAIZ, pasta)}` + (r.status === 0 ? ` + ${path.relative(RAIZ, zip)} (${mb(fs.statSync(zip).size)})` : " (falhou ao zipar)"));
 }

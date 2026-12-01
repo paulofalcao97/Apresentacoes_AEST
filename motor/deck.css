@@ -116,11 +116,14 @@ html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
 /* ---------- Tipografia de slide ---------- */
 .titulo { position: absolute; left: 110px; top: 96px; right: 110px; }
 .m-canto .titulo { left: 100px; top: 84px; }
+/* Título em gradiente azul claro → azul escuro, da esquerda para a direita (como no modelo) */
 .titulo h2 {
   margin: 0; font: 700 var(--t-titulo)/1.02 var(--fonte-titulo); letter-spacing: -.012em;
+  width: fit-content; max-width: 100%; padding-bottom: .06em;
   color: var(--azul-titulo);
+  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.titulo h2 .b, .capa h1 .b { color: var(--azul-profundo); }
+.capa h1 .b { color: var(--azul-profundo); }
 .titulo .sub { margin: 12px 0 0 3px; font-size: var(--t-subtitulo); line-height: 1.2; color: var(--cinza-texto); }
 
 /* Capa e encerramento */
@@ -270,3 +273,256 @@ kbd {
   box-shadow: 0 12px 28px rgba(255,106,0,.25);
 }
 .faixa .ic { width: 36px; height: 36px; }
+
+/* ======================================================================
+   Componentes criados no Encontro Gerencial 2026 (piloto Inteligência do Gasto)
+   ====================================================================== */
+
+/* Tema "evento": entradas mais marcadas (sobe mais, desfoca, demora um pouco mais) */
+[data-tema="evento"] .slide.ativo [data-anim] { animation-name: aest-evento; animation-duration: .9s; animation-delay: calc(var(--i, 0) * 140ms + 250ms); }
+[data-tema="evento"] .slide.ativo [data-anim="esquerda"] { animation-name: aest-evento-esq; }
+[data-tema="evento"] .slide.ativo [data-anim="zoom"] { animation-name: aest-evento-zoom; }
+@keyframes aest-evento { from { opacity: 0; transform: translateY(46px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes aest-evento-esq { from { opacity: 0; transform: translateX(-70px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes aest-evento-zoom { from { opacity: 0; transform: scale(.8); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Logos oficiais na faixa */
+.logos img.logo-ses { height: 64px; }
+.logos img.logo-evento { height: 70px; }
+
+/* Capa de projeto (Moldura B): nome em laranja, selo hexagonal com o ícone do projeto */
+.capa.projeto { left: 150px; right: 260px; }
+.capa.projeto h1 { color: #FF8900; font-size: 140px; line-height: .98; }
+.capa.projeto.azul h1 { color: var(--azul-titulo); }
+.capa .marcador {
+  align-self: flex-start; margin: 0 0 34px 4px; font: 700 22px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase;
+  color: #E8650A; border: 2px solid #FF8900; border-radius: 999px; padding: 12px 20px 9px; background: #fff;
+}
+.capa.projeto.azul .marcador { color: var(--azul-ses); border-color: var(--azul-ses); }
+.capa .quem { margin: 38px 0 0 4px; font-size: 36px; color: var(--cinza-texto); }
+.capa .quem strong { color: var(--azul-profundo); font-weight: 800; }
+.selo-hex { position: absolute; right: 250px; top: 50%; width: 300px; height: 300px; margin-top: -150px; }
+.selo-hex svg.hex { position: absolute; inset: 0; width: 100%; height: 100%; }
+.selo-hex .ic { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; color: #fff; --traco: 1.7; }
+
+/* Card claro ("vidro"), par do card colorido */
+.card.vidro { background: #fff; color: var(--cinza-texto); border: 2px solid #D6EAF7; box-shadow: 0 18px 40px rgba(12,107,170,.12); }
+.card.vidro .card-cab h3 { color: var(--azul-profundo); }
+.card.vidro .card-corpo { color: var(--cinza-texto); }
+.card .card-corpo.grande { font-size: 34px; line-height: 1.35; }
+.card .rotulo-card { display: block; margin-bottom: 6px; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+
+/* Passos todos em laranja (projeto de objetivo SES) */
+.passos.laranja .trilha path { stroke: #FF8900; }
+.passos.laranja .passo .circ { background: linear-gradient(180deg, #FF9A1F, #FF6A00); box-shadow: 0 14px 30px rgba(255,106,0,.28); }
+.passos.laranja .passo .etapa { color: #E8650A; }
+
+/* Parágrafo de abertura logo abaixo do título */
+.lead { position: absolute; left: 100px; right: 120px; margin: 0; font-size: 31px; line-height: 1.4; }
+.lead strong { color: var(--azul-profundo); }
+
+/* Mockup de monitor (print de painel ou tela) */
+.monitor { position: absolute; }
+.monitor .tela {
+  position: relative; background: #1B1F26; border-radius: 22px; padding: 20px 20px 46px;
+  box-shadow: 0 30px 60px rgba(12,40,70,.28);
+}
+.monitor .tela img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.monitor .tela::after { content: ""; position: absolute; left: 50%; bottom: 17px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #3A414C; }
+.monitor .pe { width: 220px; height: 70px; margin: 0 auto; background: linear-gradient(180deg, #C9CED6, #E6E9EE); clip-path: polygon(22% 0, 78% 0, 92% 100%, 8% 100%); }
+.monitor .base { width: 380px; height: 16px; margin: 0 auto; border-radius: 8px 8px 4px 4px; background: #D5D9E0; box-shadow: 0 10px 20px rgba(0,0,0,.12); }
+
+/* Janela de navegador (print de sistema) */
+.janela { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 28px 60px rgba(12,40,70,.25); border: 1px solid #D6E2EC; }
+.janela .barra { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; background: linear-gradient(180deg, #F4F8FB, #E8EFF5); border-bottom: 1px solid #D6E2EC; }
+.janela .barra i { width: 14px; height: 14px; border-radius: 50%; background: #FF8900; }
+.janela .barra i:nth-child(2) { background: #FDB44E; }
+.janela .barra i:nth-child(3) { background: #5BBC0F; }
+.janela .barra span { margin-left: 18px; flex: 1; font: 600 19px/1 var(--fonte-texto); color: #6B7A88; background: #fff; border-radius: 999px; padding: 9px 18px; }
+.janela img { display: block; width: 100%; height: auto; }
+
+/* Marcos com data (linha vertical) */
+.marcos { position: absolute; display: grid; gap: 44px; }
+.marco { position: relative; padding-left: 70px; }
+.marco::before { content: ""; position: absolute; left: 13px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: #FF8900; box-shadow: 0 0 0 8px #FFE7CC; }
+.marco:not(:last-child)::after { content: ""; position: absolute; left: 25px; top: 52px; bottom: -40px; border-left: 4px dotted #FFB766; }
+.marco .data { display: block; font: 800 50px/1 var(--fonte-titulo); color: #E8650A; }
+.marco h3 { margin: 10px 0 4px; font: 700 36px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.marco p { margin: 0; font-size: 26px; line-height: 1.35; }
+
+/* Lista com ícone em bolinha */
+.lista-ic { position: absolute; margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; font-size: 30px; }
+.lista-ic li { display: grid; grid-template-columns: 62px 1fr; gap: 22px; align-items: center; font-size: inherit; line-height: 1.3; color: var(--cinza-texto); }
+.lista-ic .bola { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--azul-ses); }
+.lista-ic .bola .ic { width: 32px; height: 32px; --traco: 2.4; }
+.lista-ic.laranja .bola { background: #FF8900; }
+.lista-ic h4 { grid-column: 1 / -1; margin: 6px 0 -4px; font: 700 26px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--azul-profundo); display: flex; align-items: center; gap: 14px; }
+.lista-ic li.pendente .bola { background: #FDB44E; }
+.lista-ic li.ok .bola { background: var(--verde-ses); }
+
+/* Trilha em onda: fita curva (laranja → azul, como as molduras) com nós posicionados pelo motor.
+   Cada .no tem data-t (0 a 1) = posição ao longo do path.guia; .acima / .abaixo põe o rótulo. */
+.onda-trilha { position: absolute; inset: 0; }
+.onda-trilha > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.onda-trilha > svg path { fill: none; stroke-linecap: round; }
+.onda-trilha .halo { stroke-width: 120; opacity: .13; }
+.onda-trilha .guia { stroke-width: 16; }
+.slide.ativo .onda-trilha > svg path { stroke-dasharray: var(--comp, 3000); animation: aest-desenhar 1.6s cubic-bezier(.45,.05,.25,1) both .15s; }
+@keyframes aest-desenhar { from { stroke-dashoffset: var(--comp, 3000); } to { stroke-dashoffset: 0; } }
+.estatico .onda-trilha > svg path, .editando .onda-trilha > svg path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .onda-trilha > svg path { animation: none !important; } }
+.onda-trilha .no {
+  position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(160deg, #FFA53A, #FF6A00); border: 10px solid #fff;
+  box-shadow: 0 16px 34px rgba(255,106,0,.30);
+}
+.onda-trilha .no.azul { background: linear-gradient(160deg, #0AA0E6, #0C6BAA); box-shadow: 0 16px 34px rgba(9,124,192,.30); }
+.onda-trilha .no > .ic { width: 64px; height: 64px; --traco: 1.8; }
+.onda-trilha .no h3 {
+  position: absolute; left: 50%; width: 360px; margin: 0 0 0 -180px; text-align: center;
+  font: 700 38px/1.08 var(--fonte-titulo); color: var(--azul-profundo);
+}
+.onda-trilha .no.acima h3 { bottom: calc(100% + 26px); }
+.onda-trilha .no.abaixo h3 { top: calc(100% + 26px); }
+.slide.ativo .onda-trilha .no[data-anim] { animation-delay: calc(var(--i, 0) * 260ms + 700ms); }
+
+/* ======================================================================
+   Componentes criados para a SUBRAS (Encontro Gerencial 2026)
+   ====================================================================== */
+
+/* Moldura A com logos oficiais: SES em branco sobre a onda, logo do evento no alto à direita */
+.m-rodape .logos img.logo-ses { filter: brightness(0) invert(1); height: 58px; }
+.m-rodape img.logo-evento-topo { position: absolute; right: 96px; top: 78px; height: 74px; }
+.m-rodape .logos .tag-sus { font: 800 15px/1.05 var(--fonte-titulo); color: #fff; text-transform: uppercase; letter-spacing: .04em; border-right: 2px solid rgba(255,255,255,.7); padding-right: 14px; }
+
+/* Rótulo com texto (ano + parágrafo) na trilha em onda */
+.onda-trilha .no .rot { position: absolute; left: 50%; width: 380px; margin-left: -190px; text-align: center; }
+.onda-trilha .no.acima .rot { bottom: calc(100% + 22px); }
+.onda-trilha .no.abaixo .rot { top: calc(100% + 22px); }
+.onda-trilha .no .rot h3 { position: static; width: auto; margin: 0 0 6px; }
+.onda-trilha .no .rot p { margin: 0 0 6px; font-size: 23px; line-height: 1.3; color: var(--cinza-texto); }
+.onda-trilha .no .rot .ano { display: block; font: 800 26px/1 var(--fonte-titulo); color: #E8650A; letter-spacing: .04em; margin-bottom: 6px; }
+.onda-trilha.azul .no .rot .ano { color: var(--azul-ses); }
+.onda-trilha .no.menor { width: 116px; height: 116px; margin: -58px 0 0 -58px; border-width: 8px; }
+.onda-trilha .no.menor > .ic { width: 50px; height: 50px; }
+
+/* Galeria de fotos: grade com cantos arredondados (colunas e linhas no style) */
+.galeria { position: absolute; display: grid; gap: 14px; }
+.galeria img, .galeria video { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 10px 24px rgba(12,40,70,.16); background: #E8EEF3; min-height: 0; }
+.galeria .alta { grid-row: span 2; }
+.galeria .larga { grid-column: span 2; }
+
+/* Foto ou imagem solta com moldura branca */
+.foto { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(12,40,70,.18); border: 8px solid #fff; }
+.foto img, .foto video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto.contem img { object-fit: contain; }
+
+/* Quadro branco para gráfico, tabela ou infográfico */
+.quadro { position: absolute; background: #fff; border-radius: 22px; padding: 26px 30px; box-shadow: 0 18px 40px rgba(12,40,70,.12); border: 2px solid #D6EAF7; }
+.quadro img { display: block; width: 100%; height: auto; }
+.quadro h4 { margin: 0 0 14px; font: 700 26px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.quadro .nota { margin: 12px 0 0; font-size: 18px; line-height: 1.3; color: #7A8794; }
+
+/* Frase de impacto (falas da subsecretaria) */
+.frase { position: absolute; margin: 0; font: 700 58px/1.12 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-titulo); }
+.frase .grad { background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.frase-apoio { position: absolute; margin: 0; font-size: 30px; line-height: 1.4; color: var(--cinza-texto); }
+.frase-apoio strong { color: var(--azul-profundo); }
+
+/* Pílulas (palavras-chave) */
+.pilulas { position: absolute; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.pilula { font: 700 32px/1 var(--fonte-titulo); color: var(--azul-profundo); background: #fff; border: 3px solid #2A9DE1; border-radius: 999px; padding: 18px 30px 14px; box-shadow: 0 10px 22px rgba(12,107,170,.12); }
+.pilula.laranja { border-color: #FF8900; color: #E8650A; }
+
+/* Grade de 4 cards (2×2) */
+.cards-4 { position: absolute; display: grid; grid-template-columns: 1fr 1fr; gap: 76px 96px; }
+.cards-4 .card { min-height: 0; }
+.cards-4 .card-cab { padding: 26px 30px 0 92px; min-height: 84px; }
+.cards-4 .card-cab h3 { font-size: 34px; }
+.cards-4 .card-corpo { padding: 8px 34px 28px; font-size: 23px; }
+
+/* Números: variações de tamanho e "de" acima do número */
+.num-card .de { display: block; font-size: 24px; font-weight: 600; opacity: .9; margin-bottom: 6px; padding-right: 64px; }
+.num-card .num.medio { font-size: 76px; }
+.num-card .num.pequeno { font-size: 54px; }
+
+/* Meta "de → para" */
+.meta { position: absolute; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 26px; }
+.meta .lado { text-align: center; }
+.meta .lado .num { display: block; font: 800 96px/1 var(--fonte-titulo); color: var(--azul-ses); }
+.meta .lado.alvo .num { color: #E8650A; }
+.meta .lado small { display: block; margin-top: 6px; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: #9AA7B4; }
+.meta > .ic { width: 64px; height: 64px; color: #FF8900; --traco: 2.4; }
+
+/* Mapa de MG com pinos (contorno do IBGE em assets/mg-contorno.svg; pinos em % do quadro) */
+.mapa { position: absolute; }
+.mapa > img { display: block; width: 100%; height: auto; }
+.pino { position: absolute; width: 0; height: 0; }
+.pino::before { content: ""; position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: #FF8900; border: 5px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.pino.ok::before { background: var(--verde-ses); }
+.pino span { position: absolute; left: 24px; top: -12px; white-space: nowrap; font: 700 22px/1 var(--fonte-titulo); color: var(--azul-profundo); text-shadow: 0 0 6px #fff, 0 0 6px #fff, 0 0 6px #fff; }
+.pino.esq span { left: auto; right: 24px; }
+
+/* Card de local (cidade + status + lista curta) */
+.local { position: absolute; background: #fff; border-radius: 18px; padding: 18px 22px; border: 2px solid #D6EAF7; box-shadow: 0 12px 28px rgba(12,107,170,.10); }
+.local h3 { margin: 0 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 700 28px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.local ul { margin: 0; padding-left: 22px; font-size: 20px; line-height: 1.32; }
+.local .chip { font-size: 14px; padding: 7px 10px 5px; }
+.local .chip.andamento { background: #FF8900; }
+
+/* Slide de item ainda não recebido (vídeo, apresentação, dinâmica): marca o lugar no roteiro */
+.slide.pendente { background: repeating-linear-gradient(135deg, #F4F7FA 0 26px, #EEF2F6 26px 52px); }
+.pendente-cartao {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1000px; text-align: center;
+  background: #fff; border: 3px dashed #B9C6D3; border-radius: 28px; padding: 56px 60px;
+}
+.pendente-cartao .tipo { display: inline-flex; align-items: center; gap: 12px; font: 700 22px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #8A99A8; border-radius: 999px; padding: 12px 20px 9px; }
+.pendente-cartao .tipo .ic { width: 26px; height: 26px; }
+.pendente-cartao.video .tipo { background: var(--azul-ses); }
+.pendente-cartao.dinamica .tipo { background: #FF8900; }
+.pendente-cartao h2 { margin: 26px 0 10px; font: 700 64px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.pendente-cartao p { margin: 0; font-size: 26px; color: #7A8794; }
+
+/* Capa de projeto com a marca do programa no lugar do hexágono */
+.selo-marca { position: absolute; right: 170px; top: 50%; width: 440px; transform: translateY(-50%); }
+.selo-marca img { display: block; width: 100%; height: auto; }
+
+/* Ajustes de título por moldura (não invadir logo do evento nem a onda do canto) */
+.m-rodape .titulo { right: 360px; }
+.m-canto .titulo { right: 560px; }
+.capa .desc { margin: 26px 0 0 4px; font-size: 38px; line-height: 1.25; color: var(--cinza-texto); }
+
+/* Grade de itens com texto menor (6 itens) */
+.grade.miuda .item { padding: 22px 24px; grid-template-columns: 76px 1fr; gap: 20px; align-items: start; }
+.grade.miuda .bola { width: 76px; height: 76px; }
+.grade.miuda .bola .ic { width: 38px; height: 38px; }
+.grade.miuda h3 { font-size: 28px; margin-bottom: 8px; }
+.grade.miuda p { font-size: 20px; line-height: 1.3; }
+
+/* Trilha em onda com rótulos densos (histórico com datas) */
+.onda-trilha.densa .no .rot { width: 330px; margin-left: -165px; }
+.onda-trilha.densa .no .rot h3 { font-size: 27px; }
+.onda-trilha.densa .no .rot p { font-size: 19px; margin-bottom: 4px; }
+.onda-trilha.densa .no .rot .ano { font-size: 22px; }
+
+/* Rostos da equipe */
+.rostos { position: absolute; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 26px; }
+.rostos img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 10px 22px rgba(12,40,70,.18); }
+.chips { position: absolute; display: flex; gap: 18px; justify-content: center; }
+.chips .chip { font-size: 20px; padding: 12px 18px 9px; background: #fff; color: var(--azul-profundo); border: 3px solid #2A9DE1; }
+
+/* Fluxo horizontal de cards com seta entre eles */
+.fluxo { position: absolute; display: flex; align-items: stretch; gap: 0; }
+.fluxo > .seta { align-self: center; width: 56px; height: 56px; flex: 0 0 56px; color: #FF8900; margin: 0 6px; --traco: 2.6; }
+.fluxo > .passo-card { flex: 1; background: #fff; border: 2px solid #D6EAF7; border-radius: 20px; padding: 24px 24px 22px; box-shadow: 0 12px 28px rgba(12,107,170,.10); }
+.fluxo > .passo-card.cor { background: linear-gradient(160deg, #0AA0E6, #0C6BAA); color: #fff; border: 0; }
+.fluxo > .passo-card.laranja { background: linear-gradient(160deg, #FFA53A, #FF6A00); color: #fff; border: 0; }
+.passo-card .bola { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; margin-bottom: 14px; }
+.passo-card.cor .bola, .passo-card.laranja .bola { background: rgba(255,255,255,.22); }
+.passo-card .bola .ic { width: 36px; height: 36px; }
+.passo-card h3 { margin: 0 0 8px; font: 700 30px/1.08 var(--fonte-titulo); color: var(--azul-profundo); }
+.passo-card.cor h3, .passo-card.laranja h3 { color: #fff; }
+.passo-card p, .passo-card li { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+.passo-card ul { margin: 0; padding-left: 22px; }
+.passo-card .grande { display: block; font: 800 64px/1 var(--fonte-titulo); margin: 8px 0 4px; }

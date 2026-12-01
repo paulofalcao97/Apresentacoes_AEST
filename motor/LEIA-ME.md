@@ -48,7 +48,7 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | `.m-rodape` | Moldura A (onda no rodapé + contorno) | slides 2, 4, 6 |
 | `.capa` | Capa e encerramento | 1, 12 |
 | `.divisoria` | Divisória de seção com número-fantasma | 3, 8 |
-| `.titulo` (`h2` + `.sub`) | Título do slide em duas cores (`.b` = parte escura) | quase todos |
+| `.titulo` (`h2` + `.sub`) | Título do slide em gradiente azul (`--grad-titulo`) | quase todos |
 | `.cards-3` / `.cards-2` + `.card` | Cards com hexágono duplo (`.laranja` opcional, `.hex-ic` = ícone no hexágono) | 2, 6 |
 | `.passos` + `.passo` (`.parada`) | Linha do tempo ascendente com trilha pontilhada | 4 |
 | `.grade.c3` / `.grade.c2.compacta` + `.item` | Itens com ícone em círculo | 5, 9 |
@@ -56,10 +56,51 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | `.teclas` + `kbd` | Atalhos de teclado | 10 |
 | `.status` + `.st` (`.pendente`, `.andamento`) | Situação com chips | 11 |
 | `.faixa` | Mensagem de destaque em pílula laranja | 9 |
-| `.logos` + `.logo-slot` | Faixa de logos (espaço reservado até chegarem os oficiais) | todos |
+| `.logos` + `img.logo-ses` / `img.logo-evento` | Faixa de logos (arquivos em `marca/logos/`; `.logo-slot` = espaço reservado) | todos |
+
+**Criados no Encontro Gerencial 2026** (exemplo vivo: `decks/2026-12-10-encontro-gerencial-dia-1/`, slides do Inteligência do Gasto):
+
+| Classe | Uso |
+|---|---|
+| `data-tema="evento"` | Entradas mais marcadas (sobem mais e desfocam). Usar em evento; `institucional` fica para reunião. |
+| `.capa.projeto` + `.marcador` + `.quem` + `.selo-hex` | Capa de projeto: objetivo estratégico, nome em laranja (`.azul` para objetivo SUS), área e apresentador, hexágono com o ícone. |
+| `.card.vidro` | Card claro, par do card colorido (ex.: objetivo × problema). `.rotulo-card` = rótulo em caixa alta. |
+| `.passos.laranja` | Trilha pontilhada toda em laranja. |
+| `.onda-trilha` + `.no[data-t]` (`.acima` / `.abaixo`, `.azul`) | Trilha em onda (fita laranja → azul que se desenha ao entrar). O motor põe cada nó na posição `data-t` (0 a 1) do `path.guia`. Preferida para entregas e marcos. |
+| `.lead` | Parágrafo de abertura logo abaixo do título. |
+| `.monitor` (`.tela` + `.pe` + `.base`) | Print de painel dentro de um monitor. |
+| `.janela` (`.barra`) | Print de sistema dentro de uma janela de navegador. |
+| `.marcos` + `.marco` (`.data`) | Marcos com data numa linha vertical. |
+| `.lista-ic` (`.laranja`, `li.ok`, `li.pendente`, `h4`) | Lista com ícone em bolinha; serve para status por grupo. |
+
+**Criados para a SUBRAS (Encontro 2026):**
+
+| Classe | Uso |
+|---|---|
+| `.slide.pendente` + `.pendente-cartao` (`.video`, `.dinamica`) | Marca no roteiro um item que ainda não chegou (vídeo, apresentação, dinâmica). |
+| `.galeria` (`.alta`, `.larga`) | Grade de fotos; colunas e linhas no `style`. |
+| `.foto` (`.contem`) | Foto ou vídeo solto com moldura branca. |
+| `.quadro` (`h4`, `.nota`) | Gráfico, tabela ou infográfico em cartão branco, com fonte. |
+| `.frase` (`.grad`) / `.frase-apoio` | Frase de impacto (falas da subsecretaria). |
+| `.pilulas` + `.pilula` | Palavras-chave em pílula. |
+| `.cards-4` | 4 cards 2×2 (ex.: "o que ainda precisa ser feito"). |
+| `.meta` | "De → para" (meta, antes e depois). |
+| `.mapa` + `.pino` (`.ok`) | Contorno de MG (IBGE) com pinos em %; ver `dados/mapa-mg.mjs` do deck do dia 1. |
+| `.local` | Card de cidade com status (chip) e lista curta. |
+| `.fluxo` + `.passo-card` (`.cor`, `.laranja`) | Fluxo horizontal de cards com setas. |
+| `.rostos` + `.chips` | Fotos de equipe em círculo e áreas. |
+| `.onda-trilha .no .rot` (`.ano`, `p`), `.densa`, `.no.menor` | Trilha em onda com rótulos de texto (históricos). |
+| `.selo-marca` | Marca do programa no lugar do hexágono da capa. |
+
+## Navegação extra
+
+- Digite o número do slide e Enter para pular direto (Esc cancela).
+
+## Empacotamento
+
+- Imagem usada em mais de um slide (logos) entra uma vez só no arquivo: o `<img>` recebe uma classe com `content: url(...)`.
 
 ## Pendências conhecidas
 
-- Logos: hoje aparecem como espaço reservado tracejado.
 - Ainda faltam componentes de gráfico, mapa, foto e vídeo; eles entram quando o primeiro deck real precisar.
-- Só existe o tema `institucional` (animação sutil). O tema de evento, mais cinematográfico, fica para o caso grande.
+- O tema `evento` ainda está em teste no deck do Encontro Gerencial.

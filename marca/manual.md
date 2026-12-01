@@ -49,7 +49,7 @@ Hierarquia (quadro 1920×1080):
 | Papel | Tamanho | Família / peso | Cor |
 |---|---|---|---|
 | Título de capa | 120 px | League Spartan 700, caixa alta | `azul-titulo` |
-| Título do slide | 72–80 px | League Spartan 700 | `azul-ses` + `azul-profundo` |
+| Título do slide | 72–80 px | League Spartan 700 | gradiente `--grad-titulo` (`#0295DE` → `#0C6BAA` → `#134F88`), da esquerda para a direita, no título inteiro |
 | Subtítulo / fonte | 36 px | Nunito 400 | `cinza-texto` |
 | Título de card | 30 px | League Spartan 600 | branco |
 | Texto de card | 20–22 px | Nunito 400 | branco 85% |
@@ -63,13 +63,16 @@ Hierarquia (quadro 1920×1080):
 - **Ondas:** duas molduras possíveis.
   - *Onda rodapé:* faixa verde → azul → laranja na base, com um contorno azul fino arredondado delimitando a área de conteúdo.
   - *Ondas de canto:* ondas azul/laranja nos cantos superior direito e inferior esquerdo.
-- **Ícones** em círculo sólido azul, com o ícone em branco, ligados por linha pontilhada (linha do tempo) ou por conectores em ângulo (fluxo).
+- **Ícones** em círculo sólido azul (ou laranja), com o ícone em branco, ligados por conectores em ângulo (fluxo).
+- **Linha do tempo e entregas em onda [aprovado 30/11/2026]:** fita curva laranja → azul (a mesma família das ondas da moldura), com os marcos em círculos sobre ela e os rótulos alternando acima e abaixo. Substitui a linha pontilhada reta. Componente `.onda-trilha` do motor.
 - **Mapa de MG** como silhueta ou mapa temático de regiões. É recorrente.
 - **Selo "Minas bate recorde!"**: medalha dourada com fita, para recordes.
-- **Janelas de navegador e polaroids** como moldura de fotos e prints.
+- **Prints de sistema ou painel vão numa janela de navegador** (`.janela`) [preferência do Paulo, 30/11/2026]. O mockup de monitor (`.monitor`) fica como alternativa. Polaroids para fotos.
 - **Faixa de logos** no rodapé: "Tornar real o SUS ideal" · SES ∞ · logo do evento.
 
-## 5. Logos **[a confirmar: preciso dos arquivos em `marca/logos/`]**
+## 5. Logos
+
+Arquivos em `marca/logos/` (ver o LEIA-ME de lá): SES ∞ 2023–2026 e Encontro Gerencial de Resultados 2026. Faltam "Tornar real o SUS ideal" e Governo de Minas.
 
 Vistos nas referências: SES ∞ (com "2023–2026"), "Tornar real o SUS ideal", Governo de Minas ("Aqui o trem prospera"), SUS, logos de evento ("Encontro Gerencial de resultados", "Conexão Minas-Saúde 2026") e sub-marcas de programa ("SES ∞ OPERA MAIS", "SES ∞ SAMU").
 
@@ -95,7 +98,7 @@ Regras a definir: área de proteção, versões sobre fundo claro e escuro, orde
 | Tema | Nível | Comportamento |
 |---|---|---|
 | Institucional | Sutil | Fade e deslize curto, números contando até o valor, elementos em sequência. |
-| Evento | Cinematográfico | Transições marcantes, vídeo de fundo, revelações em etapas, parallax leve. |
+| Evento (`data-tema="evento"`) | Marcado | Entradas que sobem mais e desfocam, trilha em onda que se desenha, nós que aparecem em sequência. Em teste no Encontro Gerencial 2026. |
 
 **[a definir junto com os temas visuais]**
 

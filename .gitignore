@@ -7,3 +7,5 @@ desktop.ini
 # Temporários
 *.tmp
 ~$*
+# Pacotes gerados (node motor/construir.mjs)
+decks/*/dist/
