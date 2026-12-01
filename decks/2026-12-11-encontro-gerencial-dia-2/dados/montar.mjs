@@ -1,0 +1,78 @@
+// Expande dados/fonte-*.html (macros) e encaixa no index.html, na ordem do roteiro.
+// Uso: node decks/2026-12-11-encontro-gerencial-dia-2/dados/montar.mjs
+// Pode rodar de novo: substitui o que estiver entre os marcadores @bloco:inicio / @bloco:fim.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const INDEX = path.join(AQUI, "..", "index.html");
+
+const LB = `    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>`;
+const LA = `    <img class="logo-evento-topo" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026">
+    <div class="logos"><span class="tag-sus">Tornar real<br>o SUS ideal</span><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>`;
+const TIPOS = { video: "Vídeo", apresentacao: "Apresentação", dinamica: "Dinâmica", intervalo: "Intervalo" };
+
+const onda = (id, d, extra = "") => `    <div class="onda-trilha azul ${extra}">
+      <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset=".45" stop-color="#0AA0E6"/><stop offset=".8" stop-color="#0C6BAA"/><stop offset="1" stop-color="#FF8900"/></linearGradient></defs>
+        <path class="halo" stroke="url(#${id})" d="${d}"/>
+        <path class="guia" stroke="url(#${id})" d="${d}"/>
+      </svg>`;
+const ONDAS = {
+  "@ONDA": "M-40 740 C240 740 380 570 640 600 S1010 700 1220 550 S1560 430 1840 480",
+  "@ONDA2": "M-40 430 C220 330 460 330 660 390 S1060 450 1260 370 S1600 310 1840 340",
+  "@ONDA3": "M-40 690 C240 690 380 570 640 600 S1010 680 1220 570 S1560 490 1840 520",
+};
+
+let nOnda = 0;
+function expandir(txt) {
+  return txt.split("\n").map((linha) => {
+    const t = linha.trim();
+    if (t === "@LB") return LB;
+    if (t === "@LA") return LA;
+    if (ONDAS[t]) return onda(`ot-${++nOnda}`, ONDAS[t], t === "@ONDA3" ? "densa" : "");
+    if (t.startsWith("@HEX ")) {
+      const ic = t.slice(5).trim(), id = `hx-${++nOnda}`;
+      return `    <div class="selo-hex" style="right:200px" data-anim="zoom">
+      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
+        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#${id})"/>
+        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <span class="ic" data-icone="${ic}" style="margin-top:-45px"></span>
+    </div>`;
+    }
+    if (t.startsWith("@PEND ")) {
+      const [tipo, ic, titulo, texto] = t.slice(6).split("|").map((s) => s.trim());
+      return `  <section class="slide pendente" data-pendente="${tipo}">
+    <div class="pendente-cartao ${tipo}">
+      <span class="tipo"><span class="ic" data-icone="${ic}"></span>${TIPOS[tipo] || tipo}</span>
+      <h2>${titulo}</h2>
+      <p>${texto}</p>
+    </div>
+  </section>`;
+    }
+    return linha;
+  }).join("\n");
+}
+
+function encaixar(html, bloco, conteudo, ancora, depois = false) {
+  const ini = `  <!-- @${bloco}:inicio (gerado por dados/montar.mjs a partir de dados/fonte-${bloco}.html; edite a fonte) -->`;
+  const fim = `  <!-- @${bloco}:fim -->`;
+  const novo = `${ini}\n${conteudo}\n${fim}`;
+  const a = html.indexOf(ini.slice(0, ini.indexOf(" (")));
+  if (a >= 0) {
+    const b = html.indexOf(fim, a) + fim.length;
+    return html.slice(0, a) + novo + html.slice(b);
+  }
+  const p = html.indexOf(ancora);
+  if (p < 0) throw new Error("âncora não encontrada: " + ancora);
+  const pos = depois ? p + ancora.length : p;
+  return html.slice(0, pos) + (depois ? "\n" : "") + novo + "\n\n" + html.slice(pos);
+}
+
+let html = fs.readFileSync(INDEX, "utf8");
+html = encaixar(html, "dia-2", expandir(fs.readFileSync(path.join(AQUI, "fonte-dia-2.html"), "utf8")), "\n</main>", false);
+fs.writeFileSync(INDEX, html);
+console.log("Slides no deck:", (html.match(/<section class="slide/g) || []).length);
