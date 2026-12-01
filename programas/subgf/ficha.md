@@ -16,7 +16,7 @@
 
 ## Números usados
 
-Fonte de todos: roteiro "Entrega de Fim de Ano SUBGF 2026", recebido do Paulo em 30/11/2026. Usados no deck `decks/2026-12-10-subgf-encontro-gerencial/`, nos 23 painéis do rodízio do slide 9.
+Fonte de todos: roteiro "Entrega de Fim de Ano SUBGF 2026", recebido do Paulo em 30/11/2026. Usados no deck `decks/2026-12-10-encontro-gerencial-dia-1/` (`dados/fonte-subgf.html`), nos 23 painéis do rodízio da dinâmica.
 Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". Os valores em reais aparecem arredondados no número grande, com o valor exato logo abaixo.
 
 **Divergências na fonte, mantidas "como enviaram" por decisão do Paulo (30/11/2026):**
@@ -29,7 +29,7 @@ Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". O
 
 ## Mídias
 
-- Vídeo CORE (3:33, 832×464, veio pelo WhatsApp): `decks/2026-12-10-subgf-encontro-gerencial/assets/videos/01-core.mp4`.
+- Vídeo CORE (3:33, 832×464, veio pelo WhatsApp): `decks/2026-12-10-encontro-gerencial-dia-1/assets/videos/subgf-01-core.mp4`.
 - Vídeo Hospitais Regionais (4:27, 261 MB): fica **fora do Git** (passa do limite de 100 MB) e precisa ser comprimido.
 - Vídeo Rota do Medicamento: a receber.
 - Fotos das entregas: a receber.

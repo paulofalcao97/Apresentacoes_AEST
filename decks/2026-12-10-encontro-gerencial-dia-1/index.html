@@ -1291,12 +1291,452 @@
       <p>Vídeo da produção · a receber</p>
     </div>
   </section>
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
-      <h2>SUBGF · fala da subsecretária</h2>
-      <p>Larissa · apresentação a receber</p>
+<!-- Fala da SUBGF (Larissa, 30 min). Veio do antigo deck decks/2026-12-10-subgf-encontro-gerencial/ (incorporado em 01/12/2026). -->
+
+  <!-- 1. Capa -->
+  <section class="slide m-canto">
+    <div class="capa">
+      <h1 data-anim="esquerda">Subsecretaria de <span class="b">Gestão e Finanças</span></h1>
+      <p class="sub" data-anim>Entrega de Fim de Ano · <strong>Encontro Gerencial 2026</strong><br>10/12/2026 · Minascentro</p>
     </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- 2. Bloco 1: Abertura (3 min, fala da liderança) -->
+  <section class="slide m-canto azul">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">01</span>
+      <h1 data-anim="esquerda">Abertura</h1>
+      <p class="sub" data-anim>Subsecretaria de Gestão e Finanças · SES/MG</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+  <!-- 3. Bloco 2: divisória dos vídeos -->
+  <section class="slide m-canto">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">02</span>
+      <h1 data-anim="esquerda" style="font-size:124px">Os 3 pilares do ano</h1>
+      <p class="sub" data-anim>CORE Saúde MG · Hospitais Regionais · Rota do Medicamento</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+  <!-- 4. Vídeo 1: CORE Saúde MG. K pausa/retoma; só toca com o slide na tela; ao terminar, passa sozinho para o próximo -->
+  <section class="slide video">
+    <video src="assets/videos/subgf-01-core.mp4" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+  <!-- 5. Vídeo 2: Hospitais Regionais -->
+  <section class="slide video">
+    <video src="assets/videos/subgf-02-hospitais-regionais.mp4" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+  <!-- 6. Vídeo 3: Rota do Medicamento (arquivo a receber; trocar pelo <video>) -->
+  <section class="slide video">
+    <div class="video-pendente">Vídeo 3 · Rota do Medicamento<small>arquivo a receber</small></div>
+  </section>
+
+  <!-- 7. Bloco 3: divisória da dinâmica -->
+  <section class="slide m-canto azul">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">03</span>
+      <h1 data-anim="esquerda" style="font-size:124px">Dinâmica dos elos</h1>
+      <p class="sub" data-anim>Cada pessoa é uma etapa. Juntos, formamos a corrente.</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+  <!-- 8. Regras da dinâmica (sem a ordem das etapas, que é a resposta) -->
+  <section class="slide m-rodape">
+    <div class="titulo">
+      <h2 data-anim>Encontre sua cor <span class="b">e monte a corrente</span></h2>
+      <p class="sub" data-anim>Cada crachá é uma etapa. Cada cor é um processo.</p>
+    </div>
+    <div class="cards-3">
+      <div class="card verde" data-anim>
+        <span class="ic hex-ic" data-icone="landmark"></span>
+        <div class="card-cab"><h3>Pagamento de Resoluções de UBS</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferente: <strong>Matheus Gomes</strong></p></div>
+      </div>
+      <div class="card" data-anim>
+        <span class="ic hex-ic" data-icone="scan-barcode"></span>
+        <div class="card-cab"><h3>Aquisição de patrimônio: ressonância magnética</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferentes: <strong>Luiz Henrique e Welligton</strong></p></div>
+      </div>
+      <div class="card laranja" data-anim>
+        <span class="ic hex-ic" data-icone="user-check"></span>
+        <div class="card-cab"><h3>Provimento de servidor via concurso</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferente: <strong>Estela Borges</strong></p></div>
+      </div>
+    </div>
+    <div class="faixa" data-anim><span class="ic" data-icone="timer"></span>5 minutos · vence a primeira equipe com as etapas na ordem certa</div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- 9. Tela da dinâmica: cronômetro + rodízio das entregas.
+       O cronômetro começa sozinho ao entrar no slide. Passador: botão "tela preta" (. ou B) ou F5 pausa e retoma; R zera.
+       Avançar/voltar passa os painéis; depois do último, segue para o encerramento.
+       Painéis na ordem e com os títulos de área da fonte (roteiro SUBGF, 30/11/2026). -->
+  <section class="slide m-rodape">
+    <button type="button" class="cronometro" data-segundos="300" data-iniciar style="position:absolute; right:96px; top:80px" title="Clique, C, . ou B: pausar/retomar · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">05:00</span></button>
+
+    <div class="rodizio" data-intervalo="12">
+
+      <!-- ===== SGDP ===== -->
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP</span><h2>Assessoria <small>Superintendência de Gestão e Desenvolvimento de Pessoas</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="scale"></span><span class="num" data-contar>1.148</span><span class="rotulo">processos judiciais com assessoramento jurídico</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Modernização dos marcos normativos da gestão de pessoas, com desenvolvimento de soluções regulatórias</span></li>
+            <li><span>Gestão de cargos comissionados e funções gratificadas</span></li>
+            <li><span>Mapeamento, melhoria e automação de processos da gestão de pessoas</span></li>
+            <li><span>Secretaria Executiva da Comissão de Ética</span></li>
+            <li><span>Representação no Comitê de Governança, Integridade, Riscos e Controles (CGIRC)</span></li>
+            <li><span>Condução do Comitê Gestor do Teletrabalho da SES</span></li>
+            <li><span>Instituição da Comissão Especial de Residências em Saúde de Minas Gerais</span></li>
+            <li><span>Coordenação da Mesa Estadual de Negociação Permanente do SUS</span></li>
+            <li><span>Análise de conformidade em gestão de pessoas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="trending-up"></span><span class="num" data-contar>5.497</span><span class="rotulo">IAs de progressão e promoção retroativa taxados no sistema</span><span class="det">Força-Tarefa RH</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="monitor"></span><span class="num txt">Conecta Servidor</span><span class="rotulo">implementado na SES</span></div>
+            <div class="num-card"><span class="ic" data-icone="user-plus"></span><span class="num" data-contar>140</span><span class="rotulo">posses de efetivos</span><span class="det">Concurso SES</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>293</span><span class="rotulo">postos de MGS desmobilizados</span><span class="det">CORE</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="users"></span><span class="num" data-contar>55</span><span class="rotulo">postos providos à CORE</span><span class="det">CORE</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="heart-pulse"></span><span class="num" data-contar>R$ 40,5 mi</span><span class="rotulo">repassados a consórcios e órgãos referentes ao Piso da Enfermagem</span><span class="det">R$ 40.490.650,43</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="handshake"></span><span class="num txt">Mesa do SUS</span><span class="rotulo">Secretariado Executivo da Mesa Estadual de Negociação Permanente do SUS</span></div>
+            <div class="num-card"><span class="ic" data-icone="briefcase"></span><span class="num m" data-contar>R$ 143,2 mi</span><span class="rotulo">em pagamentos referentes à prestação de serviços da MGS</span><span class="det">R$ 143.176.725,58</span></div>
+            <div class="num-card"><span class="ic" data-icone="bus"></span><span class="num" data-contar>R$ 2,2 mi</span><span class="rotulo">em diárias de viagem aos empregados da MGS vinculados à Secretaria</span><span class="det">R$ 2.171.859,76</span></div>
+            <div class="num-card"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>R$ 4,6 mi</span><span class="rotulo">em pagamentos do Programa de Estágio</span><span class="det">R$ 4.611.797,23</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>211</span><span class="rotulo">novas contratações de estagiários</span></div>
+            <div class="num-card"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>190</span><span class="rotulo">renovações de estagiários</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="briefcase"></span><span class="num" data-contar>149</span><span class="rotulo">novos postos de trabalho da MGS</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>267</span><span class="rotulo">novos contratos assinados</span><span class="det">e 95 contratos prorrogados</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="calendar-check"></span><span class="num" data-contar>11.025</span><span class="rotulo">atos funcionais relacionados à frequência do servidor</span></div>
+            <div class="num-card"><span class="ic" data-icone="coins"></span><span class="num" data-contar>12.439</span><span class="rotulo">atos funcionais relacionados a pagamento de pessoal</span></div>
+            <div class="num-card"><span class="ic" data-icone="shield-check"></span><span class="num" data-contar>7.090</span><span class="rotulo">atos funcionais relacionados a benefícios e aposentadoria</span></div>
+            <div class="num-card"><span class="ic" data-icone="heart-handshake"></span><span class="num" data-contar>11.052</span><span class="rotulo">atos relacionados ao acolhimento do servidor</span><span class="det">posses, dúvidas, ouvidorias e solicitações de vida funcional</span></div>
+            <div class="num-card"><span class="ic" data-icone="messages-square"></span><span class="num" data-contar>248</span><span class="rotulo">chamados no Conecta RH junto à SEPLAG</span><span class="det">demandas de vida funcional</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="layers"></span><span class="num" data-contar>42.766</span><span class="rotulo">atos funcionais processados no total</span><span class="det">até outubro de 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="route"></span><span class="num" data-contar>90,4%</span><span class="rotulo">dos pedidos de Movimentação de Pessoal atendidos</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Programa Líderes em Movimento – Coordenadores</span></li>
+            <li><span>Melhoria da qualidade do gasto em ações educacionais com a implantação do centro de custos para ações educacionais</span></li>
+            <li><span>Estruturação e monitoramento do Programa Anual de Desenvolvimento do Servidor (PADES)</span></li>
+            <li><span>Fortalecimento da educação corporativa por meio do AVA-SES</span></li>
+            <li><span>Modernização do Dimensionamento da Força de Trabalho (DFT)</span></li>
+            <li><span>Condução do Concurso Público e dos Processos Seletivos Simplificados</span></li>
+            <li><span>Mediação de conflitos no ambiente de trabalho</span></li>
+            <li><span>Ampliação da política de atenção psicossocial aos servidores, através da contratação da TOPMED</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="network"></span><span class="num" data-contar>6</span><span class="rotulo">instâncias com agentes externos: CIES Estadual, CT de Educação Permanente do CES, Comitês de Saúde Integral da População Negra e LGBT e Comitê de Equidade</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Promoção da inclusão, acessibilidade e valorização das pessoas trabalhadoras da SES-MG</span></li>
+            <li><span>Atuação em denúncias de assédio moral</span></li>
+            <li><span>Registro e acompanhamento de acidentes de trabalho</span></li>
+            <li><span>Projeto Tributos com Valorização do servidor</span></li>
+            <li><span>Implementação e monitoramento do PEGTES/MG, fortalecendo a governança da gestão do trabalho e educação na saúde</span></li>
+            <li><span>Fortalecimento da integração ensino-serviço-comunidade, com a retomada do COAPES Ensino-Saúde no Estado e nos municípios</span></li>
+            <li><span>Atuação em <strong>seis</strong> instâncias com agentes externos</span></li>
+            <li><span>Pesquisa de Satisfação Organizacional (PSO) 2026</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="list-checks"></span><span class="num" data-contar>34</span><span class="rotulo">ações pactuadas do PEGTES/MG acompanhadas, com execução do planejamento físico-financeiro</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Ampliação da oferta de capacitações</span></li>
+            <li><span>Capacitação em Trilhas de Desenvolvimento da equipe CORE</span></li>
+            <li><span>Movimenta SES</span></li>
+            <li><span>Movimentação de Pessoal com <strong>90,4%</strong> de pedidos atendidos</span></li>
+            <li><span>Painel Power BI Força de Trabalho</span></li>
+            <li><span>Diagnóstico de Ações Educacionais no SUS de Minas Gerais 2026</span></li>
+            <li><span>Fomento à instituição de Comitês ou Câmaras Técnicas Municipais de Equidade e Valorização das Trabalhadoras e Trabalhadores do SUS</span></li>
+            <li><span>Implementação e monitoramento do PEGTES/MG, com acompanhamento das <strong>34</strong> ações pactuadas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== SILC ===== -->
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Logística</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="truck"></span><span class="num" data-contar>1.385 t</span><span class="rotulo">de medicamentos e insumos transportados no ano</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="syringe"></span><span class="num" data-contar>506</span><span class="rotulo">municípios com recebimento direto de insulina</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="snowflake"></span><span class="num" data-contar>385</span><span class="rotulo">municípios com recebimento direto de especializados termolábeis</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="clock"></span><span class="num" data-contar>78%</span><span class="rotulo">dos pedidos de medicamentos entregues no prazo</span></div>
+            <div class="num-card"><span class="ic" data-icone="route"></span><span class="num" data-contar>3.610</span><span class="rotulo">atendimentos e viagens de transporte no ano</span></div>
+            <div class="num-card"><span class="ic" data-icone="ambulance"></span><span class="num" data-contar>339</span><span class="rotulo">veículos vistoriados e recebidos com as regionais</span><span class="det">ambulâncias SAMU, vans e micro-ônibus</span></div>
+            <div class="num-card"><span class="ic" data-icone="plane"></span><span class="num" data-contar>935</span><span class="rotulo">passagens aéreas e rodoviárias adquiridas</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="shopping-cart"></span><span class="num m" data-contar>R$ 447,2 mi</span><span class="rotulo">valor total homologado em compras públicas na SES</span><span class="det">R$ 447.210.634,58</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="calendar-check"></span><span class="num" data-contar>61,70%</span><span class="rotulo">dos processos de compras e contratações concluídos no prazo pactuado</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>190</span><span class="rotulo">servidores capacitados na III Semana de Compras</span></div>
+            <div class="num-card"><span class="ic" data-icone="syringe"></span><span class="num" data-contar>19 dias</span><span class="rotulo">prazo recorde na compra de seringas por dispensa emergencial</span><span class="det">Campanha de Multivacinação</span></div>
+            <div class="num-card"><span class="ic" data-icone="file-check"></span><span class="num" data-contar>208</span><span class="rotulo">processos de compras e contratações analisados</span><span class="det">93% dos ETPs e TRs analisados no prazo pactuado</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card azul"><span class="ic" data-icone="target"></span><span class="num" data-contar>72,15%</span><span class="rotulo">dos processos priorizados no UaiRisk do PAC</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="files"></span><span class="num" data-contar>131</span><span class="rotulo">contratos com auxílio na gestão</span><span class="det">e 9 Atas de Registro de Preços e 17 Termos de Cooperação</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Fortalecimento da atuação do GT de Governança em Compras Públicas</span></li>
+            <li><span>Aprimoramento do Planejamento Anual de Compras</span></li>
+            <li><span>Revisão do Mapa de Risco do Macroprocesso de Compras</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>44</span><span class="rotulo">novos instrumentos formalizados</span><span class="det">contratos e Atas de Registro de Preços</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="stamp"></span><span class="num" data-contar>112</span><span class="rotulo">Termos Aditivos formalizados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="search"></span><span class="num" data-contar>60%</span><span class="rotulo">de Pesquisas de Preços realizadas com êxito</span></div>
+            <div class="num-card"><span class="ic" data-icone="clipboard-check"></span><span class="num" data-contar>1.407</span><span class="rotulo">execuções de Ata</span></div>
+            <div class="num-card"><span class="ic" data-icone="receipt"></span><span class="num" data-contar>2.254</span><span class="rotulo">especificações relacionadas a empenho</span></div>
+            <div class="num-card"><span class="ic" data-icone="receipt-text"></span><span class="num" data-contar>4.881</span><span class="rotulo">especificações relacionadas a liquidação</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras · SIAD · CAIF</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="package-check"></span><span class="num" data-contar>3.608</span><span class="rotulo">Autorizações de Fornecimento emitidas</span><span class="det">Compras</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="wrench"></span><span class="num" data-contar>3.614</span><span class="rotulo">Ordens de Serviço emitidas</span><span class="det">Compras</span></div>
+            <div class="num-card"><span class="ic" data-icone="gauge"></span><span class="num" data-contar>&gt;80%</span><span class="rotulo">de redução no tempo de atendimento</span><span class="det">SIAD: Central Integrada, com automação da liberação de perfis</span></div>
+            <div class="num-card"><span class="ic" data-icone="gavel"></span><span class="num" data-contar>213</span><span class="rotulo">Relatórios Conclusivos liberados</span><span class="det">CAIF: Comissão de Apuração de Irregularidades cometidas por Fornecedores</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>CAIF: início de tramitação dos Processos Administrativos Punitivos da Nova Lei de Licitações</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== SPF ===== -->
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="file-spreadsheet"></span><span class="num" data-contar>409</span><span class="rotulo">alterações orçamentárias solicitadas via formulário</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>+4 mil</span><span class="rotulo">reprogramações realizadas</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="handshake"></span><span class="num" data-contar>20</span><span class="rotulo">reuniões de pactuações junto aos subsecretários</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="git-merge"></span><span class="num" data-contar>3.155</span><span class="rotulo">Descentralizações de cota realizadas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-check"></span><span class="num" data-contar>1.189</span><span class="rotulo">DDOs emitidas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="git-merge"></span><span class="num" data-contar>118</span><span class="rotulo">Descentralizações de cota realizadas</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card verde"><span class="ic" data-icone="landmark"></span><span class="num" data-contar>436 mi</span><span class="rotulo">recebidos e arrecadados de Recursos Federais</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="circle-check-big"></span><span class="num" data-contar>420 mi</span><span class="rotulo">executados de Recursos Federais</span><span class="det">96% do recurso</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Monitoramento e atualização diária do Painel do Mínimo Constitucional em Saúde. Cumprimento do mínimo nos anos de 2024 e 2025</span></li>
+            <li><span>Elaboração da apostila Entenda sobre o Orçamento Público</span></li>
+            <li><span>Elaboração do BI de Desempenho das Reprogramações</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="badge-check"></span><span class="num" data-contar>+5.100</span><span class="rotulo">propostas de emendas aprovadas no InvestSUS</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="file-text"></span><span class="num" data-contar>+1.100</span><span class="rotulo">deliberações criadas no InvestSUS Gestão</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="database"></span><span class="num" data-contar>220.169</span><span class="rotulo">lançamentos de 208 estabelecimentos com qualidade analisada</span><span class="det">Observatório de Custos da Atenção Hospitalar e de U/E</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Painel de Entregas da SES/MG: consolidação da execução física e financeira das políticas da SES/MG em uma única base de dados</span></li>
+            <li><span>Participações do NES em <strong>3</strong> congressos: PNGC na Gestão de Instituições de Saúde (maio, BH), Simpósio Nacional dos Núcleos de Economia da Saúde (maio, Brasília) e II Seminário de Economia da Saúde (novembro, Uberaba)</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DCR</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="send"></span><span class="num" data-contar>23</span><span class="rotulo">indicações de Transferência Especial</span><span class="det">R$ 11.783.811,98</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="file-text"></span><span class="num m" data-contar>R$ 2,08 bi</span><span class="rotulo">em publicações de Emendas Estaduais</span><span class="det">Impositiva: R$ 1,12 bi · Portfólio de Investimentos: R$ 955,0 mi</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="handshake"></span><span class="num" data-contar>23</span><span class="rotulo">convênios celebrados em 2026</span><span class="det">R$ 62,5 mi para novos convênios · R$ 76,6 mi repassados no acumulado de 2026</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>12</span><span class="rotulo">TDCOs vigentes</span><span class="det">R$ 86.319.212,12</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="landmark"></span><span class="num m" data-contar>R$ 6,18 bi</span><span class="rotulo">pagos em Resoluções em 2026, até 23/11</span><span class="det">≈ R$ 5,37 bi das 245 resoluções de 2026 · ≈ R$ 741 mi de RP (85% Acordo AMM)</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="map-pin"></span><span class="num" data-contar>715</span><span class="rotulo">planilhas de pagamento operacionalizadas</span><span class="det">853 municípios beneficiários</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DCF</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card verde"><span class="ic" data-icone="trash-2"></span><span class="num m" data-contar>R$ 60,4 mi</span><span class="rotulo">cancelados de registros anteriores a 2020</span><span class="det">até outubro</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="scale"></span><span class="num" data-contar>7.318</span><span class="rotulo">processos de bloqueios judiciais analisados</span><span class="det">R$ 150,26 mi · 345 devolvidos</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="folder-open"></span><span class="num" data-contar>7.497</span><span class="rotulo">processos analisados</span><span class="det">424 devolvidos para ajustes · + de 4 mil OPs de diárias e transporte</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="receipt"></span><span class="num" data-contar>30.997</span><span class="rotulo">Empenhos registrados</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="receipt-text"></span><span class="num" data-contar>58.210</span><span class="rotulo">Liquidações</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="circle-dollar-sign"></span><span class="num" data-contar>57.021</span><span class="rotulo">Ordens de Pagamento</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="banknote"></span><span class="num m" data-contar>R$ 8,49 bi</span><span class="rotulo">pagos em 2026</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="clock"></span><span class="num" data-contar>67%</span><span class="rotulo">dos pagamentos no dia útil posterior à assinatura da OP</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPC</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="circle-check-big"></span><span class="num" data-contar>135</span><span class="rotulo">baixas contábeis em 2026 (R$ 139,3 mi)</span><span class="det">2025: 220 baixas, R$ 119,0 mi</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="archive"></span><span class="num" data-contar>31</span><span class="rotulo">resoluções com prestação de contas encerrada (R$ 4,4 mi)</span><span class="det">2025: 37 resoluções, R$ 3,9 mi</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="search"></span><span class="num" data-contar>18</span><span class="rotulo">Tomadas de Contas Especiais instauradas (R$ 21,2 mi)</span><span class="det">2025: 21 processos, R$ 21,2 mi</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Normatização dos responsáveis pelos pareceres técnico e financeiro de prestação de contas</span></li>
+            <li><span>Atualização dos manuais de Parecer Técnico, Parecer Financeiro, do convenente e de Prestação de Contas de Resoluções (Decreto 48.600/2023)</span></li>
+            <li><span>Padronização do processo de sorteio e amostragem de resoluções para análise da prestação de contas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPC</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:3; max-height:none">
+            <div class="num-card azul"><span class="ic" data-icone="calculator"></span><span class="num" data-contar>13</span><span class="rotulo">parcelamentos de débitos formalizados em 2026 (R$ 4,1 mi)</span><span class="det">2025: 28 parcelamentos, R$ 17,7 mi</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="gauge"></span><span class="num" data-contar>88</span><span class="rotulo">parcelamentos ativos monitorados</span><span class="det">outubro de 2026</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="map-pin"></span><span class="num" data-contar>6</span><span class="rotulo">capacitações presenciais em municípios em 2025</span><span class="det">Juiz de Fora, Montes Claros, Gov. Valadares, Alfenas, Uberlândia e BH</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="monitor"></span><span class="num" data-contar>5</span><span class="rotulo">capacitações online em 2026</span><span class="det">baixas contábeis, resoluções, TCE e parcelamento de débitos</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="list-checks"></span><span class="num" data-contar>21</span><span class="rotulo">POPs elaborados</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="badge-check"></span><span class="num m" data-contar>R$ 400 mi</span><span class="rotulo">baixados do passivo de prestação de contas em aberto</span><span class="det">conclusão da análise do convênio 097/2007 – FUNDEP</span></div>
+          </div>
+          <ul class="lista baixa">
+            <li><span>Conclusão e hospedagem de curso no AVA sobre orientações e padronização da análise financeira de prestação de contas de convênios</span></li>
+            <li><span>Convênio 025/2007 – COPANOR: análise concluída, aguardando decisão do ordenador de despesas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== NIP ===== -->
+      <article class="painel profundo">
+        <header class="painel-cab"><span class="selo">NIP</span><h2>Núcleo de Infraestrutura <span class="b">e Patrimônio</span></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="package"></span><span class="num" data-contar>541</span><span class="rotulo">bens adquiridos para as regionais</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="heart-handshake"></span><span class="num" data-contar>+1.500</span><span class="rotulo">bens doados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>94</span><span class="rotulo">termos de cessão formalizados</span></div>
+            <div class="num-card"><span class="ic" data-icone="recycle"></span><span class="num" data-contar>+17 t</span><span class="rotulo">de insumos de saúde inutilizados com descarte formalizado</span></div>
+            <div class="num-card"><span class="ic" data-icone="trending-up"></span><span class="num" data-contar>33,6%</span><span class="rotulo">de redução no valor financeiro dos bens não localizados</span></div>
+            <div class="num-card"><span class="ic" data-icone="gavel"></span><span class="num" data-contar>387</span><span class="rotulo">itens leiloados</span><span class="det">R$ 212.400,00</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel profundo">
+        <header class="painel-cab"><span class="selo">NIP</span><h2>Núcleo de Infraestrutura <span class="b">e Patrimônio</span></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="archive"></span><span class="num" data-contar>710</span><span class="rotulo">armários utilizados pela SES na CAMG otimizados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="drafting-compass"></span><span class="num" data-contar>+370</span><span class="rotulo">análises de engenharia para repasses de recursos de obras</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="hard-hat"></span><span class="num" data-contar>+330</span><span class="rotulo">obras monitoradas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="building-2"></span><span class="num" data-contar>9</span><span class="rotulo">projetos para adequação de Unidades da SES</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Modernização tecnológica para realização de inventário através de leitores ópticos e tablets</span></li>
+            <li><span>Implementação da Comissão de Apuração de Desaparecimento, Avaria ou Extravio de bens patrimoniais e de consumo</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- 10. Encerramento -->
+  <section class="slide m-canto">
+    <div class="capa">
+      <h1 data-anim="esquerda">Obrigado!</h1>
+      <p class="sub" data-anim>Subsecretaria de Gestão e Finanças · <strong>SES/MG</strong></p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
   <!-- @subras:fim -->
