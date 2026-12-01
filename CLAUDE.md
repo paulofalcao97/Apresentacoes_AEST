@@ -44,7 +44,7 @@ Leia este arquivo inteiro antes de qualquer pedido de apresentação.
 - **Navegação:** setas, PageUp/PageDown (passador de slides), espaço, clique, Home/End e F para tela cheia.
 - **Modo edição:** a tecla E liga e desliga a edição de texto no navegador; "Salvar" baixa o HTML atualizado.
 - **PDF** só quando pedido: o CSS de impressão gera um slide por página.
-- **Animação** segue o tema (ver manual). Respeite `prefers-reduced-motion`.
+- **Animação** segue o tema (ver manual §8). **Diretriz fixa: números contam, barras crescem e elementos entram em sequência** em todo deck. Respeite `prefers-reduced-motion`.
 - **Mídia no Git:** comprima na entrada (vídeo H.264 em resolução adequada, foto WebP/JPEG otimizada). Avise antes de qualquer arquivo perto de 100 MB, que é o limite do GitHub.
 
 ## Regras de conteúdo

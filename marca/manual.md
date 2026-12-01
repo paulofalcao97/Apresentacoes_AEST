@@ -100,7 +100,18 @@ Regras a definir: área de proteção, versões sobre fundo claro e escuro, orde
 | Institucional | Sutil | Fade e deslize curto, números contando até o valor, elementos em sequência. |
 | Evento (`data-tema="evento"`) | Marcado | Entradas que sobem mais e desfocam, trilha em onda que se desenha, nós que aparecem em sequência. Em teste no Encontro Gerencial 2026. |
 
-**[a definir junto com os temas visuais]**
+### Diretriz: todo número se mexe (aprovada pelo Paulo em 01/12/2026, na SUBVS)
+
+Vale para qualquer deck, em qualquer tema. Slide parado com número parado é exceção.
+
+- **Números contam até o valor** ao entrar no slide: `data-contar` em todo `.num`, `.grande` e número de destaque. Não contam: faixas ("3 a 7 dias"), datas e anos, e frases como "0 de 19".
+- **Barras crescem:** barra de meta (`.barra-meta`) enche até o valor e o marcador da meta aparece depois; gráfico de barras (`.barras`) sobe uma barra por vez, com o valor surgindo em cima.
+- **Elementos entram em sequência** (`data-anim` em cada card, linha e bloco), nunca o slide inteiro de uma vez.
+- **Divisórias têm vida:** o número-fantasma sobe e o ícone pulsa de leve (`.frente`, `.circulo-ic`).
+- **Dá para ir além:** rodízio de painéis (`.rodizio`) em slide denso, trilha em onda que se desenha. Use quando o conteúdo pedir.
+- No modo edição, em `?estatico` e com `prefers-reduced-motion`, tudo aparece pronto.
+
+**[demais regras a definir junto com os temas visuais]**
 
 ## 9. Temas visuais (em formação)
 
