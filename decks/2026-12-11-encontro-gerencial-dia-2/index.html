@@ -34,12 +34,108 @@
       <p>Vídeo da produção · a receber</p>
     </div>
   </section>
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
-      <h2>SUBR · fala do subsecretário</h2>
-      <p>Luiz · apresentação a receber</p>
+<!-- Fala da SUBR: "Casos de Regional com Luiz Rocha" (30 min). Fonte: Canva "Reunião-entregas" (DAHatIV9oWI), recebido em 02/12/2026.
+     Remodelado para a identidade do evento: mesmo conceito de programa de TV (palco, fotos AO VIVO, tarja com bloco e frase),
+     em azul e laranja, com as fontes da marca. Cenário, rabiscos e alfinete do Canva não foram reaproveitados (licença).
+     Mantidos: fotos das regionais, foto do Luiz, música de abertura e os três vídeos. -->
+
+  <!-- Casos de Regional · Capa (música de abertura do Canva toca ao entrar; K pausa) -->
+  <section class="slide capa-tv">
+    <video class="som-de-fundo" src="assets/subr-casos/abertura.m4a" data-autoplay data-reiniciar playsinline preload="auto" style="display:none"></video>
+    <svg class="rabiscos" viewBox="0 0 1800 1080" aria-hidden="true">
+      <text x="1330" y="250" transform="rotate(12 1330 250)">??</text>
+      <path d="M1100 300 l60 70 M1080 400 l90 10 M1135 210 l40 90"/>
+      <path d="M760 860 C900 900 980 820 1020 700" /><path d="M990 720 l30 -24 l14 36"/>
+    </svg>
+    <div class="hex-programa" data-anim="zoom">
+      <svg viewBox="0 0 760 660" aria-hidden="true"><defs><linearGradient id="hx-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB766"/><stop offset=".55" stop-color="#FF8900"/><stop offset="1" stop-color="#E8650A"/></linearGradient></defs>
+        <polygon points="560,40 740,330 560,620 200,620 20,330 200,40" fill="url(#hx-casos)" stroke="#fff" stroke-width="14"/>
+        <polygon points="700,20 735,80 700,140 630,140 595,80 630,20" fill="#0C6BAA" stroke="#fff" stroke-width="10"/></svg>
     </div>
+    <h1 class="nome-programa" data-anim>Casos<em>de</em>Regional</h1>
+    <p class="apresentador" data-anim>com <strong>Luiz Rocha</strong></p>
+    <img class="pessoa" src="assets/subr-casos/luiz.png" alt="Luiz Rocha, subsecretário de Regionalização" data-anim="esquerda">
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- Casos de Regional · Bloco 1: Atenção especializada -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:400px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-ceae-diamantina.jpg" alt="CEAE · Diamantina"><figcaption>CEAE · Diamantina</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-oncologia-brasilia.jpg" alt="Extensão em oncologia · Brasília de Minas"><figcaption>Extensão em oncologia · Brasília de Minas</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-caps-naque.jpg" alt="CAPS I · Naque"><figcaption>CAPS I · Naque</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 1 • Atenção especializada</small><q>Cansei de esperar! Quero ser atendido e quero agora!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
+  </section>
+
+  <!-- Casos de Regional · Bloco 2: Regionalização e novos serviços -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:560px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-ponte-nova.jpg" alt="Hospital Arnaldo Gavazza · Ponte Nova"><figcaption>Hospital Arnaldo Gavazza · Ponte Nova</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-varginha.jpg" alt="Hospital Regional · Varginha"><figcaption>Hospital Regional · Varginha</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 2 • Regionalização e novos serviços</small><q>Por que tudo que eu preciso fica na casa do vizinho?</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
+  </section>
+
+  <!-- Casos de Regional · vídeo: Leiliana, paciente oncológica, Hospital Santo Antônio -->
+  <section class="slide video">
+    <video src="assets/videos/subr-leiliana.mp4" poster="assets/videos/subr-leiliana.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+  <!-- Casos de Regional · Bloco 3: Implantação do SAMU regional e da CORE -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:400px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberlandia.jpg" alt="CISTRI SAMU · Uberlândia"><figcaption>CISTRI SAMU · Uberlândia</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberaba.jpg" alt="CISTRISUL SAMU · Uberaba"><figcaption>CISTRISUL SAMU · Uberaba</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-oficina-core.jpg" alt="Oficina CORE · Macro Sudeste"><figcaption>Oficina CORE · Macro Sudeste</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 3 • Implantação do SAMU regional e da CORE</small><q>Amor sem regulação não tem solução!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
+  </section>
+
+  <!-- Casos de Regional · Bloco 4: Rede Alyne -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:560px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-hmgv.jpg" alt="Hospital Municipal de Governador Valadares"><figcaption>Hospital Municipal de Governador Valadares</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-passos.jpg" alt="Santa Casa de Passos"><figcaption>Santa Casa de Passos</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 4 • Rede Alyne</small><q>Ela teve o filho e agora eu que tenho que cuidar!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
+  </section>
+
+  <!-- Casos de Regional · vídeo: mãe de Tumiritinga fala do Filhos de Minas -->
+  <section class="slide video">
+    <video src="assets/videos/subr-filhos-de-minas.mp4" poster="assets/videos/subr-filhos-de-minas.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+  <!-- Casos de Regional · Bloco 5: Vacinação e atenção primária -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:560px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ubs-bela-vista.jpg" alt="UBS · São Sebastião da Bela Vista"><figcaption>UBS · São Sebastião da Bela Vista</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ritapolis.jpg" alt="Sala de vacinação · Ritápolis"><figcaption>Sala de vacinação · Ritápolis</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 5 • Vacinação e atenção primária</small><q>Eu corro atrás dele, mas ele foge da agulha!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
+  </section>
+
+  <!-- Casos de Regional · vídeo: imagens aéreas de hospital regional -->
+  <section class="slide video">
+    <video src="assets/videos/subr-hospital-regional.mp4" poster="assets/videos/subr-hospital-regional.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+  <!-- Casos de Regional · Bloco 6: Hospitais regionais -->
+  <section class="slide estudio">
+    <div class="holofotes"></div><div class="piso"></div>
+    <div class="tv-fotos" style="--w:360px">
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-lafaiete.jpg" alt="Hospital Regional de Conselheiro Lafaiete"><figcaption>Hospital Regional de Conselheiro Lafaiete</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-divinopolis.jpg" alt="Hospital Regional de Divinópolis"><figcaption>Hospital Regional de Divinópolis</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-valadares.jpg" alt="Hospital Regional de Governador Valadares"><figcaption>Hospital Regional de Governador Valadares</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>4</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-sete-lagoas.jpg" alt="Hospital Regional de Sete Lagoas"><figcaption>Hospital Regional de Sete Lagoas</figcaption></figure>
+      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>5</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-teofilo-otoni.jpg" alt="Hospital Regional de Teófilo Otoni"><figcaption>Hospital Regional de Teófilo Otoni</figcaption></figure>
+    </div>
+    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 6 • Hospitais regionais</small><q>O melhor é meu e eu posso provar!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
   </section>
 <!-- @@mis -->
   <!-- ================= MIS · Macrorregiões Interestaduais de Saúde (Guilherme, 5 min) ================= -->

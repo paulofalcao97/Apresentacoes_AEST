@@ -25,3 +25,21 @@
 | 1 | Governador Valadares | Vacina Mais Minas (o original era uma imagem; foi redesenhado em HTML) |
 | 2 | Uberlândia | Farmácia Aqui Pertim |
 | 2 | Sete Lagoas e Juiz de Fora | Regulação 4.0 (um slide no Canva, dividido em dois: desafios e estratégias / resultados) |
+
+## Fala do subsecretário: "Casos de Regional com Luiz Rocha" (dia 2) · fonte: Canva "Reunião-entregas" (DAHatIV9oWI), 02/12/2026
+
+Conceito da área: paródia de programa de TV. Remodelado na identidade do evento (componentes `.estudio`, `.tv-foto`, `.tarja-tv`, `.capa-tv` no motor), sem reaproveitar cenário, rabiscos e alfinete do Canva.
+
+| Bloco | Tema | Frase | Fotos |
+|---|---|---|---|
+| 1 | Atenção especializada | "Cansei de esperar! Quero ser atendido e quero agora!" | CEAE Diamantina; extensão em oncologia Brasília de Minas; CAPS I Naque |
+| 2 | Regionalização e novos serviços | "Por que tudo que eu preciso fica na casa do vizinho?" | Hospital Arnaldo Gavazza (Ponte Nova); Hospital Regional de Varginha |
+| vídeo | Leiliana, paciente oncológica (Hospital Santo Antônio) | | |
+| 3 | SAMU regional e CORE | "Amor sem regulação não tem solução!" | CISTRI SAMU Uberlândia; CISTRISUL SAMU Uberaba; Oficina CORE Macro Sudeste |
+| 4 | Rede Alyne | "Ela teve o filho e agora eu que tenho que cuidar!" | HMGV; Santa Casa de Passos |
+| vídeo | Mãe de Tumiritinga sobre o Filhos de Minas | | |
+| 5 | Vacinação e atenção primária | "Eu corro atrás dele, mas ele foge da agulha!" | UBS São Sebastião da Bela Vista; sala de vacinação de Ritápolis |
+| vídeo | Imagens aéreas de hospital regional | | |
+| 6 | Hospitais regionais | "O melhor é meu e eu posso provar!" | HR Conselheiro Lafaiete, Divinópolis, Governador Valadares, Sete Lagoas, Teófilo Otoni |
+
+Música de abertura (2min14) toca na capa (`assets/subr-casos/abertura.m4a`); K pausa.

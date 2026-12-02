@@ -777,3 +777,75 @@ kbd {
 .slide.ativo .hbarras .hb b { animation: aest-surgir .4s ease-out both; animation-delay: calc(var(--n, 0) * 45ms + 1.2s); }
 .estatico .hbarras *, .editando .hbarras * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .hbarras * { animation: none !important; } }
+
+/* ======================================================================
+   Estúdio de TV ("Casos de Regional", fala da SUBR, Encontro 2026)
+   Palco em azul do evento com holofotes, fotos com selo AO VIVO e tarja inferior (gerador de caracteres).
+   ====================================================================== */
+.slide.estudio {
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 38%, rgba(120,200,245,.55), rgba(120,200,245,0) 70%),
+    linear-gradient(180deg, #0B2B52 0%, #134F88 58%, #0E3A68 70%, #0A2747 100%);
+  overflow: hidden;
+}
+/* colunas laterais com brilho laranja → azul */
+.slide.estudio::before, .slide.estudio::after {
+  content: ""; position: absolute; top: 0; bottom: 180px; width: 150px;
+  background: linear-gradient(90deg, rgba(255,137,0,0) 0%, rgba(255,137,0,.55) 30%, #FFB766 50%, rgba(10,160,230,.6) 70%, rgba(10,160,230,0) 100%);
+  opacity: .55; filter: blur(2px);
+}
+.slide.estudio::before { left: 60px; }
+.slide.estudio::after { right: 60px; }
+.estudio .holofotes { position: absolute; inset: 0 0 180px 0; pointer-events: none;
+  background:
+    conic-gradient(from 160deg at 20% -5%, transparent 0deg, rgba(255,255,255,.10) 10deg, transparent 22deg),
+    conic-gradient(from 178deg at 80% -5%, transparent 0deg, rgba(255,255,255,.10) 12deg, transparent 24deg);
+}
+.estudio .piso { position: absolute; left: 0; right: 0; bottom: 180px; height: 210px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,160,230,.0), rgba(10,160,230,.22) 40%, rgba(255,137,0,.18)); border-top: 2px solid rgba(255,255,255,.18); }
+
+/* fotos do bloco */
+.tv-fotos { position: absolute; left: 230px; right: 230px; top: 70px; bottom: 260px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 46px 54px; }
+.tv-foto { position: relative; width: var(--w, 520px); margin: 0; background: #fff; padding: 12px 12px 0; border-radius: 12px; box-shadow: 0 26px 50px rgba(0,0,0,.45); }
+.tv-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.tv-foto figcaption { margin: 12px -12px 0; padding: 14px 18px 12px; border-radius: 0 0 12px 12px; text-align: center;
+  font: 700 22px/1.15 var(--fonte-titulo); color: #fff; background: linear-gradient(90deg, #134F88, #0C6BAA); }
+.tv-foto .selo-tv { position: absolute; left: -22px; top: -24px; display: flex; align-items: center; gap: 10px; }
+.tv-foto .selo-tv b { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 800 26px/1 var(--fonte-titulo); color: #fff; background: linear-gradient(160deg, #FFA53A, #FF6A00); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
+.tv-foto .selo-tv span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 5px; border-radius: 999px; background: #fff; font: 800 15px/1 var(--fonte-titulo); letter-spacing: .12em; color: #134F88; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.tv-foto .selo-tv span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #E8312B; box-shadow: 0 0 0 0 rgba(232,49,43,.6); }
+.slide.ativo .tv-foto .selo-tv span::before { animation: aest-gravando 1.4s ease-out infinite; }
+@keyframes aest-gravando { 0% { box-shadow: 0 0 0 0 rgba(232,49,43,.6); } 100% { box-shadow: 0 0 0 12px rgba(232,49,43,0); } }
+
+/* tarja inferior (gerador de caracteres) */
+.tarja-tv { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; display: grid; grid-template-columns: 330px 1fr; align-items: center;
+  background: linear-gradient(90deg, #0C6BAA 0%, #134F88 55%, #0B2B52 100%); border-top: 6px solid #FF8900; }
+.tarja-tv .marca-tv { height: 120px; display: flex; flex-direction: column; justify-content: center; padding-left: 70px; border-right: 3px solid rgba(255,255,255,.35);
+  font: 700 40px/.95 var(--fonte-titulo); color: #fff; }
+.tarja-tv .marca-tv em { font-style: normal; color: #FFB766; font-size: 30px; }
+.tarja-tv .texto-tv { padding: 0 200px 0 48px; }
+.tarja-tv .texto-tv small { display: block; margin-bottom: 10px; font: 700 21px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #FFB766; }
+.tarja-tv .texto-tv q { display: block; font: 600 44px/1.1 var(--fonte-titulo); color: #fff; quotes: "“" "”"; }
+.tarja-tv .logo-tv { position: absolute; right: 50px; top: 50%; transform: translateY(-50%); height: 70px; filter: brightness(0) invert(1); opacity: .9; }
+.slide.ativo .tarja-tv { animation: aest-tarja .7s cubic-bezier(.2,.7,.2,1) both .1s; }
+@keyframes aest-tarja { from { transform: translateY(100%); } to { transform: none; } }
+
+/* capa do programa */
+.slide.capa-tv { overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 70% at 72% 55%, rgba(120,200,245,.55), rgba(120,200,245,0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M30 2h60l30 50-30 50H30L0 52z' fill='none' stroke='white' stroke-opacity='.06' stroke-width='3'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #0AA0E6 0%, #0C6BAA 45%, #134F88 100%); }
+.capa-tv .hex-programa { position: absolute; left: 130px; top: 120px; width: 760px; }
+.capa-tv .hex-programa svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+.capa-tv .nome-programa { position: absolute; left: 245px; top: 300px; width: 540px; margin: 0; font: 800 112px/.9 var(--fonte-titulo); color: #fff; letter-spacing: -.01em; text-shadow: 0 6px 18px rgba(150,60,0,.35); }
+.capa-tv .nome-programa em { display: block; font-style: normal; font-size: 70px; color: #134F88; text-shadow: none; margin: 4px 0; }
+.capa-tv .apresentador { position: absolute; left: 230px; top: 760px; padding: 20px 40px 16px; background: #fff; border-radius: 10px; transform: rotate(-4deg); border-left: 14px solid #FF8900; box-shadow: 0 18px 34px rgba(0,0,0,.3);
+  font: 700 40px/1 var(--fonte-titulo); color: #134F88; }
+.capa-tv .apresentador strong { font-size: 70px; color: #0B2B52; margin-left: 8px; }
+.capa-tv .pessoa { position: absolute; right: 120px; bottom: 0; height: 960px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); }
+.capa-tv .rabiscos { position: absolute; inset: 0; pointer-events: none; }
+.capa-tv .rabiscos path, .capa-tv .rabiscos text { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.capa-tv .rabiscos text { fill: #fff; stroke: none; font: 800 150px/1 var(--fonte-titulo); }
+.capa-tv .logos { position: absolute; left: 60px; bottom: 44px; display: flex; gap: 30px; align-items: center; }
+.capa-tv .logos img { height: 70px; filter: brightness(0) invert(1); }

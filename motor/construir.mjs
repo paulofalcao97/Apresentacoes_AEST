@@ -14,9 +14,9 @@ const MIME = {
   ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
   ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif",
-  ".mp4": "video/mp4", ".webm": "video/webm", ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4", ".webm": "video/webm", ".mp3": "audio/mpeg", ".m4a": "audio/mp4",
 };
-const VIDEO = new Set([".mp4", ".webm", ".mov"]);
+const VIDEO = new Set([".mp4", ".webm", ".mov", ".m4a", ".mp3"]);
 
 const arg = process.argv[2];
 if (!arg) { console.error("Uso: node motor/construir.mjs <pasta-do-deck> [--pasta]"); process.exit(1); }
