@@ -36,6 +36,24 @@ Leia este arquivo inteiro antes de qualquer pedido de apresentação.
 6. **Empacotamento.** Gere `dist/`: arquivo único por padrão; pasta `.zip` se houver vídeo ou se passar de ~25 MB.
 7. **Aprendizado.** Atualize `programas/<programa>/ficha.md` com o que foi usado (números com data e fonte, mensagens, mídias). Se surgir padrão visual novo e aprovado, proponha incluí-lo em `marca/manual.md`.
 
+## Decks publicados para acompanhamento
+
+Alguns decks têm uma versão online (Artifact no claude.ai) para as pessoas irem acompanhando. O artefato **não se atualiza sozinho**: é uma cópia do momento da publicação.
+
+| Deck | Link |
+|---|---|
+| `decks/2026-12-10-encontro-gerencial-dia-1` | https://claude.ai/artifact/9HFPEDan92bka9ayazQmDD |
+| `decks/2026-12-11-encontro-gerencial-dia-2` | https://claude.ai/artifact/J23GTxAb4oLvFZ2a4jtAK1 |
+
+**Regra:** toda sessão que mexer num deck desta tabela termina assim:
+1. `git pull` (outra sessão pode ter mudado o deck);
+2. `node motor/construir.mjs decks/<deck>`;
+3. republica `decks/<deck>/dist/<deck>/index.html` com a ferramenta Artifact, passando o **link da tabela em `url`** (sem `url`, cria um artefato novo e o link antigo fica parado). Leia o artefato antes de republicar.
+
+Publicando só o `index.html`, os vídeos que já estão no artefato continuam lá. Só mande vídeo quando ele for novo ou trocado, e então com uma **cópia abaixo de 15 MB** (limite por arquivo; a publicação inteira tem limite de 64 MB). Gere a cópia com ffmpeg numa pasta temporária, fora do Git, em 720p, H.264 com taxa calculada pela duração (ex.: `-b:v` ≈ 14×8192/segundos − 96 kbps, duas passagens, `-movflags +faststart`). Os originais do repositório continuam sendo os do LED.
+
+O botão "Salvar" do modo edição não funciona no artefato (a página publicada não pode baixar arquivo); isso é esperado.
+
 ## Regras técnicas dos decks
 
 - **Offline total.** Nada de CDN, Google Fonts ou link externo. Fontes, imagens, vídeos e scripts ficam locais. Dados ficam embutidos em JS ou JSON inline, porque `fetch` não funciona em `file://`.
