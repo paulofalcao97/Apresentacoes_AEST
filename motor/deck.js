@@ -167,10 +167,31 @@
   /* Navegação */
   let atual = -1;
   const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Transição em cortina (<main class="deck" data-transicao="cortina">): a faixa cruza a tela e o slide troca por baixo */
+  const comCortina = deck.dataset.transicao === "cortina";
+  let cortina = null, trocando = false;
+  if (comCortina) {
+    cortina = document.createElement("div");
+    cortina.className = "cortina";
+    cortina.dataset.gerado = "";
+    cortina.innerHTML = "<i></i><i></i><i></i>";
+    document.body.appendChild(cortina);
+  }
   function ir(n) {
     n = Math.max(0, Math.min(slides.length - 1, n));
-    if (n === atual) return;
-    if (atual >= 0) finalizarContadores(slides[atual]);
+    if (n === atual || trocando) return;
+    const semEfeito = reduzido || editando || document.body.classList.contains("estatico");
+    if (comCortina && atual >= 0 && !semEfeito) {
+      trocando = true;
+      cortina.classList.remove("vai"); void cortina.offsetWidth; cortina.classList.add("vai");
+      setTimeout(() => { trocando = false; trocar(n); }, 430);
+      setTimeout(() => cortina.classList.remove("vai"), 1100);
+      return;
+    }
+    trocar(n);
+  }
+  function trocar(n) {
+    if (atual >= 0) { finalizarContadores(slides[atual]); sairSons(slides[atual]); sairEmbutido(slides[atual]); }
     slides.forEach((s, i) => s.classList.toggle("ativo", i === n));
     atual = n;
     history.replaceState(null, "", "#" + (n + 1));
@@ -183,6 +204,8 @@
     slides[n].querySelectorAll("video[data-reiniciar]").forEach((v) => { try { v.currentTime = 0; } catch (_) {} });
     atualizarRodizios();
     sincronizarVideos();
+    entrarSons(slides[n]);
+    entrarEmbutido(slides[n]);
     // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
     cronos.forEach((c) => {
       if (c.el.closest(".slide") === slides[n] && "iniciar" in c.el.dataset && !c.iniciado && !estatico) {
@@ -370,6 +393,111 @@
   /* <video data-ao-fim="avancar">: ao terminar, passa para o próximo slide */
   deck.querySelectorAll('video[data-ao-fim="avancar"]').forEach((v) =>
     v.addEventListener("ended", () => { if (v.closest(".slide").classList.contains("ativo") && !editando) prox(); }));
+
+  /* Sons por momento: <audio class="som" src=(arquivo .mp3) data-inicio="57.6" data-fim="60.5" data-volume=".9"
+     data-entrada=".4" data-saida=".8" data-loop> dentro do slide. Toca ao entrar, com entrada suave; para
+     sozinho no data-fim (com saída suave) e some aos poucos quando o slide sai. M liga e desliga o som do deck. */
+  let mudo = false;
+  const sons = Array.from(deck.querySelectorAll("audio.som"));
+  sons.forEach((a) => { a.preload = "auto"; a.removeAttribute("autoplay"); });
+  function rampa(a, alvo, seg, fim) {
+    cancelAnimationFrame(a._rampa);
+    const v0 = a.volume, t0 = performance.now(), dur = Math.max(0, seg) * 1000;
+    const passo = (t) => {
+      const p = dur ? Math.min(1, (t - t0) / dur) : 1;
+      a.volume = Math.max(0, Math.min(1, v0 + (alvo - v0) * p));
+      if (p < 1) a._rampa = requestAnimationFrame(passo); else fim?.();
+    };
+    a._rampa = requestAnimationFrame(passo);
+  }
+  function entrarSons(slide) {
+    if (editando || document.body.classList.contains("estatico")) return;
+    slide.querySelectorAll("audio.som").forEach((a) => {
+      const d = a.dataset, vol = d.volume ? parseFloat(d.volume) : 1;
+      const ini = parseFloat(d.inicio) || 0, fim = parseFloat(d.fim) || 0, saida = parseFloat(d.saida || ".6");
+      a.loop = "loop" in d;
+      a.muted = mudo;
+      try { a.currentTime = ini; } catch (_) {}
+      a.volume = 0;
+      a.play().catch(() => {});
+      rampa(a, vol, parseFloat(d.entrada || ".4"));
+      clearInterval(a._vigia);
+      if (fim > ini) a._vigia = setInterval(() => {
+        if (a.currentTime >= fim - saida && !a._saindo) { a._saindo = true; rampa(a, 0, saida, () => { a.pause(); a._saindo = false; }); clearInterval(a._vigia); }
+      }, 60);
+    });
+  }
+  function sairSons(slide) {
+    slide.querySelectorAll("audio.som").forEach((a) => {
+      clearInterval(a._vigia);
+      if (a.paused) return;
+      rampa(a, 0, parseFloat(a.dataset.saida || ".6"), () => a.pause());
+    });
+  }
+  function alternarMudo() {
+    mudo = !mudo;
+    deck.querySelectorAll("audio, video").forEach((m) => (m.muted = mudo));
+    contador.textContent = mudo ? "som desligado (M)" : `${atual + 1} / ${slides.length}`;
+    ctr.classList.add("visivel");
+  }
+  addEventListener("keydown", (e) => { if (!editando && (e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey) { alternarMudo(); e.preventDefault(); } });
+
+  /* Apresentação embutida: <section class="slide embutido"><iframe src=(outra apresentação)></iframe></section>.
+     Ao entrar, o deck passa o comando para ela ({aest:'inicio'}); ela devolve {aest:'proximo'} no fim e
+     {aest:'anterior'} no começo. Ao sair, a página embutida é recarregada (para os sons e volta ao início). */
+  function entrarEmbutido(slide) {
+    const f = slide.querySelector(":scope > iframe");
+    if (!f) return;
+    const comecar = () => { f.focus(); f.contentWindow?.postMessage({ aest: "inicio" }, "*"); };
+    if (f._pronto) setTimeout(comecar, 60); else f.addEventListener("load", () => { f._pronto = true; if (slides[atual] === slide) comecar(); }, { once: true });
+  }
+  function sairEmbutido(slide) {
+    const f = slide.querySelector(":scope > iframe");
+    if (!f) return;
+    f._pronto = false;
+    f.addEventListener("load", () => (f._pronto = true), { once: true });
+    f.src = f.getAttribute("src");
+    window.focus();
+  }
+  deck.querySelectorAll(".slide.embutido > iframe").forEach((f) => f.addEventListener("load", () => (f._pronto = true), { once: true }));
+  addEventListener("message", (e) => {
+    const f = slides[atual]?.querySelector(":scope > iframe");
+    if (!f || e.source !== f.contentWindow || !e.data || !e.data.aest) return;
+    if (e.data.aest === "proximo") { window.focus(); prox(); }
+    else if (e.data.aest === "anterior") { window.focus(); ant(); }
+  });
+
+  /* Mouse some sozinho depois de 2 s parado */
+  let tMouse;
+  addEventListener("mousemove", () => {
+    doc.classList.remove("mouse-oculto");
+    clearTimeout(tMouse);
+    tMouse = setTimeout(() => doc.classList.add("mouse-oculto"), 2000);
+  }, { passive: true });
+
+  /* Tela de espera: <img class="marca-espera" src=(marca) hidden> fora do <main>. Mostra só a marca até o
+     primeiro toque do passador (ou clique), que entra em tela cheia e começa no slide 1. */
+  const marcaEspera = document.querySelector("img.marca-espera");
+  if (marcaEspera && !document.body.classList.contains("estatico") && !location.hash) {
+    const espera = document.createElement("div");
+    espera.className = "tela-espera";
+    espera.dataset.gerado = "";
+    const marca = marcaEspera.cloneNode(true);
+    marca.removeAttribute("hidden");
+    espera.appendChild(marca);
+    document.body.appendChild(espera);
+    const sair = (e) => {
+      e?.preventDefault?.(); e?.stopImmediatePropagation?.();
+      removeEventListener("keydown", sair, true);
+      espera.removeEventListener("click", sair);
+      if (!document.fullscreenElement) doc.requestFullscreen?.().catch?.(() => {});
+      espera.classList.add("saindo");
+      setTimeout(() => espera.remove(), 700);
+      atual = -1; trocar(0);
+    };
+    addEventListener("keydown", sair, true);
+    espera.addEventListener("click", sair);
+  }
 
   const inicial = parseInt(location.hash.slice(1), 10);
   ir(Number.isFinite(inicial) ? inicial - 1 : 0);

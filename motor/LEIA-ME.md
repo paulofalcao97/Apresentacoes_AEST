@@ -118,9 +118,21 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 
 Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` para puxar um trecho marcado com `<!-- @@chave -->`.
 
+**Recursos do motor trazidos do "BBB do Acesso" (SUBASS, 02/12/2026):**
+
+| Recurso | Como usar |
+|---|---|
+| Sons por momento | `<audio class="som" src="..." data-inicio="57.6" data-fim="60.5" data-volume=".9" data-entrada=".4" data-saida=".8" data-loop>` dentro do slide. Toca ao entrar, com entrada suave, para no `data-fim` e some aos poucos ao sair. **M** liga e desliga o som do deck. |
+| Cortina entre slides | `data-transicao="cortina"` no `<main class="deck">`. |
+| Tela de espera | `<img class="marca-espera" src="(marca)" hidden>` antes do `<main>`. Só a marca até o primeiro toque, que entra em tela cheia. Não aparece com `#N` no endereço nem em `?estatico`. |
+| Mouse que some | Automático: some depois de 2 s parado. |
+| Apresentação embutida | `<section class="slide embutido"><iframe src="..."></iframe></section>`. O deck manda `{aest:'inicio'}` ao entrar; a página embutida devolve `{aest:'proximo'}` / `{aest:'anterior'}` nas pontas. O empacotador copia o HTML como arquivo. Exemplo: BBB do Acesso no dia 2. |
+| Estúdio de TV (`.estudio`) | `.plateia`, `.bug-tv` (marca no canto com AO VIVO), `.vinheta-tv` (abre o bloco) e `.capa-laranja` (`.triangulo-programa`, `.etiqueta-papel`, `.alfinete`). |
+
 ## Navegação extra
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).
+- **M** liga e desliga o som (áudios e vídeos).
 
 ## Empacotamento
 

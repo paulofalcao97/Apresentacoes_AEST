@@ -8,3 +8,10 @@
 - Farmácia Digital (maio/2026): 1.199 solicitações, 104 municípios; BH 518, Uberlândia 126, Contagem 116 (até 25/11/2026).
 - As págs. 28–33 do Canva são rascunho (com "xx") e ficaram de fora.
 - **SUS Escolha** está ✅ no quadro, mas não existe no Canva da SUBASS.
+
+## Fala do subsecretário: "BBB do Acesso" (Renan, dia 2) · recebida em HTML em 02/12/2026
+
+Feita pela própria SUBASS (estética BBB com as cores do evento): abertura "Câmeras ligadas" com perfis da equipe e mosaico,
+Prova do Líder (3 entregas por edição, 2023 a 2026, com escolha clicável da vencedora), Prova do Anjo, Sincerão e Big Fone.
+Entra no deck como apresentação embutida, ajustada só ao LED 5:3 (ver `decks/2026-12-11-encontro-gerencial-dia-2/assets/subass-bbb/LEIA-ME.md`).
+Os números das entregas são os do arquivo deles; não foram conferidos com outra fonte.

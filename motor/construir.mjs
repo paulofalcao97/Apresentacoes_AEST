@@ -43,7 +43,9 @@ console.log(`Ícones: ${usados.length}`);
 
 /* 2. Empacotamento */
 const ehLocal = (u) => u && !/^(data:|https?:|\/\/|#|mailto:)/i.test(u);
-const temVideo = [...html.matchAll(/<(?:video|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()));
+const temVideo = [...html.matchAll(/<(?:video|audio|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()))
+  || /<iframe\b[^>]*\bsrc="(?!https?:|data:)[^"]+"/.test(html); // apresentação embutida (.slide.embutido) vai como arquivo
+
 const modoPasta = forcarPasta || temVideo;
 const copiar = []; // arquivos que vão como arquivo no modo pasta
 
@@ -105,7 +107,7 @@ html = html.replace(/\b(src|poster)=["']([^"']+)["']/g, (m, attr, u) => {
     return m;
   }
   const arq = resolver(DECK, u);
-  if (VIDEO.has(path.extname(arq).toLowerCase())) { copiar.push([arq, u]); return m; }
+  if (VIDEO.has(path.extname(arq).toLowerCase()) || /\.html?$/i.test(arq)) { copiar.push([arq, u]); return m; }
   return `${attr}="${dataUri(arq)}"`;
 });
 // style="...url(...)..." e <style> inline do próprio deck

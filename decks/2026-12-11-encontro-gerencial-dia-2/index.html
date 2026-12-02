@@ -10,7 +10,8 @@
 </head>
 <body>
 <!-- LED do Minascentro: 2 painéis com a mesma imagem, 1680×1008 px cada (5:3) -->
-<main class="deck" data-proporcao="5:3" data-tema="evento">
+<img class="marca-espera" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026" hidden>
+<main class="deck" data-proporcao="5:3" data-tema="evento" data-transicao="cortina">
   <!-- @dia-2:inicio (gerado por dados/montar.mjs a partir de dados/fonte-dia-2.html; edite a fonte) -->
 <!-- Fonte dos slides do dia 2 (11/12, sexta), na ordem de modelos/encontro-gerencial-2026/roteiro-evento-2026.xlsx.
      Expandido por dados/montar.mjs para dentro do index.html.
@@ -37,30 +38,38 @@
 <!-- Fala da SUBR: "Casos de Regional com Luiz Rocha" (30 min). Fonte: Canva "Reunião-entregas" (DAHatIV9oWI), recebido em 02/12/2026.
      Remodelado para a identidade do evento: mesmo conceito de programa de TV (palco, fotos AO VIVO, tarja com bloco e frase),
      em azul e laranja, com as fontes da marca. Cenário, rabiscos e alfinete do Canva não foram reaproveitados (licença).
-     Mantidos: fotos das regionais, foto do Luiz, música de abertura e os três vídeos. -->
+     Mantidos: fotos das regionais, foto do Luiz, música de abertura e os três vídeos.
+     Cada bloco abre com a vinheta do programa e um trecho de 4 s da música (data-inicio/data-fim no <audio class="som">). -->
 
-  <!-- Casos de Regional · Capa (música de abertura do Canva toca ao entrar; K pausa) -->
-  <section class="slide capa-tv">
-    <video class="som-de-fundo" src="assets/subr-casos/abertura.mp3" data-autoplay data-reiniciar playsinline preload="auto" style="display:none"></video>
-    <svg class="rabiscos" viewBox="0 0 1800 1080" aria-hidden="true">
-      <text x="1330" y="250" transform="rotate(12 1330 250)">??</text>
-      <path d="M1100 300 l60 70 M1080 400 l90 10 M1135 210 l40 90"/>
-      <path d="M760 860 C900 900 980 820 1020 700" /><path d="M990 720 l30 -24 l14 36"/>
-    </svg>
-    <div class="hex-programa" data-anim="zoom">
-      <svg viewBox="0 0 760 660" aria-hidden="true"><defs><linearGradient id="hx-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB766"/><stop offset=".55" stop-color="#FF8900"/><stop offset="1" stop-color="#E8650A"/></linearGradient></defs>
-        <polygon points="560,40 740,330 560,620 200,620 20,330 200,40" fill="url(#hx-casos)" stroke="#fff" stroke-width="14"/>
-        <polygon points="700,20 735,80 700,140 630,140 595,80 630,20" fill="#0C6BAA" stroke="#fff" stroke-width="10"/></svg>
+  <!-- Casos de Regional · Capa: mesma lógica do Canva da SUBR (fundo laranja, triângulo com o nome, etiqueta de papel
+       com alfinete, rabiscos e seta, Luiz ao centro), redesenhada nas cores do evento. A música de abertura toca ao entrar (M tira o som). -->
+  <section class="slide capa-tv capa-laranja">
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-volume=".9" data-entrada=".6" data-saida="1"></audio>
+    <div class="raios-capa" aria-hidden="true"></div>
+    <div class="triangulo-programa" data-anim="zoom">
+      <svg viewBox="0 0 900 800" aria-hidden="true"><defs>
+        <linearGradient id="tri-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset=".6" stop-color="#0C6BAA"/><stop offset="1" stop-color="#134F88"/></linearGradient></defs>
+        <path d="M450 40 Q470 40 482 60 L860 720 Q872 745 845 750 L55 750 Q28 745 40 720 L418 60 Q430 40 450 40Z" fill="url(#tri-casos)" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+        <path d="M450 150 L760 690 L140 690Z" fill="none" stroke="#FFB766" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/></svg>
+      <p class="nome-tri"><span>Casos</span><em>de</em><span>Regional</span></p>
     </div>
-    <h1 class="nome-programa" data-anim>Casos<em>de</em>Regional</h1>
-    <p class="apresentador" data-anim>com <strong>Luiz Rocha</strong></p>
-    <img class="pessoa" src="assets/subr-casos/luiz.png" alt="Luiz Rocha, subsecretário de Regionalização" data-anim="esquerda">
+    <img class="pessoa" src="assets/subr-casos/luiz.png" alt="Luiz Rocha, subsecretário de Regionalização" data-anim="zoom">
+    <svg class="rabiscos" viewBox="0 0 1800 1080" aria-hidden="true">
+      <g data-anim><text x="1270" y="230" transform="rotate(12 1270 230)">??</text></g>
+      <g data-anim><path d="M880 250 l-60 -40 M860 330 l-80 0 M890 170 l-40 -60"/></g>
+      <g data-anim><path d="M640 850 C760 900 860 860 900 760"/><path d="M872 782 l30 -26 l12 38"/></g>
+    </svg>
+    <div class="etiqueta-papel" data-anim="esquerda"><span class="alfinete"></span>com <strong>Luiz Rocha</strong></div>
     <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
   <!-- Casos de Regional · Bloco 1: Atenção especializada -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:400px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-ceae-diamantina.jpg" alt="CEAE · Diamantina"><figcaption>CEAE · Diamantina</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-oncologia-brasilia.jpg" alt="Extensão em oncologia · Brasília de Minas"><figcaption>Extensão em oncologia · Brasília de Minas</figcaption></figure>
@@ -72,6 +81,10 @@
   <!-- Casos de Regional · Bloco 2: Regionalização e novos serviços -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:560px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-ponte-nova.jpg" alt="Hospital Arnaldo Gavazza · Ponte Nova"><figcaption>Hospital Arnaldo Gavazza · Ponte Nova</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-varginha.jpg" alt="Hospital Regional · Varginha"><figcaption>Hospital Regional · Varginha</figcaption></figure>
@@ -87,6 +100,10 @@
   <!-- Casos de Regional · Bloco 3: Implantação do SAMU regional e da CORE -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:400px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberlandia.jpg" alt="CISTRI SAMU · Uberlândia"><figcaption>CISTRI SAMU · Uberlândia</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberaba.jpg" alt="CISTRISUL SAMU · Uberaba"><figcaption>CISTRISUL SAMU · Uberaba</figcaption></figure>
@@ -98,6 +115,10 @@
   <!-- Casos de Regional · Bloco 4: Rede Alyne -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:560px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-hmgv.jpg" alt="Hospital Municipal de Governador Valadares"><figcaption>Hospital Municipal de Governador Valadares</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-passos.jpg" alt="Santa Casa de Passos"><figcaption>Santa Casa de Passos</figcaption></figure>
@@ -113,6 +134,10 @@
   <!-- Casos de Regional · Bloco 5: Vacinação e atenção primária -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:560px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ubs-bela-vista.jpg" alt="UBS · São Sebastião da Bela Vista"><figcaption>UBS · São Sebastião da Bela Vista</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ritapolis.jpg" alt="Sala de vacinação · Ritápolis"><figcaption>Sala de vacinação · Ritápolis</figcaption></figure>
@@ -128,6 +153,10 @@
   <!-- Casos de Regional · Bloco 6: Hospitais regionais -->
   <section class="slide estudio">
     <div class="holofotes"></div><div class="piso"></div>
+    <div class="plateia" aria-hidden="true"></div>
+    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
+    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
+    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <div class="tv-fotos" style="--w:360px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-lafaiete.jpg" alt="Hospital Regional de Conselheiro Lafaiete"><figcaption>Hospital Regional de Conselheiro Lafaiete</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-divinopolis.jpg" alt="Hospital Regional de Divinópolis"><figcaption>Hospital Regional de Divinópolis</figcaption></figure>
@@ -329,12 +358,10 @@
       <p>Vídeo da produção · a receber</p>
     </div>
   </section>
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
-      <h2>SUBASS · fala do subsecretário</h2>
-      <p>Renan · apresentação a receber</p>
-    </div>
+  <!-- SUBASS · "BBB do Acesso" (Renan). Apresentação feita pela SUBASS em HTML, embutida como está (ajustada só ao LED 5:3).
+       Ver assets/subass-bbb/LEIA-ME.md. No fim dela, o passador segue para o próximo slide do deck. -->
+  <section class="slide embutido">
+    <iframe src="assets/subass-bbb/index.html" title="BBB do Acesso · SUBASS" allow="autoplay; fullscreen"></iframe>
   </section>
 <!-- @@farmacia -->
   <!-- ================= Farmácia Aqui Pertim (Kamilla Jotadiemel, 8 min) ================= -->
