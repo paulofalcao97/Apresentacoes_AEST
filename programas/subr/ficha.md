@@ -42,4 +42,4 @@ Conceito da área: paródia de programa de TV. Remodelado na identidade do event
 | vídeo | Imagens aéreas de hospital regional | | |
 | 6 | Hospitais regionais | "O melhor é meu e eu posso provar!" | HR Conselheiro Lafaiete, Divinópolis, Governador Valadares, Sete Lagoas, Teófilo Otoni |
 
-Música de abertura (2min14) toca na capa (`assets/subr-casos/abertura.m4a`); K pausa.
+Música de abertura (2min14) toca na capa (`assets/subr-casos/abertura.mp3`); K pausa.
