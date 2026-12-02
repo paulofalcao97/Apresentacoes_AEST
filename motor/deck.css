@@ -763,3 +763,17 @@ kbd {
 .estatico .barra-meta *, .estatico .barras *, .estatico .circulo-ic::after, .estatico .frente .n,
 .editando .barra-meta *, .editando .barras *, .editando .circulo-ic::after, .editando .frente .n { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .barra-meta *, .barras *, .circulo-ic::after, .frente .n { animation: none !important; } }
+
+/* Barras horizontais (ranking): .hbarras > .hb (--v em %, .alerta = vermelho) com rótulo e valor */
+.hbarras { display: grid; gap: 7px; }
+.hbarras .hb { display: grid; grid-template-columns: var(--rot, 380px) 1fr; align-items: center; gap: 14px; font-size: 18px; color: var(--cinza-texto); }
+.hbarras .hb > span { text-align: right; line-height: 1.1; }
+.hbarras .hb > div { position: relative; height: 26px; }
+.hbarras .hb i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 0 8px 8px 0; background: linear-gradient(90deg, #9AA7B4, #7A8794); transform-origin: left center; }
+.hbarras .hb.alerta i { background: linear-gradient(90deg, #F2706B, #D93A33); }
+.hbarras .hb b { position: absolute; left: calc(var(--v) + 10px); top: 2px; font: 700 19px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.hbarras .hb.alerta b { color: #C0302A; }
+.slide.ativo .hbarras .hb i { animation: aest-crescer-x 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 45ms + .3s); }
+.slide.ativo .hbarras .hb b { animation: aest-surgir .4s ease-out both; animation-delay: calc(var(--n, 0) * 45ms + 1.2s); }
+.estatico .hbarras *, .editando .hbarras * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .hbarras * { animation: none !important; } }
