@@ -33,3 +33,10 @@ Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". O
 - Vídeo Hospitais Regionais (4:27, 261 MB): fica **fora do Git** (passa do limite de 100 MB) e precisa ser comprimido.
 - Vídeo Rota do Medicamento: a receber.
 - Fotos das entregas: a receber.
+
+## Logística e Gestão de Insumos (Brenda, dia 1) · fonte: Canva "SUBGF | Encontro Gerencial 2026" (DAHbSx5Hszg), págs. 16–20, 02/12/2026
+
+- Raio X 2026 (jan–out): 151 t, 31,7 mil volumes, R$ 241 mi transportados, 998 endereços, 696 municípios; custo anual > R$ 49 mi; 92 colaboradores; +10 contratos.
+- Termolábeis: 297 t → 483 t (+63%, jan–out 2025 × 2026).
+- **A receber:** a página "Esforços" (pág. 19) ainda tem só o texto de orientação; ficou como marcador no deck.
+- Fotos de armazém e mapa da pág. 20 não foram usadas: parecem banco de imagem ou IA.

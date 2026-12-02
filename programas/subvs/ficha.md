@@ -28,3 +28,11 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - `assets/videos/subvs-emergencias-uba.mp4`: depoimento de Ubá (página 22).
 - `assets/subvs/eduardo.jpg`, `assets/subvs/vacimovel.jpg`.
 - **Músicas:** a fala tem várias músicas ao longo da apresentação; o Paulo vai mandar os áudios e os pontos de início e fim.
+
+## Vacina Mais Minas (Marcela, dia 1) · fonte: Canva "Template apenas - SUBVS" (DAHbS6sd87c), 02/12/2026
+
+- 2021: nenhuma das 19 vacinas na meta (ranking de 82,7% a 64,6%).
+- 252 Vacimóveis; CRIE de 3 para 17 unidades; +R$ 500 mi investidos.
+- 2024: multivacinação 431.568 doses; 2025: espera do CRIE de 6 meses para 8 dias, 1º lugar no CONIP Digital; 2026: 160 municípios com Selo Bora Vacinar ouro, multivacinação 794.711 doses.
+- 17 das 19 vacinas acima de 80% (2025); tabela 2021 × 2025 de 6 vacinas.
+- Lacunas: DTP aos 4 anos 72,7% (menor de 2025), febre amarela aos 4 anos 73,4%; hesitação 45,8% / 21,3% / 81,4%.
