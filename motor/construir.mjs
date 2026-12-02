@@ -99,6 +99,11 @@ if (refs.length) {
 // src / poster / href de imagem; vídeo fica como arquivo no modo pasta
 html = html.replace(/\b(src|poster)=["']([^"']+)["']/g, (m, attr, u) => {
   if (!ehLocal(u)) return m;
+  // Vídeo que ainda não está na máquina (ex.: grande demais para o Git) não trava o empacotamento.
+  if (VIDEO.has(path.extname(u.split(/[?#]/)[0]).toLowerCase()) && !fs.existsSync(path.resolve(DECK, decodeURIComponent(u.split(/[?#]/)[0])))) {
+    console.warn(`Aviso: vídeo ausente, fica sem arquivo: ${u}`);
+    return m;
+  }
   const arq = resolver(DECK, u);
   if (VIDEO.has(path.extname(arq).toLowerCase())) { copiar.push([arq, u]); return m; }
   return `${attr}="${dataUri(arq)}"`;
