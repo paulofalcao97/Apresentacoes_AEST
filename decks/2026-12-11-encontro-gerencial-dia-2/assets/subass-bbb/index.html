@@ -2239,7 +2239,11 @@ function goSlide(i, s=0, opts={}){
 const maxStep = i => +(slides[i].dataset.steps||0);
 function next(){
   const id = slides[cur].dataset.id;
-  if (busy || (id === 'disputa' && step === 0) || (id === 'fone' && step === 1)) return;
+  if (busy) return;
+  // Ajuste AEST: o passador não trava mais. Na disputa sem vencedora escolhida (clique no card), avançar segue para o próximo slide;
+  // no Big Fone, avançar pula a espera da locução.
+  if (id === 'disputa' && step === 0) { goSlide(cur+1); return; }
+  if (id === 'fone' && step === 1) { setStep(2); return; }
   if (id === 'cameras' && slides[cur]._ab.proximo()) return;     // dentro da abertura, o passador avança pessoa por pessoa
   if (step < maxStep(cur)) setStep(step+1); else if (cur >= slides.length-1) { if (parent !== window) parent.postMessage({aest:'proximo'}, '*'); } else goSlide(cur+1);
 }
@@ -2800,6 +2804,17 @@ addEventListener('mousemove', () => {
   clearTimeout(timerMouse);
   timerMouse = setTimeout(() => document.documentElement.classList.add('mouse-oculto'), MOUSE_OCULTA);
 }, { passive: true });
+/* Ponte AEST de navegação: número + Enter pula para um slide do deck; Esc (ou End) sai para o próximo slide do deck;
+   mexer o mouse mostra os controles do deck. */
+let saltoAEST = '', tSaltoAEST = 0;
+addEventListener('keydown', e => {
+  if (parent === window) return;
+  if (/^[0-9]$/.test(e.key)) { saltoAEST += e.key; clearTimeout(tSaltoAEST); tSaltoAEST = setTimeout(() => saltoAEST = '', 2500);
+    parent.postMessage({aest:'digitando', n:saltoAEST}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.key === 'Enter' && saltoAEST) { parent.postMessage({aest:'ir', n:+saltoAEST}, '*'); saltoAEST = ''; e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.key === 'Escape' || e.key === 'End') { parent.postMessage({aest:'proximo'}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+}, true);
+addEventListener('mousemove', () => { if (parent !== window) parent.postMessage({aest:'mouse'}, '*'); }, { passive: true });
 addEventListener('keydown', e => {
   if(e.key==='F5'){ e.preventDefault(); begin(); telaCheia(); return; }            // botão "iniciar" do passador: nunca recarregar
   if(e.key==='b'||e.key==='B'||e.key==='.'){ blackEl.classList.toggle('on'); return; }   // botão "tela preta"

@@ -465,8 +465,11 @@
   addEventListener("message", (e) => {
     const f = slides[atual]?.querySelector(":scope > iframe");
     if (!f || e.source !== f.contentWindow || !e.data || !e.data.aest) return;
-    if (e.data.aest === "proximo") { window.focus(); prox(); }
-    else if (e.data.aest === "anterior") { window.focus(); ant(); }
+    if (e.data.aest === "proximo") { window.focus(); ir(atual + 1); }
+    else if (e.data.aest === "ir" && e.data.n >= 1) { window.focus(); ir(e.data.n - 1); }
+    else if (e.data.aest === "digitando") { contador.textContent = `ir para ${e.data.n}…`; ctr.classList.add("visivel"); }
+    else if (e.data.aest === "mouse") { ctr.classList.add("visivel"); clearTimeout(tOcultar); tOcultar = setTimeout(() => ctr.classList.remove("visivel"), 2200); }
+    else if (e.data.aest === "anterior") { window.focus(); ir(atual - 1); }
   });
 
   /* Mouse some sozinho depois de 2 s parado */

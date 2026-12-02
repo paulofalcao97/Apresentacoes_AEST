@@ -9,3 +9,7 @@ Entra no deck do dia 2 como slide `.slide.embutido` (iframe). Mudanças feitas e
    o deck manda `{aest:'inicio'}` ao entrar no slide, o que equivale ao primeiro toque na tela de espera deles.
 
 Os controles deles continuam valendo dentro do slide: M tira o som, B ou "." deixa a tela preta, e na Prova do Líder escolhe-se a vencedora clicando no card.
+3. **Navegação pelo passador (02/12/2026):** na disputa da Prova do Líder, avançar sem ter clicado numa vencedora segue para o próximo slide
+   (a revelação continua disponível pelo clique no card); no Big Fone, avançar pula a espera da locução.
+   Dentro dela valem os atalhos do deck: **número + Enter** pula para um slide do deck, **Esc** (ou End) sai para o slide seguinte do deck,
+   e mexer o mouse mostra os controles do deck.
