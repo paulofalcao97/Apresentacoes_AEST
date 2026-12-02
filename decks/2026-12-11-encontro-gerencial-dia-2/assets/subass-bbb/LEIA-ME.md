@@ -3,8 +3,8 @@
 Apresentação feita pela própria SUBASS em HTML (arquivo único, imagens e sons embutidos em base64), recebida em 02/12/2026.
 Entra no deck do dia 2 como slide `.slide.embutido` (iframe). Mudanças feitas em relação ao original, todas pequenas:
 
-1. **LED 5:3:** palco de 1920 para 1800 px de largura (`#stage`, `fit()`), abertura "Câmeras ligadas" centralizada (`left:-60px`),
-   e, no fim do primeiro `<style>`, a caixa de logos, os cards da disputa e a faixa do painel recuados para caber.
+1. **LED 5:3:** o palco continua 1920×1080, como eles fizeram (a tentativa de estreitar para 1800 cortava partes); a escala deles
+   encaixa no LED com faixas finas em cima e embaixo, no azul do fundo (`html,body{background:#06172e}`).
 2. **Ponte com o deck:** no último slide, avançar manda `{aest:'proximo'}` ao deck; no primeiro, voltar manda `{aest:'anterior'}`;
    o deck manda `{aest:'inicio'}` ao entrar no slide, o que equivale ao primeiro toque na tela de espera deles.
 

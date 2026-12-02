@@ -463,13 +463,16 @@
     window.focus();
   }
   deck.querySelectorAll(".slide.embutido > iframe").forEach((f) => f.addEventListener("load", () => (f._pronto = true), { once: true }));
+  let tBordaIframe = 0;
   addEventListener("message", (e) => {
     const f = slides[atual]?.querySelector(":scope > iframe");
     if (!f || e.source !== f.contentWindow || !e.data || !e.data.aest) return;
     if (e.data.aest === "proximo") { window.focus(); ir(atual + 1); }
     else if (e.data.aest === "ir" && e.data.n >= 1) { window.focus(); ir(e.data.n - 1); }
+    else if (e.data.aest === "sumario") abrirSumario(!sumario.classList.contains("aberto"));
     else if (e.data.aest === "digitando") { contador.textContent = `ir para ${e.data.n}…`; ctr.classList.add("visivel"); }
-    else if (e.data.aest === "mouse" && e.data.x < 0.012) abrirSumario(true);
+    else if (e.data.aest === "mouse" && e.data.x < 0.012) { if (!tBordaIframe) tBordaIframe = setTimeout(() => abrirSumario(true), 250); }
+    else if (e.data.aest === "mouse" && tBordaIframe) { clearTimeout(tBordaIframe); tBordaIframe = 0; }
     else if (e.data.aest === "mouse") { ctr.classList.add("visivel"); clearTimeout(tOcultar); tOcultar = setTimeout(() => ctr.classList.remove("visivel"), 2200); }
     else if (e.data.aest === "anterior") { window.focus(); ir(atual - 1); }
   });
@@ -524,7 +527,9 @@
     sumario.classList.toggle("aberto", sim);
     if (sim) marcarSumario()?.scrollIntoView({ block: "center" });
   }
-  borda.addEventListener("mouseenter", () => abrirSumario(true));
+  let tBorda;
+  borda.addEventListener("mouseenter", () => { tBorda = setTimeout(() => abrirSumario(true), 250); });
+  borda.addEventListener("mouseleave", () => clearTimeout(tBorda));
   sumario.addEventListener("mouseleave", () => abrirSumario(false));
   sumario.addEventListener("click", (e) => {
     e.stopPropagation();

@@ -13,7 +13,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#010714;overflow:hidden;color:#fff;
     font-family:Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  #stage{position:absolute;left:50%;top:50%;width:1800px;height:1080px;overflow:hidden;background:var(--navy);
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--navy);
     transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center}
   canvas{position:absolute;inset:0;pointer-events:none}
   #dust{z-index:5;mix-blend-mode:screen}
@@ -535,12 +535,8 @@
     #s-vinheta.active .img,.vinheta-titulo,.vinheta-ficha{animation:none!important}
   }
 
-  /* ===== Ajuste AEST para o LED 5:3 (palco 1800×1080) e ponte com o deck do dia 2 ===== */
-  #logos{left:1348px}
-  .s-disputa .cards{left:560px}
-  .s-disputa .card{width:1140px}
-  .s-disputa .card .obj{left:860px}
-  .faixa{width:1600px}
+  /* Ajuste AEST: no LED 5:3 o palco 1920×1080 fica inteiro, com faixas finas no mesmo azul do fundo */
+  html,body{background:#06172e}
 </style>
 </head>
 <body>
@@ -761,7 +757,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   :host{position:absolute;inset:0;display:block;overflow:hidden;cursor:inherit;
     font-family:Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-  #stage{position:absolute;left:-60px;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--deep)}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--deep)}
   .abs{position:absolute}
   .cond{font-weight:700}
 
@@ -1864,7 +1860,7 @@ const palavras = (t, i0=0) => esc(t).split(' ').map((w,i)=>`<span class="wd" sty
 
 /* ================= ESCALA ================= */
 const stage = $('#stage');
-function fit(){ stage.style.setProperty('--scale', Math.min(innerWidth/1800, innerHeight/1080)); }
+function fit(){ stage.style.setProperty('--scale', Math.min(innerWidth/1920, innerHeight/1080)); }
 addEventListener('resize', fit); fit();
 
 /* ================= SONS ================= */
@@ -2240,8 +2236,7 @@ const maxStep = i => +(slides[i].dataset.steps||0);
 function next(){
   const id = slides[cur].dataset.id;
   if (busy) return;
-  // Ajuste AEST: o passador não trava mais. Na disputa sem vencedora escolhida (clique no card), avançar segue para o próximo slide;
-  // no Big Fone, avançar pula a espera da locução.
+  // Ajuste AEST: o passador não trava. Disputa sem vencedora escolhida (clique no card) segue para o próximo slide; no Big Fone, pula a espera da locução.
   if (id === 'disputa' && step === 0) { goSlide(cur+1); return; }
   if (id === 'fone' && step === 1) { setStep(2); return; }
   if (id === 'cameras' && slides[cur]._ab.proximo()) return;     // dentro da abertura, o passador avança pessoa por pessoa
@@ -2793,8 +2788,18 @@ function begin(id='cameras'){
   goSlide(slides.findIndex(slide => slide.dataset.id === id));
 }
 startEl.addEventListener('click', () => begin());
-/* Ponte AEST: o deck do dia 2 manda {aest:'inicio'} quando este slide entra na tela */
+/* Ponte AEST com o deck do dia 2 */
 addEventListener('message', e => { if (e.data && e.data.aest === 'inicio') begin(); });
+let saltoAEST = '', tSaltoAEST = 0;
+addEventListener('keydown', e => {
+  if (parent === window) return;
+  if (/^[0-9]$/.test(e.key)) { saltoAEST += e.key; clearTimeout(tSaltoAEST); tSaltoAEST = setTimeout(() => saltoAEST = '', 2500);
+    parent.postMessage({aest:'digitando', n:saltoAEST}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.key === 'Enter' && saltoAEST) { parent.postMessage({aest:'ir', n:+saltoAEST}, '*'); saltoAEST = ''; e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.key === 'Escape' || e.key === 'End') { parent.postMessage({aest:'proximo'}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.key === 's' || e.key === 'S') { parent.postMessage({aest:'sumario'}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
+}, true);
+addEventListener('mousemove', e => { if (parent !== window) parent.postMessage({aest:'mouse', x: e.clientX / innerWidth}, '*'); }, { passive: true });
 /* mouse visível enquanto se mexe; some depois de MOUSE_OCULTA ms parado */
 const MOUSE_OCULTA = 2000;
 let timerMouse = 0;
@@ -2804,17 +2809,6 @@ addEventListener('mousemove', () => {
   clearTimeout(timerMouse);
   timerMouse = setTimeout(() => document.documentElement.classList.add('mouse-oculto'), MOUSE_OCULTA);
 }, { passive: true });
-/* Ponte AEST de navegação: número + Enter pula para um slide do deck; Esc (ou End) sai para o próximo slide do deck;
-   mexer o mouse mostra os controles do deck. */
-let saltoAEST = '', tSaltoAEST = 0;
-addEventListener('keydown', e => {
-  if (parent === window) return;
-  if (/^[0-9]$/.test(e.key)) { saltoAEST += e.key; clearTimeout(tSaltoAEST); tSaltoAEST = setTimeout(() => saltoAEST = '', 2500);
-    parent.postMessage({aest:'digitando', n:saltoAEST}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
-  if (e.key === 'Enter' && saltoAEST) { parent.postMessage({aest:'ir', n:+saltoAEST}, '*'); saltoAEST = ''; e.preventDefault(); e.stopImmediatePropagation(); return; }
-  if (e.key === 'Escape' || e.key === 'End') { parent.postMessage({aest:'proximo'}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
-}, true);
-addEventListener('mousemove', e => { if (parent !== window) parent.postMessage({aest:'mouse', x: e.clientX / innerWidth}, '*'); }, { passive: true });
 addEventListener('keydown', e => {
   if(e.key==='F5'){ e.preventDefault(); begin(); telaCheia(); return; }            // botão "iniciar" do passador: nunca recarregar
   if(e.key==='b'||e.key==='B'||e.key==='.'){ blackEl.classList.toggle('on'); return; }   // botão "tela preta"
