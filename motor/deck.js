@@ -167,8 +167,10 @@
   /* Navegação */
   let atual = -1;
   const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Transição em cortina (<main class="deck" data-transicao="cortina">): a faixa cruza a tela e o slide troca por baixo */
-  const comCortina = deck.dataset.transicao === "cortina";
+  /* Transição em cortina: só nos slides com data-transicao="cortina" (ao entrar ou sair deles).
+     No <main class="deck" data-transicao="cortina"> vale para o deck inteiro (evite: cansa). */
+  const cortinaEm = (sl) => deck.dataset.transicao === "cortina" || sl?.dataset.transicao === "cortina";
+  const comCortina = slides.some(cortinaEm);
   let cortina = null, trocando = false;
   if (comCortina) {
     cortina = document.createElement("div");
@@ -181,7 +183,7 @@
     n = Math.max(0, Math.min(slides.length - 1, n));
     if (n === atual || trocando) return;
     const semEfeito = reduzido || editando || document.body.classList.contains("estatico");
-    if (comCortina && atual >= 0 && !semEfeito) {
+    if (comCortina && atual >= 0 && !semEfeito && (cortinaEm(slides[n]) || cortinaEm(slides[atual]))) {
       trocando = true;
       cortina.classList.remove("vai"); void cortina.offsetWidth; cortina.classList.add("vai");
       setTimeout(() => { trocando = false; trocar(n); }, 430);
