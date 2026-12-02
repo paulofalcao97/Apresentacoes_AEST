@@ -43,6 +43,26 @@ function expandir(txt) {
       <span class="ic" data-icone="${ic}" style="margin-top:-45px"></span>
     </div>`;
     }
+    if (t.startsWith("@PONTOS ")) {
+      // @PONTOS acesos total estilo → grade de pontos (1 ponto = 1 unidade), os acesos entram em sequência
+      const [on, total, ...st] = t.slice(8).trim().split(" ");
+      const pts = Array.from({ length: +total }, (_, k) => (k < +on ? `<i class="on" style="--n:${k}"></i>` : "<i></i>")).join("");
+      return `    <div class="pontos" style="${st.join(" ")}" aria-label="${on} de ${total}">${pts}</div>`;
+    }
+    if (t.startsWith("@VOZ ")) {
+      // @VOZ n → onda de voz com n barras de alturas variadas
+      const n = +t.slice(5);
+      const bar = Array.from({ length: n }, (_, k) => `<i style="--n:${k}; --h:${Math.round(35 + 60 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * 0.45)))}%"></i>`).join("");
+      return `    <div class="voz" aria-hidden="true">${bar}</div>`;
+    }
+    if (t.startsWith("@REDE ")) {
+      // @REDE ícone estilo → hub laranja com 12 raios e nós azuis
+      const [ic, ...st] = t.slice(6).trim().split(" ");
+      const pts = Array.from({ length: 12 }, (_, k) => [200 + 160 * Math.cos((k * Math.PI) / 6), 200 + 160 * Math.sin((k * Math.PI) / 6)].map((v) => v.toFixed(1)));
+      const linhas = pts.map(([x, y], k) => `<line x1="200" y1="200" x2="${x}" y2="${y}" style="--n:${k}"/>`).join("");
+      const nos = pts.map(([x, y], k) => `<circle class="no" cx="${x}" cy="${y}" r="22" style="--n:${k}"/>`).join("");
+      return `    <div class="rede" style="${st.join(" ")}" aria-hidden="true"><svg viewBox="0 0 400 400">${linhas}${nos}<circle class="hub" cx="200" cy="200" r="70"/></svg><span class="ic" data-icone="${ic}"></span></div>`;
+    }
     if (t.startsWith("@INCLUI ")) {
       // @INCLUI arquivo.html#chave → trecho entre <!-- @@chave --> e o próximo <!-- @@ (ou o fim) do arquivo em dados/
       const [arq, chave] = t.slice(8).trim().split("#");

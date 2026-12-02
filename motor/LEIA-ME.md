@@ -129,6 +129,24 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | Apresentação embutida | `<section class="slide embutido"><iframe src="..."></iframe></section>`. O deck manda `{aest:'inicio'}` ao entrar; a página embutida devolve `{aest:'proximo'}` / `{aest:'anterior'}` nas pontas. O empacotador copia o HTML como arquivo. Exemplo: BBB do Acesso no dia 2. |
 | Estúdio de TV (`.estudio`) | `.plateia`, `.bug-tv` (marca no canto com AO VIVO), `.vinheta-tv` (abre o bloco) e `.capa-laranja` (`.triangulo-programa`, `.etiqueta-papel`, `.alfinete`). |
 
+**Criados para a ATI (Encontro 2026)** (exemplo vivo: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`):
+
+| Classe | Uso |
+|---|---|
+| `.frente .n small` + `.frente .etiqueta-reg` | Divisória "KM 1" com etiqueta acima do título. |
+| `.chegada` (`.pista`, `.xadrez`, `.corredores` > `.corredor`, `.laranja`) | Áreas em círculo sobre uma pista que cresce até a bandeira quadriculada. |
+| `.organo` (`.org-caixa`, `.chefe`, `.laranja`; `.org-apoio`, `.org-nucleos`) | Organograma simples: chefe, apoio e quatro núcleos. |
+| `.tripe` (`span`, `.novo`) | Três pilares em caixas azuis e um pilar novo tracejado. |
+| `.citacao` (`.aspas`, `blockquote`, `cite`) | Fala de alguém em destaque. |
+| `.pista-barras` + `.pb` (`h3`, `.trilho i` com `--v`, `.val`, `p`; `.laranja`) | Lista de barras de progresso com valor grande à direita. |
+| `.pontos` (macro `@PONTOS acesos total estilo`) | Grade em que cada ponto é um município; os acesos entram em sequência. |
+| `.rede` (macro `@REDE ícone estilo`) | Rede em estrela: raios se desenham e nós acendem. |
+| `.slide.palco-ia` + `.sobre` + `.voz` (macro `@VOZ n`) | Palco escuro para demonstração ao vivo, com onda de voz animada. |
+| `.pergunta` (`.circulo-ic`, `h1`, `p`) | Pergunta ou frase central com ícone em círculo (também serve de encerramento). |
+| `.escada` + `.degrau` (`.largada`) | Cards em degraus; o último é a largada. |
+| `.equipe` (`figure` > `img`, `b`, `span`) | Retratos grandes com nome e área. |
+| `.bloco.com-selo` + `.selo-piloto`, `.bloco h3 small` | Selo no canto do bloco e subtítulo pequeno no cabeçalho. |
+
 ## Navegação extra
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).

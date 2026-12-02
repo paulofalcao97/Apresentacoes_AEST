@@ -50,6 +50,8 @@ Alguns decks têm uma versão online (Artifact no claude.ai) para as pessoas ire
 2. `node motor/construir.mjs decks/<deck>`;
 3. republica `decks/<deck>/dist/<deck>/index.html` com a ferramenta Artifact, passando o **link da tabela em `url`** (sem `url`, cria um artefato novo e o link antigo fica parado). Leia o artefato antes de republicar.
 
+**Página acima de 16 MB** (limite do Artifact; o dia 1 já passou): publique uma cópia com as imagens grandes fora do HTML. Rode `node motor/separar-imagens.mjs decks/<deck>/dist/<deck>/index.html <pasta-no-scratchpad>` e publique `<pasta>/index.html` com `root` = essa pasta e `files` = a lista de `img/*` que o script imprime. O `dist/` e o repositório não mudam.
+
 Publicando só o `index.html`, os vídeos que já estão no artefato continuam lá. Só mande vídeo quando ele for novo ou trocado, e então com uma **cópia abaixo de 15 MB** (limite por arquivo; a publicação inteira tem limite de 64 MB). Gere a cópia com ffmpeg numa pasta temporária, fora do Git, em 720p, H.264 com taxa calculada pela duração (ex.: `-b:v` ≈ 14×8192/segundos − 96 kbps, duas passagens, `-movflags +faststart`). Os originais do repositório continuam sendo os do LED.
 
 O botão "Salvar" do modo edição não funciona no artefato (a página publicada não pode baixar arquivo); isso é esperado.

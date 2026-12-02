@@ -948,3 +948,149 @@ kbd {
 .sumario li.atual button span { color: #fff; }
 .mouse-oculto .sumario-borda { cursor: default; }
 @media print { .sumario, .sumario-borda { display: none !important; } }
+
+/* ======================================================================
+   Criados para a ATI (Encontro 2026): a maratona de 4 anos
+   ====================================================================== */
+
+/* Divisória de "KM" (reusa .frente): "KM" menor ao lado do número e etiqueta acima do título */
+.frente .n small { font-size: .42em; letter-spacing: .04em; margin-right: .22em; vertical-align: .62em; }
+.frente .etiqueta-reg { align-self: flex-start; margin: 6px 0 22px 4px; }
+
+/* Linha de chegada: corredores em círculo sobre a pista, faixa quadriculada no fim */
+.chegada { position: absolute; }
+.chegada .pista { position: absolute; left: 0; right: 40px; top: 92px; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #BFE5F8, #0AA0E6 55%, #0C6BAA); transform-origin: left center; }
+.chegada .xadrez { position: absolute; right: 0; top: 10px; width: 52px; height: 180px; border-radius: 6px;
+  background: repeating-conic-gradient(#134F88 0 25%, #fff 0 50%) 0 0 / 26px 26px; box-shadow: 0 0 0 4px #134F88; }
+.chegada .corredores { position: relative; display: flex; justify-content: space-around; padding-right: 90px; }
+.chegada .corredor { width: 230px; text-align: center; }
+.chegada .corredor .bola { width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(160deg, #0AA0E6, #0C6BAA); border: 10px solid #fff; box-shadow: 0 16px 34px rgba(9,124,192,.28); }
+.chegada .corredor .bola .ic { width: 88px; height: 88px; --traco: 1.8; }
+.chegada .corredor.laranja .bola { background: linear-gradient(160deg, #FFA53A, #FF6A00); box-shadow: 0 16px 34px rgba(255,106,0,.28); }
+.chegada .corredor b { display: block; margin-top: 18px; font: 700 34px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.slide.ativo .chegada .pista { animation: aest-crescer-x 1.6s cubic-bezier(.2,.7,.2,1) both .3s; }
+
+/* Organograma simples: chefe, apoio (dois lados) e núcleos */
+.organo { position: absolute; display: grid; gap: 46px; justify-items: center; }
+.organo::before { content: ""; position: absolute; left: 50%; top: 60px; bottom: 80px; border-left: 4px solid #9ED6F5; }
+.org-caixa { position: relative; z-index: 1; min-width: 210px; padding: 16px 20px 14px; border-radius: 16px; text-align: center; color: #fff;
+  background: linear-gradient(160deg, #0AA0E6, #0C6BAA); box-shadow: 0 12px 26px rgba(9,124,192,.22); }
+.org-caixa small { display: block; font: 700 18px/1.1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.org-caixa b { display: block; margin-top: 6px; font: 700 26px/1.1 var(--fonte-titulo); }
+.org-caixa.chefe { min-width: 330px; padding: 20px 28px 18px; background: linear-gradient(160deg, #1A6FB0, #134F88); }
+.org-caixa.chefe b { font-size: 34px; }
+.org-caixa.laranja { background: linear-gradient(160deg, #FFA53A, #FF6A00); box-shadow: 0 12px 26px rgba(255,106,0,.22); }
+.org-apoio { position: relative; width: 100%; display: flex; justify-content: space-between; }
+.org-apoio::before { content: ""; position: absolute; left: 100px; right: 100px; top: 50%; border-top: 4px solid #9ED6F5; }
+.org-nucleos { position: relative; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 28px; }
+.org-nucleos::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 0; border-top: 4px solid #9ED6F5; }
+.org-nucleos .org-caixa { min-width: 0; }
+.org-nucleos .org-caixa::before { content: ""; position: absolute; left: 50%; top: -30px; height: 28px; border-left: 4px solid #9ED6F5; }
+.org-nucleos .org-caixa small { font-size: 20px; }
+.org-nucleos .org-caixa i { display: block; margin-top: 2px; font: 600 17px/1.15 var(--fonte-texto); font-style: normal; opacity: .9; }
+.org-nucleos .org-caixa b { font-size: 22px; }
+
+/* Tripé de método (Pessoas · Processos · Tecnologia) + pilar novo tracejado */
+.tripe { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tripe span { display: grid; place-items: center; height: 84px; border-radius: 16px; font: 700 30px/1 var(--fonte-titulo); color: #fff;
+  background: linear-gradient(160deg, #0AA0E6, #0C6BAA); box-shadow: 0 12px 26px rgba(9,124,192,.2); }
+.tripe .novo { grid-column: 1 / -1; display: block; height: auto; padding: 18px 24px; text-align: left; color: var(--cinza-texto); background: #FFF8EF;
+  border: 3px dashed #FF8900; box-shadow: none; font: 400 22px/1.35 var(--fonte-texto); }
+.tripe .novo strong { display: block; margin-bottom: 6px; font: 700 26px/1.1 var(--fonte-titulo); color: #E8650A; }
+
+/* Citação grande com aspas em círculo */
+.citacao { position: absolute; left: 190px; right: 300px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-left: 230px; }
+.citacao .aspas { position: absolute; left: 0; top: 50%; width: 170px; height: 170px; margin-top: -170px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(160deg, #FFA53A, #F07800); box-shadow: 0 20px 40px rgba(240,120,0,.3); }
+.citacao .aspas .ic { width: 84px; height: 84px; --traco: 2; }
+.citacao blockquote { margin: 0; font: 700 78px/1.1 var(--fonte-titulo); letter-spacing: -.012em; color: var(--azul-titulo);
+  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.citacao cite { display: block; margin-top: 40px; font-size: 32px; color: var(--cinza-texto); }
+
+/* Barras de progresso em lista (nome em cima, valor grande à direita); .laranja muda a cor */
+.pista-barras { position: absolute; display: grid; gap: 30px; }
+.pista-barras .pb { display: grid; grid-template-columns: 1fr 190px; column-gap: 34px; row-gap: 12px; align-items: center; }
+.pista-barras .pb h3 { grid-column: 1; margin: 0; font: 700 31px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.pista-barras .pb h3 small { font: 600 22px/1 var(--fonte-texto); color: #7A8794; margin-left: 8px; }
+.pista-barras .pb .trilho { grid-column: 1; grid-row: 2; position: relative; height: 30px; border-radius: 15px; background: #E3EBF2; overflow: hidden; }
+.pista-barras .pb .trilho i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 15px; background: linear-gradient(90deg, #0AA0E6, #0C6BAA); transform-origin: left center; }
+.pista-barras .pb .val { grid-column: 2; grid-row: 1 / span 2; text-align: right; font: 800 72px/1 var(--fonte-titulo); color: var(--azul-ses); }
+.pista-barras .pb p { grid-column: 1; margin: 0; font-size: 21px; color: #7A8794; }
+.pista-barras.laranja .pb .trilho i { background: linear-gradient(90deg, #FFA53A, #F07800); }
+.pista-barras.laranja .pb .val { color: #F07800; }
+.slide.ativo .pista-barras .trilho i { animation: aest-crescer-x 1.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms + .5s); }
+
+/* Grade de pontos (1 ponto = 1 município); os acesos entram em sequência */
+.pontos { position: absolute; display: grid; grid-template-columns: repeat(var(--col, 31), 1fr); gap: 5px; }
+.pontos i { aspect-ratio: 1; border-radius: 50%; background: #DCE6EF; }
+.pontos i.on { background: #FF8900; }
+.slide.ativo .pontos i.on { animation: aest-ponto .4s ease-out both; animation-delay: calc(var(--n, 0) * 3ms + .5s); }
+@keyframes aest-ponto { from { background: #DCE6EF; transform: scale(.3); } to { background: #FF8900; transform: none; } }
+.pontos-leg { position: absolute; margin: 0; font-size: 20px; color: #7A8794; }
+
+/* Rede em estrela (RMDS): raios que se desenham e nós que acendem */
+.rede { position: absolute; }
+.rede svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rede line { stroke: #0AA0E6; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 160; }
+.rede circle.no { fill: #0AA0E6; stroke: #fff; stroke-width: 6; }
+.rede circle.hub { fill: #FF8900; stroke: #fff; stroke-width: 10; }
+.rede .ic { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; color: #fff; --traco: 2.2; }
+.slide.ativo .rede line { animation: aest-raio 1s ease-out both; animation-delay: calc(var(--n, 0) * 80ms + .4s); }
+.slide.ativo .rede circle.no { animation: aest-surgir-no .5s ease-out both; animation-delay: calc(var(--n, 0) * 80ms + 1s); transform-box: fill-box; transform-origin: center; }
+@keyframes aest-raio { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+@keyframes aest-surgir-no { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+
+/* Palco escuro para demonstração ao vivo (onda de voz animada) */
+.slide.palco-ia { background: radial-gradient(ellipse 60% 70% at 70% 40%, rgba(10,160,230,.35), rgba(10,160,230,0) 70%), linear-gradient(135deg, #0B2B52 0%, #134F88 100%); color: #fff; }
+.palco-ia .sobre { position: absolute; left: 150px; right: 150px; top: 190px; }
+.palco-ia .sobre small { display: block; font: 700 26px/1 var(--fonte-titulo); letter-spacing: .16em; text-transform: uppercase; color: #FFB766; }
+.palco-ia .sobre h1 { margin: 26px 0 0; font: 700 112px/1 var(--fonte-titulo); letter-spacing: -.01em; }
+.palco-ia .sobre p { margin: 26px 0 0; font-size: 38px; color: rgba(255,255,255,.85); }
+.palco-ia .temas { display: flex; gap: 20px; margin-top: 46px; }
+.palco-ia .temas span { font: 700 28px/1 var(--fonte-titulo); color: #fff; padding: 18px 30px 15px; border-radius: 999px; background: #FF8900; }
+.palco-ia .temas span:last-child { background: var(--azul-ses); }
+.voz { position: absolute; left: 150px; right: 150px; bottom: 150px; height: 200px; display: flex; align-items: center; justify-content: space-between; }
+.voz i { width: 26px; height: var(--h, 60%); border-radius: 13px; background: linear-gradient(180deg, #5CC3F2, #0AA0E6); }
+.voz i:nth-child(3n) { background: linear-gradient(180deg, #FFB766, #FF8900); }
+.slide.ativo .voz i { animation: aest-voz 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--n, 0) * -137ms); }
+@keyframes aest-voz { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.palco-ia .logos { position: absolute; right: 64px; bottom: 44px; }
+.palco-ia .logos img { filter: brightness(0) invert(1); height: 70px; }
+
+/* Pergunta ou frase central com ícone em círculo acima */
+.pergunta { position: absolute; left: 160px; right: 160px; top: 0; bottom: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pergunta .circulo-ic { position: relative; right: auto; top: auto; margin: 0 0 50px; width: 220px; height: 220px; }
+.pergunta .circulo-ic .ic { width: 110px; height: 110px; }
+.pergunta h1 { margin: 0; font: 700 128px/1.02 var(--fonte-titulo); letter-spacing: -.015em; color: var(--azul-titulo);
+  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+.pergunta p { margin: 26px 0 0; font-size: 36px; color: var(--cinza-texto); }
+
+/* Escada de cards (quilômetros que faltam): cada card sobe um degrau; o último é a largada */
+.escada { position: absolute; display: grid; grid-template-columns: repeat(var(--col, 5), 1fr); gap: 26px; align-items: end; }
+.escada .degrau { border-radius: 22px; padding: 28px 28px 30px; color: #fff; background: linear-gradient(160deg, #0AA0E6, #0C6BAA); box-shadow: 0 16px 34px rgba(9,124,192,.24); }
+.escada .degrau:nth-child(1) { min-height: 320px; } .escada .degrau:nth-child(2) { min-height: 380px; }
+.escada .degrau:nth-child(3) { min-height: 440px; } .escada .degrau:nth-child(4) { min-height: 500px; }
+.escada .degrau small { display: block; font: 700 20px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.escada .degrau h3 { margin: 14px 0 14px; font: 700 38px/1.05 var(--fonte-titulo); }
+.escada .degrau p { margin: 0; font-size: 24px; line-height: 1.32; color: rgba(255,255,255,.92); }
+.escada .degrau.largada { min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(160deg, #FFA53A, #FF6A00); box-shadow: 0 16px 34px rgba(255,106,0,.28); }
+.escada .degrau.largada .ic { width: 120px; height: 120px; --traco: 1.8; }
+.escada .degrau.largada h3 { font-size: 46px; letter-spacing: .06em; margin: 22px 0 0; }
+
+/* Equipe: retratos grandes com nome e área */
+.equipe { position: absolute; display: grid; grid-template-columns: repeat(var(--col, 4), 1fr); gap: 40px; text-align: center; }
+.equipe figure { margin: 0; }
+.equipe img { width: 270px; height: 270px; border-radius: 50%; object-fit: cover; border: 10px solid #fff; box-shadow: 0 0 0 6px var(--azul-ses), 0 20px 40px rgba(12,40,70,.22); }
+.equipe b { display: block; margin-top: 34px; font: 700 38px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.equipe span { display: block; margin-top: 10px; font-size: 25px; line-height: 1.3; color: var(--cinza-texto); }
+
+.estatico .chegada *, .estatico .pista-barras *, .estatico .pontos *, .estatico .rede *, .estatico .voz *,
+.editando .chegada *, .editando .pista-barras *, .editando .pontos *, .editando .rede *, .editando .voz * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .chegada *, .pista-barras *, .pontos *, .rede *, .voz * { animation: none !important; } }
+
+/* Bloco com selo no canto (ex.: "Piloto") e subtítulo pequeno no cabeçalho */
+.bloco.com-selo { position: relative; }
+.bloco .selo-piloto { position: absolute; right: 18px; top: -16px; background: #FF8900; font-size: 16px; }
+.bloco h3 small { display: block; margin-top: 6px; font: 600 18px/1.15 var(--fonte-texto); color: #7A8794; }
