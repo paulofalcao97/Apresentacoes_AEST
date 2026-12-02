@@ -207,6 +207,7 @@
     atualizarRodizios();
     sincronizarVideos();
     entrarSons(slides[n]);
+    if (typeof marcarSumario === "function" && sumario?.classList.contains("aberto")) marcarSumario();
     entrarEmbutido(slides[n]);
     // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
     cronos.forEach((c) => {
@@ -468,8 +469,74 @@
     if (e.data.aest === "proximo") { window.focus(); ir(atual + 1); }
     else if (e.data.aest === "ir" && e.data.n >= 1) { window.focus(); ir(e.data.n - 1); }
     else if (e.data.aest === "digitando") { contador.textContent = `ir para ${e.data.n}…`; ctr.classList.add("visivel"); }
+    else if (e.data.aest === "mouse" && e.data.x < 0.012) abrirSumario(true);
     else if (e.data.aest === "mouse") { ctr.classList.add("visivel"); clearTimeout(tOcultar); tOcultar = setTimeout(() => ctr.classList.remove("visivel"), 2200); }
     else if (e.data.aest === "anterior") { window.focus(); ir(atual - 1); }
+  });
+
+  /* Sumário escondido: encoste o mouse na borda esquerda (ou tecle S). Lista os tópicos do deck, na ordem,
+     e um clique leva ao primeiro slide do tópico. Tópico = data-topico na <section> ou, se não houver, o título
+     da capa de projeto, da capa de fala, do marcador pendente, da participação regional ou da apresentação embutida. */
+  const txt = (el) => {
+    if (!el) return "";
+    const c = el.cloneNode(true);
+    c.querySelectorAll("br").forEach((b) => b.replaceWith(" "));
+    return c.textContent.replace(/\s+/g, " ").trim();
+  };
+  function tituloTopico(s) {
+    if (s.dataset.topico) return [s.dataset.topico, 1];
+    if (s.matches(".pendente")) return [txt(s.querySelector("h2")), 1];
+    if (s.matches(".capa-tv")) return ["Casos de Regional · " + txt(s.querySelector(".etiqueta-papel strong, .apresentador strong")), 1];
+    if (s.matches(".embutido")) return [s.querySelector("iframe")?.title || "Apresentação", 1];
+    const reg = [...s.querySelectorAll(".etiqueta-reg")].find((e) => /participa/i.test(e.textContent));
+    if (reg && !s.matches(".estudio")) return ["Regional · " + txt(s.querySelector(".titulo h2")) + " · " + txt(s.querySelector(".titulo .sub strong")).replace(/URS /g, ""), 2];
+    const proj = s.querySelector(".capa.projeto h1");
+    if (proj) return [txt(proj), 1];
+    const capa = s.querySelector(".capa h1");
+    if (capa && !/obrigad|caminhar/i.test(txt(capa))) return [txt(capa), 1];
+    const frente = s.querySelector(".frente h1");
+    if (frente) return [txt(frente), 2];
+    return null;
+  }
+  const topicos = [];
+  slides.forEach((s, i) => {
+    const t = tituloTopico(s);
+    if (t && t[0] && t[0] !== topicos[topicos.length - 1]?.t) topicos.push({ i, t: t[0], nivel: t[1] });
+  });
+  const sumario = document.createElement("nav");
+  sumario.className = "sumario";
+  sumario.dataset.gerado = "";
+  sumario.innerHTML = `<div class="sumario-cab">Sumário <small>S abre e fecha</small></div><ol>${topicos.map((t, k) =>
+    `<li class="n${t.nivel}"><button type="button" data-k="${k}"><span>${t.i + 1}</span>${t.t.replace(/</g, "&lt;")}</button></li>`).join("")}</ol>`;
+  document.body.appendChild(sumario);
+  const borda = document.createElement("div");
+  borda.className = "sumario-borda";
+  borda.dataset.gerado = "";
+  document.body.appendChild(borda);
+  function marcarSumario() {
+    let k = -1;
+    topicos.forEach((t, j) => { if (t.i <= atual) k = j; });
+    sumario.querySelectorAll("li").forEach((li, j) => li.classList.toggle("atual", j === k));
+    return sumario.querySelectorAll("li")[k];
+  }
+  function abrirSumario(sim) {
+    if (sim === sumario.classList.contains("aberto")) return;
+    sumario.classList.toggle("aberto", sim);
+    if (sim) marcarSumario()?.scrollIntoView({ block: "center" });
+  }
+  borda.addEventListener("mouseenter", () => abrirSumario(true));
+  sumario.addEventListener("mouseleave", () => abrirSumario(false));
+  sumario.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const b = e.target.closest("button[data-k]");
+    if (!b) return;
+    abrirSumario(false);
+    ir(topicos[+b.dataset.k].i);
+  });
+  addEventListener("keydown", (e) => {
+    if (editando || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "s" || e.key === "S") { abrirSumario(!sumario.classList.contains("aberto")); e.preventDefault(); }
+    else if (e.key === "Escape" && sumario.classList.contains("aberto")) { abrirSumario(false); e.preventDefault(); }
   });
 
   /* Mouse some sozinho depois de 2 s parado */

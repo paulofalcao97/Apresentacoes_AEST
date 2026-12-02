@@ -2814,7 +2814,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Enter' && saltoAEST) { parent.postMessage({aest:'ir', n:+saltoAEST}, '*'); saltoAEST = ''; e.preventDefault(); e.stopImmediatePropagation(); return; }
   if (e.key === 'Escape' || e.key === 'End') { parent.postMessage({aest:'proximo'}, '*'); e.preventDefault(); e.stopImmediatePropagation(); return; }
 }, true);
-addEventListener('mousemove', () => { if (parent !== window) parent.postMessage({aest:'mouse'}, '*'); }, { passive: true });
+addEventListener('mousemove', e => { if (parent !== window) parent.postMessage({aest:'mouse', x: e.clientX / innerWidth}, '*'); }, { passive: true });
 addEventListener('keydown', e => {
   if(e.key==='F5'){ e.preventDefault(); begin(); telaCheia(); return; }            // botão "iniciar" do passador: nunca recarregar
   if(e.key==='b'||e.key==='B'||e.key==='.'){ blackEl.classList.toggle('on'); return; }   // botão "tela preta"

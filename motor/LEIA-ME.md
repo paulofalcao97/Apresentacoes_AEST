@@ -133,6 +133,7 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).
 - **M** liga e desliga o som (áudios e vídeos).
+- **Sumário escondido:** encoste o mouse na borda esquerda (ou tecle **S**) para ver os tópicos e clicar num deles. Os tópicos saem das capas, marcadores pendentes, participações regionais e apresentações embutidas; `data-topico="..."` na `<section>` força um título.
 
 ## Empacotamento
 
