@@ -2,3 +2,7 @@
 ## Fotos e vídeos vindos dos Canvas das áreas (01/12/2026)
 
 Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Canvas enviados pelas áreas ("SUBR | Encontro Gerencial 2026" e "SUBVS | Encontro Gerencial 2026"), por exportação PPTX/MP4, e comprimidos.
+
+## Fotos da fala da ATI (02/12/2026)
+
+Extraídas do PPTX "ATI_Encontro_Gerencial_2026_1" enviado pela área e salvas em `assets/ati/`: Hackathon AutorIA, celular com o Minhas Mamografias, prêmio do IV Simpósio CI-IA Saúde e retratos dos quatro coordenadores. Vieram recortadas e pequenas (até 709 px); trocar pelas originais se a ATI mandar.
