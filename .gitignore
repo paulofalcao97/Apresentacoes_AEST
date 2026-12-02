@@ -10,4 +10,3 @@ desktop.ini
 # Pacotes gerados (node motor/construir.mjs): ficam só na máquina
 decks/*/dist/
 # Vídeos acima do limite do GitHub (100 MB)
-decks/2026-12-10-encontro-gerencial-dia-1/assets/videos/subgf-02-hospitais-regionais.mp4
