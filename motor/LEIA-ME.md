@@ -38,7 +38,7 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 - `data-proporcao`: `16:9` (padrão), `4:3`, `32:9`… A altura é sempre 1080; a largura acompanha.
 - `data-anim` (vazio, `esquerda` ou `zoom`): o elemento entra em sequência. Não use em elemento que tenha `transform` próprio.
 - `data-anim` extras: `cresce` (surge com leve exagero), `direita` (desliza da direita; serve em `<tr>`), `lupa` (cresce de um ponto `--origem` e realça a imagem uma vez), `cair` (foto cai girada e assenta em `--giro`).
-- `data-clique="N"`: o elemento só aparece no N-ésimo avanço dentro do slide (seta, PageDown, passador, clique); voltar recolhe, e voltando de outro slide ele já aparece completo. Dentro de cada grupo a ordem de entrada recomeça do zero. `data-esmaece="N"` esmaece o elemento a 50% no avanço N. Modo `?estatico` mostra o slide completo; `?passo=K` abre no passo K (conferência). Exemplo: dia 2, MIS.
+- `data-clique="N"`: o elemento só aparece no N-ésimo avanço dentro do slide (seta, PageDown, passador, clique); voltar recolhe, e voltando de outro slide ele já aparece completo. Dentro de cada grupo a ordem de entrada recomeça do zero. `data-esmaece="N"` esmaece o elemento a 50% no avanço N. Modo `?estatico` mostra o slide completo; `?passo=K` abre no passo K (conferência). Exemplo: dia 1, MIS.
 - `data-contar` num `.num`: conta até o valor (formato pt-BR, aceita prefixo e sufixo: `+R$ 1,57 bi`).
 - `<span class="ic" data-icone="nome-lucide"></span>`: ícone do Lucide (busque em `marca/icones/lucide-tags.json`).
 
@@ -46,14 +46,14 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 
 | Classe | Uso | Exemplo no deck de teste |
 |---|---|---|
-| `.rotulo-card` | Título de seção solto no slide, no estilo do h3 de card (bola com ícone) | dia 2, MIS |
-| `.blocos.enxuto` | Grade de cards mais baixa, para caber sob outro card | dia 2, MIS |
-| `.selo-hex .rota-hex` | Rota (Lucide route) desenhada no selo hexagonal: ponto de partida, trajeto, chegada | dia 2, capa MIS |
-| `.destaque-mapa` + `.mini-mg` | Razão grande ("11 de 16") com mini mapa de MG por macrorregião; `path.divisa` acende com `--i` | dia 2, MIS |
-| `svg.ponte` | Seta tracejada que se desenha entre dois cards (máscara `.revela` + `.tracejado` + `.ponta`) | dia 2, MIS |
-| `.legenda-cores` | Legenda de cores (quadradinho + texto) sob mapa ou figura | dia 2, MIS |
-| `.salta` / `.pulsa-ic` | Ícone (`.bola`) dá um pulo ao entrar / alerta pulsa uma vez no card | dia 2, MIS |
-| `section.cena` | Slide com animações em elementos filhos: param no modo estático, na edição e com movimento reduzido | dia 2, MIS |
+| `.rotulo-card` | Título de seção solto no slide, no estilo do h3 de card (bola com ícone) | dia 1, MIS |
+| `.blocos.enxuto` | Grade de cards mais baixa, para caber sob outro card | dia 1, MIS |
+| `.selo-hex .rota-hex` | Rota (Lucide route) desenhada no selo hexagonal: ponto de partida, trajeto, chegada | dia 1, capa MIS |
+| `.destaque-mapa` + `.mini-mg` | Razão grande ("11 de 16") com mini mapa de MG por macrorregião; `path.divisa` acende com `--i` | dia 1, MIS |
+| `svg.ponte` | Seta tracejada que se desenha entre dois cards (máscara `.revela` + `.tracejado` + `.ponta`) | dia 1, MIS |
+| `.legenda-cores` | Legenda de cores (quadradinho + texto) sob mapa ou figura | dia 1, MIS |
+| `.salta` / `.pulsa-ic` | Ícone (`.bola`) dá um pulo ao entrar / alerta pulsa uma vez no card | dia 1, MIS |
+| `section.cena` | Slide com animações em elementos filhos: param no modo estático, na edição e com movimento reduzido | dia 1, MIS |
 | `.m-canto` / `.m-canto.azul` | Moldura B (ondas de canto) | slides 1, 3, 5 |
 | `.m-rodape` | Moldura A (onda no rodapé + contorno). O contorno é desenhado em CSS (`::before`, recuo `--m-borda`); a imagem de fundo só traz a onda. `img.logo-evento-topo` fica 36px para dentro das linhas, sem tocar o contorno. | slides 2, 4, 6 |
 | `.capa` | Capa e encerramento | 1, 12 |
@@ -195,3 +195,11 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.selo-video-pend` | Selo "vídeo a receber" sobre a imagem parada de um vídeo que ainda não chegou (dentro de `.foto`). |
 | `.legenda-depo` (`b`, `span`) | Legenda de depoimento sobre foto ou vídeo vertical. |
 | `.slide.sorteio` (`img.fundo-sorteio`, `.brilhos` com 12 `<i>`) | "Hora do Sorteio": arte do Canva em 1920×1080 alinhada à esquerda, zoom lento e brilhos piscando. |
+
+**Artes do evento (Canva "Fundos evento"):**
+
+| Classe | Uso |
+|---|---|
+| `.slide.fundo-tela` + `img` | Arte 16:9 em tela cheia (Começaremos em breve, logo do evento). Cobre o quadro; no 5:3 corta 60 px de cada lado. |
+| `.slide.sorteio` | Hora do Sorteio (azul), com zoom lento e brilhos. |
+| `.slide.sorteio.dourado` + `.fundo-desfoque` + `.enquadra` | Sorteio final dourado: arte inteira na largura do quadro, faixas preenchidas por cópia desfocada. |
