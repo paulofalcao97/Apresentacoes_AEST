@@ -202,4 +202,4 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 |---|---|
 | `.slide.fundo-tela` + `img` | Arte 16:9 em tela cheia (Começaremos em breve, logo do evento). Cobre o quadro; no 5:3 corta 60 px de cada lado. |
 | `.slide.sorteio` | Hora do Sorteio (azul), com zoom lento e brilhos. |
-| `.slide.sorteio.dourado` + `.fundo-desfoque` + `.enquadra` | Sorteio final dourado: arte inteira na largura do quadro, faixas preenchidas por cópia desfocada. |
+| `.slide.sorteio` + `.fundo-sorteio` + `.logos-sorteio` (+ `.dourado`) | Sorteio: arte recomposta no quadro (gerada por `dados/fundos/recompor.mjs` do dia 1), com zoom lento; as logos ficam num PNG à parte, fora do zoom. `.dourado` é o sorteio final. |

@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Tela "Começaremos / Voltaremos em breve", redesenhada em vetor a partir da pág. 1 do Canva "Fundos evento".
+     No Canva a arte inteira era uma imagem de 1280×720 (só as logos eram vetor), por isso ficava sem nitidez no LED.
+     Gerada por recompor.mjs, que troca {{TEXTO}} e {{RAIZ}} e acrescenta as logos do SVG original. -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "League Spartan"; src: url("{{RAIZ}}/marca/fontes/league-spartan/league-spartan-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; }
+  @font-face { font-family: "Nunito"; src: url("{{RAIZ}}/marca/fontes/nunito/nunito-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 1000; }
+  html, body { margin: 0; width: 1800px; height: 1080px; overflow: hidden; }
+  body { background: radial-gradient(120% 110% at 8% 92%, #FFFFFF 0%, #F4F9FF 38%, #D6E7FB 70%, #C3DAF7 100%); }
+  .arte { position: absolute; inset: 0; width: 1800px; height: 1080px; }
+  .texto { position: absolute; left: 120px; top: 404px; width: 720px; display: grid; justify-items: center; }
+  .l1 { font: 300 70px/1 "Nunito"; color: #1F86C6; letter-spacing: .005em; margin: 0 0 -6px 92px; }
+  .l2 { display: flex; align-items: flex-start; gap: 26px; justify-self: start; }
+  .breve { font: 700 212px/.82 "League Spartan"; letter-spacing: -.025em; padding-top: 22px;
+    background: linear-gradient(180deg, #2596D4 0%, #1A80C2 55%, #1571B5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .baloes { width: 262px; height: 205px; margin-top: 34px; }
+</style>
+<svg class="arte" viewBox="0 0 1800 1080" aria-hidden="true">
+  <defs>
+    <linearGradient id="azul" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11A3EA"/><stop offset=".42" stop-color="#1983C6"/><stop offset=".78" stop-color="#1B5799"/><stop offset="1" stop-color="#1B3C73"/>
+    </linearGradient>
+    <filter id="brilho" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="11" flood-color="#FFFFFF" flood-opacity=".55"/></filter>
+    <filter id="borra" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <path id="areia-cima" d="M215 205 Q335 121 455 205 L352 352 Q335 374 318 352 Z"/>
+    <path id="areia-baixo" d="M150 667 C222 640 236 553 335 553 C434 553 448 640 520 667 Z"/>
+    <clipPath id="c-cima"><use href="#areia-cima"/></clipPath>
+    <clipPath id="c-baixo"><use href="#areia-baixo"/></clipPath>
+  </defs>
+  <!-- Onda: azul em cima e à direita, claro embaixo e à esquerda -->
+  <path d="M0 0 H1800 V962 C1650 956 1530 902 1410 800 C1225 642 1060 452 870 300 C680 148 440 60 215 60 C130 60 60 68 0 80 Z" fill="url(#azul)"/>
+  <!-- Ampulheta (desenho de 593×721, escalado para 548×666) -->
+  <g transform="translate(1132 207) scale(.924) translate(-37 -27)" filter="url(#brilho)">
+    <polygon points="97,108 572,108 334,420" fill="#FFFFFF"/>
+    <polygon points="334,330 80,667 590,667" fill="#FFFFFF"/>
+    <use href="#areia-cima" fill="#1E5391"/>
+    <use href="#areia-baixo" fill="#1E5391"/>
+    <g clip-path="url(#c-cima)"><use href="#areia-cima" fill="none" stroke="#FFFFFF" stroke-width="18" opacity=".4" filter="url(#borra)"/></g>
+    <g clip-path="url(#c-baixo)"><use href="#areia-baixo" fill="none" stroke="#FFFFFF" stroke-width="18" opacity=".4" filter="url(#borra)"/></g>
+    <rect x="37" y="27" width="593" height="84" rx="13" fill="#FFFFFF"/>
+    <rect x="37" y="664" width="593" height="84" rx="13" fill="#FFFFFF"/>
+  </g>
+</svg>
+<div class="texto">
+  <span class="l1">{{TEXTO}} em</span>
+  <div class="l2">
+    <span class="breve">Breve</span>
+    <svg class="baloes" viewBox="0 0 262 205" aria-hidden="true">
+      <defs><linearGradient id="bal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2190CF"/><stop offset="1" stop-color="#176FB2"/></linearGradient></defs>
+      <path d="M170 36 H228 Q256 36 256 64 V122 Q256 150 228 150 H200 L156 196 V150 Q148 150 148 142 Z" fill="url(#bal)"/>
+      <path d="M34 4 H158 Q190 4 190 36 V108 Q190 140 158 140 H108 L54 194 V140 H34 Q4 140 4 110 V34 Q4 4 34 4 Z" fill="url(#bal)" stroke="#E7F1FC" stroke-width="12" paint-order="stroke"/>
+    </svg>
+  </div>
+</div>

@@ -28,7 +28,7 @@
 
 ## Fala do subsecretário: "Casos de Regional com Luiz Rocha" (dia 2) · fonte: Canva "Reunião-entregas" (DAHatIV9oWI), 02/12/2026
 
-Conceito da área: paródia de programa de TV. Remodelado na identidade do evento (componentes `.estudio`, `.tv-foto`, `.tarja-tv`, `.capa-tv` no motor), sem reaproveitar cenário, rabiscos e alfinete do Canva.
+Conceito da área: paródia de programa de TV. Remodelado na identidade do evento (componentes `.estudio`, `.tv-foto`, `.tarja-tv`, `.capa-tv` no motor). Em 02/12/2026, a pedido do Paulo, aproximado do Canva (cenário de "Casos de Família"): capa praticamente igual (triângulo laranja, papel rasgado, alfinete vermelho) e estúdio quente com colunas, painéis laterais azuis e poltronas, tudo redesenhado em CSS nas cores do evento, sem reaproveitar imagem do Canva.
 
 | Bloco | Tema | Frase | Fotos |
 |---|---|---|---|

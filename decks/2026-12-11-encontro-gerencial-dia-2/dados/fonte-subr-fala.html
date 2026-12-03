@@ -1,19 +1,20 @@
 <!-- Fala da SUBR: "Casos de Regional com Luiz Rocha" (30 min). Fonte: Canva "Reunião-entregas" (DAHatIV9oWI), recebido em 02/12/2026.
      Remodelado para a identidade do evento: mesmo conceito de programa de TV (palco, fotos AO VIVO, tarja com bloco e frase),
-     em azul e laranja, com as fontes da marca. Cenário, rabiscos e alfinete do Canva não foram reaproveitados (licença).
+     com as fontes da marca. Em 02/12 aproximado do Canva (cenário de "Casos de Família": parede creme, colunas, poltronas, tarja quente),
+     redesenhado em CSS nas cores do evento; nenhuma imagem do Canva foi reaproveitada (licença).
      Mantidos: fotos das regionais, foto do Luiz, música de abertura e os três vídeos.
      Cada bloco abre com a vinheta do programa e um trecho de 4 s da música (data-inicio/data-fim no <audio class="som">). -->
 
   <!-- Casos de Regional · Capa: mesma lógica do Canva da SUBR (fundo laranja, triângulo com o nome, etiqueta de papel
-       com alfinete, rabiscos e seta, Luiz ao centro), redesenhada nas cores do evento. A música de abertura toca ao entrar (M tira o som). -->
+       com alfinete, rabiscos e seta, Luiz ao centro), praticamente igual ao Canva (triângulo laranja, papel rasgado, alfinete vermelho). A música de abertura toca ao entrar (M tira o som). -->
   <section class="slide capa-tv capa-laranja" data-transicao="cortina">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-volume=".9" data-entrada=".6" data-saida="1"></audio>
     <div class="raios-capa" aria-hidden="true"></div>
     <div class="triangulo-programa" data-anim="zoom">
       <svg viewBox="0 0 900 800" aria-hidden="true"><defs>
-        <linearGradient id="tri-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset=".6" stop-color="#0C6BAA"/><stop offset="1" stop-color="#134F88"/></linearGradient></defs>
-        <path d="M450 40 Q470 40 482 60 L860 720 Q872 745 845 750 L55 750 Q28 745 40 720 L418 60 Q430 40 450 40Z" fill="url(#tri-casos)" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
-        <path d="M450 150 L760 690 L140 690Z" fill="none" stroke="#FFB766" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/></svg>
+        <linearGradient id="tri-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A1F"/><stop offset=".6" stop-color="#F57400"/><stop offset="1" stop-color="#E25A00"/></linearGradient></defs>
+        <path d="M450 40 Q470 40 482 60 L860 720 Q872 745 845 750 L55 750 Q28 745 40 720 L418 60 Q430 40 450 40Z" fill="url(#tri-casos)" stroke="#FFD48A" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M450 150 L760 690 L140 690Z" fill="none" stroke="#FFC26B" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round"/></svg>
       <p class="nome-tri"><span>Casos</span><em>de</em><span>Regional</span></p>
     </div>
     <img class="pessoa" src="assets/subr-casos/luiz.png" alt="Luiz Rocha, subsecretário de Regionalização" data-anim="zoom">
@@ -29,7 +30,7 @@
   <!-- Casos de Regional · Bloco 1: Atenção especializada -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
@@ -44,7 +45,7 @@
   <!-- Casos de Regional · Bloco 2: Regionalização e novos serviços -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
@@ -63,7 +64,7 @@
   <!-- Casos de Regional · Bloco 3: Implantação do SAMU regional e da CORE -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
@@ -78,7 +79,7 @@
   <!-- Casos de Regional · Bloco 4: Rede Alyne -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
@@ -97,7 +98,7 @@
   <!-- Casos de Regional · Bloco 5: Vacinação e atenção primária -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
@@ -116,11 +117,11 @@
   <!-- Casos de Regional · Bloco 6: Hospitais regionais -->
   <section class="slide estudio" data-transicao="cortina">
     <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
+    <div class="poltronas" aria-hidden="true"></div>
     <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
     <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:360px">
+    <div class="tv-fotos" style="--w:300px">
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-lafaiete.jpg" alt="Hospital Regional de Conselheiro Lafaiete"><figcaption>Hospital Regional de Conselheiro Lafaiete</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-divinopolis.jpg" alt="Hospital Regional de Divinópolis"><figcaption>Hospital Regional de Divinópolis</figcaption></figure>
       <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-valadares.jpg" alt="Hospital Regional de Governador Valadares"><figcaption>Hospital Regional de Governador Valadares</figcaption></figure>
