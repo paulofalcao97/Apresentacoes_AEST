@@ -32,6 +32,12 @@ Medidas nos arquivos do modelo e das referências. Os nomes são provisórios.
 
 **Cores de programa:** algumas pautas ganham cor própria, como o vermelho do SAMU (`#C60E10` / `#963633`) e o rosa de "Cuidar na Hora Certa". **[decidir se isso vira regra: cor por programa]**
 
+### Contraste no projetor [aprovado pelo Paulo em 02/12/2026]
+
+- Texto **branco pequeno sobre laranja claro some no projetor.** Branco sobre laranja só em título grande e em negrito, ícone e número grande.
+- Caixa laranja com texto (cards, números, blocos, passos, faixas, etiquetas): laranja escuro `#C75300` → `#A33F00` (token `--laranja-caixa`; branco sobre `#C75300` = 4,5:1). O laranja claro (`#FF8900`, `#FFA53A`) fica para ondas, círculos de ícone, números soltos sobre fundo branco e detalhes.
+- Alternativa para texto menor: texto escuro (`#5C2200` ou `azul-profundo`) sobre laranja bem claro (`#FFF1E3`).
+
 ## 3. Tipografia [aprovado]
 
 | Família | Uso | Arquivos |
@@ -69,6 +75,20 @@ Hierarquia (quadro 1920×1080):
 - **Selo "Minas bate recorde!"**: medalha dourada com fita, para recordes.
 - **Prints de sistema ou painel vão numa janela de navegador** (`.janela`) [preferência do Paulo, 30/11/2026]. O mockup de monitor (`.monitor`) fica como alternativa. Polaroids para fotos.
 - **Faixa de logos** no rodapé: "Tornar real o SUS ideal" · SES ∞ · logo do evento.
+- **Fundos das molduras são imagens fixas** (`motor/molduras/fundo-*.webp`), recortadas dos PNGs do modelo do Canva: sempre no tamanho nativo 1920×1080 e centralizadas, **nunca esticadas** [Paulo, 02/12/2026]. No 5:3 perdem 60 px de cada lado. Os logos ficam fora da imagem (HTML).
+- **Capa de projeto** [Canva "Capas slides", 02/12/2026]: gradiente laranja (objetivo SES) ou azul (objetivo SUS) com a onda no topo, só o nome do projeto em branco embaixo à esquerda e os logos brancos à direita (`.slide.capa-proj`, `.azul`). Sem área nem apresentador. Nome com a grafia do Canva.
+
+### Alinhamento e texto nas caixas [aprovado pelo Paulo em 02/12/2026]
+
+- **Alinhe à esquerda.** Nada de texto justificado em caixa estreita (abre buracos entre as palavras) nem centralizado em bloco longo. Centralizado só em frase curta de destaque, rótulo de uma linha e tabela de números.
+- **Texto centralizado verticalmente** dentro das caixas. Nos cards com hexágono, o título fica no topo e o texto centraliza no espaço que sobra.
+
+### Números [aprovado pelo Paulo em 02/12/2026]
+
+- Dinheiro: **"R$ 49 milhões"**, com espaço depois do R$ e por extenso (milhão/milhões, bilhão/bilhões), nunca "mi" ou "bi". Os espaços são não separáveis: o valor nunca quebra de linha. Se não couber no card, o motor reduz a fonte.
+- Tonelada: **"ton"** ("151 ton"), não "t".
+- Período: **"jan–out/2026"** (meses abreviados, traço meia-risca, barra e ano com 4 dígitos). Comparação de períodos: "jan–out/2025 × jan–out/2026".
+- Dois números comparados têm a **mesma quantidade de casas decimais** ("40,00 → 30,08"; "78,8% → 100,0%").
 
 ## 5. Logos
 

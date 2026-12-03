@@ -44,8 +44,28 @@
       const p = guia.getPointAtLength(parseFloat(no.dataset.t) * L);
       no.style.left = p.x + "px";
       no.style.top = p.y + "px";
+      /* rótulo alinhado à esquerda a partir do nó; perto da borda direita, passa a terminar no nó */
+      const rot = no.querySelector(".rot");
+      if (rot && no.dataset.rot) no.classList.toggle("fim", no.dataset.rot === "fim");
+      else if (rot) no.classList.toggle("fim", p.x - no.offsetWidth / 2 + (rot.offsetWidth || 380) > tr.offsetWidth - 40);
     });
   });
+
+  /* Números que não cabem: reduz a fonte até caber na largura disponível (sem quebrar linha) */
+  function caber(el) {
+    el.style.fontSize = "";
+    const box = el.closest(".num-card, .bloco, .passo-card, .destaque, .lado, .pb, .degrau") || el.parentElement;
+    const cs = getComputedStyle(box);
+    /* espaço livre: a largura do próprio elemento (bloco) ou o miolo da caixa, o que for menor */
+    const livre = Math.min(el.clientWidth || Infinity, box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    let fs = parseFloat(getComputedStyle(el).fontSize), guarda = 40;
+    while (guarda-- > 0 && el.scrollWidth > livre + 1 && fs > 18) { fs *= 0.94; el.style.fontSize = fs + "px"; }
+  }
+  const ajustarNumeros = () => deck.querySelectorAll(".num, .bloco .grande, .passo-card .grande, .val").forEach((el) => {
+    const t = el.dataset.final || el.textContent; const v = el.textContent; el.textContent = t; caber(el); el.textContent = v;
+  });
+  ajustarNumeros();
+  document.fonts?.ready.then(ajustarNumeros);
 
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
   slides.forEach((s) => {
