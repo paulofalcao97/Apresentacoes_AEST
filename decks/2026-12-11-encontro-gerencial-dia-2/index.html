@@ -1111,55 +1111,64 @@
 
 <!-- @@logistica -->
   <!-- ================= Logística e Gestão de Insumos (Brenda, SUBGF, 7 min) ================= -->
-  <section class="slide m-canto">
+  <!-- Capa com rota: a linha tracejada se desenha, o caminhão percorre e estaciona no hexágono, que pulsa; depois entra o título -->
+  <section class="slide m-canto rota-capa">
+    <svg class="rota-linha" viewBox="0 0 1800 1080" aria-hidden="true"><line x1="-20" y1="560" x2="1330" y2="560"/></svg>
     <div class="capa projeto" style="right:620px">
-      <h1 data-anim="esquerda">Logística e Gestão de Insumos</h1>
-      <p class="desc" data-anim>Um novo modelo logístico para a SES-MG</p>
-      <p class="quem" data-anim><strong>SUBGF</strong> · Brenda</p>
+      <h1 data-anim>Logística e Gestão de Insumos</h1>
+      <p class="desc" data-anim="esmaecer">Um novo modelo logístico para a SES-MG</p>
+      <p class="quem" data-anim="esmaecer"><strong>SUBGF</strong> · Brenda Borges</p>
     </div>
-    <div class="selo-hex" style="right:200px" data-anim="zoom">
+    <div class="selo-hex" style="right:200px">
       <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
         <defs><linearGradient id="hx-18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
         <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-18)"/>
         <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
       </svg>
-      <span class="ic" data-icone="truck" style="margin-top:-45px"></span>
+      <span class="ic caminhao" data-icone="truck" style="margin-top:-45px"></span>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>Raio X 2026</h2><p class="sub" data-anim>A operação logística hoje</p></div>
-    <div class="numeros" style="left:110px; right:110px; top:290px; grid-template-columns:repeat(5,1fr); gap:18px">
-      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>151 ton</span><span class="rotulo">transportadas</span></div>
-      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>31,7 mil</span><span class="rotulo">volumes</span></div>
-      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>R$ 241 milhões</span><span class="rotulo">em insumos transportados</span></div>
-      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>998</span><span class="rotulo">endereços de entrega</span></div>
-      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>696</span><span class="rotulo">municípios</span></div>
+  <!-- Raio X com scanner: a faixa de luz passa pelos cinco números e cada um ganha cor e conta quando ela passa -->
+  <section class="slide m-canto scanner-slide">
+    <div class="titulo"><h2 data-anim>Raio X 2026</h2><p class="sub" data-anim>A operação logística hoje</p><p class="mensagem" data-anim>O volume cresceu 63% – Entregas descentralizadas</p></div>
+    <div class="numeros scanner" style="left:110px; right:110px; top:330px; grid-template-columns:repeat(5,1fr); gap:18px">
+      <div class="num-card" style="padding:22px 24px; --k:0"><span class="num pequeno" data-contar style="--i:3.5">151 ton</span><span class="rotulo">transportadas</span></div>
+      <div class="num-card" style="padding:22px 24px; --k:1"><span class="num pequeno" data-contar style="--i:6.8">31,7 mil</span><span class="rotulo">volumes</span></div>
+      <div class="num-card" style="padding:22px 24px; --k:2"><span class="num pequeno" data-contar style="--i:10">R$ 241 milhões</span><span class="rotulo">em insumos transportados</span></div>
+      <div class="num-card" style="padding:22px 24px; --k:3"><span class="num pequeno" data-contar style="--i:13.3">998</span><span class="rotulo">endereços de entrega</span></div>
+      <div class="num-card" style="padding:22px 24px; --k:4"><span class="num pequeno" data-contar style="--i:16.6">696</span><span class="rotulo">municípios</span></div>
     </div>
-    <p class="frase-apoio" style="left:112px; top:520px; font-size:20px" data-anim>Indicadores operacionais de jan–out/2026.</p>
-    <div class="bloco compacto" style="position:absolute; left:110px; top:580px; width:560px" data-anim><h3><span class="bola"><span class="ic" data-icone="clipboard-list"></span></span>Como opera</h3><ul>
+    <p class="frase-apoio depois-scan" style="left:112px; top:555px; font-size:20px">Indicadores operacionais mensais de jan a out/2026.</p>
+    <div class="bloco compacto depois-scan" style="position:absolute; left:110px; top:615px; width:560px"><h3><span class="bola"><span class="ic" data-icone="clipboard-list"></span></span>Como opera</h3><ul>
       <li>Transporte pelos Correios e pessoal pela MGS</li>
       <li>Mais de 10 contratos para viabilizar a operação</li>
-      <li>Custo anual estimado acima de <strong>R$ 49 milhões</strong></li>
+      <li>Custo anual estimado acima de <strong>R$ 49 milhões</strong></li>
       <li>Equipe de <strong>92 colaboradores</strong></li></ul></div>
-    <div class="blocos" style="left:710px; right:110px; top:580px; grid-template-columns:repeat(3,1fr); gap:18px">
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="package"></span></span>Volume</h3><p>Mais entregas descentralizadas; termolábeis de <strong>297 ton para 483 ton</strong> (+63%, jan–out/2025 × jan–out/2026)</p></div>
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="cpu"></span></span>Tecnologia</h3><p>Pouca automação na separação e conferência; sem sistema de gerenciamento de armazém (WMS)</p></div>
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="building-2"></span></span>Estrutura</h3><p>Sem métricas para dimensionar a força de trabalho; escalabilidade limitada</p></div>
+    <h3 class="rotulo-grupo depois-scan" style="left:712px; top:600px">Desafios</h3>
+    <div class="blocos depois-scan" style="left:710px; right:110px; top:650px; grid-template-columns:repeat(3,1fr); gap:18px">
+      <div class="bloco laranja compacto"><h3><span class="bola"><span class="ic" data-icone="package"></span></span>Volume</h3><p>Termolábeis, jan a out/2025 × 2026</p><span class="grande vol">297 ton → 483 ton</span><p><strong>+63%</strong>, com mais entregas descentralizadas</p></div>
+      <div class="bloco laranja compacto"><h3><span class="bola"><span class="ic" data-icone="cpu"></span></span>Tecnologia</h3><p>Pouca automação na separação e conferência; sem Sistema de Gerenciamento de Armazém (WMS)</p></div>
+      <div class="bloco laranja compacto"><h3><span class="bola"><span class="ic" data-icone="building-2"></span></span>Estrutura</h3><p>Sem métricas para dimensionar a força de trabalho; escalabilidade limitada</p></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <section class="slide m-canto">
+  <!-- Etapas com estrada: a cada clique o caminhão da capa anda até a próxima etapa e o card sobe; em Saneamento cai o pino "Estamos aqui";
+       no último clique ele segue até o card tracejado do próximo passo, cujo contorno se desenha -->
+  <section class="slide m-canto etapas-rota">
     <div class="titulo"><h2 data-anim>Etapas</h2><p class="sub" data-anim>Do diagnóstico à instrução do novo modelo</p></div>
-    <div class="fluxo" style="left:110px; right:110px; top:340px" data-anim>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="search"></span></span><h3>Diagnóstico</h3><ul><li>Dados dos sistemas</li><li>Benchmarking</li><li>Verificação in loco</li><li>Equipe multissetorial</li></ul></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="scale"></span></span><h3>Estudo de soluções</h3><p>Técnica, riscos e custos de três cenários: aprimorar o modelo atual, operação integrada pelos Correios ou operador logístico por licitação</p></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="file-text"></span></span><h3>Instrução de dispensa</h3><p>Processo de dispensa de licitação com os Correios</p></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="shield-check"></span></span><h3>Saneamento</h3><p>Instrução processual complementada após nota de auditoria da CGE</p></div>
+    <div class="fluxo" style="left:110px; right:110px; top:300px">
+      <div class="estrada" aria-hidden="true"></div>
+      <span class="caminhao-rota" aria-hidden="true"><span class="ic" data-icone="truck"></span></span>
+      <div class="passo-card laranja" data-clique="1" data-anim><span class="bola"><span class="ic" data-icone="search"></span></span><h3>Diagnóstico</h3><ul><li>Dados dos sistemas</li><li>Benchmarking</li><li>Verificação in loco</li><li>Equipe multissetorial</li></ul></div><span class="ic seta" data-icone="chevron-right" data-clique="2" data-anim></span>
+      <div class="passo-card laranja" data-clique="2" data-anim><span class="bola"><span class="ic" data-icone="scale"></span></span><h3>Estudo de soluções</h3><p>Técnica, riscos e custos de três cenários: aprimorar o modelo atual, operação integrada pelos Correios ou operador logístico por licitação</p></div><span class="ic seta" data-icone="chevron-right" data-clique="3" data-anim></span>
+      <div class="passo-card laranja" data-clique="3" data-anim><span class="bola"><span class="ic" data-icone="file-text"></span></span><h3>Instrução de dispensa</h3><p>Processo de dispensa de licitação com os Correios</p></div><span class="ic seta" data-icone="chevron-right" data-clique="4" data-anim></span>
+      <div class="passo-card laranja" data-clique="4" data-anim><span class="estamos-aqui"><span class="ic" data-icone="map-pin"></span><b>Estamos aqui</b></span><span class="bola"><span class="ic" data-icone="shield-check"></span></span><h3>Saneamento</h3><p>Instrução processual complementada após nota de auditoria da Controladoria-Geral do Estado (CGE)</p></div><span class="ic seta" data-icone="chevron-right" data-clique="5" data-anim></span>
+      <div class="passo-card proximo" data-clique="5" data-anim><svg class="contorno" aria-hidden="true"><defs><mask id="contorno-log"><rect x="2" y="2" rx="20" pathLength="1"/></mask></defs><rect class="traco" x="2" y="2" rx="20" mask="url(#contorno-log)"/></svg><span class="bola"><span class="ic" data-icone="handshake"></span></span><h3>Contratação</h3><p>Próximo passo: contrato com os Correios</p></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
