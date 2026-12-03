@@ -176,3 +176,12 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 
 - Vídeo acima de 100 MB não entra no Git: liste-o no `.gitignore` e comprima (H.264) antes de versionar. O `dist/` inteiro fica fora do Git.
 - O tema `evento` ainda está em teste nos decks do Encontro Gerencial.
+
+**Criados para Regulação 4.0 e sorteio (Encontro 2026, 03/12/2026)** (exemplo vivo: `decks/2026-12-11-encontro-gerencial-dia-2/dados/fonte-regulacao.html`):
+
+| Classe | Uso |
+|---|---|
+| `.pend-dado` | Dado a confirmar com a área: sublinhado ondulado laranja no slide até ser resolvido. |
+| `.selo-video-pend` | Selo "vídeo a receber" sobre a imagem parada de um vídeo que ainda não chegou (dentro de `.foto`). |
+| `.legenda-depo` (`b`, `span`) | Legenda de depoimento sobre foto ou vídeo vertical. |
+| `.slide.sorteio` (`img.fundo-sorteio`, `.brilhos` com 12 `<i>`) | "Hora do Sorteio": arte do Canva em 1920×1080 alinhada à esquerda, zoom lento e brilhos piscando. |
