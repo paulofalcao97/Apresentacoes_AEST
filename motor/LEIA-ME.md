@@ -185,3 +185,11 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.selo-video-pend` | Selo "vídeo a receber" sobre a imagem parada de um vídeo que ainda não chegou (dentro de `.foto`). |
 | `.legenda-depo` (`b`, `span`) | Legenda de depoimento sobre foto ou vídeo vertical. |
 | `.slide.sorteio` (`img.fundo-sorteio`, `.brilhos` com 12 `<i>`) | "Hora do Sorteio": arte do Canva em 1920×1080 alinhada à esquerda, zoom lento e brilhos piscando. |
+
+**Artes do evento (Canva "Fundos evento"):**
+
+| Classe | Uso |
+|---|---|
+| `.slide.fundo-tela` + `img` | Arte 16:9 em tela cheia (Começaremos em breve, logo do evento). Cobre o quadro; no 5:3 corta 60 px de cada lado. |
+| `.slide.sorteio` | Hora do Sorteio (azul), com zoom lento e brilhos. |
+| `.slide.sorteio.dourado` + `.fundo-desfoque` + `.enquadra` | Sorteio final dourado: arte inteira na largura do quadro, faixas preenchidas por cópia desfocada. |

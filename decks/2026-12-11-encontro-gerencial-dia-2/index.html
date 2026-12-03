@@ -12,11 +12,17 @@
 <!-- LED do Minascentro: 2 painéis com a mesma imagem, 1680×1008 px cada (5:3) -->
 <img class="marca-espera" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026" hidden>
 <main class="deck" data-proporcao="5:3" data-tema="evento">
-  <!-- @dia-2:inicio (gerado por dados/montar.mjs a partir de dados/fonte-dia-2.html; edite a fonte) -->
-<!-- Fonte dos slides do dia 2 (11/12, sexta), na ordem de modelos/encontro-gerencial-2026/roteiro-evento-2026.xlsx.
-     Expandido por dados/montar.mjs para dentro do index.html.
-     Macros: @PEND tipo|ícone|título|texto = marcador de item pendente.
-     Quando um projeto chegar, troque o @PEND dele pelos slides (ver o deck do dia 1). -->
+
+  <!-- Começaremos em breve · arte da pág. 1 do Canva "Fundos evento" (DAHcne1Q6qw). Fica na tela durante o welcome coffee -->
+  <section class="slide fundo-tela" data-topico="Começaremos em breve">
+    <img src="assets/fundos/comecaremos-em-breve.jpg" alt="Começaremos em breve">
+  </section>
+
+  <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · abertura do dia -->
+  <section class="slide fundo-tela">
+    <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
+  </section>
+
 
   <!-- ================= ABERTURA DO DIA ================= -->
   <section class="slide pendente" data-pendente="apresentacao">
@@ -27,336 +33,26 @@
     </div>
   </section>
 
-  <!-- ================= SUBR ================= -->
-  <!-- Vinheta SUBR: toca ao entrar e passa sozinha para o próximo slide (K pausa) -->
-  <section class="slide video">
-    <video src="assets/videos/vinheta-subr.mp4" poster="assets/videos/vinheta-subr.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-<!-- Fala da SUBR: "Casos de Regional com Luiz Rocha" (30 min). Fonte: Canva "Reunião-entregas" (DAHatIV9oWI), recebido em 02/12/2026.
-     Remodelado para a identidade do evento: mesmo conceito de programa de TV (palco, fotos AO VIVO, tarja com bloco e frase),
-     em azul e laranja, com as fontes da marca. Cenário, rabiscos e alfinete do Canva não foram reaproveitados (licença).
-     Mantidos: fotos das regionais, foto do Luiz, música de abertura e os três vídeos.
-     Cada bloco abre com a vinheta do programa e um trecho de 4 s da música (data-inicio/data-fim no <audio class="som">). -->
+  <!-- ================= SUBASS ================= -->
 
-  <!-- Casos de Regional · Capa: mesma lógica do Canva da SUBR (fundo laranja, triângulo com o nome, etiqueta de papel
-       com alfinete, rabiscos e seta, Luiz ao centro), redesenhada nas cores do evento. A música de abertura toca ao entrar (M tira o som). -->
-  <section class="slide capa-tv capa-laranja" data-transicao="cortina">
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-volume=".9" data-entrada=".6" data-saida="1"></audio>
-    <div class="raios-capa" aria-hidden="true"></div>
-    <div class="triangulo-programa" data-anim="zoom">
-      <svg viewBox="0 0 900 800" aria-hidden="true"><defs>
-        <linearGradient id="tri-casos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset=".6" stop-color="#0C6BAA"/><stop offset="1" stop-color="#134F88"/></linearGradient></defs>
-        <path d="M450 40 Q470 40 482 60 L860 720 Q872 745 845 750 L55 750 Q28 745 40 720 L418 60 Q430 40 450 40Z" fill="url(#tri-casos)" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
-        <path d="M450 150 L760 690 L140 690Z" fill="none" stroke="#FFB766" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/></svg>
-      <p class="nome-tri"><span>Casos</span><em>de</em><span>Regional</span></p>
-    </div>
-    <img class="pessoa" src="assets/subr-casos/luiz.png" alt="Luiz Rocha, subsecretário de Regionalização" data-anim="zoom">
-    <svg class="rabiscos" viewBox="0 0 1800 1080" aria-hidden="true">
-      <g data-anim><text x="1270" y="230" transform="rotate(12 1270 230)">??</text></g>
-      <g data-anim><path d="M880 250 l-60 -40 M860 330 l-80 0 M890 170 l-40 -60"/></g>
-      <g data-anim><path d="M640 850 C760 900 860 860 900 760"/><path d="M872 782 l30 -26 l12 38"/></g>
-    </svg>
-    <div class="etiqueta-papel" data-anim="esquerda"><span class="alfinete"></span>com <strong>Luiz Rocha</strong></div>
-    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
+  <section class="slide fundo-tela">
+    <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
-  <!-- Casos de Regional · Bloco 1: Atenção especializada -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:400px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-ceae-diamantina.jpg" alt="CEAE · Diamantina"><figcaption>CEAE · Diamantina</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-oncologia-brasilia.jpg" alt="Extensão em oncologia · Brasília de Minas"><figcaption>Extensão em oncologia · Brasília de Minas</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b1-caps-naque.jpg" alt="CAPS I · Naque"><figcaption>CAPS I · Naque</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 1 • Atenção especializada</small><q>Cansei de esperar! Quero ser atendido e quero agora!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-
-  <!-- Casos de Regional · Bloco 2: Regionalização e novos serviços -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:560px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-ponte-nova.jpg" alt="Hospital Arnaldo Gavazza · Ponte Nova"><figcaption>Hospital Arnaldo Gavazza · Ponte Nova</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b2-varginha.jpg" alt="Hospital Regional · Varginha"><figcaption>Hospital Regional · Varginha</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 2 • Regionalização e novos serviços</small><q>Por que tudo que eu preciso fica na casa do vizinho?</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-
-  <!-- Casos de Regional · vídeo: Leiliana, paciente oncológica, Hospital Santo Antônio -->
-  <section class="slide video">
-    <video src="assets/videos/subr-leiliana.mp4" poster="assets/videos/subr-leiliana.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-
-  <!-- Casos de Regional · Bloco 3: Implantação do SAMU regional e da CORE -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:400px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberlandia.jpg" alt="CISTRI SAMU · Uberlândia"><figcaption>CISTRI SAMU · Uberlândia</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-samu-uberaba.jpg" alt="CISTRISUL SAMU · Uberaba"><figcaption>CISTRISUL SAMU · Uberaba</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b3-oficina-core.jpg" alt="Oficina CORE · Macro Sudeste"><figcaption>Oficina CORE · Macro Sudeste</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 3 • Implantação do SAMU regional e da CORE</small><q>Amor sem regulação não tem solução!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-
-  <!-- Casos de Regional · Bloco 4: Rede Alyne -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:560px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-hmgv.jpg" alt="Hospital Municipal de Governador Valadares"><figcaption>Hospital Municipal de Governador Valadares</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b4-passos.jpg" alt="Santa Casa de Passos"><figcaption>Santa Casa de Passos</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 4 • Rede Alyne</small><q>Ela teve o filho e agora eu que tenho que cuidar!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-
-  <!-- Casos de Regional · vídeo: mãe de Tumiritinga fala do Filhos de Minas -->
-  <section class="slide video">
-    <video src="assets/videos/subr-filhos-de-minas.mp4" poster="assets/videos/subr-filhos-de-minas.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-
-  <!-- Casos de Regional · Bloco 5: Vacinação e atenção primária -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:560px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ubs-bela-vista.jpg" alt="UBS · São Sebastião da Bela Vista"><figcaption>UBS · São Sebastião da Bela Vista</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b5-ritapolis.jpg" alt="Sala de vacinação · Ritápolis"><figcaption>Sala de vacinação · Ritápolis</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 5 • Vacinação e atenção primária</small><q>Eu corro atrás dele, mas ele foge da agulha!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-
-  <!-- Casos de Regional · vídeo: imagens aéreas de hospital regional -->
-  <section class="slide video">
-    <video src="assets/videos/subr-hospital-regional.mp4" poster="assets/videos/subr-hospital-regional.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-
-  <!-- Casos de Regional · Bloco 6: Hospitais regionais -->
-  <section class="slide estudio" data-transicao="cortina">
-    <div class="holofotes"></div><div class="piso"></div>
-    <div class="plateia" aria-hidden="true"></div>
-    <div class="bug-tv" aria-hidden="true"><b>Casos <em>de</em> Regional</b><span>AO VIVO</span></div>
-    <div class="vinheta-tv" aria-hidden="true"><span>Casos <em>de</em> Regional</span></div>
-    <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
-    <div class="tv-fotos" style="--w:360px">
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>1</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-lafaiete.jpg" alt="Hospital Regional de Conselheiro Lafaiete"><figcaption>Hospital Regional de Conselheiro Lafaiete</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>2</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-divinopolis.jpg" alt="Hospital Regional de Divinópolis"><figcaption>Hospital Regional de Divinópolis</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>3</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-valadares.jpg" alt="Hospital Regional de Governador Valadares"><figcaption>Hospital Regional de Governador Valadares</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>4</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-sete-lagoas.jpg" alt="Hospital Regional de Sete Lagoas"><figcaption>Hospital Regional de Sete Lagoas</figcaption></figure>
-      <figure class="tv-foto" data-anim="zoom"><div class="selo-tv"><b>5</b><span>AO VIVO</span></div><img src="assets/subr-casos/b6-teofilo-otoni.jpg" alt="Hospital Regional de Teófilo Otoni"><figcaption>Hospital Regional de Teófilo Otoni</figcaption></figure>
-    </div>
-    <div class="tarja-tv"><div class="marca-tv">Casos<em>de</em>Regional</div><div class="texto-tv"><small>Bloco 6 • Hospitais regionais</small><q>O melhor é meu e eu posso provar!</q></div><img class="logo-tv" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
-  </section>
-<!-- @@mis -->
-  <!-- ================= MIS · Macrorregiões Interestaduais de Saúde (Guilherme, 5 min) ================= -->
-  <section class="slide m-canto azul">
-    <div class="capa projeto azul" style="right:620px">
-      <h1 data-anim="esquerda" style="font-size:112px">Macrorregiões Interestaduais de Saúde</h1>
-      <p class="desc" data-anim>MIS</p>
-      <p class="quem" data-anim><strong>SUBR</strong> · Guilherme Eterovik</p>
-    </div>
-    <div class="selo-hex" style="right:200px" data-anim="zoom">
-      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
-        <defs><linearGradient id="hx-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
-        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-1)"/>
-        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
-      </svg>
-      <span class="ic" data-icone="route" style="margin-top:-45px"></span>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto azul">
-    <div class="titulo"><h2 data-anim>MIS</h2><p class="sub" data-anim>Por que o projeto foi criado?</p></div>
-    <ul class="lista-ic" style="left:100px; width:860px; top:290px; gap:22px; font-size:25px">
-      <li data-anim><span class="bola"><span class="ic" data-icone="route"></span></span>Há fluxos assistenciais entre Minas Gerais e os estados vizinhos, com diferentes níveis de organização</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="triangle-alert"></span></span>Há gargalos na organização desses fluxos e na garantia do acesso à assistência interestadual</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="map"></span></span>É preciso compreender os fluxos, seus territórios de referência e os principais destinos</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="search"></span></span>Busca de caminhos para organizar a assistência, a regulação e a cooperação entre os entes</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="clipboard-check"></span></span>Avaliação da viabilidade de estruturar MIS, a partir de experiências de outros territórios</li>
-    </ul>
-    <div class="quadro" style="left:1010px; right:100px; top:280px" data-anim>
-      <h4>Macrorregiões de saúde na divisa</h4>
-      <p style="margin:0 0 12px; font-size:21px; line-height:1.3">Minas tem <strong>16 macrorregiões de saúde</strong>; <strong>11</strong> fazem divisa com outra unidade federativa.</p>
-      <table class="tabela" style="font-size:19px"><tr><th>UF</th><th>Macrorregiões mineiras</th></tr>
-        <tr><td><strong>SP</strong></td><td>Extremo Sul, Sudoeste, Triângulo do Sul, Sul</td></tr>
-        <tr><td><strong>ES</strong></td><td>Sudeste, Leste do Sul, Leste, Nordeste</td></tr>
-        <tr><td><strong>RJ</strong></td><td>Sul, Sudeste</td></tr>
-        <tr><td><strong>BA</strong></td><td>Nordeste, Norte, Noroeste</td></tr>
-        <tr><td><strong>GO</strong></td><td>Noroeste, Triângulo do Norte</td></tr>
-        <tr><td><strong>DF</strong></td><td>Noroeste</td></tr>
-        <tr><td><strong>MS</strong></td><td>Triângulo do Sul</td></tr></table>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto azul">
-    <div class="titulo"><h2 data-anim>MIS</h2><p class="sub" data-anim>O que fizemos e o que encontramos?</p></div>
-    <div class="blocos" style="left:100px; width:1000px; top:290px; grid-template-columns:1fr 1fr">
-      <div class="bloco cor compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="map"></span></span>Mapeamento</h3><ul>
-        <li>Fluxos entre MG e todos os estados vizinhos</li>
-        <li>Macrorregiões mineiras envolvidas e principais destinos</li>
-        <li>Fluxos de maior relevância assistencial</li></ul></div>
-      <div class="bloco cor compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="handshake"></span></span>Articulação e campo</h3><ul>
-        <li>Articulação com BA, ES, SP, GO e DF</li>
-        <li>Visita à PEBA (Juazeiro e Petrolina)</li>
-        <li>Visita a Vitória da Conquista</li>
-        <li>Experiências de regulação e cooperação interestadual</li></ul></div>
-      <div class="bloco laranja compacto" style="grid-column:span 2" data-anim><h3><span class="bola"><span class="ic" data-icone="triangle-alert"></span></span>Gargalos identificados</h3><ul>
-        <li>Predominam fluxos sem cooperação formalizada entre os entes, com pouca articulação entre os atores</li>
-        <li>É preciso mais organização e contrarreferência</li></ul></div>
-    </div>
-    <div class="quadro" style="left:1140px; right:100px; top:270px; padding:16px" data-anim><img src="assets/subr/mis-mapa-fluxos.jpg" alt="Exemplo de fluxo entre MG e ES"><p class="nota">Exemplo de fluxo entre MG e ES</p></div>
-    <div class="galeria" style="left:1140px; right:100px; top:720px; height:200px; grid-template-columns:1fr 1.4fr" data-anim="zoom">
-      <img src="assets/subr/mis-visita-1.jpg" alt="Visita de campo">
-      <img src="assets/subr/mis-visita-2.jpg" alt="Reunião de articulação">
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto azul">
-    <div class="titulo"><h2 data-anim>MIS</h2><p class="sub" data-anim>Descontinuidade e legado</p></div>
-    <div class="bloco compacto" style="position:absolute; left:100px; top:290px; width:740px" data-anim><h3><span class="bola"><span class="ic" data-icone="circle-help"></span></span>Por que foi descontinuado?</h3><ul>
-      <li>Dependência de articulação e pactuação com outros estados e municípios</li>
-      <li>Esforços direcionados à implantação da CORE em nível estadual</li></ul></div>
-    <div class="blocos" style="left:100px; width:740px; top:570px; grid-template-columns:1fr 1fr; gap:18px">
-      <div class="bloco compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="map-pinned"></span></span>Diagnóstico</h3><p>Fluxos, macrorregiões e destinos identificados</p></div>
-      <div class="bloco compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="lightbulb"></span></span>Experiências</h3><p>PEBA e Vitória da Conquista</p></div>
-      <div class="bloco compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="share-2"></span></span>Articulações</h3><p>Estados e municípios mobilizados</p></div>
-      <div class="bloco compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="rotate-ccw"></span></span>Base para retomada</h3><p>Caminhos de cooperação e organização levantados</p></div>
-    </div>
-    <p class="frase-apoio" style="left:104px; top:522px; font-size:22px; font-weight:700; color:var(--azul-profundo)" data-anim>O que fica</p>
-    <div class="bloco cor" style="position:absolute; left:890px; right:100px; top:290px" data-anim><h3><span class="bola"><span class="ic" data-icone="flag"></span></span>Desafios</h3>
-      <p><strong>Financiamento e sustentabilidade:</strong> definir mecanismos de financiamento, custeio e compensação financeira dos serviços compartilhados</p>
-      <p><strong>Implantação dos fluxos assistenciais:</strong> transformar as pactuações em processos efetivos de regulação, encaminhamento e atendimento</p>
-      <p><strong>Priorização e expansão:</strong> definir quais iniciativas priorizar, considerando maturidade institucional, viabilidade técnica e impacto assistencial</p></div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-<!-- @@regionaliza -->
-  <!-- ================= Regionaliza SES (Renata Abreu [confirmar apresentadora: roteiro diz Ana Julia], 6 min) ================= -->
-  <section class="slide m-canto">
-    <div class="capa projeto" style="right:640px">
-      <h1 data-anim="esquerda">Regionaliza SES</h1>
-      <p class="desc" data-anim>Aproximando as decisões da Secretaria da realidade de cada região de Minas Gerais</p>
-      <p class="quem" data-anim><strong>SUBR</strong> · Renata Abreu, Diretora de Monitoramento de Políticas de Saúde</p>
-    </div>
-    <div class="selo-marca" data-anim="zoom"><img src="assets/subr/regionaliza-marca.png" alt="Regionaliza SES"></div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <img src="assets/subr/regionaliza-marca.png" alt="Regionaliza SES" data-anim style="position:absolute; left:110px; top:90px; width:220px">
-    <p class="frase" style="left:110px; top:300px; width:1300px; font-size:120px; color:#F07800" data-anim>853 municípios</p>
-    <p class="frase-apoio" style="left:114px; top:460px; width:1300px; font-size:44px; line-height:1.3" data-anim>e 28 Unidades Regionais de Saúde. <strong>Mas as políticas nasciam longe delas.</strong></p>
-    <p class="frase-apoio" style="left:114px; top:650px; width:1200px" data-anim>Por isso nasceu o Regionaliza SES: para aproximar o desenho das políticas da Secretaria das necessidades e especificidades de cada território.</p>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>Um novo jeito de fazer política</h2><p class="sub" data-anim>Por que mudamos</p></div>
-    <div class="cards-3">
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="megaphone"></span><div class="card-cab"><h3>Mais vozes</h3></div><div class="card-corpo grande"><p>As 28 regionais trazem as percepções e as necessidades do território</p></div></div>
-      <div class="card" data-anim><span class="ic hex-ic" data-icone="map-pinned"></span><div class="card-cab"><h3>Feita no território</h3></div><div class="card-corpo grande"><p>Políticas aderentes à realidade de cada região, e não iguais para todas</p></div></div>
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="target"></span><div class="card-cab"><h3>Foco no resultado</h3></div><div class="card-corpo grande"><p>Menos indicadores, mais aderentes, e avaliação das políticas com as regiões</p></div></div>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>O maior desafio</h2></div>
-    <p class="frase" style="left:110px; top:330px; width:1300px; font-size:50px" data-anim><span class="grad">Definir um projeto que contemplasse a complexidade e a grandiosidade da SES-MG</span></p>
-    <p class="frase-apoio" style="left:112px; top:500px; width:1200px" data-anim>em seus processos de trabalho, em suas instâncias de pactuação, em sua velocidade e na prioridade de fazer acontecer…</p>
-    <p class="frase-apoio" style="left:112px; top:680px; width:1200px; font-size:34px" data-anim>…alinhado a um território diverso, com <strong>16 macrorregiões e 89 microrregiões</strong>, ricas em experiências e desafios.</p>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>4 frentes de mudança</h2><p class="sub" data-anim>O que entregamos</p></div>
-    <div class="fluxo" style="left:110px; right:110px; top:380px" data-anim>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="landmark"></span></span><h3>Governança</h3><p>Decreto publicado: papéis novos, claros e definidos</p></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="users"></span></span><h3>Pessoas</h3><p>Cargos formalizados e novos servidores</p></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="megaphone"></span></span><h3>Comunicação</h3><p>Hotsite, vídeos e divulgação em massa para todos</p></div><span class="ic seta" data-icone="chevron-right"></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="workflow"></span></span><h3>Processos</h3><p>Piloto de pagamentos e reavaliação</p></div>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <img src="assets/subr/regionaliza-marca.png" alt="Regionaliza SES" data-anim style="position:absolute; left:110px; top:90px; width:220px">
-    <div class="titulo" style="top:260px"><h2 data-anim>Novo foco</h2></div>
-    <div class="blocos" style="left:110px; right:500px; top:400px; grid-template-columns:1fr">
-      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="network"></span></span>Superintendência de Integração Regional (SIR)</h3><p style="font-size:27px">Estabelece as diretrizes, apoia as equipes e faz a interlocução e a articulação estratégica entre os atores da regionalização.</p></div>
-      <div class="bloco laranja" data-anim><h3><span class="bola"><span class="ic" data-icone="users"></span></span>DARPS e DMPS em ação</h3><p style="font-size:27px">Criadas como uma das frentes do Regionaliza SES, atuam na ótica do protagonismo regional.</p></div>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <img src="assets/subr/regionaliza-marca.png" alt="Regionaliza SES" data-anim style="position:absolute; left:110px; top:90px; width:220px">
-    <div class="titulo" style="top:260px"><h2 data-anim>Produtos</h2></div>
-    <p class="frase" style="left:110px; top:420px; width:1300px; font-size:52px" data-anim><span class="grad">Pactuações, elaborações, avaliações, processos e estratégias, com o protagonismo regional como pilar.</span></p>
-    <span class="faixa" style="position:absolute; left:110px; top:720px" data-anim>Um projeto concluído. Um legado em campo.</span>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <!-- Vídeo do Canva (página 18): "01 · Protagonismo regional em rede" -->
-  <section class="slide video">
-    <video src="assets/videos/regionaliza-protagonismo.mp4" poster="assets/videos/regionaliza-protagonismo.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>Desafios que permanecem</h2><p class="sub" data-anim>Para o próximo ciclo</p></div>
-    <div class="cards-3">
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="anchor"></span><div class="card-cab"><h3>Consolidar</h3></div><div class="card-corpo grande"><p>Fazer a regionalização acontecer no dia a dia</p></div></div>
-      <div class="card" data-anim><span class="ic hex-ic" data-icone="crosshair"></span><div class="card-cab"><h3>Mudança de foco</h3></div><div class="card-corpo grande"><p>Uma política de governança de indicadores: menos é mais</p></div></div>
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="arrow-left-right"></span><div class="card-cab"><h3>Mão dupla</h3></div><div class="card-corpo grande"><p>Fazer a voz das 28 regionais mudar as políticas. Foco na construção!</p></div></div>
-    </div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-
-  <section class="slide m-canto">
-    <div class="capa" style="right:900px">
-      <h1 data-anim="esquerda" style="color:#F07800">Obrigada!</h1>
-      <p class="sub" data-anim>Foi bom caminhar com vocês.</p>
-      <p class="quem" style="margin-top:40px; font-size:26px; color:var(--cinza-texto)" data-anim>Renata Abreu · Diretora de Monitoramento de Políticas de Saúde · SUBR</p>
-    </div>
-    <div class="foto" style="left:1000px; top:130px; width:470px; height:820px" data-anim="zoom"><img src="assets/subr/regionaliza-equipe.jpg" alt="Equipe do Regionaliza SES"></div>
-    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
-  </section>
-  <section class="slide pendente" data-pendente="dinamica">
-    <div class="pendente-cartao dinamica">
-      <span class="tipo"><span class="ic" data-icone="party-popper"></span>Dinâmica</span>
-      <h2>Dinâmica e sorteio 5</h2>
-      <p>Arte da dinâmica · a receber</p>
-    </div>
-  </section>
 
   <!-- ================= SUBASS ================= -->
   <!-- Vinheta SUBASS: toca ao entrar e passa sozinha para o próximo slide (K pausa) -->
   <section class="slide video">
     <video src="assets/videos/vinheta-subass.mp4" poster="assets/videos/vinheta-subass.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
   </section>
+
   <!-- SUBASS · "BBB do Acesso" (Renan). Apresentação feita pela SUBASS em HTML, embutida como está (ajustada só ao LED 5:3).
        Ver assets/subass-bbb/LEIA-ME.md. No fim dela, o passador segue para o próximo slide do deck. -->
   <section class="slide embutido">
     <iframe src="assets/subass-bbb/index.html" title="BBB do Acesso · SUBASS" allow="autoplay; fullscreen"></iframe>
   </section>
+
 <!-- @@farmacia -->
   <!-- ================= Farmácia Aqui Pertim (Kamilla Jotadiemel, 8 min) ================= -->
   <section class="slide m-canto azul">
@@ -376,6 +72,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Farmácia Aqui Pertim</h2><p class="sub" data-anim>Os problemas que enfrentamos</p></div>
     <div class="blocos" style="left:110px; right:110px; top:300px; grid-template-columns:380px 1fr; gap:22px 30px; align-items:center">
@@ -390,6 +87,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="map-pin"></span>Aproximar</span><h2 data-anim>Elenco Complementar</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
     <p class="frase-apoio" style="left:112px; top:350px; width:760px" data-anim>O medicamento especializado é retirado <strong>mais perto de casa</strong>, pelo mesmo fluxo dos outros medicamentos da farmácia básica do município, com menos etapas e menos espera.</p>
@@ -401,6 +99,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="map-pin"></span>Aproximar</span><h2 data-anim>O medicamento perto do cuidado</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Descentralização da dispensação</p></div>
@@ -415,6 +114,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo longo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="shield-check"></span>Assegurar</span><h2 data-anim>Credenciamento para aquisição de medicamentos</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
     <p class="frase-apoio" style="left:112px; top:370px; width:760px" data-anim>O credenciamento surgiu como alternativa diante do histórico de insucesso nas compras por Ata de Registro de Preços, hoje elaboradas pela SEPLAG.</p>
@@ -427,6 +127,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Farmácia Digital</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Lançamento em maio/2026</p></div>
     <div class="janela" style="left:110px; top:320px; width:780px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>Farmácia Digital</span></div><img src="assets/subass/farmacia-digital-tela.jpg" alt="Tela inicial da Farmácia Digital"></div>
@@ -436,6 +137,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Farmácia Digital em números</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Dados até 25/11/2026</p></div>
@@ -454,6 +156,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Os próximos módulos</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Farmácia Digital</p></div>
     <div class="janela" style="left:110px; top:320px; width:800px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>Portal do Médico</span></div><img src="assets/subass/farmacia-portal-medico.jpg" alt="Tela do Portal do Médico"></div>
@@ -466,6 +169,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Desafios para o próximo ciclo</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
     <div class="ciclo" style="left:110px; right:110px; top:300px">
@@ -475,6 +179,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 <!-- @@uberlandia -->
   <!-- REG · Uberlândia (Farmácia Aqui Pertim) -->
   <section class="slide m-canto azul">
@@ -498,6 +203,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 <!-- @@regulacao -->
   <!-- ================= Regulação 4.0 (Laura Reis) ================= -->
   <section class="slide m-canto azul" data-topico="Regulação 4.0">
@@ -509,6 +215,7 @@
     <img src="assets/regulacao/capa-centrais.png" alt="13 Centrais Regionais de Regulação Assistencial unidas na CORE Saúde MG" style="position:absolute; right:120px; top:190px; width:600px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Do diagnóstico à política estadual</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Mais do que mudar um sistema, mudamos a forma de conduzir a regulação</p></div>
@@ -526,6 +233,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2022 · Diagnóstico</span><h2 data-anim>Primeiro, ouvir as centrais</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Formulário Diagnóstico</p></div>
     <div class="numeros" style="left:110px; width:640px; top:330px; grid-template-columns:1fr; gap:22px">
@@ -536,6 +244,7 @@
     <img src="assets/regulacao/diagnostico-2022.jpg" alt="Oficina de diagnóstico, sala da central e equipe em 2022" style="position:absolute; left:880px; top:290px; width:790px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2024 · Regulação 4.0</span><h2 data-anim>Cada problema virou proposta de solução</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Construção coletiva do novo modelo</p></div>
@@ -551,6 +260,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2025 · Regulação 4.0</span><h2 data-anim>A mudança virou regra do Estado</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Institucionalização</p></div>
     <div class="numeros" style="left:110px; width:680px; top:330px; grid-template-columns:1fr; gap:26px">
@@ -560,6 +270,7 @@
     <img src="assets/regulacao/agendas-2025.jpg" alt="Reuniões e visitas técnicas da Regulação 4.0 em 2025" style="position:absolute; left:880px; top:290px; width:790px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2026 · Capacitação Remota Estadual</span><h2 data-anim>A rede toda se preparou</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Preparação da rede para o uso do sistema em todo o estado</p></div>
@@ -572,6 +283,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2026 · Marcos</span><h2 data-anim>Maio de 2026: a CORE no ar</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Implantação gradual, com segurança assistencial</p></div>
     <div class="marcos" style="left:110px; width:880px; top:320px">
@@ -581,6 +293,7 @@
     <div class="janela" style="left:1080px; top:300px; width:610px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>CORE Saúde MG</span></div><img src="assets/regulacao/equipe-core.jpg" alt="Equipe diante do painel da CORE MG"></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>300 profissionais, 24 horas por dia</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Equipes em escala, 7 dias por semana</p></div>
@@ -605,12 +318,14 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>A central fica em Belo Horizonte</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Av. Amazonas, 3155, Barroca · Belo Horizonte (MG)</p></div>
     <img src="assets/regulacao/mapa-core.png" alt="Mapa da localização da CORE na Av. Amazonas" style="position:absolute; left:110px; top:330px; width:640px" data-anim="zoom">
     <img src="assets/regulacao/sala-core.jpg" alt="Salas de operação da CORE Saúde MG" style="position:absolute; left:900px; top:290px; width:700px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Seis meses de CORE em números</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · <span class="pend-dado">período a confirmar</span></p></div>
@@ -626,6 +341,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>A espera mediana caiu pela metade</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Tempo de espera para internação</p></div>
     <div class="quadro" style="left:110px; width:900px; top:320px" data-anim>
@@ -639,6 +355,7 @@
     <div class="destaque laranja" style="left:1090px; top:640px; width:600px" data-anim><span class="rot">Óbitos em fila</span><span class="num" data-contar>−15%</span><p><span class="pend-dado">543 pacientes: confirmar o que o número representa</span></p></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>A ferramenta não para de crescer</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Novos módulos e novas funcionalidades</p></div>
@@ -658,6 +375,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <p class="frase" style="left:110px; top:250px; width:900px" data-anim>Uma operação estadual integrada, que torna mais visíveis <span class="grad">a demanda, a oferta e os caminhos para o cuidado</span>.</p>
     <p class="frase-apoio" style="left:112px; top:700px; width:880px" data-anim>Cada solicitação representa uma pessoa. Cada dado ajuda a construir uma resposta melhor para o SUS mineiro.</p>
@@ -669,6 +387,7 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
+
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>O que dizem sobre a CORE</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Na imprensa e nos municípios</p></div>
     <div class="foto" style="left:110px; top:300px; width:720px; height:620px; background:#F4F9FC" data-anim="zoom"><img src="assets/regulacao/itatiaia-poster.jpg" alt="Itatiaia, 21/05/2026: Varginha adota novo sistema para regulação de vagas na saúde" style="object-fit:contain"><span class="selo-video-pend"><span class="ic" data-icone="video"></span>vídeo a receber</span></div>
@@ -676,6 +395,7 @@
       <div class="legenda-depo"><b>Ricardo Viana</b><span>Secretário Municipal de Nanuque<br>25 anos na gestão da saúde pública</span></div></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 
 <!-- PENDÊNCIAS (lacunas e dúvidas de dados, 03/12/2026):
      1. Vídeos da pág. 13: depoimento de Ricardo Viana (vertical) e card da Itatiaia. Mandar os arquivos originais.
@@ -710,6 +430,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
 <!-- @@juiz-de-fora -->
   <!-- REG · Juiz de Fora (Regulação 4.0, parte 2: resultados) -->
   <section class="slide m-canto azul">
@@ -731,6 +452,7 @@
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
   <section class="slide pendente" data-pendente="apresentacao">
     <div class="pendente-cartao apresentacao">
       <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
@@ -738,22 +460,765 @@
       <p>Ludmilla · apresentação a receber</p>
     </div>
   </section>
-  <!-- Dinâmica e sorteio 6 · arte "Hora do Sorteio" do Canva "Fundos evento" (DAHcne1Q6qw, pág. 3), recebida em 03/12/2026 -->
-  <section class="slide sorteio" data-topico="Hora do Sorteio">
-    <img class="fundo-sorteio" src="assets/sorteio/hora-do-sorteio.jpg" alt="Hora do Sorteio">
-    <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </section>
 
-  <!-- ================= ENCERRAMENTO ================= -->
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
-      <h2>Encerramento e sorteio final</h2>
-      <p>Fábio e Poli · a receber</p>
+  <section class="slide pendente" data-pendente="dinamica">
+    <div class="pendente-cartao dinamica">
+      <span class="tipo"><span class="ic" data-icone="party-popper"></span>Dinâmica</span>
+      <h2>Dinâmica · Cê é fi di quem</h2>
+      <p>Com participação de uma criança · slide da dinâmica a criar</p>
     </div>
   </section>
 
-  <!-- @dia-2:fim -->
+  <!-- Sorteio · 3 CDL + 3 CDL + 2 BH · arte da pág. 3 do Canva "Fundos evento" -->
+  <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
+    <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ================= SUBGF ================= -->
+
+  <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
+  <section class="slide fundo-tela">
+    <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
+  </section>
+
+
+  <!-- ================= SUBGF ================= -->
+  <!-- Vinheta SUBGF: toca ao entrar e passa sozinha para o próximo slide (K pausa) -->
+  <section class="slide video">
+    <video src="assets/videos/vinheta-subgf.mp4" poster="assets/videos/vinheta-subgf.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+<!-- Fala da SUBGF (Larissa, 30 min). Veio do antigo deck decks/2026-12-10-subgf-encontro-gerencial/ (incorporado em 01/12/2026). -->
+
+  <!-- 1. Capa -->
+  <section class="slide m-canto">
+    <div class="capa">
+      <h1 data-anim="esquerda">Subsecretaria de <span class="b">Gestão e Finanças</span></h1>
+      <p class="sub" data-anim>Entrega de Fim de Ano · <strong>Encontro Gerencial 2026</strong><br>10/12/2026 · Minascentro</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- 2. Bloco 1: Abertura (3 min, fala da liderança) -->
+  <section class="slide m-canto azul">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">01</span>
+      <h1 data-anim="esquerda">Abertura</h1>
+      <p class="sub" data-anim>Subsecretaria de Gestão e Finanças · SES/MG</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+
+  <!-- 3. Bloco 2: divisória dos vídeos -->
+  <section class="slide m-canto">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">02</span>
+      <h1 data-anim="esquerda" style="font-size:124px">Os 3 pilares do ano</h1>
+      <p class="sub" data-anim>CORE Saúde MG · Hospitais Regionais · Rota do Medicamento</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+
+  <!-- 4. Vídeo 1: CORE Saúde MG. K pausa/retoma; só toca com o slide na tela; ao terminar, passa sozinho para o próximo -->
+  <section class="slide video">
+    <video src="assets/videos/subgf-01-core.mp4" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+
+  <!-- 5. Vídeo 2: Hospitais Regionais -->
+  <section class="slide video">
+    <video src="assets/videos/subgf-02-hospitais-regionais.mp4" poster="assets/videos/subgf-02-hospitais-regionais.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+
+  <!-- 6. Vídeo 3: Rota do Medicamento -->
+  <section class="slide video">
+    <video src="assets/videos/subgf-03-rota-medicamento.mp4" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
+  </section>
+
+
+  <!-- 7. Bloco 3: divisória da dinâmica -->
+  <section class="slide m-canto azul">
+    <div class="divisoria">
+      <span class="num" aria-hidden="true">03</span>
+      <h1 data-anim="esquerda" style="font-size:124px">Dinâmica dos elos</h1>
+      <p class="sub" data-anim>Cada pessoa é uma etapa. Juntos, formamos a corrente.</p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"></div>
+  </section>
+
+
+  <!-- 8. Regras da dinâmica (sem a ordem das etapas, que é a resposta) -->
+  <section class="slide m-rodape">
+    <div class="titulo">
+      <h2 data-anim>Encontre sua cor <span class="b">e monte a corrente</span></h2>
+      <p class="sub" data-anim>Cada crachá é uma etapa. Cada cor é um processo.</p>
+    </div>
+    <div class="cards-3">
+      <div class="card verde" data-anim>
+        <span class="ic hex-ic" data-icone="landmark"></span>
+        <div class="card-cab"><h3>Pagamento de Resoluções de UBS</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferente: <strong>Matheus Gomes</strong></p></div>
+      </div>
+      <div class="card" data-anim>
+        <span class="ic hex-ic" data-icone="scan-barcode"></span>
+        <div class="card-cab"><h3>Aquisição de patrimônio: ressonância magnética</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferentes: <strong>Luiz Henrique e Welligton</strong></p></div>
+      </div>
+      <div class="card laranja" data-anim>
+        <span class="ic hex-ic" data-icone="user-check"></span>
+        <div class="card-cab"><h3>Provimento de servidor via concurso</h3></div>
+        <div class="card-corpo" style="font-size:30px"><p>Conferente: <strong>Estela Borges</strong></p></div>
+      </div>
+    </div>
+    <div class="faixa" data-anim><span class="ic" data-icone="timer"></span>5 minutos · vence a primeira equipe com as etapas na ordem certa</div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- 9. Tela da dinâmica: cronômetro + rodízio das entregas.
+       O cronômetro começa sozinho ao entrar no slide. Passador: botão "tela preta" (. ou B) ou F5 pausa e retoma; R zera.
+       Avançar/voltar passa os painéis; depois do último, segue para o encerramento.
+       Painéis na ordem e com os títulos de área da fonte (roteiro SUBGF, 30/11/2026). -->
+  <section class="slide m-rodape">
+    <button type="button" class="cronometro" data-segundos="300" data-iniciar style="position:absolute; right:96px; top:80px" title="Clique, C, . ou B: pausar/retomar · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">05:00</span></button>
+
+    <div class="rodizio" data-intervalo="12">
+
+      <!-- ===== SGDP ===== -->
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP</span><h2>Assessoria <small>Superintendência de Gestão e Desenvolvimento de Pessoas</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="scale"></span><span class="num" data-contar>1.148</span><span class="rotulo">processos judiciais com assessoramento jurídico</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Modernização dos marcos normativos da gestão de pessoas, com desenvolvimento de soluções regulatórias</span></li>
+            <li><span>Gestão de cargos comissionados e funções gratificadas</span></li>
+            <li><span>Mapeamento, melhoria e automação de processos da gestão de pessoas</span></li>
+            <li><span>Secretaria Executiva da Comissão de Ética</span></li>
+            <li><span>Representação no Comitê de Governança, Integridade, Riscos e Controles (CGIRC)</span></li>
+            <li><span>Condução do Comitê Gestor do Teletrabalho da SES</span></li>
+            <li><span>Instituição da Comissão Especial de Residências em Saúde de Minas Gerais</span></li>
+            <li><span>Coordenação da Mesa Estadual de Negociação Permanente do SUS</span></li>
+            <li><span>Análise de conformidade em gestão de pessoas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="trending-up"></span><span class="num" data-contar>5.497</span><span class="rotulo">IAs de progressão e promoção retroativa taxados no sistema</span><span class="det">Força-Tarefa RH</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="monitor"></span><span class="num txt">Conecta Servidor</span><span class="rotulo">implementado na SES</span></div>
+            <div class="num-card"><span class="ic" data-icone="user-plus"></span><span class="num" data-contar>140</span><span class="rotulo">posses de efetivos</span><span class="det">Concurso SES</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>293</span><span class="rotulo">postos de MGS desmobilizados</span><span class="det">CORE</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="users"></span><span class="num" data-contar>55</span><span class="rotulo">postos providos à CORE</span><span class="det">CORE</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="heart-pulse"></span><span class="num" data-contar>R$ 40,5 milhões</span><span class="rotulo">repassados a consórcios e órgãos referentes ao Piso da Enfermagem</span><span class="det">R$ 40.490.650,43</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="handshake"></span><span class="num txt">Mesa do SUS</span><span class="rotulo">Secretariado Executivo da Mesa Estadual de Negociação Permanente do SUS</span></div>
+            <div class="num-card"><span class="ic" data-icone="briefcase"></span><span class="num m" data-contar>R$ 143,2 milhões</span><span class="rotulo">em pagamentos referentes à prestação de serviços da MGS</span><span class="det">R$ 143.176.725,58</span></div>
+            <div class="num-card"><span class="ic" data-icone="bus"></span><span class="num" data-contar>R$ 2,2 milhões</span><span class="rotulo">em diárias de viagem aos empregados da MGS vinculados à Secretaria</span><span class="det">R$ 2.171.859,76</span></div>
+            <div class="num-card"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>R$ 4,6 milhões</span><span class="rotulo">em pagamentos do Programa de Estágio</span><span class="det">R$ 4.611.797,23</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>211</span><span class="rotulo">novas contratações de estagiários</span></div>
+            <div class="num-card"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>190</span><span class="rotulo">renovações de estagiários</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="briefcase"></span><span class="num" data-contar>149</span><span class="rotulo">novos postos de trabalho da MGS</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>267</span><span class="rotulo">novos contratos assinados</span><span class="det">e 95 contratos prorrogados</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DRH</span><h2>DRH em números <small>Diretoria de Recursos Humanos</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card"><span class="ic" data-icone="calendar-check"></span><span class="num" data-contar>11.025</span><span class="rotulo">atos funcionais relacionados à frequência do servidor</span></div>
+            <div class="num-card"><span class="ic" data-icone="coins"></span><span class="num" data-contar>12.439</span><span class="rotulo">atos funcionais relacionados a pagamento de pessoal</span></div>
+            <div class="num-card"><span class="ic" data-icone="shield-check"></span><span class="num" data-contar>7.090</span><span class="rotulo">atos funcionais relacionados a benefícios e aposentadoria</span></div>
+            <div class="num-card"><span class="ic" data-icone="heart-handshake"></span><span class="num" data-contar>11.052</span><span class="rotulo">atos relacionados ao acolhimento do servidor</span><span class="det">posses, dúvidas, ouvidorias e solicitações de vida funcional</span></div>
+            <div class="num-card"><span class="ic" data-icone="messages-square"></span><span class="num" data-contar>248</span><span class="rotulo">chamados no Conecta RH junto à SEPLAG</span><span class="det">demandas de vida funcional</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="layers"></span><span class="num" data-contar>42.766</span><span class="rotulo">atos funcionais processados no total</span><span class="det">até outubro de 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="route"></span><span class="num" data-contar>90,4%</span><span class="rotulo">dos pedidos de Movimentação de Pessoal atendidos</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Programa Líderes em Movimento – Coordenadores</span></li>
+            <li><span>Melhoria da qualidade do gasto em ações educacionais com a implantação do centro de custos para ações educacionais</span></li>
+            <li><span>Estruturação e monitoramento do Programa Anual de Desenvolvimento do Servidor (PADES)</span></li>
+            <li><span>Fortalecimento da educação corporativa por meio do AVA-SES</span></li>
+            <li><span>Modernização do Dimensionamento da Força de Trabalho (DFT)</span></li>
+            <li><span>Condução do Concurso Público e dos Processos Seletivos Simplificados</span></li>
+            <li><span>Mediação de conflitos no ambiente de trabalho</span></li>
+            <li><span>Ampliação da política de atenção psicossocial aos servidores, através da contratação da TOPMED</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="network"></span><span class="num" data-contar>6</span><span class="rotulo">instâncias com agentes externos: CIES Estadual, CT de Educação Permanente do CES, Comitês de Saúde Integral da População Negra e LGBT e Comitê de Equidade</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Promoção da inclusão, acessibilidade e valorização das pessoas trabalhadoras da SES-MG</span></li>
+            <li><span>Atuação em denúncias de assédio moral</span></li>
+            <li><span>Registro e acompanhamento de acidentes de trabalho</span></li>
+            <li><span>Projeto Tributos com Valorização do servidor</span></li>
+            <li><span>Implementação e monitoramento do PEGTES/MG, fortalecendo a governança da gestão do trabalho e educação na saúde</span></li>
+            <li><span>Fortalecimento da integração ensino-serviço-comunidade, com a retomada do COAPES Ensino-Saúde no Estado e nos municípios</span></li>
+            <li><span>Atuação em <strong>seis</strong> instâncias com agentes externos</span></li>
+            <li><span>Pesquisa de Satisfação Organizacional (PSO) 2026</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel laranja">
+        <header class="painel-cab"><span class="selo">SGDP · DPDH</span><h2>DPDH <small>Diretoria de Planejamento e Desenvolvimento Humano</small></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros faixa-num" style="--col:1">
+            <div class="num-card"><span class="ic" data-icone="list-checks"></span><span class="num" data-contar>34</span><span class="rotulo">ações pactuadas do PEGTES/MG acompanhadas, com execução do planejamento físico-financeiro</span></div>
+          </div>
+          <ul class="lista densa">
+            <li><span>Ampliação da oferta de capacitações</span></li>
+            <li><span>Capacitação em Trilhas de Desenvolvimento da equipe CORE</span></li>
+            <li><span>Movimenta SES</span></li>
+            <li><span>Movimentação de Pessoal com <strong>90,4%</strong> de pedidos atendidos</span></li>
+            <li><span>Painel Power BI Força de Trabalho</span></li>
+            <li><span>Diagnóstico de Ações Educacionais no SUS de Minas Gerais 2026</span></li>
+            <li><span>Fomento à instituição de Comitês ou Câmaras Técnicas Municipais de Equidade e Valorização das Trabalhadoras e Trabalhadores do SUS</span></li>
+            <li><span>Implementação e monitoramento do PEGTES/MG, com acompanhamento das <strong>34</strong> ações pactuadas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== SILC ===== -->
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Logística</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="truck"></span><span class="num" data-contar>1.385 ton</span><span class="rotulo">de medicamentos e insumos transportados no ano</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="syringe"></span><span class="num" data-contar>506</span><span class="rotulo">municípios com recebimento direto de insulina</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="snowflake"></span><span class="num" data-contar>385</span><span class="rotulo">municípios com recebimento direto de especializados termolábeis</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="clock"></span><span class="num" data-contar>78%</span><span class="rotulo">dos pedidos de medicamentos entregues no prazo</span></div>
+            <div class="num-card"><span class="ic" data-icone="route"></span><span class="num" data-contar>3.610</span><span class="rotulo">atendimentos e viagens de transporte no ano</span></div>
+            <div class="num-card"><span class="ic" data-icone="ambulance"></span><span class="num" data-contar>339</span><span class="rotulo">veículos vistoriados e recebidos com as regionais</span><span class="det">ambulâncias SAMU, vans e micro-ônibus</span></div>
+            <div class="num-card"><span class="ic" data-icone="plane"></span><span class="num" data-contar>935</span><span class="rotulo">passagens aéreas e rodoviárias adquiridas</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="shopping-cart"></span><span class="num m" data-contar>R$ 447,2 milhões</span><span class="rotulo">valor total homologado em compras públicas na SES</span><span class="det">R$ 447.210.634,58</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="calendar-check"></span><span class="num" data-contar>61,70%</span><span class="rotulo">dos processos de compras e contratações concluídos no prazo pactuado</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="graduation-cap"></span><span class="num" data-contar>190</span><span class="rotulo">servidores capacitados na III Semana de Compras</span></div>
+            <div class="num-card"><span class="ic" data-icone="syringe"></span><span class="num" data-contar>19 dias</span><span class="rotulo">prazo recorde na compra de seringas por dispensa emergencial</span><span class="det">Campanha de Multivacinação</span></div>
+            <div class="num-card"><span class="ic" data-icone="file-check"></span><span class="num" data-contar>208</span><span class="rotulo">processos de compras e contratações analisados</span><span class="det">93% dos ETPs e TRs analisados no prazo pactuado</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card azul"><span class="ic" data-icone="target"></span><span class="num" data-contar>72,15%</span><span class="rotulo">dos processos priorizados no UaiRisk do PAC</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="files"></span><span class="num" data-contar>131</span><span class="rotulo">contratos com auxílio na gestão</span><span class="det">e 9 Atas de Registro de Preços e 17 Termos de Cooperação</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Fortalecimento da atuação do GT de Governança em Compras Públicas</span></li>
+            <li><span>Aprimoramento do Planejamento Anual de Compras</span></li>
+            <li><span>Revisão do Mapa de Risco do Macroprocesso de Compras</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>44</span><span class="rotulo">novos instrumentos formalizados</span><span class="det">contratos e Atas de Registro de Preços</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="stamp"></span><span class="num" data-contar>112</span><span class="rotulo">Termos Aditivos formalizados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="search"></span><span class="num" data-contar>60%</span><span class="rotulo">de Pesquisas de Preços realizadas com êxito</span></div>
+            <div class="num-card"><span class="ic" data-icone="clipboard-check"></span><span class="num" data-contar>1.407</span><span class="rotulo">execuções de Ata</span></div>
+            <div class="num-card"><span class="ic" data-icone="receipt"></span><span class="num" data-contar>2.254</span><span class="rotulo">especificações relacionadas a empenho</span></div>
+            <div class="num-card"><span class="ic" data-icone="receipt-text"></span><span class="num" data-contar>4.881</span><span class="rotulo">especificações relacionadas a liquidação</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel">
+        <header class="painel-cab"><span class="selo">SILC</span><h2>Compras · SIAD · CAIF</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="package-check"></span><span class="num" data-contar>3.608</span><span class="rotulo">Autorizações de Fornecimento emitidas</span><span class="det">Compras</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="wrench"></span><span class="num" data-contar>3.614</span><span class="rotulo">Ordens de Serviço emitidas</span><span class="det">Compras</span></div>
+            <div class="num-card"><span class="ic" data-icone="gauge"></span><span class="num" data-contar>&gt;80%</span><span class="rotulo">de redução no tempo de atendimento</span><span class="det">SIAD: Central Integrada, com automação da liberação de perfis</span></div>
+            <div class="num-card"><span class="ic" data-icone="gavel"></span><span class="num" data-contar>213</span><span class="rotulo">Relatórios Conclusivos liberados</span><span class="det">CAIF: Comissão de Apuração de Irregularidades cometidas por Fornecedores</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>CAIF: início de tramitação dos Processos Administrativos Punitivos da Nova Lei de Licitações</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== SPF ===== -->
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="file-spreadsheet"></span><span class="num" data-contar>409</span><span class="rotulo">alterações orçamentárias solicitadas via formulário</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="refresh-cw"></span><span class="num" data-contar>+4 mil</span><span class="rotulo">reprogramações realizadas</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="handshake"></span><span class="num" data-contar>20</span><span class="rotulo">reuniões de pactuações junto aos subsecretários</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="git-merge"></span><span class="num" data-contar>3.155</span><span class="rotulo">Descentralizações de cota realizadas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-check"></span><span class="num" data-contar>1.189</span><span class="rotulo">DDOs emitidas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="git-merge"></span><span class="num" data-contar>118</span><span class="rotulo">Descentralizações de cota realizadas</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros" style="--col:2">
+            <div class="num-card verde"><span class="ic" data-icone="landmark"></span><span class="num" data-contar>R$ 436 milhões</span><span class="rotulo">recebidos e arrecadados de Recursos Federais</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="circle-check-big"></span><span class="num" data-contar>R$ 420 milhões</span><span class="rotulo">executados de Recursos Federais</span><span class="det">96% do recurso</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Monitoramento e atualização diária do Painel do Mínimo Constitucional em Saúde. Cumprimento do mínimo nos anos de 2024 e 2025</span></li>
+            <li><span>Elaboração da apostila Entenda sobre o Orçamento Público</span></li>
+            <li><span>Elaboração do BI de Desempenho das Reprogramações</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPO</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="badge-check"></span><span class="num" data-contar>+5.100</span><span class="rotulo">propostas de emendas aprovadas no InvestSUS</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="file-text"></span><span class="num" data-contar>+1.100</span><span class="rotulo">deliberações criadas no InvestSUS Gestão</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="database"></span><span class="num" data-contar>220.169</span><span class="rotulo">lançamentos de 208 estabelecimentos com qualidade analisada</span><span class="det">Observatório de Custos da Atenção Hospitalar e de U/E</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Painel de Entregas da SES/MG: consolidação da execução física e financeira das políticas da SES/MG em uma única base de dados</span></li>
+            <li><span>Participações do NES em <strong>3</strong> congressos: PNGC na Gestão de Instituições de Saúde (maio, BH), Simpósio Nacional dos Núcleos de Economia da Saúde (maio, Brasília) e II Seminário de Economia da Saúde (novembro, Uberaba)</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DCR</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="send"></span><span class="num" data-contar>23</span><span class="rotulo">indicações de Transferência Especial</span><span class="det">R$ 11.783.811,98</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="file-text"></span><span class="num m" data-contar>R$ 2,08 bilhões</span><span class="rotulo">em publicações de Emendas Estaduais</span><span class="det">Impositiva: R$ 1,12 bilhão · Portfólio de Investimentos: R$ 955,0 milhões</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="handshake"></span><span class="num" data-contar>23</span><span class="rotulo">convênios celebrados em 2026</span><span class="det">R$ 62,5 milhões para novos convênios · R$ 76,6 milhões repassados no acumulado de 2026</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>12</span><span class="rotulo">TDCOs vigentes</span><span class="det">R$ 86.319.212,12</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="landmark"></span><span class="num m" data-contar>R$ 6,18 bilhões</span><span class="rotulo">pagos em Resoluções em 2026, até 23/11</span><span class="det">≈ R$ 5,37 bilhões das 245 resoluções de 2026 · ≈ R$ 741 milhões de RP (85% Acordo AMM)</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="map-pin"></span><span class="num" data-contar>715</span><span class="rotulo">planilhas de pagamento operacionalizadas</span><span class="det">853 municípios beneficiários</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DCF</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card verde"><span class="ic" data-icone="trash-2"></span><span class="num m" data-contar>R$ 60,4 milhões</span><span class="rotulo">cancelados de registros anteriores a 2020</span><span class="det">até outubro</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="scale"></span><span class="num" data-contar>7.318</span><span class="rotulo">processos de bloqueios judiciais analisados</span><span class="det">R$ 150,26 milhões · 345 devolvidos</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="folder-open"></span><span class="num" data-contar>7.497</span><span class="rotulo">processos analisados</span><span class="det">424 devolvidos para ajustes · + de 4 mil OPs de diárias e transporte</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="receipt"></span><span class="num" data-contar>30.997</span><span class="rotulo">Empenhos registrados</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="receipt-text"></span><span class="num" data-contar>58.210</span><span class="rotulo">Liquidações</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="circle-dollar-sign"></span><span class="num" data-contar>57.021</span><span class="rotulo">Ordens de Pagamento</span><span class="det">até novembro</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="banknote"></span><span class="num m" data-contar>R$ 8,49 bilhões</span><span class="rotulo">pagos em 2026</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="clock"></span><span class="num" data-contar>67%</span><span class="rotulo">dos pagamentos no dia útil posterior à assinatura da OP</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPC</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card verde"><span class="ic" data-icone="circle-check-big"></span><span class="num" data-contar>135</span><span class="rotulo">baixas contábeis em 2026 (R$ 139,3 milhões)</span><span class="det">2025: 220 baixas, R$ 119,0 milhões</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="archive"></span><span class="num" data-contar>31</span><span class="rotulo">resoluções com prestação de contas encerrada (R$ 4,4 milhões)</span><span class="det">2025: 37 resoluções, R$ 3,9 milhões</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="search"></span><span class="num" data-contar>18</span><span class="rotulo">Tomadas de Contas Especiais instauradas (R$ 21,2 milhões)</span><span class="det">2025: 21 processos, R$ 21,2 milhões</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Normatização dos responsáveis pelos pareceres técnico e financeiro de prestação de contas</span></li>
+            <li><span>Atualização dos manuais de Parecer Técnico, Parecer Financeiro, do convenente e de Prestação de Contas de Resoluções (Decreto 48.600/2023)</span></li>
+            <li><span>Padronização do processo de sorteio e amostragem de resoluções para análise da prestação de contas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="painel verde">
+        <header class="painel-cab"><span class="selo">SPF</span><h2>DPC</h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:3; max-height:none">
+            <div class="num-card azul"><span class="ic" data-icone="calculator"></span><span class="num" data-contar>13</span><span class="rotulo">parcelamentos de débitos formalizados em 2026 (R$ 4,1 milhões)</span><span class="det">2025: 28 parcelamentos, R$ 17,7 milhões</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="gauge"></span><span class="num" data-contar>88</span><span class="rotulo">parcelamentos ativos monitorados</span><span class="det">outubro de 2026</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="map-pin"></span><span class="num" data-contar>6</span><span class="rotulo">capacitações presenciais em municípios em 2025</span><span class="det">Juiz de Fora, Montes Claros, Gov. Valadares, Alfenas, Uberlândia e BH</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="monitor"></span><span class="num" data-contar>5</span><span class="rotulo">capacitações online em 2026</span><span class="det">baixas contábeis, resoluções, TCE e parcelamento de débitos</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="list-checks"></span><span class="num" data-contar>21</span><span class="rotulo">POPs elaborados</span></div>
+            <div class="num-card verde"><span class="ic" data-icone="badge-check"></span><span class="num m" data-contar>R$ 400 milhões</span><span class="rotulo">baixados do passivo de prestação de contas em aberto</span><span class="det">conclusão da análise do convênio 097/2007 – FUNDEP</span></div>
+          </div>
+          <ul class="lista baixa">
+            <li><span>Conclusão e hospedagem de curso no AVA sobre orientações e padronização da análise financeira de prestação de contas de convênios</span></li>
+            <li><span>Convênio 025/2007 – COPANOR: análise concluída, aguardando decisão do ordenador de despesas</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== NIP ===== -->
+      <article class="painel profundo">
+        <header class="painel-cab"><span class="selo">NIP</span><h2>Núcleo de Infraestrutura <span class="b">e Patrimônio</span></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros">
+            <div class="num-card azul"><span class="ic" data-icone="package"></span><span class="num" data-contar>541</span><span class="rotulo">bens adquiridos para as regionais</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="heart-handshake"></span><span class="num" data-contar>+1.500</span><span class="rotulo">bens doados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="file-pen-line"></span><span class="num" data-contar>94</span><span class="rotulo">termos de cessão formalizados</span></div>
+            <div class="num-card"><span class="ic" data-icone="recycle"></span><span class="num" data-contar>+17 ton</span><span class="rotulo">de insumos de saúde inutilizados com descarte formalizado</span></div>
+            <div class="num-card"><span class="ic" data-icone="trending-up"></span><span class="num" data-contar>33,6%</span><span class="rotulo">de redução no valor financeiro dos bens não localizados</span></div>
+            <div class="num-card"><span class="ic" data-icone="gavel"></span><span class="num" data-contar>387</span><span class="rotulo">itens leiloados</span><span class="det">R$ 212.400,00</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="painel profundo">
+        <header class="painel-cab"><span class="selo">NIP</span><h2>Núcleo de Infraestrutura <span class="b">e Patrimônio</span></h2></header>
+        <div class="painel-corpo">
+          <div class="numeros c4" style="--col:4">
+            <div class="num-card azul"><span class="ic" data-icone="archive"></span><span class="num" data-contar>710</span><span class="rotulo">armários utilizados pela SES na CAMG otimizados</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="drafting-compass"></span><span class="num" data-contar>+370</span><span class="rotulo">análises de engenharia para repasses de recursos de obras</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="hard-hat"></span><span class="num" data-contar>+330</span><span class="rotulo">obras monitoradas</span></div>
+            <div class="num-card azul"><span class="ic" data-icone="building-2"></span><span class="num" data-contar>9</span><span class="rotulo">projetos para adequação de Unidades da SES</span></div>
+          </div>
+          <ul class="lista">
+            <li><span>Modernização tecnológica para realização de inventário através de leitores ópticos e tablets</span></li>
+            <li><span>Implementação da Comissão de Apuração de Desaparecimento, Avaria ou Extravio de bens patrimoniais e de consumo</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- 10. Encerramento -->
+  <section class="slide m-canto">
+    <div class="capa">
+      <h1 data-anim="esquerda">Obrigado!</h1>
+      <p class="sub" data-anim>Subsecretaria de Gestão e Finanças · <strong>SES/MG</strong></p>
+    </div>
+    <div class="logos"><img src="../../marca/logos/ses-2023-2026.png" alt="SES 2023–2026"><img src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- ================= SUBGF · Inteligência do Gasto (Alejandro, 6 min) ================= -->
+
+  <!-- IG 1. Capa do projeto -->
+  <section class="slide m-canto">
+    <div class="capa projeto" style="right:620px">
+      <span class="marcador" data-anim>Objetivo Estratégico SES 6</span>
+      <h1 data-anim="esquerda" style="font-size:128px">Inteligência do Gasto</h1>
+      <p class="quem" data-anim><strong>SUBGF</strong> · Alejandro Rezende</p>
+    </div>
+    <div class="selo-hex" style="right:200px" data-anim="zoom">
+      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="g-hex-ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA53A"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>
+        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#g-hex-ig)"/>
+        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#FF8900" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <span class="ic" data-icone="hand-coins" style="margin-top:-45px"></span>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 2. Origem -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim>Origem do <span class="b">projeto</span></h2>
+      <p class="sub" data-anim>Inteligência do Gasto</p>
+    </div>
+    <div class="cards-2" style="top:340px; left:170px; right:110px">
+      <div class="card laranja" style="min-height:380px" data-anim>
+        <span class="ic hex-ic" data-icone="target"></span>
+        <div class="card-cab"><span class="rotulo-card">Objetivo Estratégico SES 6</span></div>
+        <div class="card-corpo grande"><p>Gerir recursos com foco em resultados reais, simplificando e qualificando as estratégias de financiamento.</p></div>
+      </div>
+      <div class="card vidro" style="min-height:380px" data-anim>
+        <span class="ic hex-ic" data-icone="lightbulb"></span>
+        <div class="card-cab"><span class="rotulo-card" style="color:#E8650A">O que motivou o projeto</span></div>
+        <div class="card-corpo grande" style="font-size:31px"><p>A busca da SES-MG pelo aprimoramento contínuo no repasse de recursos públicos que efetivamente serão utilizados pelos beneficiários finais na promoção de políticas públicas de saúde.</p></div>
+      </div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 3. As quatro entregas -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim>Inteligência do Gasto</h2>
+      <p class="sub" data-anim>2023–2025</p>
+    </div>
+    <div class="onda-trilha">
+      <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ot-ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0">
+            <stop offset="0" stop-color="#FDB44E"/><stop offset=".5" stop-color="#FF7A00"/><stop offset=".78" stop-color="#0AA0E6"/><stop offset="1" stop-color="#1D4F91"/>
+          </linearGradient>
+        </defs>
+        <path class="halo" stroke="url(#ot-ig)" d="M-40 800 C240 800 380 600 640 620 S1010 720 1220 540 S1560 320 1840 350"/>
+        <path class="guia" stroke="url(#ot-ig)" d="M-40 800 C240 800 380 600 640 620 S1010 720 1220 540 S1560 320 1840 350"/>
+      </svg>
+      <div class="no acima" data-t=".2" data-anim="zoom"><span class="ic" data-icone="layout-dashboard"></span><h3>Painel de Oportunidades</h3></div>
+      <div class="no abaixo" data-t=".42" data-anim="zoom"><span class="ic" data-icone="calculator"></span><h3>Núcleo de Economia da Saúde</h3></div>
+      <div class="no acima" data-t=".63" data-anim="zoom"><span class="ic" data-icone="scroll-text"></span><h3 style="margin-left:-240px">Novo Decreto de Financiamento</h3></div>
+      <div class="no abaixo" data-t=".84" data-anim="zoom"><span class="ic" data-icone="monitor-check"></span><h3>SESResolve</h3></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 4. Painel de Oportunidades -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim>Painel de <span class="b">Oportunidades</span></h2>
+      
+    </div>
+    <div class="janela" style="left:350px; top:250px; width:1100px" data-anim="zoom">
+      <div class="barra"><i></i><i></i><i></i><span>Painel de Oportunidades · Resoluções SES/MG</span></div>
+      <img src="assets/subgf-inteligencia-do-gasto/painel-oportunidades.jpg" alt="Painel Resoluções SES/MG">
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 5. Núcleo de Economia da Saúde -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim>Núcleo de <span class="b">Economia da Saúde</span></h2>
+      <p class="sub" data-anim>NES</p>
+    </div>
+    <p class="lead" style="top:262px" data-anim>Estuda a arrecadação, a alocação e a aplicação dos recursos destinados às Redes de Atenção à Saúde em Minas Gerais, para gerar <strong>informação estratégica para o planejamento orçamentário e financeiro do FES</strong> e de suas políticas públicas.</p>
+    <div class="cards-3" style="top:500px; left:170px; right:110px; gap:100px; align-items:stretch">
+      <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
+        <span class="ic hex-ic" data-icone="chart-column"></span>
+        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Resultados da LC 171</h3></div>
+      </div>
+      <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
+        <span class="ic hex-ic" data-icone="scale"></span>
+        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Compatibilidade entre oferta e demanda</h3></div>
+        <div class="card-corpo"><p>por financiamento em Minas Gerais</p></div>
+      </div>
+      <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
+        <span class="ic hex-ic" data-icone="map"></span>
+        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Financiamento Estadual do SUS</h3></div>
+        <div class="card-corpo"><p>Semelhanças e diferenças na composição do gasto em saúde dos estados</p></div>
+      </div>
+    </div>
+    <div class="faixa" style="bottom:120px" data-anim><span class="ic" data-icone="arrow-right"></span>Hoje, o NES trabalha com os dados do APURASUS</div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 6. Novo Decreto de Financiamento -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim>Novo Decreto <span class="b">de Financiamento</span></h2>
+      
+    </div>
+    <div class="marcos" style="left:110px; top:320px; width:620px">
+      <div class="marco" data-anim="esquerda">
+        <span class="data">01/08/2025</span>
+        <h3>Decreto Estadual nº 49.080</h3>
+        <p>publicado</p>
+      </div>
+      <div class="marco" data-anim="esquerda">
+        <span class="data">11/08/2025</span>
+        <h3>Resolução SES nº 10.382</h3>
+        <p>regulamenta o decreto</p>
+      </div>
+    </div>
+    <ul class="lista-ic laranja" style="left:820px; right:110px; top:300px">
+      <h4 data-anim>Principais novidades</h4>
+      <li data-anim><span class="bola"><span class="ic" data-icone="split"></span></span>Divisão entre Estratégias e Projetos de Saúde</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="file-signature"></span></span>Termo de Adesão Unilateral</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="wallet"></span></span>Contas de Bloco de Financiamento para Estratégias de Saúde</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="receipt-text"></span></span>Prestação de Contas via RAG para Estratégias de Saúde</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="piggy-bank"></span></span>Simplificação do processo de uso de saldos</li>
+    </ul>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- IG 7. SESResolve -->
+  <section class="slide m-canto">
+    <div class="titulo">
+      <h2 data-anim><span class="b">SESResolve</span></h2>
+      <p class="sub" data-anim>Novo sistema de gerenciamento das Resoluções Estaduais de Saúde</p>
+    </div>
+    <ul class="lista-ic" style="left:100px; width:560px; top:290px; gap:18px">
+      <h4 data-anim><span class="chip">Disponíveis</span></h4>
+      <li class="ok" data-anim style="font-size:27px"><span class="bola"><span class="ic" data-icone="file-plus"></span></span>Cadastro de Resolução</li>
+      <li class="ok" data-anim style="font-size:27px"><span class="bola"><span class="ic" data-icone="file-signature"></span></span>Assinatura de Termo de Adesão</li>
+      <li class="ok" data-anim style="font-size:27px"><span class="bola"><span class="ic" data-icone="activity"></span></span>Monitoramento de Estratégias de Saúde</li>
+      <h4 data-anim style="margin-top:18px"><span class="chip" style="background:#FF8900">Em desenvolvimento</span></h4>
+      <li class="pendente" data-anim style="font-size:27px"><span class="bola"><span class="ic" data-icone="chart-line"></span></span>Monitoramento de Projetos de Saúde</li>
+      <li class="pendente" data-anim style="font-size:27px"><span class="bola"><span class="ic" data-icone="receipt-text"></span></span>Prestação de Contas de Estratégias de Saúde</li>
+    </ul>
+    <div class="janela" style="left:720px; top:300px; width:980px" data-anim="zoom">
+      <div class="barra"><i></i><i></i><i></i><span>SESResolve</span></div>
+      <img src="assets/subgf-inteligencia-do-gasto/sesresolve.jpg" alt="Tela inicial do SESResolve">
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+<!-- @@logistica -->
+  <!-- ================= Logística e Gestão de Insumos (Brenda, SUBGF, 7 min) ================= -->
+  <section class="slide m-canto">
+    <div class="capa projeto" style="right:620px">
+      <h1 data-anim="esquerda">Logística e Gestão de Insumos</h1>
+      <p class="desc" data-anim>Um novo modelo logístico para a SES-MG</p>
+      <p class="quem" data-anim><strong>SUBGF</strong> · Brenda</p>
+    </div>
+    <div class="selo-hex" style="right:200px" data-anim="zoom">
+      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="hx-18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
+        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-18)"/>
+        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <span class="ic" data-icone="truck" style="margin-top:-45px"></span>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <section class="slide m-canto">
+    <div class="titulo"><h2 data-anim>Raio X 2026</h2><p class="sub" data-anim>A operação logística hoje</p></div>
+    <div class="numeros" style="left:110px; right:110px; top:290px; grid-template-columns:repeat(5,1fr); gap:18px">
+      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>151 ton</span><span class="rotulo">transportadas</span></div>
+      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>31,7 mil</span><span class="rotulo">volumes</span></div>
+      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>R$ 241 milhões</span><span class="rotulo">em insumos transportados</span></div>
+      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>998</span><span class="rotulo">endereços de entrega</span></div>
+      <div class="num-card" style="padding:22px 24px" data-anim><span class="num pequeno" data-contar>696</span><span class="rotulo">municípios</span></div>
+    </div>
+    <p class="frase-apoio" style="left:112px; top:520px; font-size:20px" data-anim>Indicadores operacionais de jan–out/2026.</p>
+    <div class="bloco compacto" style="position:absolute; left:110px; top:580px; width:560px" data-anim><h3><span class="bola"><span class="ic" data-icone="clipboard-list"></span></span>Como opera</h3><ul>
+      <li>Transporte pelos Correios e pessoal pela MGS</li>
+      <li>Mais de 10 contratos para viabilizar a operação</li>
+      <li>Custo anual estimado acima de <strong>R$ 49 milhões</strong></li>
+      <li>Equipe de <strong>92 colaboradores</strong></li></ul></div>
+    <div class="blocos" style="left:710px; right:110px; top:580px; grid-template-columns:repeat(3,1fr); gap:18px">
+      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="package"></span></span>Volume</h3><p>Mais entregas descentralizadas; termolábeis de <strong>297 ton para 483 ton</strong> (+63%, jan–out/2025 × jan–out/2026)</p></div>
+      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="cpu"></span></span>Tecnologia</h3><p>Pouca automação na separação e conferência; sem sistema de gerenciamento de armazém (WMS)</p></div>
+      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="building-2"></span></span>Estrutura</h3><p>Sem métricas para dimensionar a força de trabalho; escalabilidade limitada</p></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <section class="slide m-canto">
+    <div class="titulo"><h2 data-anim>Etapas</h2><p class="sub" data-anim>Do diagnóstico à instrução do novo modelo</p></div>
+    <div class="fluxo" style="left:110px; right:110px; top:340px" data-anim>
+      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="search"></span></span><h3>Diagnóstico</h3><ul><li>Dados dos sistemas</li><li>Benchmarking</li><li>Verificação in loco</li><li>Equipe multissetorial</li></ul></div><span class="ic seta" data-icone="chevron-right"></span>
+      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="scale"></span></span><h3>Estudo de soluções</h3><p>Técnica, riscos e custos de três cenários: aprimorar o modelo atual, operação integrada pelos Correios ou operador logístico por licitação</p></div><span class="ic seta" data-icone="chevron-right"></span>
+      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="file-text"></span></span><h3>Instrução de dispensa</h3><p>Processo de dispensa de licitação com os Correios</p></div><span class="ic seta" data-icone="chevron-right"></span>
+      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="shield-check"></span></span><h3>Saneamento</h3><p>Instrução processual complementada após nota de auditoria da CGE</p></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- Logística · Transformação já em curso (pág. 19 do Canva, atualizada em 02/12/2026) -->
+  <section class="slide m-canto">
+    <div class="titulo"><h2 data-anim>Transformação já em curso</h2><p class="sub" data-anim>Melhorias implementadas paralelamente ao projeto estratégico</p></div>
+    <div class="blocos amplo" style="left:110px; right:110px; top:330px; grid-template-columns:repeat(4,1fr); gap:30px; font-size:30px">
+      <div class="bloco laranja" style="padding:40px 34px; min-height:300px" data-anim><h3 style="font-size:40px; margin-bottom:24px"><span class="bola"><span class="ic" data-icone="bot"></span></span>Automação</h3><p style="font-size:30px">Rotinas administrativas automatizadas</p></div>
+      <div class="bloco laranja" style="padding:40px 34px; min-height:300px" data-anim><h3 style="font-size:40px; margin-bottom:24px"><span class="bola"><span class="ic" data-icone="circle-check"></span></span>Assertividade</h3><p style="font-size:30px">Menos erros administrativos</p></div>
+      <div class="bloco laranja" style="padding:40px 34px; min-height:300px" data-anim><h3 style="font-size:40px; margin-bottom:24px"><span class="bola"><span class="ic" data-icone="zap"></span></span>Agilidade</h3><p style="font-size:30px">Processos logísticos mais rápidos</p></div>
+      <div class="bloco laranja" style="padding:40px 34px; min-height:300px" data-anim><h3 style="font-size:40px; margin-bottom:24px"><span class="bola"><span class="ic" data-icone="map-pinned"></span></span>Alcance</h3><p style="font-size:30px">Entregas em mais localidades</p></div>
+    </div>
+    <p class="frase" style="left:110px; top:720px; width:1500px; font-size:54px" data-anim><span class="grad">Enquanto estruturamos o futuro, já melhoramos a operação.</span></p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <section class="slide m-canto">
+    <div class="titulo"><h2 data-anim>Perspectivas para 2027</h2></div>
+    <div class="ciclo laranja" style="left:110px; width:820px; top:280px">
+      <div class="lin" data-anim><span class="bola"><span class="ic" data-icone="gavel"></span></span><div><small>Decisão</small><p>Definir o modelo logístico a ser adotado</p></div></div>
+      <div class="lin" data-anim><span class="bola"><span class="ic" data-icone="rocket"></span></span><div><small>Implementação</small><p>Formalizar e iniciar a contratação do cenário escolhido<span>e executar a transição operacional para o novo modelo</span></p></div></div>
+    </div>
+    <div class="bloco laranja" style="position:absolute; left:990px; right:110px; top:280px" data-anim><h3><span class="bola"><span class="ic" data-icone="target"></span></span>Resultados esperados</h3><ul style="font-size:27px">
+      <li>Mais capacidade de armazenagem de termolábeis</li>
+      <li>Expansão das entregas descentralizadas</li>
+      <li>Modernização tecnológica dos processos logísticos</li></ul></div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <section class="slide pendente" data-pendente="apresentacao">
+    <div class="pendente-cartao apresentacao">
+      <span class="tipo"><span class="ic" data-icone="clipboard-check"></span>Apresentação</span>
+      <h2>Pesquisa de Satisfação</h2>
+      <p>8 min · a receber</p>
+    </div>
+  </section>
+
+  <!-- Sorteio · 6 CDL masculinos + 6 CDL femininos + 10 BH · arte da pág. 3 do Canva "Fundos evento" -->
+  <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
+    <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ================= ENCERRAMENTO E SORTEIO FINAL ================= -->
+
+  <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · Fábio e Poli -->
+  <section class="slide fundo-tela">
+    <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
+  </section>
+
+  <!-- Sorteio final · arte dourada da pág. 4 do Canva "Fundos evento" (Última chance!) -->
+  <section class="slide sorteio dourado" data-topico="Sorteio final">
+    <img class="fundo-desfoque" src="assets/fundos/sorteio-dourado.jpg" alt="" aria-hidden="true">
+    <div class="enquadra"><img class="fundo-sorteio" src="assets/fundos/sorteio-dourado.jpg" alt="Hora do Sorteio · Última chance!"></div>
+    <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
 
 
 </main>

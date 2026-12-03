@@ -1,3 +1,6 @@
+// OBSOLETO desde 03/12/2026: o roteiro foi reestruturado (blocos trocaram de dia) e o index.html passou a ser editado direto.
+// Rodar este script de novo duplicaria slides. As fontes em dados/fonte-*.html ficam só como histórico.
+throw new Error("montar.mjs obsoleto: edite o index.html do deck direto.");
 // Expande dados/fonte-*.html (macros) e encaixa no index.html, na ordem do roteiro.
 // Uso: node decks/2026-12-11-encontro-gerencial-dia-2/dados/montar.mjs
 // Pode rodar de novo: substitui o que estiver entre os marcadores @bloco:inicio / @bloco:fim.
