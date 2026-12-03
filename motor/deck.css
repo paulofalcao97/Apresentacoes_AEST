@@ -1399,41 +1399,80 @@ kbd {
 @media (prefers-reduced-motion: reduce) { .casos .vinheta-casos { display: none; } .slide.casos .tarja-casos { animation: none; } }
 
 /* ======================================================================
-   APS para Todos (dia 1, 03/12): antes → depois com selo de entrega, financiamento com valores grandes e barras,
-   janela quadrada (recorte do documento) e desafios em caixas laranja
+   APS para Todos (dia 1, 03/12, rodada 2): evolução antes → investimento → depois por clique, financiamento com um número por card,
+   desafios em colunas laranja e mudança de paradigma com seta em movimento
    ====================================================================== */
-.polaroide.antes figcaption, .polaroide.depois figcaption { font-size: 24px; letter-spacing: .14em; text-transform: uppercase; }
-.polaroide.antes figcaption { color: #7A8794; }
-.polaroide.depois figcaption { color: var(--laranja-fim); }
-.polaroide .selo-ok { position: absolute; right: -44px; top: -56px; width: 116px; height: auto; border-radius: 0; filter: drop-shadow(0 8px 14px rgba(120,50,0,.3)); rotate: 8deg; }
-.seta-ad { position: absolute; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-laranja); color: #fff; z-index: 2;
-  box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(255,96,6,.3); }
-.seta-ad .ic { width: 44px; height: 44px; --traco: 2.6; }
+@keyframes aest-empurra { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
 
+/* Estruturação (.evolucao): antes em tom apagado; no último passo os antes recuam e os depois ganham contorno laranja */
+.evolucao .cenario { padding: 12px; transition: opacity .6s ease, filter .6s ease; }
+.evolucao .cenario.antes img { filter: grayscale(.75) brightness(.95); }
+.evolucao .cenario.depois { box-shadow: 0 0 0 5px #FF8900, 0 22px 44px rgba(255,106,0,.3); }
+.slide.evolucao[data-passo="2"] .cenario.antes { opacity: .62; }
+.evolucao .seta-ev { position: absolute; z-index: 2; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-laranja); color: #fff; box-shadow: 0 10px 24px rgba(255,96,6,.3); }
+.evolucao .seta-ev .ic { width: 44px; height: 44px; }
+.slide.ativo .evolucao .seta-ev.revelado .ic, .slide.evolucao.ativo .seta-ev.revelado .ic { animation: aest-empurra 1.4s ease-in-out infinite 1s; }
+.num-card.invest { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 30px 40px; background: linear-gradient(135deg, #0AA0E6 0%, #0C6BAA 100%); box-shadow: 0 20px 40px rgba(9,124,192,.3); }
+.num-card.invest .ic { width: 64px; height: 64px; opacity: .55; }
+.num-card.invest .de { margin: 0 0 8px; padding-right: 70px; font: 700 23px/1.1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.num-card.invest .num { display: block; font: 800 104px/1 var(--fonte-titulo); letter-spacing: -.03em; white-space: nowrap; }
+.num-card.invest .unid { display: block; margin-top: 8px; font: 700 30px/1 var(--fonte-titulo); color: #CFEFFF; }
+
+/* Financiamento: número grande, uma linha de apoio e o detalhe menor */
 .fin-aps .card { display: flex; flex-direction: column; }
-.fin-aps .card-cab h3 { font-size: 38px; }
-.fin-aps .card-corpo { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 22px; padding: 18px 46px 36px; font-size: 26px; }
-.fin-aps .card-corpo ul { margin: 0; }
-.fin-aps .card-corpo li { margin: 0 0 10px; }
-.fin-aps .comparar { display: grid; gap: 22px; }
-.fin-aps .ano-linha { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 18px; row-gap: 10px; }
-.fin-aps .ano-linha .ano { font: 700 26px/1 var(--fonte-titulo); color: rgba(255,255,255,.75); }
-.fin-aps .ano-linha b { font: 800 46px/1 var(--fonte-titulo); color: rgba(255,255,255,.85); }
-.fin-aps .ano-linha.maior b { font-size: 64px; color: #fff; }
-.fin-aps .ano-linha b { white-space: nowrap; }
-.fin-aps .ano-linha .aumento { align-self: center; padding: 8px 16px 6px; border-radius: 999px; background: var(--grad-laranja); font: 800 28px/1 var(--fonte-titulo); color: #fff; box-shadow: 0 8px 18px rgba(255,96,6,.35); }
-.fin-aps .ano-linha:not(.maior) b { grid-column: 2 / 4; }
-.fin-aps .trilho { grid-column: 1 / -1; height: 22px; border-radius: 11px; background: rgba(255,255,255,.18); }
-.fin-aps .trilho i { display: block; height: 100%; width: var(--v); border-radius: 11px; background: rgba(255,255,255,.6); transform-origin: left center; }
-.fin-aps .maior .trilho i { background: linear-gradient(90deg, #FFC531, #FF8900); }
-.slide.ativo .fin-aps .trilho i { animation: aest-crescer-x 1.3s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 250ms + .7s); }
-.fin-aps .valor-g b { display: block; font: 800 92px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #fff; }
-.fin-aps .valor-g span { display: block; margin-top: 12px; font: 700 30px/1.1 var(--fonte-titulo); color: #FFD27A; }
+.fin-aps .card-cab h3 { font-size: 30px; }
+.fin-aps .card-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 46px 40px; }
+.fin-aps .valor-g { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.fin-aps .valor-g b { font: 800 138px/1 var(--fonte-titulo); letter-spacing: -.03em; color: #fff; }
+.fin-aps .valor-g em { font: 700 48px/1 var(--fonte-titulo); font-style: normal; color: #fff; }
+.fin-aps .aumento { align-self: center; margin-left: 6px; padding: 10px 18px 8px; border-radius: 999px; background: var(--grad-laranja); font: 800 30px/1 var(--fonte-titulo); color: #fff; box-shadow: 0 8px 18px rgba(255,96,6,.35); }
+.fin-aps .apoio { margin: 14px 0 0; font: 600 28px/1.25 var(--fonte-texto); color: #CFEFFF; }
+.fin-aps .apoio strong { color: #fff; }
+.fin-aps .detalhe { margin: 30px 0 0; padding-top: 22px; border-top: 2px solid rgba(255,255,255,.28); font-size: 22px; line-height: 1.4; color: rgba(255,255,255,.82); }
+.slide.ativo .fin-aps .aumento { animation: aest-entrar-zoom .5s cubic-bezier(.3,1.5,.5,1) both 1.7s; }
 
+/* Ações estratégicas: imagem recortada em quadrado na moldura de janela */
 .janela.quadrada img { width: 100%; object-fit: cover; object-position: 50% 30%; }
-.desafios-aps .bloco { padding: 30px 38px 28px; }
-.desafios-aps .bloco h3 .bola { width: 62px; height: 62px; }
-.desafios-aps .bloco h3 .bola .ic { width: 32px; height: 32px; }
 
-.estatico .fin-aps *, .editando .fin-aps * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .fin-aps * { animation: none !important; } }
+/* Desafios: colunas laranja com ícone saindo do topo, número-fantasma e alerta que pulsa */
+.desafios-col { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.desafio { position: relative; padding: 92px 32px 30px; border-radius: 30px; color: #fff; background: linear-gradient(160deg, #FFA53A 0%, #FF6A00 100%); box-shadow: 0 20px 40px rgba(255,106,0,.25); }
+.desafio .bola { position: absolute; left: 30px; top: -56px; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #F26A00; box-shadow: 0 14px 28px rgba(160,60,0,.25); }
+.desafio .bola .ic { width: 54px; height: 54px; --traco: 2.2; }
+.desafio .n { position: absolute; right: 24px; top: 16px; font: 800 78px/1 var(--fonte-titulo); color: rgba(255,255,255,.28); }
+.desafio h3 { margin: 0 0 18px; font: 700 36px/1.05 var(--fonte-titulo); }
+.desafio ul { margin: 0; padding-left: 24px; font-size: 25px; line-height: 1.36; }
+.desafio li { margin: 0 0 12px; }
+.slide.ativo .desafio .bola { animation: aest-alerta .9s ease calc(var(--i, 0) * 160ms + 1s) both; }
+
+/* Mudança de paradigma: de (cinza) → para (azul), seta que se move */
+.paradigma { position: absolute; display: grid; grid-template-columns: 1fr 130px 1.15fr; align-items: stretch; }
+.paradigma .lado { position: relative; overflow: hidden; border-radius: 30px; padding: 44px 48px; display: flex; flex-direction: column; }
+.paradigma .lado small { font: 700 22px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; }
+.paradigma .lado h3 { margin: 14px 0 30px; font: 700 52px/1.02 var(--fonte-titulo); letter-spacing: -.01em; }
+.paradigma .lado ul { margin: 0; padding-left: 26px; }
+.paradigma .lado li { margin: 0 0 16px; }
+.paradigma .marca { position: absolute; right: 30px; top: 28px; width: 120px; height: 120px; opacity: .14; --traco: 1.6; }
+.paradigma .de { background: #EEF2F6; color: #7A8794; font-size: 24px; line-height: 1.38; }
+.paradigma .de h3 { color: #8A99A8; }
+.paradigma .para { background: linear-gradient(150deg, #0AA0E6 0%, #0C6BAA 100%); color: #fff; font-size: 26px; line-height: 1.38; box-shadow: 0 24px 50px rgba(9,124,192,.3); }
+.paradigma .para small { color: #CFEFFF; }
+.paradigma .para h3 { font-size: 58px; }
+.paradigma .para .marca { opacity: .2; }
+.paradigma .seta-mov { align-self: center; justify-self: center; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-laranja); color: #fff; box-shadow: 0 12px 28px rgba(255,96,6,.35); }
+.paradigma .seta-mov .ic { width: 54px; height: 54px; --traco: 2.6; }
+.slide.ativo .paradigma .seta-mov.revelado .ic { animation: aest-empurra 1.4s ease-in-out infinite 1s; }
+
+.estatico .fin-aps *, .editando .fin-aps *, .estatico .evolucao .seta-ev .ic, .estatico .paradigma .seta-mov .ic { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .fin-aps *, .evolucao .seta-ev .ic, .paradigma .seta-mov .ic, .desafio .bola { animation: none !important; } .evolucao .cenario { transition: none; } }
+/* ajustes de proporção (APS rodada 2) */
+.fin-aps .card-corpo { padding-top: 26px; }
+.fin-aps .valor-g b { font-size: 128px; }
+.desafio { display: flex; flex-direction: column; }
+.desafio ul { font-size: 27px; }
+.paradigma .lado { justify-content: center; }
+.paradigma .de { font-size: 28px; }
+.paradigma .para { font-size: 30px; }
+.paradigma .marca { top: auto; bottom: 26px; right: 30px; width: 190px; height: 190px; }
+.paradigma .marca { position: static; width: 68px; height: 68px; margin-bottom: 18px; opacity: .55; }
+.paradigma .para .marca { opacity: .9; }

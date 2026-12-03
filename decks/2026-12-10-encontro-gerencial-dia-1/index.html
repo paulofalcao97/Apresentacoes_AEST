@@ -685,22 +685,24 @@
   </section>
 
 
-  <!-- APS 2. Estruturação: em cada linha, a foto da esquerda é o antes e a da direita, o depois (com selo de entrega) -->
-  <section class="slide m-canto azul">
+  <!-- APS 2. Estruturação: em cada linha, antes → investimento → depois. Entra com os antes; 1º clique traz os investimentos; 2º, os depois -->
+  <section class="slide m-canto azul evolucao">
     <div class="titulo"><h2 data-anim>APS para Todos</h2><p class="sub" data-anim>O que foi feito · estruturação</p></div>
-    <div class="num-card azul" style="position:absolute; left:100px; top:255px; width:540px; height:316px" data-anim><span class="de">Retomada de UBS antigas</span><span class="num pequeno" data-contar>+ R$ 100 milhões</span><span class="rotulo">investidos</span></div>
-    <div class="num-card azul" style="position:absolute; left:100px; top:590px; width:540px; height:316px" data-anim><span class="de">Construção de novas UBS</span><span class="num pequeno" data-contar>+ R$ 500 milhões</span><span class="rotulo">investidos</span></div>
-    <figure class="polaroide antes" data-anim="zoom" style="left:700px; top:255px; width:444px; height:316px; --r:-1.5deg"><img src="assets/subras/aps-ubs-1.jpg" alt="Antes" style="height:250px"><figcaption>Antes</figcaption></figure>
-    <span class="seta-ad" data-anim="zoom" style="left:1155px; top:371px"><span class="ic" data-icone="arrow-right"></span></span>
-    <figure class="polaroide depois" data-anim="zoom" style="left:1250px; top:255px; width:444px; height:316px; --r:1.5deg"><img src="assets/subras/aps-ubs-2.jpg" alt="Depois" style="height:250px"><figcaption>Depois</figcaption><img class="selo-ok" src="assets/subras/selo-entregue.svg" alt=""></figure>
-    <figure class="polaroide antes" data-anim="zoom" style="left:700px; top:590px; width:444px; height:316px; --r:-1.5deg"><img src="assets/subras/aps-ubs-3.jpg" alt="Antes" style="height:250px"><figcaption>Antes</figcaption></figure>
-    <span class="seta-ad" data-anim="zoom" style="left:1155px; top:706px"><span class="ic" data-icone="arrow-right"></span></span>
-    <figure class="polaroide depois" data-anim="zoom" style="left:1250px; top:590px; width:444px; height:316px; --r:1.5deg"><img src="assets/subras/aps-ubs-4.jpg" alt="Depois" style="height:250px"><figcaption>Depois</figcaption><img class="selo-ok" src="assets/subras/selo-entregue.svg" alt=""></figure>
+    <figure class="polaroide cenario antes" data-anim="zoom" style="left:100px; top:270px; width:460px; height:284px; --r:-1.5deg"><img src="assets/subras/aps-ubs-1.jpg" alt="Antes"></figure>
+    <span class="seta-ev" data-anim="esquerda" data-clique="1" style="left:558px; top:370px"><span class="ic" data-icone="arrow-right"></span></span>
+    <div class="num-card azul invest" data-anim data-clique="1" style="left:640px; top:270px; width:520px; height:284px"><span class="ic" data-icone="hammer"></span><span class="de">Retomada de UBS antigas</span><span class="valor"><span class="num" data-contar>+ R$ 100</span><span class="unid">milhões investidos</span></span></div>
+    <span class="seta-ev" data-anim="esquerda" data-clique="2" style="left:1158px; top:370px"><span class="ic" data-icone="arrow-right"></span></span>
+    <figure class="polaroide cenario depois" data-anim="zoom" data-clique="2" style="left:1240px; top:270px; width:460px; height:284px; --r:1.5deg"><img src="assets/subras/aps-ubs-2.jpg" alt="Depois"></figure>
+    <figure class="polaroide cenario antes" data-anim="zoom" style="left:100px; top:620px; width:460px; height:284px; --r:-1.5deg"><img src="assets/subras/aps-ubs-3.jpg" alt="Antes"></figure>
+    <span class="seta-ev" data-anim="esquerda" data-clique="1" style="left:558px; top:720px"><span class="ic" data-icone="arrow-right"></span></span>
+    <div class="num-card azul invest" data-anim data-clique="1" style="left:640px; top:620px; width:520px; height:284px"><span class="ic" data-icone="building-2"></span><span class="de">Construção de novas UBS</span><span class="valor"><span class="num" data-contar>+ R$ 500</span><span class="unid">milhões investidos</span></span></div>
+    <span class="seta-ev" data-anim="esquerda" data-clique="2" style="left:1158px; top:720px"><span class="ic" data-icone="arrow-right"></span></span>
+    <figure class="polaroide cenario depois" data-anim="zoom" data-clique="2" style="left:1240px; top:620px; width:460px; height:284px; --r:1.5deg"><img src="assets/subras/aps-ubs-4.jpg" alt="Depois"></figure>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <!-- APS 3. Financiamento: valores em destaque, contando; barras comparam 2022 e 2023 (+50,1% = 75.000.000,00 / 49.973.859,84) -->
+  <!-- APS 3. Financiamento: um número por política, grande e contando; o resto em apoio (+50,1% = 75.000.000,00 / 49.973.859,84) -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>APS para Todos</h2><p class="sub" data-anim>O que foi feito · financiamento</p></div>
     <div class="cards-2 fin-aps" style="top:300px; left:170px; right:110px; gap:110px; align-items:stretch">
@@ -708,19 +710,18 @@
         <span class="ic hex-ic" data-icone="heart-handshake"></span>
         <div class="card-cab"><h3>Política Estadual de Promoção da Saúde e Políticas de Equidade</h3></div>
         <div class="card-corpo">
-          <div class="comparar">
-            <div class="ano-linha"><span class="ano">2022</span><b data-contar>R$ 49,97 milhões</b><div class="trilho"><i style="--v:66.6%"></i></div></div>
-            <div class="ano-linha maior"><span class="ano">2023</span><b data-contar>R$ 75 milhões</b><span class="aumento">+50,1%</span><div class="trilho"><i style="--v:100%; --n:1"></i></div></div>
-          </div>
-          <ul><li>Integração em uma política só: equidades, promoção da saúde e PICS</li><li>Componentes de serviços e de desempenho</li></ul>
+          <div class="valor-g"><b data-contar>R$ 75</b><em>milhões</em><span class="aumento">+50,1%</span></div>
+          <p class="apoio">em 2023, ante <strong>R$ 49,97 milhões</strong> em 2022</p>
+          <p class="detalhe">Uma só política para equidades, promoção da saúde e PICS, com componentes de serviços e de desempenho</p>
         </div>
       </div>
       <div class="card" data-anim>
         <span class="ic hex-ic" data-icone="landmark"></span>
         <div class="card-cab"><h3>Política Estadual de Financiamento da Atenção Primária à Saúde</h3></div>
         <div class="card-corpo">
-          <div class="valor-g"><b data-contar>R$ 435 milhões</b><span>investidos desde 2022</span></div>
-          <ul><li>Reorganização do financiamento para aprimorar o incentivo à expansão das equipes multidisciplinares e de saúde bucal</li></ul>
+          <div class="valor-g"><b data-contar>R$ 435</b><em>milhões</em></div>
+          <p class="apoio">investidos desde 2022</p>
+          <p class="detalhe">Financiamento reorganizado para incentivar a expansão das equipes multidisciplinares e de saúde bucal</p>
         </div>
       </div>
     </div>
@@ -743,39 +744,29 @@
   </section>
 
 
-  <!-- APS 5. O que ainda precisa ser feito: desafios em caixas laranja com gradiente -->
+  <!-- APS 5. O que ainda precisa ser feito: quatro desafios em colunas laranja, com ícone saindo do topo e número-fantasma -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>APS para Todos</h2><p class="sub" data-anim>O que ainda precisa ser feito</p></div>
-    <div class="blocos amplo desafios-aps" style="left:100px; right:100px; top:280px; bottom:170px; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr">
-      <div class="bloco laranja" data-anim><h3><span class="bola"><span class="ic" data-icone="building-2"></span></span>Estruturação</h3><ul>
-        <li>Monitoramento das UBS em construção</li><li>Substituição das UBS em casas alugadas ou imóveis impróprios</li></ul></div>
-      <div class="bloco laranja" data-anim><h3><span class="bola"><span class="ic" data-icone="users"></span></span>Processos de trabalho</h3><ul>
-        <li>Expansão das agendas de educação permanente dos profissionais de saúde (linhas de cuidado, guias de estratificação de risco etc.)</li></ul></div>
-      <div class="bloco laranja" data-anim><h3><span class="bola"><span class="ic" data-icone="wallet"></span></span>Financiamento</h3><ul>
-        <li>Incentivar, via indicadores de desempenho, as boas práticas de cuidado e a expansão das equipes onde são necessárias</li></ul></div>
-      <div class="bloco laranja" data-anim><h3><span class="bola"><span class="ic" data-icone="database"></span></span>Sistemas de informação</h3><ul>
-        <li>Aprimoramento do acesso a dados, permitindo o acompanhamento do cuidado na ótica dos ciclos de vida e dos determinantes sociais da saúde</li></ul></div>
+    <div class="desafios-col" style="left:100px; right:100px; top:380px; height:470px">
+      <div class="desafio" data-anim><span class="bola"><span class="ic" data-icone="building-2"></span></span><span class="n">01</span><h3>Estruturação</h3><ul><li>Monitorar as UBS em construção</li><li>Substituir UBS em casas alugadas ou imóveis impróprios</li></ul></div>
+      <div class="desafio" data-anim><span class="bola"><span class="ic" data-icone="users"></span></span><span class="n">02</span><h3>Processos de trabalho</h3><ul><li>Expandir a educação permanente dos profissionais (linhas de cuidado, guias de estratificação de risco etc.)</li></ul></div>
+      <div class="desafio" data-anim><span class="bola"><span class="ic" data-icone="wallet"></span></span><span class="n">03</span><h3>Financiamento</h3><ul><li>Incentivar, via indicadores de desempenho, as boas práticas e a expansão das equipes onde são necessárias</li></ul></div>
+      <div class="desafio" data-anim><span class="bola"><span class="ic" data-icone="database"></span></span><span class="n">04</span><h3>Sistemas de informação</h3><ul><li>Ampliar o acesso a dados para acompanhar o cuidado por ciclos de vida e determinantes sociais</li></ul></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <!-- APS 6. Mudança de paradigma -->
+  <!-- APS 6. Mudança de paradigma: da APS "pobre para pobres" (cinza) para a APS "de qualidade para todos" (azul, no clique), seta que se move -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>APS para Todos</h2><p class="sub" data-anim>Faz parte de uma mudança de paradigma para o SUS-MG</p></div>
-    <div class="cards-2" style="top:330px; left:170px; right:110px; gap:150px; align-items:stretch">
-      <div class="card vidro" data-anim>
-        <span class="ic hex-ic" data-icone="house"></span>
-        <div class="card-cab"><span class="rotulo-card" style="color:#9AA7B4">Da APS</span><h3 style="font-size:40px">“pobre para pobres”</h3></div>
-        <div class="card-corpo" style="font-size:25px"><ul><li>Postos de saúde pequenos, em imóveis adaptados</li><li>APS é lugar de atestado, vacina e encaminhamento</li><li>APS é uma alternativa inferior ao especialista</li></ul></div>
-      </div>
-      <div class="card" data-anim>
-        <span class="ic hex-ic" data-icone="house-plus"></span>
-        <div class="card-cab"><span class="rotulo-card">Para a APS</span><h3 style="font-size:40px">“de qualidade para todos”</h3></div>
-        <div class="card-corpo" style="font-size:25px"><ul><li>Unidades Básicas espaçosas e bem equipadas</li><li>A APS conhece seu território, acompanha suas famílias e resolve os problemas de saúde no momento e no lugar certo</li><li>APS é a escolha preferencial e compartilha os casos mais complexos com o especialista</li></ul></div>
-      </div>
+    <div class="paradigma" style="left:100px; right:100px; top:300px; height:560px">
+      <div class="lado de" data-anim><span class="ic marca" data-icone="house"></span><small>Da APS</small><h3>“pobre para pobres”</h3><ul>
+        <li>Postos de saúde pequenos, em imóveis adaptados</li><li>Lugar de atestado, vacina e encaminhamento</li><li>Alternativa inferior ao especialista</li></ul></div>
+      <span class="seta-mov" data-anim="zoom" data-clique="1"><span class="ic" data-icone="arrow-right"></span></span>
+      <div class="lado para" data-anim data-clique="1"><span class="ic marca" data-icone="house-plus"></span><small>Para a APS</small><h3>“de qualidade para todos”</h3><ul>
+        <li>Unidades Básicas espaçosas e bem equipadas</li><li>Conhece o território, acompanha as famílias e resolve no momento e no lugar certo</li><li>Escolha preferencial, que compartilha os casos complexos com o especialista</li></ul></div>
     </div>
-    <span class="ic" data-anim data-icone="arrow-right" style="position:absolute; left:862px; top:560px; width:76px; height:76px; color:#FF8900; --traco:2.6"></span>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 

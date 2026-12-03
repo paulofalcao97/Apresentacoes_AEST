@@ -113,7 +113,13 @@
   });
   function mostrarPasso(s, k) {
     s.dataset.passo = k;
-    s.querySelectorAll("[data-clique]").forEach((el) => el.classList.toggle("revelado", (parseInt(el.dataset.clique, 10) || 1) <= k));
+    s.querySelectorAll("[data-clique]").forEach((el) => {
+      const antes = el.classList.contains("revelado");
+      el.classList.toggle("revelado", (parseInt(el.dataset.clique, 10) || 1) <= k);
+      // Números revelados no clique contam a partir desse momento (fora do modo estático)
+      if (!antes && el.classList.contains("revelado") && s.classList.contains("ativo") && !document.body.classList.contains("estatico") && !document.body.classList.contains("editando") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        [el, ...el.querySelectorAll("[data-contar]")].filter((x) => x.hasAttribute("data-contar")).forEach(contar);
+    });
     s.querySelectorAll("[data-esmaece]").forEach((el) => el.classList.toggle("esmaecido", (parseInt(el.dataset.esmaece, 10) || 1) <= k));
   }
 

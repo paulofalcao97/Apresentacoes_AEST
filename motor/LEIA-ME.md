@@ -222,6 +222,10 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 ### Componentes do APS para Todos (dia 1, 03/12)
 | Classe | Uso |
 |---|---|
-| `.polaroide.antes` / `.polaroide.depois` + `.seta-ad` | Par antes → depois com seta laranja; no depois, `img.selo-ok` (selo de entrega, `assets/subras/selo-entregue.svg`). |
-| `.fin-aps` (em `.cards-2`) | Card de financiamento: `.comparar` com `.ano-linha` (ano, valor contando, barra `--v`; `.maior` destaca e leva `.aumento`) e `.valor-g` (valor grande). |
-| `.janela.quadrada` | Moldura de janela com a imagem recortada em quadrado (`object-position` mostra o título do documento). |
+| `.slide.evolucao` | Linhas antes → investimento → depois por clique: `.polaroide.cenario.antes` (apagada), `.seta-ev` (seta laranja que se move), `.num-card.invest` (valor grande + `.unid`) e `.polaroide.cenario.depois` (contorno laranja). No último passo os antes esmaecem. |
+| `.fin-aps` (em `.cards-2`) | Card de financiamento: `.valor-g` (número grande contando + unidade + `.aumento`), `.apoio` e `.detalhe`. |
+| `.janela.quadrada` | Moldura de janela com a imagem recortada em quadrado. |
+| `.desafios-col` + `.desafio` | Colunas laranja com ícone em círculo branco saindo do topo e número-fantasma `.n`. |
+| `.paradigma` | De (cinza) → para (azul), com `.seta-mov`; use `data-clique` no lado "para". |
+
+Números (`data-contar`) dentro de elementos com `data-clique` contam quando são revelados.
