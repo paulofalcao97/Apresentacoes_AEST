@@ -147,13 +147,11 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.equipe` (`figure` > `img`, `b`, `span`) | Retratos grandes com nome e área. |
 | `.bloco.com-selo` + `.selo-piloto`, `.bloco h3 small` | Selo no canto do bloco e subtítulo pequeno no cabeçalho. |
 
-**Revisão de legibilidade (02/12/2026):**
+**Revisão de alinhamento e números (02/12/2026):**
 
 | Recurso | Uso |
 |---|---|
 | Fundos `motor/molduras/fundo-*.webp` | Molduras A e B recortadas do Canva, sempre 1920×1080 centralizadas (nunca esticar). |
-| `.slide.capa-proj` (`.azul`) + `h1` + `img.logos-capa` | Capa de projeto do Canva "Capas slides": laranja = SES, azul = SUS. |
-| `--laranja-caixa` | Laranja escuro das caixas com texto branco (contraste 4,5:1). |
 | Ajuste automático de números | `.num`, `.bloco .grande`, `.passo-card .grande` e `.val` nunca quebram linha; o motor reduz a fonte quando não cabem. |
 | `.onda-trilha .no[data-rot="fim"]` | Força o rótulo da trilha a terminar no nó (o motor escolhe sozinho perto da borda direita). |
 | `.trilha-estreita` (na `<section>`) | Rótulos da trilha mais estreitos, para trilhas com muitos nós. |

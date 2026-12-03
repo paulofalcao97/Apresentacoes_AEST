@@ -87,14 +87,6 @@ html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
 /* A: onda no rodapé + contorno (o contorno já está na imagem) */
 .m-rodape { background: url(molduras/fundo-rodape.webp) center / 1920px 1080px no-repeat, var(--fundo); }
 
-/* Capa de projeto (modelo "Capas slides" do Canva): gradiente com onda no topo, nome em branco embaixo à esquerda.
-   Laranja = objetivo SES; .azul = objetivo SUS. Logos brancos (evento · SUS · SES) recortados da própria capa. */
-.slide.capa-proj { background: url(molduras/capa-laranja.webp) center / 1920px 1080px no-repeat, #FF7A10; }
-.slide.capa-proj.azul { background-image: url(molduras/capa-azul.webp); background-color: #3A86C4; }
-.capa-proj h1 { position: absolute; left: 45px; right: 300px; bottom: 115px; margin: 0;
-  font: 700 165px/.94 var(--fonte-titulo); letter-spacing: -.04em; color: #fff; text-shadow: 0 6px 22px rgba(90,30,0,.28); }
-.capa-proj.azul h1 { text-shadow: 0 6px 22px rgba(10,30,80,.3); }
-.capa-proj .logos-capa { position: absolute; right: -14px; bottom: 36px; width: 322px; height: auto; }
 .m-rodape .logos { position: absolute; left: 64px; bottom: 30px; color: #fff; }
 .m-rodape .logo-evento { position: absolute; right: 96px; top: 84px; }
 
@@ -1090,17 +1082,8 @@ kbd {
 .bloco h3 small { display: block; margin-top: 6px; font: 600 18px/1.15 var(--fonte-texto); color: #7A8794; }
 
 /* ======================================================================
-   Revisão de legibilidade no projetor (02/12/2026)
+   Revisão de alinhamento (02/12/2026)
    ====================================================================== */
-
-/* Contraste: texto branco pequeno só sobre laranja escuro (≥ 4,5:1). Laranja claro fica para título grande em negrito,
-   ícones e números grandes. */
-:root { --laranja-caixa: linear-gradient(160deg, #C75300 0%, #A33F00 100%); --laranja-escuro: #C75300; }
-.card.laranja, .num-card, .bloco.laranja, .fluxo > .passo-card.laranja, .ciclo.laranja .lin.prioridade, .org-caixa.laranja {
-  background: var(--laranja-caixa); box-shadow: 0 16px 34px rgba(163,63,0,.24); }
-.faixa { background: linear-gradient(90deg, #C75300, #A33F00); box-shadow: 0 12px 28px rgba(163,63,0,.24); }
-.etiqueta-reg, .bloco .selo-piloto, .st.pendente .chip, .local .chip.andamento, .pendente-cartao.dinamica .tipo, .palco-ia .temas span:not(:last-child) { background: var(--laranja-escuro); }
-.painel.laranja { --cor: #C75300; }
 
 /* Texto centralizado verticalmente nas caixas. Nos cards com hexágono, o título fica no topo e o texto centraliza no espaço que sobra. */
 .card { display: flex; flex-direction: column; }
