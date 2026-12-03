@@ -44,8 +44,55 @@
       const p = guia.getPointAtLength(parseFloat(no.dataset.t) * L);
       no.style.left = p.x + "px";
       no.style.top = p.y + "px";
+      /* rótulo alinhado à esquerda a partir do nó; perto da borda direita, passa a terminar no nó */
+      const rot = no.querySelector(".rot");
+      if (rot && no.dataset.rot) no.classList.toggle("fim", no.dataset.rot === "fim");
+      else if (rot) no.classList.toggle("fim", p.x - no.offsetWidth / 2 + (rot.offsetWidth || 380) > tr.offsetWidth - 40);
+    });
+    /* Rótulos do mesmo lado (acima/abaixo) não podem se cruzar: estreita o rótulo "fim" e depois o vizinho */
+    ["acima", "abaixo"].forEach((lado) => {
+      const rots = [...tr.querySelectorAll(`.no.${lado}[data-t] .rot`)]
+        .sort((a, b) => parseFloat(a.parentElement.style.left) - parseFloat(b.parentElement.style.left));
+      const MIN = 240, FOLGA = 28;
+      for (let i = 0; i + 1 < rots.length; i++) {
+        const a = rots[i], b = rots[i + 1];
+        let falta = a.getBoundingClientRect().right - b.getBoundingClientRect().left;
+        const esc = a.getBoundingClientRect().width / a.offsetWidth || 1;
+        falta = falta / esc + FOLGA;
+        if (falta <= 0) continue;
+        if (b.parentElement.classList.contains("fim")) {
+          const tira = Math.min(falta, b.offsetWidth - MIN);
+          if (tira > 0) { b.style.width = b.offsetWidth - tira + "px"; falta -= tira; }
+        }
+        if (falta > 0) a.style.width = Math.max(MIN, a.offsetWidth - falta) + "px";
+      }
     });
   });
+
+  /* Números que não cabem: reduz a fonte até caber na largura disponível (sem quebrar linha) */
+  function caber(el) {
+    el.style.fontSize = "";
+    const box = el.closest(".num-card, .bloco, .passo-card, .destaque, .lado, .pb, .degrau") || el.parentElement;
+    const cs = getComputedStyle(box);
+    /* espaço livre: a largura do próprio elemento (bloco) ou o miolo da caixa, o que for menor */
+    const livre = Math.min(el.clientWidth || Infinity, box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    /* ícone solto no canto do card: o texto do número não pode passar por baixo dele */
+    let limIc = Infinity, esc = 1;
+    const ic = box.querySelector(":scope > .ic");
+    if (ic && getComputedStyle(ic).position === "absolute") {
+      esc = box.getBoundingClientRect().width / box.offsetWidth || 1;
+      const ri = ic.getBoundingClientRect(), re = el.getBoundingClientRect();
+      if (ri.bottom > re.top && ri.top < re.bottom) limIc = (ri.left - re.left) / esc - 14;
+    }
+    const larguraTexto = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width / esc; };
+    let fs = parseFloat(getComputedStyle(el).fontSize), guarda = 40;
+    while (guarda-- > 0 && (el.scrollWidth > livre + 1 || larguraTexto() > limIc) && fs > 18) { fs *= 0.94; el.style.fontSize = fs + "px"; }
+  }
+  const ajustarNumeros = () => deck.querySelectorAll(".num, .bloco .grande, .passo-card .grande, .val").forEach((el) => {
+    const t = el.dataset.final || el.textContent; const v = el.textContent; el.textContent = t; caber(el); el.textContent = v;
+  });
+  ajustarNumeros();
+  document.fonts?.ready.then(ajustarNumeros);
 
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
   slides.forEach((s) => {

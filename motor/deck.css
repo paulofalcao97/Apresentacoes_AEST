@@ -78,29 +78,24 @@ html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
 
 /* ---------- Molduras ---------- */
 /* B: ondas de canto. Variações: .m-canto (laranja + azul, como a capa) e .m-canto.azul */
-.m-canto {
-  background:
-    url(molduras/canto-topo-laranja.svg) right top / 900px 260px no-repeat,
-    url(molduras/canto-base-laranja.svg) left bottom / 940px 300px no-repeat,
-    var(--fundo);
-}
-.m-canto.azul {
-  background:
-    url(molduras/canto-topo-azul.svg) right top / 900px 260px no-repeat,
-    url(molduras/canto-base-azul.svg) left bottom / 940px 300px no-repeat,
-    var(--fundo);
-}
+/* Fundos tirados dos PNGs do modelo do Canva (1920×1080), sempre no tamanho nativo e centralizados:
+   nunca esticar. No 5:3 (1800×1080) perdem 60 px de cada lado. Logos ficam fora da imagem (HTML). */
+.m-canto { background: url(molduras/fundo-canto-laranja.webp) center / 1920px 1080px no-repeat, var(--fundo); }
+.m-canto.azul { background: url(molduras/fundo-canto-azul.webp) center / 1920px 1080px no-repeat, var(--fundo); }
 .m-canto .logos { position: absolute; right: 64px; bottom: 44px; }
 
-/* A: onda no rodapé + contorno */
-.m-rodape { background: url(molduras/rodape.svg) left bottom / 100% 220px no-repeat, var(--fundo); }
+/* A: onda no rodapé (imagem do Canva, sem o contorno) + contorno desenhado aqui.
+   O contorno do PNG tinha os cantos quebrados e ficava sob o logo do evento; aqui ele é
+   simétrico (48 px das bordas) e o logo fica a 36 px das duas linhas (--m-borda). */
+.m-rodape { --m-borda: 48px; background: url(molduras/fundo-rodape.webp) center / 1920px 1080px no-repeat, var(--fundo); }
 .m-rodape::before {
-  content: ""; position: absolute; left: 48px; right: 48px; top: 48px; height: 900px;
-  border: 3px solid #2A9DE1; border-bottom: 0; border-radius: 42px 42px 0 0;
-  -webkit-mask-image: linear-gradient(#000 72%, transparent 100%);
-          mask-image: linear-gradient(#000 72%, transparent 100%);
+  content: ""; position: absolute; left: var(--m-borda); right: var(--m-borda); top: var(--m-borda); height: 860px;
+  border: 3px solid #1499D6; border-bottom: 0; border-radius: 40px 40px 0 0;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 100%);
+          mask-image: linear-gradient(#000 45%, transparent 100%);
   pointer-events: none;
 }
+
 .m-rodape .logos { position: absolute; left: 64px; bottom: 30px; color: #fff; }
 .m-rodape .logo-evento { position: absolute; right: 96px; top: 84px; }
 
@@ -400,7 +395,8 @@ kbd {
 
 /* Moldura A com logos oficiais: SES em branco sobre a onda, logo do evento no alto à direita */
 .m-rodape .logos img.logo-ses { filter: brightness(0) invert(1); height: 58px; }
-.m-rodape img.logo-evento-topo { position: absolute; right: 96px; top: 78px; height: 74px; }
+.m-rodape .onda-trilha { clip-path: inset(0 var(--m-borda)); } /* a trilha começa e termina na linha da moldura */
+.m-rodape img.logo-evento-topo { position: absolute; right: calc(var(--m-borda) + 36px); top: calc(var(--m-borda) + 36px); height: 70px; }
 .m-rodape .logos .tag-sus { font: 800 15px/1.05 var(--fonte-titulo); color: #fff; text-transform: uppercase; letter-spacing: .04em; border-right: 2px solid rgba(255,255,255,.7); padding-right: 14px; }
 
 /* Rótulo com texto (ano + parágrafo) na trilha em onda */
@@ -430,6 +426,13 @@ kbd {
 .quadro img { display: block; width: 100%; height: auto; }
 .quadro h4 { margin: 0 0 14px; font: 700 26px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
 .quadro .nota { margin: 12px 0 0; font-size: 18px; line-height: 1.3; color: #7A8794; }
+/* Quadro mais baixo (tabela curta ao lado de outro bloco, sem invadir a onda) */
+.quadro.compacto { padding: 20px 26px 16px; }
+.quadro.compacto h4 { font-size: 22px; margin-bottom: 10px; }
+.quadro.compacto .tabela { font-size: 21px; }
+.quadro.compacto .tabela th { font-size: 17px; padding: 10px 14px 8px; }
+.quadro.compacto .tabela td { padding: 7px 14px; }
+.quadro.compacto .nota { margin-top: 8px; font-size: 16px; }
 
 /* Frase de impacto (falas da subsecretaria) */
 .frase { position: absolute; margin: 0; font: 700 58px/1.12 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-titulo); }
@@ -736,7 +739,7 @@ kbd {
 .tabela td strong { color: var(--azul-profundo); }
 
 /* Título longo (mensagem como título): mais estreito em altura, avança sobre a onda do canto */
-.m-canto .titulo.longo { right: 360px; }
+.m-canto .titulo.longo { right: 460px; } /* a onda do canto (Canva) começa em x≈1340 na altura do título */
 .titulo.longo h2 { font-size: 62px; }
 .blocos.amplo .bloco h3 { font-size: 36px; }
 .blocos.amplo .bloco ul, .blocos.amplo .bloco p { font-size: 27px; }
@@ -1094,3 +1097,31 @@ kbd {
 .bloco.com-selo { position: relative; }
 .bloco .selo-piloto { position: absolute; right: 18px; top: -16px; background: #FF8900; font-size: 16px; }
 .bloco h3 small { display: block; margin-top: 6px; font: 600 18px/1.15 var(--fonte-texto); color: #7A8794; }
+
+/* ======================================================================
+   Revisão de alinhamento (02/12/2026)
+   ====================================================================== */
+
+/* Texto centralizado verticalmente nas caixas. Nos cards com hexágono, o título fica no topo e o texto centraliza no espaço que sobra. */
+.card { display: flex; flex-direction: column; }
+.card > .card-corpo { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.bloco, .fluxo > .passo-card, .num-card, .escada .degrau, .org-caixa { display: flex; flex-direction: column; justify-content: center; }
+/* Bloco com cabeçalho: o h3 fica no topo (alinhado entre blocos vizinhos) e o resto centraliza no espaço que sobra */
+.bloco:has(> h3) { justify-content: flex-start; }
+.bloco > h3 + * { margin-top: auto; }
+.bloco:has(> h3) > :last-child:not(h3) { margin-bottom: auto; }
+.faixa-num .num-card { flex-direction: row; }
+.bloco > :last-child, .passo-card > :last-child, .card-corpo > :last-child { margin-bottom: 0; }
+
+/* Alinhamento: rótulos da trilha em onda alinhados à esquerda, a partir da borda do nó
+   (o motor põe .fim nos nós perto da borda direita, e o rótulo passa a terminar na borda do nó). */
+.onda-trilha .no .rot { left: 0; margin-left: 0; text-align: left; }
+.onda-trilha .no .rot h3 { text-align: inherit; }
+.onda-trilha.densa .no .rot { margin-left: 0; }
+.onda-trilha .no.fim .rot { left: auto; right: 0; }
+
+/* Números nunca quebram linha ("R$ 49 milhões"); o motor reduz a fonte quando não cabem no card */
+.num, .destaque .num, .meta .num, .bloco .grande, .passo-card .grande, .pista-barras .val { white-space: nowrap; }
+.pista-barras .pb { grid-template-columns: 1fr 230px; }
+/* Trilha com muitos nós: rótulos mais estreitos para não encostarem no vizinho do mesmo lado */
+.trilha-estreita .onda-trilha .no .rot { width: 260px; }

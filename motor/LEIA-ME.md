@@ -45,7 +45,7 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | Classe | Uso | Exemplo no deck de teste |
 |---|---|---|
 | `.m-canto` / `.m-canto.azul` | Moldura B (ondas de canto) | slides 1, 3, 5 |
-| `.m-rodape` | Moldura A (onda no rodapé + contorno) | slides 2, 4, 6 |
+| `.m-rodape` | Moldura A (onda no rodapé + contorno). O contorno é desenhado em CSS (`::before`, recuo `--m-borda`); a imagem de fundo só traz a onda. `img.logo-evento-topo` fica 36px para dentro das linhas, sem tocar o contorno. | slides 2, 4, 6 |
 | `.capa` | Capa e encerramento | 1, 12 |
 | `.divisoria` | Divisória de seção com número-fantasma | 3, 8 |
 | `.titulo` (`h2` + `.sub`) | Título do slide em gradiente azul (`--grad-titulo`) | quase todos |
@@ -81,6 +81,7 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 | `.galeria` (`.alta`, `.larga`) | Grade de fotos; colunas e linhas no `style`. |
 | `.foto` (`.contem`) | Foto ou vídeo solto com moldura branca. |
 | `.quadro` (`h4`, `.nota`) | Gráfico, tabela ou infográfico em cartão branco, com fonte. |
+| `.quadro.compacto` | Quadro com tabela mais baixa (padding, fonte e linhas menores), para dividir o slide com blocos. |
 | `.frase` (`.grad`) / `.frase-apoio` | Frase de impacto (falas da subsecretaria). |
 | `.pilulas` + `.pilula` | Palavras-chave em pílula. |
 | `.cards-4` | 4 cards 2×2 (ex.: "o que ainda precisa ser feito"). |
@@ -146,6 +147,20 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.escada` + `.degrau` (`.largada`) | Cards em degraus; o último é a largada. |
 | `.equipe` (`figure` > `img`, `b`, `span`) | Retratos grandes com nome e área. |
 | `.bloco.com-selo` + `.selo-piloto`, `.bloco h3 small` | Selo no canto do bloco e subtítulo pequeno no cabeçalho. |
+
+**Revisão de alinhamento e números (02/12/2026):**
+
+| Recurso | Uso |
+|---|---|
+| Fundos `motor/molduras/fundo-*.webp` | Molduras A e B recortadas do Canva, sempre 1920×1080 centralizadas (nunca esticar). |
+| Ajuste automático de números | `.num`, `.bloco .grande`, `.passo-card .grande` e `.val` nunca quebram linha; o motor reduz a fonte quando não cabem. |
+| `.onda-trilha .no[data-rot="fim"]` | Força o rótulo da trilha a terminar no nó (o motor escolhe sozinho perto da borda direita). |
+| `.trilha-estreita` (na `<section>`) | Rótulos da trilha mais estreitos, para trilhas com muitos nós. |
+
+**Ajustes automáticos do motor (não exigem classe):**
+- Rótulos da trilha do mesmo lado (acima/abaixo) nunca se cruzam: o motor estreita o rótulo (mínimo 240px, folga 28px). Se ficar apertado, espalhe os `data-t`.
+- Números grandes encolhem para caber no card e, quando o card tem `.ic` solto no canto, também para não passar por baixo do ícone.
+- Em `.bloco` com `h3`, o título fica no topo e o corpo centraliza no espaço restante, para títulos alinhados numa mesma linha de blocos.
 
 ## Navegação extra
 
