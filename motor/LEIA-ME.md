@@ -203,3 +203,18 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.slide.fundo-tela` + `img` | Arte 16:9 em tela cheia (Começaremos em breve, logo do evento). Cobre o quadro; no 5:3 corta 60 px de cada lado. |
 | `.slide.sorteio` | Hora do Sorteio (azul), com zoom lento e brilhos. |
 | `.slide.sorteio` + `.fundo-sorteio` + `.logos-sorteio` (+ `.dourado`) | Sorteio: arte recomposta no quadro (gerada por `dados/fundos/recompor.mjs` do dia 1), com zoom lento; as logos ficam num PNG à parte, fora do zoom. `.dourado` é o sorteio final. |
+
+### Componentes da rodada 2 (dia 1, 03/12)
+
+| Classe | Uso |
+|---|---|
+| `.titulo.forte` | Título de slide maior (92 px) e subtítulo 42 px. Usado nos slides do Opera Mais. |
+| `.polaroide` (+ `figcaption`) | Foto com moldura branca, inclinação `--r` e enquadramento `--foco`; a legenda vai na margem de baixo. Combina com `data-anim="cair"`. |
+| `.noticia` | Matéria recortada: foto (`--foco`), `figcaption` com `.editoria`, `h3` (manchete) e `.data`. |
+| `.acoes` | Lista de ações em cards azuis empilhados, com ícone em círculo (`li.laranja` opcional). |
+| `.grafico-area` | Gráfico de área empilhada em SVG inline; `rect.revela` no `clipPath` revela da esquerda para a direita; `.marco` para linha de evento. |
+| `.raias` + `.raia` + `.no` + `svg.setas` | Fluxo em raias (quem faz o quê). Cores por `--cor` e `--tinta`. |
+| `.colunas-ic` | Quatro colunas com ícone grande saindo do topo, número-fantasma `.n` e cor por classe (`azul`, `laranja`, `verde`, `claro`). |
+| `.barras-pct` | Barras horizontais de participação (`--v` em %, `--n` atraso) com valor na ponta. |
+| `.salto` | Dois cards de número com seta laranja no meio (hoje → meta). |
+| `.num-card .det`, `.num-card.claro` | Lista curta de detalhes dentro do card de número; variante azul-claro. |

@@ -1435,3 +1435,102 @@ kbd {
 .palavras { position: absolute; display: flex; align-items: center; gap: 26px; margin: 0; font: 700 40px/1 var(--fonte-titulo); color: var(--azul-profundo); }
 .palavras i { width: 14px; height: 14px; border-radius: 50%; background: var(--laranja); }
 .palavras i:nth-of-type(2) { background: var(--verde-ses); }
+
+/* ======================================================================
+   Rodada 2 (dia 1, 03/12): Opera Mais, HPP, Hospitais Regionais e Miguilim
+   ====================================================================== */
+
+/* Título com mais presença (slides de projeto da SUBR) */
+.titulo.forte h2 { font-size: 92px; }
+.titulo.forte .sub { margin-top: 14px; font-size: 42px; }
+
+/* Polaroide com legenda escrita na margem de baixo */
+.polaroide:has(figcaption) { padding-bottom: 54px; }
+.polaroide figcaption { position: absolute; left: 12px; right: 12px; bottom: 14px; text-align: center; font: 700 20px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+
+/* Notícia: matéria recortada, com foto, editoria, manchete e data. --r inclina; --foco enquadra a foto */
+.noticia { position: absolute; margin: 0; display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; rotate: var(--r, 0deg);
+  box-shadow: 0 26px 56px rgba(12,40,70,.22), 0 2px 8px rgba(12,40,70,.08); }
+.noticia > img { display: block; width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.noticia figcaption { flex: none; padding: 28px 38px 32px; border-top: 8px solid var(--laranja); }
+.noticia .editoria { display: flex; align-items: center; gap: 10px; font: 700 19px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; color: var(--laranja-fim); }
+.noticia .editoria .ic { width: 24px; height: 24px; --traco: 2.2; }
+.noticia h3 { margin: 14px 0 0; font: 700 42px/1.1 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-profundo); }
+.noticia .data { margin: 16px 0 0; display: flex; align-items: center; gap: 10px; font: 600 21px/1 var(--fonte-texto); color: #7A8794; }
+.noticia .data .ic { width: 22px; height: 22px; }
+
+/* Ações em destaque: cards azuis empilhados, com ícone em círculo */
+.acoes { position: absolute; margin: 0; padding: 0; list-style: none; display: grid; gap: 26px; }
+.acoes li { display: grid; grid-template-columns: 100px 1fr; gap: 28px; align-items: center; padding: 26px 36px; border-radius: 26px; color: #fff;
+  font: 700 40px/1.1 var(--fonte-titulo); background: linear-gradient(135deg, #0AA0E6 0%, #0C6BAA 100%); box-shadow: 0 16px 34px rgba(9,124,192,.22); }
+.acoes li.laranja { background: linear-gradient(135deg, #FFA53A, #FF6A00); box-shadow: 0 16px 34px rgba(255,106,0,.24); }
+.acoes .bola { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 3px rgba(255,255,255,.4); }
+.acoes .bola .ic { width: 50px; height: 50px; }
+
+/* Gráfico de área empilhada desenhado em SVG; a área se revela da esquerda para a direita */
+.grafico-area { position: absolute; margin: 0; background: #fff; border-radius: 24px; padding: 28px 36px 22px; border: 2px solid #D6EAF7; box-shadow: 0 18px 40px rgba(12,40,70,.12); }
+.grafico-area h4 { margin: 0; font: 700 30px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.grafico-area .legenda { display: flex; gap: 30px; margin: 14px 0 6px; font: 600 22px/1 var(--fonte-texto); color: var(--cinza-texto); }
+.grafico-area .legenda span { display: inline-flex; align-items: center; gap: 10px; }
+.grafico-area .legenda i { width: 22px; height: 22px; border-radius: 6px; }
+.grafico-area svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico-area .grade line { stroke: #E3EBF2; stroke-width: 2; }
+.grafico-area text { font-family: var(--fonte-texto); font-weight: 600; fill: #7A8794; }
+.grafico-area .marco line { stroke: var(--azul-profundo); stroke-width: 2.5; stroke-dasharray: 8 7; }
+.grafico-area .nota { margin: 4px 0 0; font-size: 18px; color: #7A8794; }
+.grafico-area .revela { transform-box: fill-box; transform-origin: left center; }
+.slide.ativo .grafico-area .revela { animation: aest-crescer-x 2s cubic-bezier(.45,.05,.25,1) .6s both; }
+.slide.ativo .grafico-area .marco { animation: aest-surgir .5s ease-out 1.6s both; }
+
+/* Raias de fluxo (quem faz o quê): .raia com --cor e --fundo, .no com ícone em círculo, setas em SVG por cima */
+.raias { position: absolute; }
+.raias .raia { position: absolute; left: 0; right: 0; border-radius: 22px; background: var(--tinta, #E8F3FB); }
+.raias .raia > b { position: absolute; left: 0; top: 0; bottom: 0; width: 82px; border-radius: 22px 0 0 22px; display: grid; place-items: center;
+  background: var(--cor, var(--azul-profundo)); color: #fff; font: 700 28px/1 var(--fonte-titulo); letter-spacing: .08em; writing-mode: sideways-lr; }
+.raias .no { position: absolute; width: 236px; margin-left: -118px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  font: 700 21px/1.16 var(--fonte-texto); color: var(--azul-profundo); }
+.raias .no .bola { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: var(--cor, linear-gradient(135deg, #0AA0E6, #0C6BAA)); box-shadow: 0 0 0 6px #fff, 0 12px 24px rgba(12,40,70,.2); }
+.raias .no .bola .ic { width: 44px; height: 44px; }
+.raias .setas { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: var(--laranja); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.raias .setas .ponta { fill: var(--laranja); stroke: none; }
+
+/* Colunas com ícone grande saindo do topo e número-fantasma (o que falta fazer, frentes) */
+.colunas-ic { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; align-items: stretch; }
+.colunas-ic > div { position: relative; padding: 92px 30px 30px; border-radius: 30px; background: #fff; border: 2px solid #D6EAF7; border-top: 8px solid var(--tom, var(--azul-ses));
+  box-shadow: 0 16px 36px rgba(12,107,170,.12); color: var(--cinza-texto); }
+.colunas-ic .bola { position: absolute; left: 28px; top: -58px; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: var(--cor, linear-gradient(135deg, #0AA0E6, #0C6BAA)); box-shadow: 0 0 0 8px #fff, 0 14px 28px rgba(12,40,70,.2); }
+.colunas-ic .bola .ic { width: 54px; height: 54px; }
+.colunas-ic .n { position: absolute; right: 24px; top: 14px; font: 800 70px/1 var(--fonte-titulo); color: #EDF3F8; }
+.colunas-ic h3 { position: relative; margin: 0 0 18px; font: 700 36px/1.06 var(--fonte-titulo); color: var(--tom, var(--azul-profundo)); }
+.colunas-ic ul { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.36; }
+.colunas-ic li { margin: 0 0 12px; }
+.colunas-ic li::marker { color: var(--tom, var(--azul-ses)); }
+.colunas-ic .laranja { --cor: linear-gradient(135deg, #FFA53A, #FF6A00); --tom: #EC6A06; }
+.colunas-ic .verde { --cor: linear-gradient(135deg, #6CC416, #3E9A1A); --tom: #3E9A1A; }
+.colunas-ic .claro { --cor: linear-gradient(135deg, #3FC0F7, #0A8FD6); --tom: #0A8FD6; }
+.colunas-ic .azul { --tom: var(--azul-profundo); }
+
+/* Barras horizontais de participação (%), com rótulo à esquerda e valor na ponta */
+.barras-pct { display: grid; gap: 12px; }
+.barras-pct .bp { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 18px; font-size: 22px; color: var(--cinza-texto); }
+.barras-pct .bp > span strong { color: var(--azul-profundo); font: 700 26px/1 var(--fonte-titulo); }
+.barras-pct .bp > div { position: relative; height: 36px; border-radius: 10px; background: #EEF4F9; }
+.barras-pct .bp i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); border-radius: 10px; background: linear-gradient(90deg, #0AA0E6, #0C6BAA); transform-origin: left center; }
+.barras-pct .bp b { position: absolute; right: calc(100% - var(--v) + 14px); top: 7px; font: 700 23px/1 var(--fonte-titulo); color: #fff; }
+.slide.ativo .barras-pct .bp i { animation: aest-crescer-x 1.3s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 160ms + .6s); }
+.slide.ativo .barras-pct .bp b { animation: aest-surgir .4s ease-out both; animation-delay: calc(var(--n, 0) * 160ms + 1.6s); }
+
+/* De → para em números (hoje → meta), cards lado a lado com seta laranja */
+.salto { position: absolute; display: grid; grid-template-columns: 1fr 84px 1fr; align-items: center; gap: 20px; }
+.salto > .seta { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-laranja); color: #fff; box-shadow: 0 10px 24px rgba(255,96,6,.3); }
+.salto > .seta .ic { width: 44px; height: 44px; }
+
+.estatico .grafico-area *, .editando .grafico-area *, .estatico .barras-pct *, .editando .barras-pct * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .grafico-area *, .barras-pct * { animation: none !important; } }
+
+/* Detalhes dentro do card de número (lista curta abaixo do rótulo) e card azul-claro */
+.num-card .det { margin: 12px 0 0; padding: 12px 0 0 22px; border-top: 2px solid rgba(255,255,255,.32); font-size: 19px; line-height: 1.3; font-weight: 600; }
+.num-card .det li { margin: 0 0 6px; }
+.num-card.claro { background: linear-gradient(135deg, #3FC0F7 0%, #0A8FD6 100%); box-shadow: 0 16px 34px rgba(10,143,214,.22); }
