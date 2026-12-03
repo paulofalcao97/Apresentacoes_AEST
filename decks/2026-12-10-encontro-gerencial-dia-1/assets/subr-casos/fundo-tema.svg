@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Casos de Regional</title><desc id="desc">Fundo amarelo e laranja com faixa para o subtema. Textos e logo ficam no HTML.</desc>
+<defs>
+<linearGradient id="campo" x1="0" y1="0.66" x2="1" y2=".15"><stop stop-color="#FFF1BC"/><stop offset=".45" stop-color="#FFD774"/><stop offset=".79" stop-color="#FFB615"/><stop offset="1" stop-color="#FA921F"/></linearGradient>
+<linearGradient id="aba" x1="0" y1="1" x2=".84" y2="0"><stop stop-color="#FD6300"/><stop offset=".5" stop-color="#FA921F"/><stop offset="1" stop-color="#FFB615"/></linearGradient>
+<linearGradient id="faixa" x1="0" y1=".55" x2="1" y2=".45"><stop stop-color="#73310E"/><stop offset=".42" stop-color="#A9490D"/><stop offset=".8" stop-color="#94390D"/><stop offset="1" stop-color="#78300E"/></linearGradient>
+<linearGradient id="miolo" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#C14508"/><stop offset=".47" stop-color="#FD730A"/><stop offset="1" stop-color="#FFB615"/></linearGradient>
+<linearGradient id="metal" x1="0" y1=".94" x2="1" y2=".06"><stop stop-color="#FC8712"/><stop offset=".31" stop-color="#FFD366"/><stop offset=".55" stop-color="#FFAE20"/><stop offset="1" stop-color="#FFF2B2"/></linearGradient>
+</defs>
+<g id="fundo">
+<path fill="url(#campo)" d="M0 0h1500v900H0z"/>
+<path d="M1300-70l-209 569 473-145v138L926 693 1218-70z" fill="#FFFFFF" opacity=".22"/>
+<path d="M1463-110l-172 463 276-84v96l-415 128 224-603z" fill="url(#aba)" opacity=".86"/>
+<path d="M1510-68l-125 335 198-60" fill="none" stroke="#FFE4A1" stroke-width="3"/>
+<path d="M1383-80l-180 483 322-99" fill="none" stroke="#FFFFFF" stroke-opacity=".48" stroke-width="2"/>
+<path d="M-110 342L108 0h93L-110 478z" fill="#FFFFFF" opacity=".18"/>
+<path d="M-210 362L54-44" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".52"/>
+</g>
+<g id="faixa-subtema">
+<path fill="#AA560C" opacity=".23" d="M0 665h1500v163H0z"/>
+<path fill="#004F73" d="M0 654h1500v162H0z"/>
+<path fill="url(#faixa)" d="M0 657h1500v156H0z"/>
+<path fill="#FFDD81" d="M0 657h1500v4H0z"/>
+<path fill="#FFB615" d="M0 811h1500v4H0z"/>
+<path stroke="#FFC968" stroke-width="2" d="M454 686v97"/>
+</g></svg>

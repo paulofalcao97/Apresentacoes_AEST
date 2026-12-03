@@ -138,7 +138,7 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | Tela de espera | `<img class="marca-espera" src="(marca)" hidden>` antes do `<main>`. Só a marca até o primeiro toque, que entra em tela cheia. Não aparece com `#N` no endereço nem em `?estatico`. |
 | Mouse que some | Automático: some depois de 2 s parado. |
 | Apresentação embutida | `<section class="slide embutido"><iframe src="..."></iframe></section>`. O deck manda `{aest:'inicio'}` ao entrar; a página embutida devolve `{aest:'proximo'}` / `{aest:'anterior'}` nas pontas. O empacotador copia o HTML como arquivo. Exemplo: BBB do Acesso no dia 2. |
-| Estúdio de TV (`.estudio`) | `.plateia`, `.bug-tv` (marca no canto com AO VIVO), `.vinheta-tv` (abre o bloco) e `.capa-laranja` (`.triangulo-programa`, `.etiqueta-papel`, `.alfinete`). |
+| Casos de Regional (`.casos`, `.capa-casos`) | Estúdio de TV (`img.fundo-casos`), fotos em `.polaroide` com `.num`, `.tarja-casos` (logo, bloco, frase, `.ao-vivo`) e `.vinheta-casos` ("Nosso tema de hoje", abre o bloco). Capa = exportação do Canva. |
 
 **Criados para a ATI (Encontro 2026)** (exemplo vivo: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`):
 
@@ -218,3 +218,10 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.barras-pct` | Barras horizontais de participação (`--v` em %, `--n` atraso) com valor na ponta. |
 | `.salto` | Dois cards de número com seta laranja no meio (hoje → meta). |
 | `.num-card .det`, `.num-card.claro` | Lista curta de detalhes dentro do card de número; variante azul-claro. |
+
+### Componentes do APS para Todos (dia 1, 03/12)
+| Classe | Uso |
+|---|---|
+| `.polaroide.antes` / `.polaroide.depois` + `.seta-ad` | Par antes → depois com seta laranja; no depois, `img.selo-ok` (selo de entrega, `assets/subras/selo-entregue.svg`). |
+| `.fin-aps` (em `.cards-2`) | Card de financiamento: `.comparar` com `.ano-linha` (ano, valor contando, barra `--v`; `.maior` destaca e leva `.aumento`) e `.valor-g` (valor grande). |
+| `.janela.quadrada` | Moldura de janela com a imagem recortada em quadrado (`object-position` mostra o título do documento). |

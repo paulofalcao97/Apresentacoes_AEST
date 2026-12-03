@@ -781,78 +781,6 @@ kbd {
 .estatico .hbarras *, .editando .hbarras * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .hbarras * { animation: none !important; } }
 
-/* ======================================================================
-   Estúdio de TV ("Casos de Regional", fala da SUBR, Encontro 2026)
-   Cenário quente (parede creme, colunas, poltronas; ver bloco v3) com holofotes, fotos com selo AO VIVO e tarja inferior (gerador de caracteres).
-   ====================================================================== */
-.slide.estudio {
-  background:
-    radial-gradient(ellipse 55% 60% at 50% 38%, rgba(120,200,245,.55), rgba(120,200,245,0) 70%),
-    linear-gradient(180deg, #0B2B52 0%, #134F88 58%, #0E3A68 70%, #0A2747 100%);
-  overflow: hidden;
-}
-/* colunas laterais com brilho laranja → azul */
-.slide.estudio::before, .slide.estudio::after {
-  content: ""; position: absolute; top: 0; bottom: 180px; width: 150px;
-  background: linear-gradient(90deg, rgba(255,137,0,0) 0%, rgba(255,137,0,.55) 30%, #FFB766 50%, rgba(10,160,230,.6) 70%, rgba(10,160,230,0) 100%);
-  opacity: .55; filter: blur(2px);
-}
-.slide.estudio::before { left: 60px; }
-.slide.estudio::after { right: 60px; }
-.estudio .holofotes { position: absolute; inset: 0 0 180px 0; pointer-events: none;
-  background:
-    conic-gradient(from 160deg at 20% -5%, transparent 0deg, rgba(255,255,255,.10) 10deg, transparent 22deg),
-    conic-gradient(from 178deg at 80% -5%, transparent 0deg, rgba(255,255,255,.10) 12deg, transparent 24deg);
-}
-.estudio .piso { position: absolute; left: 0; right: 0; bottom: 180px; height: 210px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10,160,230,.0), rgba(10,160,230,.22) 40%, rgba(255,137,0,.18)); border-top: 2px solid rgba(255,255,255,.18); }
-
-/* fotos do bloco */
-.tv-fotos { position: absolute; left: 230px; right: 230px; top: 70px; bottom: 260px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 46px 54px; }
-.tv-foto { position: relative; width: var(--w, 520px); margin: 0; background: #fff; padding: 12px 12px 0; border-radius: 12px; box-shadow: 0 26px 50px rgba(0,0,0,.45); }
-.tv-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-.tv-foto figcaption { margin: 12px -12px 0; padding: 14px 18px 12px; border-radius: 0 0 12px 12px; text-align: center;
-  font: 700 22px/1.15 var(--fonte-titulo); color: #fff; background: linear-gradient(90deg, #134F88, #0C6BAA); }
-.tv-foto .selo-tv { position: absolute; left: -22px; top: -24px; display: flex; align-items: center; gap: 10px; }
-.tv-foto .selo-tv b { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 800 26px/1 var(--fonte-titulo); color: #fff; background: linear-gradient(160deg, #FFA53A, #FF6A00); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
-.tv-foto .selo-tv span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 5px; border-radius: 999px; background: #fff; font: 800 15px/1 var(--fonte-titulo); letter-spacing: .12em; color: #134F88; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
-.tv-foto .selo-tv span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #E8312B; box-shadow: 0 0 0 0 rgba(232,49,43,.6); }
-.slide.ativo .tv-foto .selo-tv span::before { animation: aest-gravando 1.4s ease-out infinite; }
-@keyframes aest-gravando { 0% { box-shadow: 0 0 0 0 rgba(232,49,43,.6); } 100% { box-shadow: 0 0 0 12px rgba(232,49,43,0); } }
-
-/* tarja inferior (gerador de caracteres) */
-.tarja-tv { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; display: grid; grid-template-columns: 330px 1fr; align-items: center;
-  background: linear-gradient(90deg, #0C6BAA 0%, #134F88 55%, #0B2B52 100%); border-top: 6px solid #FF8900; }
-.tarja-tv .marca-tv { height: 120px; display: flex; flex-direction: column; justify-content: center; padding-left: 70px; border-right: 3px solid rgba(255,255,255,.35);
-  font: 700 40px/.95 var(--fonte-titulo); color: #fff; }
-.tarja-tv .marca-tv em { font-style: normal; color: #FFB766; font-size: 30px; }
-.tarja-tv .texto-tv { padding: 0 200px 0 48px; }
-.tarja-tv .texto-tv small { display: block; margin-bottom: 10px; font: 700 21px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #FFB766; }
-.tarja-tv .texto-tv q { display: block; font: 600 44px/1.1 var(--fonte-titulo); color: #fff; quotes: "“" "”"; }
-.tarja-tv .logo-tv { position: absolute; right: 50px; top: 50%; transform: translateY(-50%); height: 70px; filter: brightness(0) invert(1); opacity: .9; }
-.slide.ativo .tarja-tv { animation: aest-tarja .7s cubic-bezier(.2,.7,.2,1) both .1s; }
-@keyframes aest-tarja { from { transform: translateY(100%); } to { transform: none; } }
-
-/* capa do programa */
-.slide.capa-tv { overflow: hidden;
-  background:
-    radial-gradient(ellipse 50% 70% at 72% 55%, rgba(120,200,245,.55), rgba(120,200,245,0) 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M30 2h60l30 50-30 50H30L0 52z' fill='none' stroke='white' stroke-opacity='.06' stroke-width='3'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #0AA0E6 0%, #0C6BAA 45%, #134F88 100%); }
-.capa-tv .hex-programa { position: absolute; left: 130px; top: 120px; width: 760px; }
-.capa-tv .hex-programa svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
-.capa-tv .nome-programa { position: absolute; left: 245px; top: 300px; width: 540px; margin: 0; font: 800 112px/.9 var(--fonte-titulo); color: #fff; letter-spacing: -.01em; text-shadow: 0 6px 18px rgba(150,60,0,.35); }
-.capa-tv .nome-programa em { display: block; font-style: normal; font-size: 70px; color: #134F88; text-shadow: none; margin: 4px 0; }
-.capa-tv .apresentador { position: absolute; left: 230px; top: 760px; padding: 20px 40px 16px; background: #fff; border-radius: 10px; transform: rotate(-4deg); border-left: 14px solid #FF8900; box-shadow: 0 18px 34px rgba(0,0,0,.3);
-  font: 700 40px/1 var(--fonte-titulo); color: #134F88; }
-.capa-tv .apresentador strong { font-size: 70px; color: #0B2B52; margin-left: 8px; }
-.capa-tv .pessoa { position: absolute; right: 120px; bottom: 0; height: 960px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); }
-.capa-tv .rabiscos { position: absolute; inset: 0; pointer-events: none; }
-.capa-tv .rabiscos path, .capa-tv .rabiscos text { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-.capa-tv .rabiscos text { fill: #fff; stroke: none; font: 800 150px/1 var(--fonte-titulo); }
-.capa-tv .logos { position: absolute; left: 60px; bottom: 44px; display: flex; gap: 30px; align-items: center; }
-.capa-tv .logos img { height: 70px; filter: brightness(0) invert(1); }
-
 /* ---------- Tela de espera, cortina entre slides, mouse oculto e apresentação embutida ---------- */
 .mouse-oculto, .mouse-oculto * { cursor: none !important; }
 .tela-espera { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 45%, #134F88 0%, #0B2B52 55%, #061A33 100%); transition: opacity .6s ease; }
@@ -871,123 +799,6 @@ kbd {
 @media (prefers-reduced-motion: reduce) { .cortina { display: none; } }
 .slide.embutido { background: #061A33; }
 .slide.embutido > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-
-/* ---------- Casos de Regional v2: capa laranja (lógica do Canva da SUBR) e estúdio mais "TV" ---------- */
-.slide.capa-laranja {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M30 2h60l30 50-30 50H30L0 52z' fill='none' stroke='white' stroke-opacity='.10' stroke-width='3'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 60% 70% at 62% 45%, #FFC46B 0%, rgba(255,196,107,0) 70%),
-    linear-gradient(135deg, #FFA53A 0%, #FF8900 50%, #E8650A 100%);
-}
-.capa-laranja .raios-capa { position: absolute; inset: 0; pointer-events: none; opacity: .35;
-  background: repeating-conic-gradient(from 0deg at 62% 45%, rgba(255,255,255,.22) 0deg 6deg, transparent 6deg 18deg);
-  -webkit-mask: radial-gradient(circle at 62% 45%, #000 0, transparent 65%); mask: radial-gradient(circle at 62% 45%, #000 0, transparent 65%); }
-.slide.ativo .capa-laranja .raios-capa, .slide.capa-laranja.ativo .raios-capa { animation: aest-gira 60s linear infinite; }
-@keyframes aest-gira { to { transform: rotate(360deg); } }
-.capa-laranja .triangulo-programa { position: absolute; left: 60px; top: 40px; width: 760px; transform: rotate(-9deg); }
-.capa-laranja .triangulo-programa svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(120,40,0,.45)); }
-.capa-laranja .nome-tri { position: absolute; left: 0; right: 0; top: 33%; margin: 0; text-align: center; color: #fff;
-  font: 800 118px/.86 var(--fonte-titulo); letter-spacing: -.02em; text-shadow: 0 6px 16px rgba(10,30,70,.45); }
-.capa-laranja .nome-tri span { display: block; }
-.capa-laranja .nome-tri em { display: block; font-style: normal; font-size: 70px; color: #FFB766; margin: 6px 0; }
-.capa-laranja .pessoa { position: absolute; right: auto; left: 820px; bottom: 0; height: 1010px; filter: drop-shadow(0 20px 40px rgba(110,40,0,.4)); }
-.capa-laranja .rabiscos path { stroke: #fff; stroke-width: 10; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.capa-laranja .rabiscos text { fill: #fff; font: 800 170px/1 var(--fonte-titulo); }
-.capa-laranja .etiqueta-papel { position: absolute; left: 230px; top: 790px; padding: 28px 56px 22px 70px; transform: rotate(-6deg);
-  background: linear-gradient(170deg, #FFF8EC, #F3E3C6); border-radius: 6px 14px 8px 18px; box-shadow: 0 18px 30px rgba(110,40,0,.35);
-  font: 700 44px/1 var(--fonte-titulo); color: #134F88; }
-.capa-laranja .etiqueta-papel strong { font-size: 84px; color: #0B2B52; margin-left: 10px; }
-.capa-laranja .alfinete { position: absolute; left: 22px; top: -18px; width: 40px; height: 40px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7FD3FF, #0C6BAA 60%, #0B2B52); box-shadow: 0 6px 10px rgba(0,0,0,.35); }
-.capa-laranja .alfinete::after { content: ""; position: absolute; left: 18px; top: 34px; width: 4px; height: 26px; background: #9AA7B4; border-radius: 2px; transform: rotate(8deg); }
-.capa-laranja .logos { left: auto; right: 60px; }
-
-/* Estúdio: marca do programa no canto (como emissora), holofotes que varrem e vinheta de entrada */
-.estudio .tv-fotos { bottom: 330px; }
-.estudio .bug-tv { position: absolute; right: 44px; top: 36px; display: flex; align-items: center; gap: 12px; padding: 10px 16px 8px; border-radius: 10px;
-  background: rgba(6,26,51,.7); border: 2px solid rgba(255,255,255,.25); font: 800 22px/1 var(--fonte-titulo); color: #fff; z-index: 2; }
-.estudio .bug-tv em { font-style: normal; color: #FFB766; }
-.estudio .bug-tv span { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; letter-spacing: .12em; color: #fff; background: #E8312B; border-radius: 999px; padding: 6px 11px 4px; }
-.estudio .bug-tv span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
-.slide.estudio.ativo .bug-tv span::before { animation: aest-pisca 1s steps(2) infinite; }
-@keyframes aest-pisca { 50% { opacity: 0; } }
-.slide.estudio.ativo .holofotes { animation: aest-varre 7s ease-in-out infinite alternate; transform-origin: 50% 0; }
-@keyframes aest-varre { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
-.estudio .vinheta-tv { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; opacity: 0;
-  background: radial-gradient(ellipse at center, rgba(255,137,0,.95), rgba(232,101,10,.97) 60%, #B84A00); }
-.estudio .vinheta-tv span { font: 800 150px/.9 var(--fonte-titulo); color: #fff; text-align: center; letter-spacing: -.02em; text-shadow: 0 8px 24px rgba(10,30,70,.45); }
-.estudio .vinheta-tv em { font-style: normal; color: #134F88; }
-.slide.estudio.ativo .vinheta-tv { animation: aest-vinheta 1.5s cubic-bezier(.2,.7,.2,1) both; }
-.slide.estudio.ativo .vinheta-tv span { animation: aest-vinheta-txt 1.5s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes aest-vinheta { 0% { opacity: 1; clip-path: circle(0% at 50% 50%); } 25% { clip-path: circle(80% at 50% 50%); } 75% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes aest-vinheta-txt { 0% { transform: scale(.4) rotate(-8deg); } 35% { transform: scale(1.05) rotate(-3deg); } 70% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.4); opacity: 0; } }
-[data-tema="evento"] .slide.estudio.ativo [data-anim] { animation-delay: calc(var(--i, 0) * 160ms + 1.25s); }
-.slide.estudio.ativo .tarja-tv { animation-delay: 1.1s; }
-.estatico .estudio .vinheta-tv, .editando .estudio .vinheta-tv { display: none; }
-.estatico .slide.estudio .holofotes, .estatico .capa-laranja .raios-capa { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .estudio .vinheta-tv { display: none; } .estudio .holofotes, .capa-laranja .raios-capa { animation: none !important; } }
-
-/* ---------- Casos de Regional v3: mais perto do Canva da SUBR (cenário de "Casos de Família") nas cores do evento ----------
-   Estúdio: parede creme iluminada, colunas laranja, painéis laterais azuis, poltronas e piso que reflete.
-   Capa: fundo amarelo-laranja com triângulos, triângulo laranja de borda clara, etiqueta de papel rasgado e alfinete vermelho. */
-.slide.estudio {
-  background:
-    repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 46px, rgba(255,255,255,.10) 46px 54px) left top / 170px 100% no-repeat,
-    linear-gradient(90deg, #0B2B52 0%, #134F88 70%, #0C6BAA 100%) left top / 170px 100% no-repeat,
-    repeating-linear-gradient(65deg, rgba(255,255,255,0) 0 46px, rgba(255,255,255,.10) 46px 54px) right top / 170px 100% no-repeat,
-    linear-gradient(270deg, #0B2B52 0%, #134F88 70%, #0C6BAA 100%) right top / 170px 100% no-repeat,
-    radial-gradient(ellipse 45% 55% at 50% 30%, #FFF8EA 0%, rgba(255,248,234,0) 75%),
-    linear-gradient(180deg, #F6DDB4 0%, #EFC995 45%, #D99A55 64%, #B86A2A 100%);
-}
-.slide.estudio::before, .slide.estudio::after {
-  top: 0; bottom: 362px; width: 120px; opacity: 1; filter: none;
-  background:
-    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 150px, rgba(255,226,170,.9) 150px 157px, rgba(110,40,0,.45) 157px 164px),
-    linear-gradient(90deg, #8A3A00 0%, #E8650A 22%, #FFB766 48%, #FFD9A0 52%, #FF8900 74%, #8A3A00 100%);
-  box-shadow: 0 0 60px rgba(255,160,60,.55);
-}
-.slide.estudio::before { left: 160px; }
-.slide.estudio::after { right: 160px; }
-.estudio .holofotes {
-  background:
-    conic-gradient(from 160deg at 22% -5%, transparent 0deg, rgba(255,236,200,.35) 10deg, transparent 22deg),
-    conic-gradient(from 178deg at 78% -5%, transparent 0deg, rgba(255,236,200,.35) 12deg, transparent 24deg);
-}
-.estudio .piso { bottom: 180px; height: 190px; border-top: 3px solid rgba(255,226,170,.8);
-  background:
-    linear-gradient(90deg, rgba(255,137,0,0) 9%, rgba(255,183,102,.55) 12%, rgba(255,137,0,0) 15%, rgba(255,137,0,0) 85%, rgba(255,183,102,.55) 88%, rgba(255,137,0,0) 91%),
-    radial-gradient(ellipse 50% 90% at 50% 0%, rgba(255,240,215,.75), rgba(255,240,215,0) 70%),
-    linear-gradient(180deg, #E3AE6E 0%, #C98443 55%, #A5602A 100%); }
-.estudio .poltronas { position: absolute; left: 0; right: 0; bottom: 176px; height: 260px; pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 260'%3E%3Crect x='40' y='0' width='220' height='175' rx='60' fill='%23C84F00'/%3E%3Crect x='55' y='15' width='190' height='140' rx='50' fill='%23E8650A'/%3E%3Crect x='30' y='140' width='240' height='80' rx='26' fill='%23FF8900'/%3E%3Crect x='0' y='95' width='72' height='140' rx='32' fill='%23D45A00'/%3E%3Crect x='228' y='95' width='72' height='140' rx='32' fill='%23D45A00'/%3E%3Crect x='40' y='230' width='16' height='30' rx='4' fill='%235A2400'/%3E%3Crect x='244' y='230' width='16' height='30' rx='4' fill='%235A2400'/%3E%3C/svg%3E") left -110px bottom 0 / 300px 260px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 260'%3E%3Crect x='40' y='0' width='220' height='175' rx='60' fill='%23C84F00'/%3E%3Crect x='55' y='15' width='190' height='140' rx='50' fill='%23E8650A'/%3E%3Crect x='30' y='140' width='240' height='80' rx='26' fill='%23FF8900'/%3E%3Crect x='0' y='95' width='72' height='140' rx='32' fill='%23D45A00'/%3E%3Crect x='228' y='95' width='72' height='140' rx='32' fill='%23D45A00'/%3E%3Crect x='40' y='230' width='16' height='30' rx='4' fill='%235A2400'/%3E%3Crect x='244' y='230' width='16' height='30' rx='4' fill='%235A2400'/%3E%3C/svg%3E") right -110px bottom 0 / 300px 260px no-repeat;
-  filter: drop-shadow(0 14px 18px rgba(90,30,0,.4)); }
-.estudio .tv-fotos { left: 250px; right: 250px; top: 84px; bottom: 356px; gap: 40px 44px; }
-.estudio .tv-foto { background: linear-gradient(170deg, #FFF8EC, #F3E3C6); box-shadow: 0 0 0 3px #E8B36A, 0 26px 50px rgba(90,30,0,.45); }
-.estudio .tv-foto figcaption { background: linear-gradient(90deg, #0B2B52, #134F88); font-weight: 600; }
-.estudio .tv-foto .selo-tv b { background: linear-gradient(160deg, #FFB766, #E8650A); }
-.estudio .tarja-tv { background: linear-gradient(90deg, #B84A00 0%, #E8650A 45%, #C85400 100%); border-top: 6px solid #FFB766; box-shadow: 0 -10px 30px rgba(90,30,0,.35); }
-.estudio .tarja-tv .marca-tv { color: #FFF1DA; border-right-color: rgba(255,241,218,.45); }
-.estudio .tarja-tv .marca-tv em { color: #0B2B52; }
-.estudio .tarja-tv .texto-tv small { color: #FFE2B8; }
-.estudio .tarja-tv .texto-tv q { text-shadow: 0 2px 8px rgba(90,30,0,.35); }
-
-.slide.capa-laranja {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M0 104L60 0l60 104z' fill='none' stroke='white' stroke-opacity='.10' stroke-width='3'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 60% 70% at 62% 45%, #FFD27A 0%, rgba(255,210,122,0) 70%),
-    linear-gradient(135deg, #FFB52E 0%, #FFA020 50%, #FF8900 100%);
-}
-.capa-laranja .triangulo-programa svg { filter: drop-shadow(0 26px 34px rgba(140,50,0,.45)); }
-.capa-laranja .nome-tri { top: 31%; transform: rotate(-6deg); color: #FFF8EC; paint-order: stroke fill; -webkit-text-stroke: 10px #7A2E00;
-  text-shadow: 0 8px 18px rgba(90,30,0,.45); }
-.capa-laranja .nome-tri em { color: #FFF8EC; font-size: 72px; }
-.capa-laranja .etiqueta-papel { top: 770px; padding: 34px 70px 28px 84px; border-radius: 0; background: linear-gradient(170deg, #FFF6E2, #F1DDB8);
-  clip-path: polygon(0 6%, 4% 0, 9% 5%, 15% 1%, 22% 6%, 30% 0, 37% 4%, 45% 1%, 53% 6%, 61% 0, 69% 5%, 77% 1%, 85% 6%, 92% 0, 100% 5%, 98% 30%, 100% 55%, 97% 78%, 100% 96%, 93% 100%, 86% 95%, 78% 100%, 70% 95%, 62% 100%, 54% 96%, 46% 100%, 38% 95%, 30% 100%, 22% 95%, 14% 100%, 6% 95%, 0 100%, 2% 75%, 0 50%, 3% 25%);
-  filter: drop-shadow(0 14px 18px rgba(110,40,0,.35)); box-shadow: none; }
-.capa-laranja .etiqueta-papel .alfinete { left: 26px; top: 18px; background: radial-gradient(circle at 35% 30%, #FF8A80, #E8312B 55%, #8E1712); }
-.capa-laranja .etiqueta-papel .alfinete::after { display: none; }
 
 /* ---------- Sumário escondido (borda esquerda ou S) ---------- */
 .sumario-borda { position: fixed; left: 0; top: 0; bottom: 0; width: 14px; z-index: 40; }
@@ -1534,3 +1345,95 @@ kbd {
 .num-card .det { margin: 12px 0 0; padding: 12px 0 0 22px; border-top: 2px solid rgba(255,255,255,.32); font-size: 19px; line-height: 1.3; font-weight: 600; }
 .num-card .det li { margin: 0 0 6px; }
 .num-card.claro { background: linear-gradient(135deg, #3FC0F7 0%, #0A8FD6 100%); box-shadow: 0 16px 34px rgba(10,143,214,.22); }
+
+/* ======================================================================
+   Casos de Regional v4 (dia 1, 03/12): capa igual à do Canva; blocos no estúdio enviado pelo Paulo, com a logo da parede
+   e as poltronas à mostra, fotos em polaroide numerada à direita e tarja laranja nas fontes da marca.
+   Ao entrar no bloco, a vinheta "Nosso tema de hoje" (fundo amarelo com faixa) mostra o número e o tema e se fecha em círculo.
+   ====================================================================== */
+.slide.casos, .slide.capa-casos { overflow: hidden; background: #E8650A; }
+.fundo-casos { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.casos .polaroide { padding-bottom: 64px; box-shadow: 0 22px 40px rgba(80,25,0,.38), 0 2px 6px rgba(80,25,0,.15); }
+.casos .polaroide figcaption { bottom: 12px; min-height: 48px; display: grid; place-items: center; font-size: 24px; color: #7A2E00; }
+.casos .polaroide.duas-linhas { padding-bottom: 78px; }
+.casos .polaroide.duas-linhas figcaption { min-height: 60px; font-size: 21px; }
+.casos .polaroide .num { position: absolute; left: -22px; top: -24px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 28px/1 var(--fonte-titulo); color: #fff; background: var(--grad-laranja); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(120,50,0,.3); }
+
+/* tarja (gerador de caracteres) por cima da faixa do estúdio */
+.casos .tarja-casos { position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+  background: linear-gradient(90deg, #B84A06 0%, #F08A1C 28%, #E8650A 62%, #C04F06 100%); border-top: 6px solid #FFD27A; box-shadow: 0 -12px 30px rgba(80,25,0,.35); }
+.casos .logo-tarja { position: absolute; left: 34px; bottom: 14px; width: 300px; filter: drop-shadow(0 10px 16px rgba(80,25,0,.45)); }
+.casos .texto-tarja { position: absolute; left: 380px; right: 230px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding-left: 36px; border-left: 3px solid rgba(255,226,170,.6); margin: 30px 0; }
+.casos .texto-tarja small { font: 700 23px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #FFE7B0; }
+.casos .texto-tarja q { font: 700 50px/1.08 var(--fonte-titulo); color: #fff; quotes: "“" "”"; text-wrap: balance; text-shadow: 0 3px 10px rgba(80,25,0,.35); }
+.casos .ao-vivo { position: absolute; right: 50px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 8px; border-radius: 999px;
+  background: #fff; font: 800 20px/1 var(--fonte-titulo); letter-spacing: .12em; color: #8A3A00; box-shadow: 0 8px 18px rgba(80,25,0,.25); }
+.casos .ao-vivo::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #E8312B; }
+.slide.casos.ativo .ao-vivo::before { animation: aest-pisca 1s steps(2) infinite; }
+.slide.casos.ativo .tarja-casos { animation: aest-tarja .7s cubic-bezier(.2,.7,.2,1) both 2.9s; }
+
+@keyframes aest-tarja { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes aest-pisca { 50% { opacity: 0; } }
+
+/* vinheta "Nosso tema de hoje" */
+.casos .vinheta-casos { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; overflow: hidden; }
+.casos .vinheta-casos > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.casos .vinheta-casos .bloco-n { position: absolute; left: 150px; top: 170px; margin: 0; font: 700 80px/1 var(--fonte-titulo); letter-spacing: .04em; text-transform: uppercase; color: #8A3A00; }
+.casos .vinheta-casos .bloco-n b { display: block; font-size: 420px; line-height: .8; letter-spacing: -.04em; color: #fff; text-shadow: 0 10px 30px rgba(140,60,0,.35); }
+.casos .vinheta-casos .logo-vinheta { position: absolute; left: 40px; top: 640px; width: 430px; filter: drop-shadow(0 14px 22px rgba(90,30,0,.4)); }
+.casos .vinheta-casos .tema-hoje { position: absolute; left: 584px; right: 80px; top: 785px; height: 194px; margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  font: 700 66px/1.02 var(--fonte-titulo); color: #fff; text-shadow: 0 3px 10px rgba(60,20,0,.35); }
+.casos .vinheta-casos .tema-hoje small { font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: #FFDD81; text-shadow: none; }
+.slide.casos.ativo .vinheta-casos { animation: aest-vinheta-casos 3s ease both; }
+.slide.casos.ativo .vinheta-casos .bloco-n { animation: aest-entra-esq .6s cubic-bezier(.2,.7,.2,1) both .15s; }
+.slide.casos.ativo .vinheta-casos .logo-vinheta { animation: aest-entra-zoom .6s cubic-bezier(.2,.7,.2,1) both; }
+.slide.casos.ativo .vinheta-casos .tema-hoje { animation: aest-entra-esq .6s cubic-bezier(.2,.7,.2,1) both .35s; }
+@keyframes aest-vinheta-casos { 0%, 80% { opacity: 1; clip-path: circle(100% at 50% 50%); } 100% { opacity: 1; clip-path: circle(0% at 50% 50%); } }
+@keyframes aest-entra-esq { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes aest-entra-zoom { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+[data-tema="evento"] .slide.casos.ativo [data-anim] { animation-delay: calc(var(--i, 0) * 160ms + 2.6s); }
+.estatico .casos .vinheta-casos, .editando .casos .vinheta-casos { display: none; }
+.estatico .slide.casos .tarja-casos { animation: none; }
+@media (prefers-reduced-motion: reduce) { .casos .vinheta-casos { display: none; } .slide.casos .tarja-casos { animation: none; } }
+
+/* ======================================================================
+   APS para Todos (dia 1, 03/12): antes → depois com selo de entrega, financiamento com valores grandes e barras,
+   janela quadrada (recorte do documento) e desafios em caixas laranja
+   ====================================================================== */
+.polaroide.antes figcaption, .polaroide.depois figcaption { font-size: 24px; letter-spacing: .14em; text-transform: uppercase; }
+.polaroide.antes figcaption { color: #7A8794; }
+.polaroide.depois figcaption { color: var(--laranja-fim); }
+.polaroide .selo-ok { position: absolute; right: -44px; top: -56px; width: 116px; height: auto; border-radius: 0; filter: drop-shadow(0 8px 14px rgba(120,50,0,.3)); rotate: 8deg; }
+.seta-ad { position: absolute; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--grad-laranja); color: #fff; z-index: 2;
+  box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(255,96,6,.3); }
+.seta-ad .ic { width: 44px; height: 44px; --traco: 2.6; }
+
+.fin-aps .card { display: flex; flex-direction: column; }
+.fin-aps .card-cab h3 { font-size: 38px; }
+.fin-aps .card-corpo { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 22px; padding: 18px 46px 36px; font-size: 26px; }
+.fin-aps .card-corpo ul { margin: 0; }
+.fin-aps .card-corpo li { margin: 0 0 10px; }
+.fin-aps .comparar { display: grid; gap: 22px; }
+.fin-aps .ano-linha { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 18px; row-gap: 10px; }
+.fin-aps .ano-linha .ano { font: 700 26px/1 var(--fonte-titulo); color: rgba(255,255,255,.75); }
+.fin-aps .ano-linha b { font: 800 46px/1 var(--fonte-titulo); color: rgba(255,255,255,.85); }
+.fin-aps .ano-linha.maior b { font-size: 64px; color: #fff; }
+.fin-aps .ano-linha b { white-space: nowrap; }
+.fin-aps .ano-linha .aumento { align-self: center; padding: 8px 16px 6px; border-radius: 999px; background: var(--grad-laranja); font: 800 28px/1 var(--fonte-titulo); color: #fff; box-shadow: 0 8px 18px rgba(255,96,6,.35); }
+.fin-aps .ano-linha:not(.maior) b { grid-column: 2 / 4; }
+.fin-aps .trilho { grid-column: 1 / -1; height: 22px; border-radius: 11px; background: rgba(255,255,255,.18); }
+.fin-aps .trilho i { display: block; height: 100%; width: var(--v); border-radius: 11px; background: rgba(255,255,255,.6); transform-origin: left center; }
+.fin-aps .maior .trilho i { background: linear-gradient(90deg, #FFC531, #FF8900); }
+.slide.ativo .fin-aps .trilho i { animation: aest-crescer-x 1.3s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 250ms + .7s); }
+.fin-aps .valor-g b { display: block; font: 800 92px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #fff; }
+.fin-aps .valor-g span { display: block; margin-top: 12px; font: 700 30px/1.1 var(--fonte-titulo); color: #FFD27A; }
+
+.janela.quadrada img { width: 100%; object-fit: cover; object-position: 50% 30%; }
+.desafios-aps .bloco { padding: 30px 38px 28px; }
+.desafios-aps .bloco h3 .bola { width: 62px; height: 62px; }
+.desafios-aps .bloco h3 .bola .ic { width: 32px; height: 32px; }
+
+.estatico .fin-aps *, .editando .fin-aps * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .fin-aps * { animation: none !important; } }
