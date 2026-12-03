@@ -43,3 +43,8 @@ Conceito da área: paródia de programa de TV. Remodelado na identidade do event
 | 6 | Hospitais regionais | "O melhor é meu e eu posso provar!" | HR Conselheiro Lafaiete, Divinópolis, Governador Valadares, Sete Lagoas, Teófilo Otoni |
 
 Música de abertura (2min14) toca na capa (`assets/subr-casos/abertura.mp3`); K pausa.
+
+### MIS (dia 1 desde a reestruturação do roteiro; ajustes de 03/12/2026)
+- Slide 2 abre o card com **"11 de 16"** e mini mapa de MG com as 11 macros de divisa em azul. Fonte da divisão em macros: planilha de regionalização SES-MG/SUBR, versão 2026 (`dados-base/regioes-saude/oficial/`).
+- Macros na divisa (tabela do slide): SP: Extremo Sul, Sudoeste, Triângulo do Sul, Sul · ES: Sudeste, Leste do Sul, Leste, Nordeste · RJ: Sul, Sudeste · BA: Nordeste, Norte, Noroeste · GO: Noroeste, Triângulo do Norte · DF: Noroeste · MS: Triângulo do Sul.
+- Frase de fechamento (sugestão, a confirmar com a equipe): "O diagnóstico está pronto; a retomada depende de pactuação e financiamento."
