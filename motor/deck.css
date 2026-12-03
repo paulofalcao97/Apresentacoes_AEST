@@ -1166,3 +1166,15 @@ kbd {
 @keyframes aest-brilho { 0%, 100% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: .9; } }
 .estatico .slide.sorteio .fundo-sorteio, .editando .slide.sorteio .fundo-sorteio, .estatico .slide.sorteio .brilhos i, .editando .slide.sorteio .brilhos i { animation: none; }
 @media (prefers-reduced-motion: reduce) { .slide.sorteio .fundo-sorteio, .slide.sorteio .brilhos i { animation: none !important; } }
+
+/* Artes de tela cheia do Canva "Fundos evento" (Começaremos em breve, logo do evento): a imagem 16:9 cobre o quadro
+   (no 5:3 corta 60 px de cada lado, onde não há texto nem logo) */
+.slide.fundo-tela { background: #0B4F9E; overflow: hidden; }
+.slide.fundo-tela > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Sorteio dourado (Última chance!): a arte tem logos nas duas pontas e não cabe cortada no 5:3, então entra inteira
+   (largura do quadro) e as faixas de cima e de baixo são preenchidas por uma cópia desfocada da própria arte */
+.slide.sorteio.dourado { background: #8F6A08; }
+.slide.sorteio.dourado .fundo-desfoque { position: absolute; left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(28px) saturate(1.1); }
+.slide.sorteio.dourado .enquadra { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 16 / 9; transform: translateY(-50%); overflow: hidden; }
+.slide.sorteio.dourado .fundo-sorteio { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
