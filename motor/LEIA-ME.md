@@ -229,3 +229,26 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 | `.paradigma` | De (cinza) → para (azul), com `.seta-mov`; use `data-clique` no lado "para". |
 
 Números (`data-contar`) dentro de elementos com `data-clique` contam quando são revelados.
+
+**Criados para as dinâmicas e a Pesquisa de Satisfação (Encontro 2026)** (exemplo vivo: dia 2, bloco "Pesquisa de Satisfação Organizacional 2026" e "Cê é fi de quem?"; dia 1, "Oncê tá?"):
+
+| Classe | Uso |
+|---|---|
+| `.slide.tela-evento` (`.laranja`) | Tela azul (ou laranja) do Canva "Fundos evento" em CSS: `svg.ondas-evento` (grupos `.oa`, `.ob`, `.oc` respiram) e `.bolhas` de luz subindo. Logos ficam brancas. Título claro: `.titulo h2 .realce` em laranja. |
+| `.once` (`.mapa-once`, `.pino`, `.titulo-once`) | Abertura da dinâmica "Oncê tá?": contorno de MG se desenha, pinos caem em cidades-polo (`--k` = ordem), título letra a letra e "?" que balança. |
+| `.cefi` (`svg.boneco` com `.rosto.r0`…`.r4`, `.titulo-cefi`, `.interrogacoes`) | Abertura da dinâmica "Cê é fi de quem?": boneco cuja cabeça gira como roleta trocando de rosto a cada 2 s. Rostos em vetor próprio. |
+| `.pontos-pessoas` (`.enche`, `.maos`) | Grade de pontos, um por pessoa (38 × 33 = 1.254); `.enche` acende linha a linha; `.maos` (com `data-clique`) acende pontos laranja. |
+| `.faixa-mao` | Pílula laranja com mão que acena ("Levante a mão…"). |
+| `svg.grafico-linha` | Linha por ano sobre faixas (Baixo/Mediano/Alto): trechos se desenham por máscara (`.revela`, `--t`, `--dur`), pontos e rótulos entram, o último pulsa. Gerado no `pso.mjs` (ver comentário do bloco). |
+| `.num-heroi` + `.pilula-antes` | Número grande em laranja ao lado de um gráfico, com "era X em AAAA". |
+| `.frase-tela` (`.p` com `--k`, `.realce`, `svg.sublinha`) + `.hex-junta` / `.interrog-fundo` | Frase de transição em tela cheia: palavras entram uma a uma, sublinhado se desenha; hexágonos que se encaixam ou "?" gigante ao fundo. |
+| `.quiz` + `.carta` (`.certa`, `.letra`, `.resposta[data-clique]`, `.selo-certo`) + `.faixa-resposta` | Quiz A/B/C: letras chamam a votação; no clique, números contam, barras de/para crescem e a certa ganha selo. |
+| `.salto-faixas` (`.item-salto`, `.de-para-num`) + `.regua` (`--de`, `--para`, `--t`) | "De → para" com régua de 5 faixas (Muito baixo… Muito alto); o marcador corre de um valor ao outro. `.selo-pontos.cheio` = "+N pontos". |
+| `.contexto` (`.hexico`) | Cartão de contexto com ícone em hexágono (empresa contratada, coordenação criada em…). |
+| `.cartoes-regua` (`.destaque-borda`, `.linha-num`, `.chip-salto`) | Dois cartões lado a lado com número e régua. |
+| `.tabela-faixas` (`.lin.subiu`, `.chip-faixa.baixo/.mediano/.alto`, `.novo`) + `.destaques-col .bloco-num` | Faixa por item, ano a ano; o chip novo vira no lugar. |
+| `.conexoes` (`svg .fio`, `.luz` com `--p: path(...)`, `.no-c.acao/.cat`) | Ações → categorias: fios se desenham e pontos de luz correm por eles. |
+| `.ciclo-pso` (`.etapa.e1/.e2/.e3`, `.orbita`, `.centro`) | Ciclo de três etapas com ponto de luz em órbita que acende cada uma. |
+| `.temas` (`.tema.oportunidade`, `li.baixo`, `.barra-it`, `.acao-tema[data-clique]`) + `.legenda-temas` | Colunas por tema com barras por item e linha do nível Alto (70%). |
+| `.empilhadas` (`.lin-e.atual`, `.pilha .pb/.pm/.pa` com `--v`, `--t`) + `.papel-objetivo` | Barras 100% por faixa que se enchem; objetivo estratégico em "papel" que sobe e flutua. |
+| `.pso-fim` | "Obrigado." com a grade de pontos respirando. |

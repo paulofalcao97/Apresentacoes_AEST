@@ -449,12 +449,51 @@
     </div>
   </section>
 
-  <section class="slide pendente" data-pendente="dinamica">
-    <div class="pendente-cartao dinamica">
-      <span class="tipo"><span class="ic" data-icone="party-popper"></span>Dinâmica</span>
-      <h2>Dinâmica · Cê é fi di quem</h2>
-      <p>Com participação de uma criança · slide da dinâmica a criar</p>
-    </div>
+  <!-- Dinâmica "Cê é fi de quem?" (com uma criança no palco) · tela de abertura animada; o jogo roda no Mentimeter.
+       Releitura das págs. 11 a 16 do Canva "Fundos evento" (DAHcne1Q6qw): o boneco sobe, a cabeça cai no lugar e passa a girar como uma roleta,
+       trocando de rosto a cada 2 s (óculos e bigode, flor no cabelo, cachos e óculos escuros, topete e barba) até voltar ao "?".
+       Os rostos foram desenhados para o deck (vetor próprio), não vêm do Canva. -->
+  <section class="slide tela-evento cefi" data-topico="Dinâmica · Cê é fi de quem?">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="interrogacoes" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div>
+    <svg class="boneco" viewBox="0 0 420 484" aria-hidden="true">
+      <path class="corpo" d="M16 470 C16 342 100 268 210 268 C320 268 404 342 404 470 Q404 484 390 484 H30 Q16 484 16 470 Z" fill="#fff"/>
+      <g class="cabeca-pula"><g class="cabeca">
+        <circle cx="210" cy="130" r="118" fill="#fff"/>
+        <g class="rosto r0"><text x="210" y="186" text-anchor="middle" font-family="League Spartan" font-weight="800" font-size="170" fill="#1592D6">?</text></g>
+        <g class="rosto r1"><path d="M140 92 Q170 72 196 90" stroke="#0D2B5E" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M224 90 Q250 72 280 92" stroke="#0D2B5E" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="172" cy="124" r="28" fill="#fff" stroke="#0D2B5E" stroke-width="9"/><circle cx="248" cy="124" r="28" fill="#fff" stroke="#0D2B5E" stroke-width="9"/><path d="M200 120 Q210 112 220 120" stroke="#0D2B5E" stroke-width="8" fill="none"/>
+        <circle cx="176" cy="128" r="8" fill="#0D2B5E"/><circle cx="244" cy="128" r="8" fill="#0D2B5E"/>
+        <path d="M150 192 C170 160 200 168 210 178 C220 168 250 160 270 192 C248 186 228 192 210 196 C192 192 172 186 150 192 Z" fill="#0D2B5E"/>
+        <path d="M186 214 Q210 226 234 214" stroke="#0D2B5E" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+        <g class="rosto r2"><path d="M86 250 C64 180 70 70 130 28 C170 0 250 0 290 28 C350 70 356 180 334 250 L300 250 C318 200 318 150 306 112 C262 102 226 78 210 50 C196 82 160 104 116 112 C102 150 102 200 120 250 Z" fill="#0D2B5E"/>
+        <g fill="#fff"><circle cx="122" cy="58" r="14"/><circle cx="146" cy="48" r="14"/><circle cx="150" cy="74" r="14"/><circle cx="128" cy="86" r="14"/><circle cx="112" cy="70" r="14"/></g><circle cx="132" cy="68" r="10" fill="#FFB020"/>
+        <ellipse cx="180" cy="138" rx="9" ry="12" fill="#0D2B5E"/><ellipse cx="240" cy="138" rx="9" ry="12" fill="#0D2B5E"/>
+        <circle cx="160" cy="174" r="14" fill="#FFB3A7" opacity=".7"/><circle cx="260" cy="174" r="14" fill="#FFB3A7" opacity=".7"/>
+        <path d="M184 186 Q210 210 236 186" stroke="#0D2B5E" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+        <g class="rosto r3"><g fill="#0D2B5E"><circle cx="210" cy="12" r="40"/><circle cx="160" cy="24" r="38"/><circle cx="260" cy="24" r="38"/><circle cx="118" cy="56" r="38"/><circle cx="302" cy="56" r="38"/>
+        <circle cx="94" cy="104" r="36"/><circle cx="326" cy="104" r="36"/><circle cx="88" cy="154" r="34"/><circle cx="332" cy="154" r="34"/><circle cx="96" cy="200" r="30"/><circle cx="324" cy="200" r="30"/></g>
+        <path d="M120 66 C150 40 270 40 300 66 C280 70 240 64 210 56 C180 64 140 70 120 66Z" fill="#0D2B5E"/>
+        <rect x="134" y="104" width="68" height="46" rx="18" fill="#0D2B5E"/><rect x="218" y="104" width="68" height="46" rx="18" fill="#0D2B5E"/><rect x="198" y="114" width="24" height="9" rx="4" fill="#0D2B5E"/>
+        <path d="M148 114 L170 114" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M232 114 L254 114" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <path d="M178 186 Q210 214 242 186 Z" fill="#0D2B5E"/></g>
+        <g class="rosto r4"><path d="M100 96 C96 40 150 0 214 6 C272 10 318 40 322 96 C300 70 270 58 246 62 C250 40 236 26 214 26 C232 44 222 62 196 64 C160 66 124 76 100 96Z" fill="#0D2B5E"/>
+        <path d="M94 130 C96 190 130 248 210 250 C290 248 324 190 326 130 C316 150 304 160 296 162 C290 200 256 222 210 222 C164 222 130 200 124 162 C116 160 104 150 94 130Z" fill="#0D2B5E"/>
+        <path d="M150 112 Q170 98 190 106" stroke="#0D2B5E" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M230 106 Q250 98 270 112" stroke="#0D2B5E" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="172" cy="136" r="9" fill="#0D2B5E"/><circle cx="248" cy="136" r="9" fill="#0D2B5E"/>
+        <path d="M172 180 C190 164 230 164 248 180 C236 176 222 176 210 180 C198 176 184 176 172 180Z" fill="#0D2B5E"/><path d="M186 192 Q210 214 234 192 Z" fill="#fff"/></g>
+      </g></g>
+    </svg>
+    <h1 class="titulo-cefi" aria-label="Cê é fi de quem?">
+      <span class="linha"><b style="--k:0">Cê</b> <b style="--k:1">é</b> <b style="--k:2">fi</b></span>
+      <span class="linha"><b style="--k:3">de</b> <b style="--k:4">quem</b><b class="interrog">?</b></span>
+    </h1>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
   <!-- Sorteio · 3 CDL + 3 CDL + 2 BH · arte da pág. 3 do Canva "Fundos evento" -->
@@ -1188,12 +1227,456 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="clipboard-check"></span>Apresentação</span>
-      <h2>Pesquisa de Satisfação</h2>
-      <p>8 min · a receber</p>
+  <!-- ================= Pesquisa de Satisfação Organizacional 2026 (8 min) =================
+       Fonte: "PSO 2026 · 1.254 vozes" (PPTX recebido em 03/12/2026), mesma sequência e mesmo roteiro de fala; os slides 5 e 6 (quiz e resposta)
+       viraram um slide só, com a resposta no clique. As falas do roteiro ficam no comentário de cada slide. -->
+
+  <!-- PSO 1 · ABERTURA (0:00–0:35). [Entre sem apresentar título. Deixe o número na tela por 2 segundos, em silêncio.]
+       "Mil duzentas e cinquenta e quatro. Esse é o número de pessoas que pararam o que estavam fazendo para contar, com sinceridade, como é trabalhar na SES.
+       Mais da metade delas, nas regionais. Antes de qualquer gráfico, uma pergunta:" [CLIQUE: aparece a pergunta e pontos laranja se acendem na grade]
+       "levante a mão quem respondeu à pesquisa este ano." [Pausa. Olhe a plateia.] "Então esta história também é de vocês. E ela tem começo, meio,
+       uma reviravolta e um capítulo que ainda não foi escrito."
+       Cena: 1.254 conta enquanto 1.254 pontos (38 × 33, um por pessoa) se acendem linha a linha. -->
+  <section class="slide tela-evento pso pso-abre" data-topico="Pesquisa de Satisfação">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="sobretitulo" data-anim><span class="ic" data-icone="clipboard-check"></span>Pesquisa de Satisfação Organizacional · SES-MG 2026</p>
+    <p class="heroi" data-anim style="--i:2"><span class="num" data-contar>1.254</span></p>
+    <p class="heroi-txt" data-anim style="--i:4">pessoas contaram como é<br><strong>trabalhar aqui.</strong></p>
+    <div class="pontos-pessoas enche" style="left:1040px; top:206px" aria-hidden="true"></div>
+    <div class="pontos-pessoas maos" data-clique="1" style="left:1040px; top:206px" aria-hidden="true"><i style="left:0px; top:540px; --k:0"></i><i style="left:180px; top:108px; --k:1"></i><i style="left:486px; top:306px; --k:2"></i><i style="left:216px; top:432px; --k:3"></i><i style="left:504px; top:306px; --k:4"></i><i style="left:468px; top:360px; --k:5"></i><i style="left:558px; top:126px; --k:6"></i><i style="left:252px; top:414px; --k:7"></i><i style="left:468px; top:18px; --k:8"></i><i style="left:450px; top:270px; --k:9"></i><i style="left:630px; top:468px; --k:10"></i><i style="left:72px; top:288px; --k:11"></i><i style="left:630px; top:396px; --k:12"></i><i style="left:432px; top:342px; --k:13"></i><i style="left:612px; top:522px; --k:14"></i><i style="left:252px; top:198px; --k:15"></i><i style="left:558px; top:180px; --k:16"></i><i style="left:90px; top:162px; --k:17"></i><i style="left:288px; top:162px; --k:18"></i><i style="left:630px; top:324px; --k:19"></i><i style="left:486px; top:504px; --k:20"></i><i style="left:36px; top:162px; --k:21"></i><i style="left:378px; top:288px; --k:22"></i><i style="left:288px; top:108px; --k:23"></i><i style="left:612px; top:18px; --k:24"></i><i style="left:234px; top:198px; --k:25"></i><i style="left:450px; top:540px; --k:26"></i><i style="left:342px; top:90px; --k:27"></i><i style="left:270px; top:162px; --k:28"></i><i style="left:234px; top:234px; --k:29"></i><i style="left:216px; top:306px; --k:30"></i><i style="left:414px; top:126px; --k:31"></i><i style="left:612px; top:270px; --k:32"></i><i style="left:576px; top:360px; --k:33"></i><i style="left:432px; top:306px; --k:34"></i><i style="left:342px; top:396px; --k:35"></i><i style="left:630px; top:234px; --k:36"></i><i style="left:468px; top:144px; --k:37"></i><i style="left:396px; top:198px; --k:38"></i><i style="left:216px; top:216px; --k:39"></i><i style="left:540px; top:504px; --k:40"></i><i style="left:72px; top:486px; --k:41"></i><i style="left:36px; top:234px; --k:42"></i><i style="left:90px; top:36px; --k:43"></i><i style="left:666px; top:126px; --k:44"></i><i style="left:432px; top:72px; --k:45"></i><i style="left:306px; top:342px; --k:46"></i><i style="left:90px; top:540px; --k:47"></i><i style="left:594px; top:522px; --k:48"></i><i style="left:594px; top:522px; --k:49"></i><i style="left:504px; top:162px; --k:50"></i><i style="left:0px; top:144px; --k:51"></i><i style="left:36px; top:0px; --k:52"></i><i style="left:414px; top:126px; --k:53"></i><i style="left:504px; top:288px; --k:54"></i><i style="left:468px; top:126px; --k:55"></i><i style="left:594px; top:126px; --k:56"></i><i style="left:252px; top:522px; --k:57"></i><i style="left:72px; top:288px; --k:58"></i><i style="left:0px; top:540px; --k:59"></i><i style="left:432px; top:540px; --k:60"></i><i style="left:0px; top:522px; --k:61"></i><i style="left:126px; top:558px; --k:62"></i><i style="left:378px; top:396px; --k:63"></i></div>
+    <p class="legenda-pontos" style="left:1040px; top:822px; --i:6" data-anim>cada ponto é uma pessoa</p>
+    <p class="faixa-mao" data-clique="1" data-anim="cresce" style="left:110px; top:730px; font-size:31px"><span class="ic" data-icone="hand"></span>Levante a mão: quem respondeu à pesquisa este ano?</p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 2 · A VIRADA (0:35–1:25). "Vamos voltar a 2023. Foi o nosso vale: 61% de satisfação geral, o menor resultado da série. De lá pra cá, a curva só subiu:
+       67% em 2025 e, agora, 72%. Pela primeira vez desde que a pesquisa começou, em 2022, a satisfação geral entrou na faixa considerada Alta.
+       E não foi um item isolado puxando a média: dos 45 itens, só dois tiveram uma redução discreta. 29 estão em nível alto ou muito alto.
+       E cinco itens saíram da lista de pontos de atenção, sem que nenhum entrasse."
+       [Dados de apoio, se perguntarem: 72,15% contando as 3 perguntas incluídas em 2025; 72,66% sem elas. Os dois itens com redução discreta:
+       conhecimento dos projetos estratégicos (71,92% → 71,05%) e condições tecnológicas para o teletrabalho (86,47% → 86,36%).]
+       Cena: faixas aparecem, a linha se desenha ano a ano (2023–2025 pontilhada: não houve pesquisa em 2024) e o ponto de 2026 entra na faixa Alta. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>Pela primeira vez, a satisfação geral chegou ao nível Alto</h2></div>
+    <div style="position:absolute; left:100px; top:320px; width:1600px; height:600px">
+      <svg class="grafico-linha" style="width:1600px; height:600px" viewBox="0 0 1600 600" aria-hidden="true">
+        <defs><linearGradient id="pso-g1-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097CC0" stop-opacity=".35"/><stop offset="1" stop-color="#097CC0" stop-opacity="0"/></linearGradient></defs>
+        <rect class="faixa baixo" x="180" y="405" width="1400" height="125"/>
+        <rect class="faixa mediano" x="180" y="155" width="1400" height="250"/>
+        <rect class="faixa alto" x="180" y="30" width="1400" height="125"/>
+        <line class="limite" x1="180" x2="1580" y1="405" y2="405"/>
+        <line class="limite" x1="180" x2="1580" y1="155" y2="155"/>
+        <text class="rot-faixa baixo" x="158" y="477.5" style="--t:3.3s">Baixo</text>
+        <text class="rot-faixa mediano" x="158" y="290" style="--t:3.3s">Mediano</text>
+        <text class="rot-faixa alto acende" x="158" y="102.5" style="--t:3.3s">Alto</text>
+        <path class="area" d="M320 330 L660 380 L1180 230 L1480 105 L1480 530 L320 530 Z" fill="url(#pso-g1-area)" style="--t:3.3s"/>
+        <line class="eixo" x1="180" x2="1580" y1="530" y2="530"/>
+        <text class="ano" x="320" y="592">2022</text>
+        <text class="ano" x="660" y="592">2023</text>
+        <text class="ano sem" x="920" y="592">2024 · sem pesquisa</text>
+        <text class="ano" x="1180" y="592">2025</text>
+        <text class="ano forte" x="1480" y="592">2026</text>
+        <mask id="pso-g1-m0" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M320 330 L660 380" style="--t:0.9s; --dur:0.6s"/></mask>
+        <path class="seg" d="M320 330 L660 380" mask="url(#pso-g1-m0)"/>
+        <mask id="pso-g1-m1" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M660 380 L1180 230" style="--t:1.6s; --dur:0.9s"/></mask>
+        <path class="seg pontilhado" d="M660 380 L1180 230" mask="url(#pso-g1-m1)"/>
+        <mask id="pso-g1-m2" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M1180 230 L1480 105" style="--t:2.6s; --dur:0.7s"/></mask>
+        <path class="seg final" d="M1180 230 L1480 105" mask="url(#pso-g1-m2)"/>
+        <circle class="pt" cx="320" cy="330" r="18" style="--t:0.8s"/>
+        <g class="valor" style="--t:0.9s"><rect x="250" y="226" width="140" height="66" rx="33"/><text x="320" y="272">63%</text></g>
+        <circle class="pt" cx="660" cy="380" r="18" style="--t:1.5s"/>
+        <g class="valor" style="--t:1.6s"><rect x="590" y="276" width="140" height="66" rx="33"/><text x="660" y="322">61%</text></g>
+        <circle class="pt" cx="1180" cy="230" r="18" style="--t:2.5s"/>
+        <g class="valor" style="--t:2.6s"><rect x="1110" y="126" width="140" height="66" rx="33"/><text x="1180" y="172">67%</text></g>
+        <circle class="halo" cx="1480" cy="105" r="22" style="--t:3.5999999999999996s"/>
+        <circle class="pt final" cx="1480" cy="105" r="24" style="--t:3.3s"/>
+        <g class="valor final" style="--t:3.4s"><rect x="1375" y="-45" width="210" height="96" rx="48"/><text x="1480" y="23">72%</text></g>
+      </svg>
     </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 3 · ORGULHO (~20 s). "E olhem o orgulho. Em 2023, caiu para 67%. Hoje, 82% das pessoas dizem sentir orgulho e satisfação de trabalhar aqui.
+       É o maior resultado da série nesse item, e ele está bem dentro da faixa alta." -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>E o orgulho de trabalhar na SES cresceu</h2></div>
+    <div class="num-heroi" style="left:100px; top:330px; width:620px; --i:1" data-anim>
+      <span class="num" data-contar>82%</span>
+      <p>sentem <strong>orgulho e satisfação</strong> de trabalhar na SES</p>
+      <span class="pilula-antes"><span class="ic" data-icone="history"></span>era 67% em 2023</span>
+    </div>
+    <p class="frase-apoio" style="left:830px; top:290px; font-size:26px" data-anim>“Sinto orgulho e satisfação de trabalhar na SES”</p>
+    <div style="position:absolute; left:780px; top:350px; width:920px; height:560px">
+      <svg class="grafico-linha" style="width:920px; height:560px" viewBox="0 0 920 560" aria-hidden="true">
+        <defs><linearGradient id="pso-g2-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097CC0" stop-opacity=".35"/><stop offset="1" stop-color="#097CC0" stop-opacity="0"/></linearGradient></defs>
+        <rect class="faixa mediano" x="160" y="320" width="740" height="170"/>
+        <rect class="faixa alto" x="160" y="65" width="740" height="255"/>
+        <line class="limite" x1="160" x2="900" y1="320" y2="320"/>
+        <text class="rot-faixa mediano" x="138" y="415" style="--t:3.1s">Mediana</text>
+        <text class="rot-faixa alto acende" x="138" y="202.5" style="--t:3.1s">Alta</text>
+        <path class="area" d="M230 218 L420 371 L610 218 L820 116 L820 490 L230 490 Z" fill="url(#pso-g2-area)" style="--t:3.1s"/>
+        <line class="eixo" x1="160" x2="900" y1="490" y2="490"/>
+        <text class="ano" x="230" y="552">2022</text>
+        <text class="ano" x="420" y="552">2023</text>
+        <text class="ano" x="610" y="552">2025</text>
+        <text class="ano forte" x="820" y="552">2026</text>
+        <mask id="pso-g2-m0" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M230 218 L420 371" style="--t:0.9s; --dur:0.6s"/></mask>
+        <path class="seg" d="M230 218 L420 371" mask="url(#pso-g2-m0)"/>
+        <mask id="pso-g2-m1" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M420 371 L610 218" style="--t:1.6s; --dur:0.8s"/></mask>
+        <path class="seg pontilhado" d="M420 371 L610 218" mask="url(#pso-g2-m1)"/>
+        <mask id="pso-g2-m2" maskUnits="userSpaceOnUse"><path class="revela" pathLength="1" d="M610 218 L820 116" style="--t:2.5s; --dur:0.6s"/></mask>
+        <path class="seg final" d="M610 218 L820 116" mask="url(#pso-g2-m2)"/>
+        <circle class="pt" cx="230" cy="218" r="18" style="--t:0.8s"/>
+        <g class="valor" style="--t:0.9s"><rect x="160" y="114" width="140" height="66" rx="33"/><text x="230" y="160">76%</text></g>
+        <circle class="pt" cx="420" cy="371" r="18" style="--t:1.5s"/>
+        <g class="valor" style="--t:1.6s"><rect x="350" y="267" width="140" height="66" rx="33"/><text x="420" y="313">67%</text></g>
+        <circle class="pt" cx="610" cy="218" r="18" style="--t:2.4s"/>
+        <g class="valor" style="--t:2.5s"><rect x="540" y="114" width="140" height="66" rx="33"/><text x="610" y="160">76%</text></g>
+        <circle class="halo" cx="820" cy="116" r="22" style="--t:3.4s"/>
+        <circle class="pt final" cx="820" cy="116" r="24" style="--t:3.1s"/>
+        <g class="valor final" style="--t:3.2s"><rect x="715" y="-34" width="210" height="96" rx="48"/><text x="820" y="34">82%</text></g>
+      </svg>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 4 · (~10 s) "E isso não aconteceu por acaso. Tem a ver com o que construímos juntos." [Pausa curta. Avance para o teste rápido.]
+       Cena: as palavras entram uma a uma, o trecho em destaque ganha um sublinhado que se desenha e três hexágonos chegam de lados diferentes e se encaixam. -->
+  <section class="slide tela-evento pso">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="frase-tela" style="width:1000px"><span class="p" style="--k:0">Não</span> <span class="p" style="--k:1">foi</span> <span class="p" style="--k:2">ao</span> <span class="p" style="--k:3">acaso.</span> <span class="p" style="--k:4">Tem</span> <span class="p" style="--k:5">a</span> <span class="p" style="--k:6">ver</span> <span class="p" style="--k:7">com</span> <span class="realce" style="display:inline-block"><span class="p" style="--k:8">o</span> <span class="p" style="--k:9">que</span> <span class="p" style="--k:10">construímos</span> <span class="p" style="--k:11">juntos.</span><svg class="sublinha" viewBox="0 0 600 36" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 24 C150 6 330 4 594 18" style="--t:2s"/></svg></span></p>
+    <div class="hex-junta" style="left:1230px; top:270px" aria-hidden="true">
+      <svg viewBox="0 0 300 300" style="--k:0"><defs><linearGradient id="pso-hx0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA126"/><stop offset="1" stop-color="#FF6006"/></linearGradient></defs><polygon points="290,150 220,271 80,271 10,150 80,29 220,29" fill="url(#pso-hx0)"/></svg>
+      <svg viewBox="0 0 300 300" style="--k:1"><defs><linearGradient id="pso-hx1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CC3F2"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs><polygon points="290,150 220,271 80,271 10,150 80,29 220,29" fill="url(#pso-hx1)"/></svg>
+      <svg viewBox="0 0 300 300" style="--k:2"><defs><linearGradient id="pso-hx2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF0FC"/></linearGradient></defs><polygon points="290,150 220,271 80,271 10,150 80,29 220,29" fill="url(#pso-hx2)"/></svg>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 5 · TESTE RÁPIDO (pergunta, 1:25–1:50). "Agora, um teste rápido. Dos 45 itens da pesquisa, qual vocês acham que mais cresceu de 2025 para 2026?
+       A: a avaliação de desempenho reflete o desempenho profissional. B: os agentes públicos têm oportunidades e são valorizados pelo seu desempenho.
+       C: a SES promove a qualidade de vida e a saúde mental. Quem acha que é A, levanta a mão… B… C…" [CLIQUE para a resposta]
+       RESPOSTA (1:50–2:15). "A resposta é a C: a percepção de que a SES promove a qualidade de vida e a saúde mental cresceu 18 pontos em um único ano,
+       de 26% para 44%. É o maior crescimento de toda a pesquisa. Mas repare que as outras duas também cresceram muito: a avaliação de desempenho subiu
+       16 pontos e saiu da faixa baixa, e a percepção de oportunidades e valorização subiu 12 pontos e saiu da faixa muito baixa."
+       [Dados exatos, 2025 → 2026: item 17 = 25,68% → 43,54% (+17,86); item 14 = 48,03% → 63,96% (+15,93); item 16 = 26,80% → 39,07% (+12,27).]
+       Cena: as letras pulam em sequência chamando a votação; no clique, os números contam, as barras crescem e a carta C ganha o selo. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>Dos 45 itens, qual teve o maior crescimento na satisfação?</h2></div>
+    <div class="quiz" style="left:100px; right:100px; top:290px; height:500px" data-anim>
+      <div class="carta">
+        <span class="letra" style="--k:0">A</span>
+        <p>A avaliação de desempenho reflete o desempenho profissional</p>
+        <span class="periodo">de 2025 para 2026</span>
+        <div class="resposta" data-clique="1"><span class="num" data-contar>+16</span><small>48% → 64%</small><div class="trilho" style="--de:48%; --para:64%"><i></i><b></b></div></div>
+      </div>
+      <div class="carta">
+        <span class="letra" style="--k:1">B</span>
+        <p>Os agentes públicos têm oportunidades e são valorizados pelo desempenho</p>
+        <span class="periodo">de 2025 para 2026</span>
+        <div class="resposta" data-clique="1"><span class="num" data-contar>+12</span><small>27% → 39%</small><div class="trilho" style="--de:27%; --para:39%"><i></i><b></b></div></div>
+      </div>
+      <div class="carta certa">
+        <span class="letra" style="--k:2">C</span>
+        <p>A SES promove a qualidade de vida e a saúde mental</p>
+        <span class="periodo">de 2025 para 2026</span>
+        <div class="resposta" data-clique="1"><span class="num" data-contar>+18</span><small>26% → 44% · o maior crescimento</small><div class="trilho" style="--de:26%; --para:44%"><i></i><b></b></div></div>
+        <span class="selo-certo" data-clique="1"><span class="ic" data-icone="trophy"></span>Resposta certa</span>
+      </div>
+    </div>
+    <p class="faixa-resposta" data-clique="1" data-anim style="left:100px; top:866px; width:1260px"><span class="ic" data-icone="heart-handshake"></span><span><strong>Saúde mental:</strong> o item que mais cresceu em toda a pesquisa, 18 pontos em um único ano.</span></p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 6 · (~10 s) Pausa curta. Deixe a pergunta no ar antes de avançar: "E o que pode ter influenciado esse resultado?" -->
+  <section class="slide tela-evento laranja pso">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="interrog-fundo" aria-hidden="true">?</span>
+    <p class="frase-tela" style="width:1150px"><span class="p" style="--k:0">E</span> <span class="p" style="--k:1">o</span> <span class="p" style="--k:2">que</span> <span class="p" style="--k:3">pode</span> <span class="p" style="--k:4">ter</span> <span class="p" style="--k:5">influenciado</span> <span class="p" style="--k:6">esse</span> <span class="p" style="--k:7">resultado?</span></p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 7 · TOPMED (~25 s). "Uma resposta possível: em 2026, contratamos a TopMed, empresa especializada em atendimento psicológico e capacitações em saúde mental.
+       Por isso o item que vocês acabaram de ver teve o maior avanço de toda a pesquisa: 18 pontos em um único ano. Em 2023, eram 18%. Hoje, 44%.
+       Ainda está na faixa baixa, mas a curva virou."
+       Cena: régua de faixas; o ponto de 2025 aparece e o de 2026 corre até 44%, que conta. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>A contratação de empresa de saúde mental</h2></div>
+    <div class="contexto" style="left:100px; top:270px" data-anim><span class="hexico"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="pso-hi1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA126"/><stop offset="1" stop-color="#FF6006"/></linearGradient></defs><polygon points="104,55 79.5,97.4 30.5,97.4 6,55 30.5,12.6 79.5,12.6" fill="url(#pso-hi1)"/></svg><span class="ic" data-icone="brain"></span></span><div><small>Empresa contratada</small><strong>TopMed</strong><span>Atendimento psicológico e capacitações</span></div></div>
+    <div class="salto-faixas" style="left:100px; right:100px; top:540px">
+      <p class="item-salto" data-anim>A SES promove saúde mental e qualidade de vida</p>
+      <div class="de-para-num" data-anim style="--i:4"><span class="de">26%</span><span class="seta">→</span><span class="para" data-contar>44%</span><span class="periodo-salto">2025 → 2026</span>
+        <span class="selo-pontos cheio" style="margin-left:auto; align-self:center"><span class="ic" data-icone="trending-up"></span><b>+18 pontos</b> · o maior avanço da pesquisa</span></div>
+      <div class="regua" style="--de:26%; --para:44%; --t:1.6s">
+          <div class="trilha"><span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="z4"></span><span class="z5"></span></div>
+          <span class="flecha"></span><span class="marca-de"></span><span class="marca-para"></span>
+          <span class="rot-de">2025 · 26%</span><span class="rot-para">2026 · 44%</span>
+          <div class="nomes"><span style="left:15%" class="antiga">Muito baixo</span><span style="left:45%" class="atual">Baixo</span><span style="left:65%">Mediano</span><span style="left:77.5%">Alto</span><span style="left:92.5%">Muito alto</span></div>
+        </div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 8 · COORDENAÇÃO (~20 s). "E não foi só isso. A Coordenação de Saúde Integral do Trabalhador, criada em 2025, também tem se dedicado a acolher os servidores.
+       E isso aparece na pesquisa: quem se sente acolhido e escutado pela instituição passou de 50% para 62% em um ano, e saiu da faixa baixa." -->
+  <section class="slide m-canto pso">
+    <div class="titulo longo"><h2 data-anim>A criação da Coordenação de Saúde Integral do Trabalhador</h2><p class="sub" data-anim>que também tem se dedicado a acolher os servidores</p></div>
+    <div class="contexto" style="left:100px; top:330px" data-anim><span class="hexico"><svg viewBox="0 0 110 110" aria-hidden="true"><defs><linearGradient id="pso-hi2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs><polygon points="104,55 79.5,97.4 30.5,97.4 6,55 30.5,12.6 79.5,12.6" fill="url(#pso-hi2)"/></svg><span class="ic" data-icone="hand-heart"></span></span><div><small>Coordenação criada em</small><strong>2025</strong><span>Saúde Integral do Trabalhador</span></div></div>
+    <div class="salto-faixas" style="left:100px; right:100px; top:580px">
+      <p class="item-salto" data-anim>Sinto-me acolhido e escutado pela instituição</p>
+      <div class="de-para-num" data-anim style="--i:5"><span class="de">50%</span><span class="seta">→</span><span class="para" data-contar>62%</span><span class="periodo-salto">2025 → 2026</span>
+        <span class="selo-pontos cheio" style="margin-left:auto; align-self:center"><span class="ic" data-icone="trending-up"></span><b>+12 pontos</b> de 2025 para 2026</span></div>
+      <div class="regua" style="--de:50%; --para:62%; --t:1.8s">
+          <div class="trilha"><span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="z4"></span><span class="z5"></span></div>
+          <span class="flecha"></span><span class="marca-de"></span><span class="marca-para"></span>
+          <span class="rot-de">2025 · 50%</span><span class="rot-para">2026 · 62%</span>
+          <div class="nomes"><span style="left:15%">Muito baixo</span><span style="left:45%" class="antiga">Baixo</span><span style="left:65%" class="atual">Mediano</span><span style="left:77.5%">Alto</span><span style="left:92.5%">Muito alto</span></div>
+        </div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 9 · LIDERANÇAS (~35 s). "Outras entregas também podem ter influenciado no resultado. Quando consultamos os servidores em 2023, grande parte das sugestões
+       envolvia as lideranças. A partir de então, podemos destacar duas grandes entregas nesse sentido: o Movimenta SES, instituído no final de 2024,
+       que é o nosso processo seletivo para lideranças; e o Líderes em Movimento, instituído no meio de 2025, nosso programa de desenvolvimento de lideranças
+       e formação de rede. E já conseguimos sentir alguns dos seus efeitos." -->
+  <section class="slide m-canto pso">
+    <div class="titulo longo"><h2 data-anim>Outras entregas envolveram as lideranças</h2><p class="sub" data-anim style="font-size:30px">Quando consultamos os servidores em 2023, grande parte das sugestões de ações de melhoria envolvia as <strong style="color:#FF8900">lideranças</strong>.</p></div>
+    <div class="onda-trilha densa">
+      <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pso-ot" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset=".45" stop-color="#0AA0E6"/><stop offset=".8" stop-color="#0C6BAA"/><stop offset="1" stop-color="#FF8900"/></linearGradient></defs>
+        <path class="halo" stroke="url(#pso-ot)" d="M-40 720 C240 720 380 600 640 630 S1010 710 1220 600 S1560 520 1840 550"/>
+        <path class="guia" stroke="url(#pso-ot)" d="M-40 720 C240 720 380 600 640 630 S1010 710 1220 600 S1560 520 1840 550"/>
+      </svg>
+      <div class="no azul acima" data-t=".13" data-anim="zoom"><span class="ic" data-icone="ear"></span><div class="rot"><span class="ano">2023</span><h3>Escuta</h3><p>Pesquisa e sugestões de melhoria dos servidores</p></div></div>
+      <div class="no abaixo" data-t=".38" data-anim="zoom"><span class="ic" data-icone="user-check"></span><div class="rot"><span class="ano">Fim de 2024</span><h3>Movimenta SES</h3><p>Processo seletivo para lideranças</p></div></div>
+      <div class="no acima" data-t=".62" data-anim="zoom"><span class="ic" data-icone="users"></span><div class="rot"><span class="ano">Meio de 2025</span><h3>Líderes em Movimento</h3><p>Programa de desenvolvimento de lideranças e formação de rede</p></div></div>
+      <div class="no azul abaixo" data-t=".87" data-anim="zoom"><span class="ic" data-icone="clipboard-check"></span><div class="rot"><span class="ano">2026</span><h3>PSO 2026</h3><p>Nova escuta: os efeitos aparecem</p></div></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 10 · MOVIMENTA SES (~35 s). "Comecemos pelo Movimenta SES. Ao selecionar lideranças por processo seletivo, mexemos em quem chega à chefia.
+       A percepção de que as chefias têm competência para a função subiu 14 pontos e saiu da faixa baixa direto para a alta. E um processo aberto também cria
+       oportunidade: a percepção de valorização subiu 18 pontos e saiu da faixa muito baixa. Ainda é pouco, 39%, mas quase dobrou." -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>Movimenta SES: escolher bem quem lidera</h2></div>
+    <div class="cartoes-regua" style="left:100px; right:100px; top:300px">
+      <div class="destaque-borda" data-anim>
+        <h3>Competência das chefias para a função</h3>
+        <div class="linha-num"><span class="num" data-contar>+14</span><em>pontos<br>2023 → 2026</em><span class="chip-salto"><span class="ic" data-icone="trending-up"></span>Saltou do Baixo direto para o Alto</span></div>
+        <div class="regua" style="--de:57%; --para:71%; --t:1.4s">
+          <div class="trilha"><span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="z4"></span><span class="z5"></span></div>
+          <span class="flecha"></span><span class="marca-de"></span><span class="marca-para"></span>
+          <span class="rot-de">2023 · 57%</span><span class="rot-para">2026 · 71%</span>
+          <div class="nomes"><span style="left:15%">Muito baixo</span><span style="left:45%" class="antiga">Baixo</span><span style="left:65%">Mediano</span><span style="left:77.5%" class="atual">Alto</span><span style="left:92.5%">Muito alto</span></div>
+        </div>
+      </div>
+      <div data-anim>
+        <h3>Oportunidades e valorização pelo desempenho</h3>
+        <div class="linha-num"><span class="num" data-contar>+18</span><em>pontos<br>2023 → 2026</em><span class="chip-salto"><span class="ic" data-icone="trending-up"></span>Saiu do Muito baixo</span></div>
+        <div class="regua" style="--de:21%; --para:39%; --t:2s">
+          <div class="trilha"><span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="z4"></span><span class="z5"></span></div>
+          <span class="flecha"></span><span class="marca-de"></span><span class="marca-para"></span>
+          <span class="rot-de">2023 · 21%</span><span class="rot-para">2026 · 39%</span>
+          <div class="nomes"><span style="left:15%" class="antiga">Muito baixo</span><span style="left:45%" class="atual">Baixo</span><span style="left:65%">Mediano</span><span style="left:77.5%">Alto</span><span style="left:92.5%">Muito alto</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 11 · LÍDERES EM MOVIMENTO (~40 s). "E o Líderes em Movimento, que trabalha gestão das emoções, comunicação e feedback, gestão de mudança, segurança psicológica
+       e legado. Somado ao Movimenta, o efeito aparece em toda a categoria Liderança: todos os itens que estavam abaixo do nível alto em 2023 subiram de faixa.
+       Hoje, 7 dos 8 itens estão na faixa alta. Em 2022 eram só 4. O único que ainda não chegou lá é o feedback, que saiu da faixa baixa e está na mediana."
+       [Dados exatos, 2026: item 40 = 84,37%, item 39 = 83,89%, item 36 = 81,50%; feedback, item 38 = 63,00%.]
+       Cena: as linhas entram e o chip de 2026 vira no lugar, um por um; borda laranja nas que mudaram de faixa. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>Líderes em Movimento: capacitar quem lidera</h2></div>
+    <div class="destaques-col" style="left:100px; top:300px; width:440px">
+      <div class="bloco-num" data-anim><small>a satisfação subiu em</small><b>TODOS</b><small>os itens da categoria</small></div>
+      <div class="bloco-num laranja" data-anim><b data-contar>7 de 8</b><small>itens estão na faixa alta</small></div>
+    </div>
+    <div class="tabela-faixas" style="left:600px; right:100px; top:290px">
+      <div class="cab"><span>A chefia…</span><span>2023</span><span></span><span>2026</span></div>
+      <div class="lin subiu" style="--k:0"><span>Competência das chefias</span><span class="chip-faixa baixo">Baixo</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin subiu" style="--k:1"><span>Planeja, organiza e delega</span><span class="chip-faixa mediano">Mediano</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin subiu" style="--k:2"><span>Estimula a aprendizagem</span><span class="chip-faixa mediano">Mediano</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin subiu" style="--k:3"><span>Acompanha e orienta</span><span class="chip-faixa mediano">Mediano</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin subiu" style="--k:4"><span>Dá feedback</span><span class="chip-faixa baixo">Baixo</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo mediano">Mediano</span></div>
+      <div class="lin" style="--k:5"><span>É aberta ao diálogo</span><span class="chip-faixa alto">Alto</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin" style="--k:6"><span>Comunica-se com respeito</span><span class="chip-faixa alto">Alto</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+      <div class="lin" style="--k:7"><span>Atua com ética</span><span class="chip-faixa alto">Alto</span><span class="ic seta-t" data-icone="arrow-right"></span><span class="chip-faixa novo alto">Alto</span></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 12 · O CENÁRIO DE HOJE (2:15–3:25). "Foram várias ações, e percebemos que cada uma tem vários efeitos. Esses são apenas alguns exemplos. O Movimenta SES aparece
+       em três categorias diferentes: liderança, desenvolvimento de pessoas e satisfação profissional. O Líderes em Movimento chega à liderança, ao relacionamento e
+       à satisfação profissional. Uma mesma categoria também pode receber o efeito de várias ações ao mesmo tempo. Ações que conversam entre si rendem mais.
+       E se tem duas categorias que merecem aplauso, são liderança e relacionamento interpessoal: os 16 itens dessas duas categorias subiram em 2026."
+       Cena: os fios se desenham e pontos de luz correm das ações para as categorias sem parar. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>Ações se conectam, efeitos se multiplicam</h2></div>
+    <div class="conexoes" style="left:100px; top:290px">
+      <svg viewBox="0 0 1600 560" aria-hidden="true">
+        <path class="fio" pathLength="1" d="M440 90 C780 90 780 60 1120 60" style="--k:0"/>
+        <path class="fio" pathLength="1" d="M440 90 C780 90 780 210 1120 210" style="--k:1"/>
+        <path class="fio" pathLength="1" d="M440 90 C780 90 780 510 1120 510" style="--k:2"/>
+        <path class="fio" pathLength="1" d="M440 280 C780 280 780 60 1120 60" style="--k:3"/>
+        <path class="fio" pathLength="1" d="M440 280 C780 280 780 360 1120 360" style="--k:4"/>
+        <path class="fio" pathLength="1" d="M440 280 C780 280 780 510 1120 510" style="--k:5"/>
+        <path class="fio" pathLength="1" d="M440 470 C780 470 780 210 1120 210" style="--k:6"/>
+        <path class="fio" pathLength="1" d="M440 470 C780 470 780 510 1120 510" style="--k:7"/>
+      </svg>
+      <span class="luz" style="--p:path('M440 90 C780 90 780 60 1120 60'); --k:0" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 90 C780 90 780 210 1120 210'); --k:1" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 90 C780 90 780 510 1120 510'); --k:2" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 280 C780 280 780 60 1120 60'); --k:3" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 280 C780 280 780 360 1120 360'); --k:4" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 280 C780 280 780 510 1120 510'); --k:5" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 470 C780 470 780 210 1120 210'); --k:6" aria-hidden="true"></span>
+      <span class="luz" style="--p:path('M440 470 C780 470 780 510 1120 510'); --k:7" aria-hidden="true"></span>
+      <div class="no-c acao" style="top:90px" data-anim="esquerda"><span class="ic" data-icone="user-check"></span>Movimenta SES</div>
+      <div class="no-c acao" style="top:280px" data-anim="esquerda"><span class="ic" data-icone="users"></span>Líderes em Movimento</div>
+      <div class="no-c acao" style="top:470px" data-anim="esquerda"><span class="ic" data-icone="heart-handshake"></span>Saúde mental</div>
+      <div class="no-c cat" style="top:60px; --k:0"><span class="ic" data-icone="award"></span>Liderança</div>
+      <div class="no-c cat" style="top:210px; --k:1"><span class="ic" data-icone="sprout"></span>Desenv. de Pessoas</div>
+      <div class="no-c cat" style="top:360px; --k:2"><span class="ic" data-icone="handshake"></span>Relacionamento</div>
+      <div class="no-c cat" style="top:510px; --k:3"><span class="ic" data-icone="smile"></span>Satisfação Profissional</div>
+    </div>
+    <p class="frase-apoio" style="left:100px; top:884px; width:1360px; font-size:28px" data-anim>Esses são só alguns <strong style="color:#FF8900">exemplos</strong>. Muitas outras ações contribuíram para o cenário que vivemos hoje.</p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 13 · CHAMADA PARA A AÇÃO (5:45–6:40). "O que esses resultados mostram é que, quando a gente ouve e age, a SES se transforma. Em 2023, a pesquisa nos mostrou onde doía.
+       Agimos: selecionamos e desenvolvemos lideranças, cuidamos da saúde mental, investimos na estrutura das regionais. E as pessoas perceberam. Esse é um ciclo que
+       não termina: ouvir, agir, transformar e começar de novo. Cada resultado desta pesquisa, inclusive os que ainda estão baixos, é um convite para a próxima ideia,
+       a próxima ação." [CLIQUE: entra a frase.] "Os números mostram que o caminho funciona. Vamos continuar pensando em ações e transformando a SES, juntos." [Pausa. Avance.]
+       Cena: um ponto de luz dá a volta no ciclo e acende cada etapa quando passa por ela. -->
+  <section class="slide tela-evento pso">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="titulo" style="right:820px; top:120px"><h2 data-anim style="font-size:84px">A SES que queremos se constrói <span class="realce">a cada ciclo</span></h2></div>
+    <p class="frase-tela" data-clique="1" style="top:640px; width:760px; font-size:52px; line-height:1.15; transform:none; font-weight:700"><span class="p" style="--k:0">Cada pesquisa vira base para novas ações de melhoria</span></p>
+    <div class="ciclo-pso" style="left:1010px; top:300px">
+      <svg class="anel" viewBox="0 0 640 640" aria-hidden="true"><circle cx="320" cy="320" r="320"/></svg>
+      <div class="orbita" aria-hidden="true"><i></i></div>
+      <div class="etapa e1" style="--k:0"><span class="ic" data-icone="ear"></span>Ouvir</div>
+      <div class="etapa e2" style="--k:1"><span class="ic" data-icone="zap"></span>Agir</div>
+      <div class="etapa e3" style="--k:2"><span class="ic" data-icone="sparkles"></span>Transformar</div>
+      <div class="centro"><span class="ic" data-icone="refresh-cw"></span>e começar<br>de novo</div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 14 · O QUE AINDA PRECISA AVANÇAR (3:25–5:45). "Avançamos muito, mas 16 itens ainda estão abaixo do nível alto. Eles se agrupam em cinco temas. Quatro já têm uma ação
+       em curso: valorização com o Movimenta, feedback com o Líderes em Movimento, bem-estar com a ação de saúde mental e estrutura com o investimento nas regionais.
+       A mensagem é manter e ampliar." [CLIQUE: entram as ações de cada tema] "O tema que mais chama atenção é comunicação e integração: tem alguns dos itens mais
+       baixos, como a comunicação entre setores, com 43%, e ainda não tem uma ação específica. É a nossa oportunidade para a próxima etapa."
+       Cena: as barras crescem até o valor; a linha tracejada marca o início do nível Alto (70%). -->
+  <section class="slide m-canto pso">
+    <div class="titulo longo"><h2 data-anim>Avançamos. Agora, seguir avançando</h2><p class="sub" data-anim>16 itens ainda estão abaixo do nível Alto, em cinco temas</p></div>
+    <div class="temas" style="left:100px; right:100px; top:290px">
+      <div class="tema oportunidade" data-anim>
+        <header><h3>Comunicação e integração</h3><small>2 baixos · 2 medianos</small></header>
+        <ul>
+          <li class="baixo"><b>43%</b>Entre setores<span class="barra-it"><i style="--v:43%; --k:0"></i></span></li>
+          <li class="baixo"><b>55%</b>Comunicação oportuna<span class="barra-it"><i style="--v:55%; --k:1"></i></span></li>
+          <li class="mediano"><b>65%</b>Colaboração<span class="barra-it"><i style="--v:65%; --k:2"></i></span></li>
+          <li class="mediano"><b>69%</b>Integração da equipe<span class="barra-it"><i style="--v:69%; --k:3"></i></span></li>
+        </ul>
+        <p class="acao-tema" data-clique="1"><span class="ic" data-icone="lightbulb"></span><span>Ainda sem ação específica: a próxima oportunidade</span></p>
+      </div>
+      <div class="tema" data-anim>
+        <header><h3>Valorização e desenvolvimento</h3><small>2 baixos · 1 mediano</small></header>
+        <ul>
+          <li class="baixo"><b>39%</b>Oportunidades<span class="barra-it"><i style="--v:39%; --k:4"></i></span></li>
+          <li class="baixo"><b>45%</b>Movimentação<span class="barra-it"><i style="--v:45%; --k:5"></i></span></li>
+          <li class="mediano"><b>64%</b>Capacitações<span class="barra-it"><i style="--v:64%; --k:6"></i></span></li>
+        </ul>
+        <p class="acao-tema" data-clique="1"><span class="ic" data-icone="circle-check"></span><span>Em curso: Movimenta SES</span></p>
+      </div>
+      <div class="tema" data-anim>
+        <header><h3>Avaliação e feedback</h3><small>1 baixo · 2 medianos</small></header>
+        <ul>
+          <li class="baixo"><b>55%</b>Critérios profissionais<span class="barra-it"><i style="--v:55%; --k:7"></i></span></li>
+          <li class="mediano"><b>63%</b>Feedback da chefia<span class="barra-it"><i style="--v:63%; --k:8"></i></span></li>
+          <li class="mediano"><b>64%</b>Nota reflete desempenho<span class="barra-it"><i style="--v:64%; --k:9"></i></span></li>
+        </ul>
+        <p class="acao-tema" data-clique="1"><span class="ic" data-icone="circle-check"></span><span>Em curso: Líderes em Movimento</span></p>
+      </div>
+      <div class="tema" data-anim>
+        <header><h3>Cuidado e bem-estar</h3><small>1 baixo · 1 mediano</small></header>
+        <ul>
+          <li class="baixo"><b>44%</b>Saúde mental<span class="barra-it"><i style="--v:44%; --k:10"></i></span></li>
+          <li class="mediano"><b>62%</b>Acolhimento<span class="barra-it"><i style="--v:62%; --k:11"></i></span></li>
+        </ul>
+        <p class="acao-tema" data-clique="1"><span class="ic" data-icone="circle-check"></span><span>Em curso: ação de saúde mental</span></p>
+      </div>
+      <div class="tema" data-anim>
+        <header><h3>Estrutura e organização</h3><small>1 baixo · 3 medianos</small></header>
+        <ul>
+          <li class="baixo"><b>54%</b>Condições físicas<span class="barra-it"><i style="--v:54%; --k:12"></i></span></li>
+          <li class="mediano"><b>66%</b>Infraestrutura<span class="barra-it"><i style="--v:66%; --k:13"></i></span></li>
+          <li class="mediano"><b>68%</b>Processos<span class="barra-it"><i style="--v:68%; --k:14"></i></span></li>
+          <li class="mediano"><b>70%</b>Participação nas decisões<span class="barra-it"><i style="--v:70%; --k:15"></i></span></li>
+        </ul>
+        <p class="acao-tema" data-clique="1"><span class="ic" data-icone="circle-check"></span><span>Em curso: investimento nas regionais</span></p>
+      </div>
+    </div>
+    <div class="legenda-temas" style="right:110px; top:214px" data-anim><span><i style="background:#FF8900"></i>Baixo</span><span><i style="background:#7FB2DC"></i>Mediano</span><span><i class="tr"></i>início do nível Alto (70%)</span></div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 15 · OBJETIVO (~25 s). "Tudo isso tem um norte: o nosso objetivo estratégico, manter equipes satisfeitas e que se orgulhem de trabalhar na SES. E ele saiu do papel.
+       Em 2023, só um terço dos itens da pesquisa tinha satisfação alta ou muito alta: 33%. Hoje, são 64%, quase dois terços. A faixa baixa, em laranja, encolheu
+       de 38% para 16% dos itens."
+       Cena: as barras se enchem por faixa, o 64% ganha um círculo e o objetivo "sai do papel" e flutua. -->
+  <section class="slide m-canto pso">
+    <div class="titulo"><h2 data-anim>O objetivo está saindo do papel</h2><p class="sub" data-anim>Percentual de itens da pesquisa em cada faixa de satisfação</p></div>
+    <div class="empilhadas" style="left:100px; top:350px; width:1080px">
+      <div class="lin-e" data-anim><b>2023</b><div class="pilha"><span class="pb" style="--v:38%; --t:0.9s"><b data-contar data-anim style="--i:5; font:inherit">38%</b></span><span class="pm" style="--v:29%; --t:1.3s"><b data-contar data-anim style="--i:7; font:inherit">29%</b></span><span class="pa" style="--v:33%; --t:1.7s"><b data-contar data-anim style="--i:9; font:inherit">33%</b></span></div></div>
+      <div class="lin-e atual" data-anim><b>2026</b><div class="pilha"><span class="pb" style="--v:16%; --t:2.5s"><b data-contar data-anim style="--i:15; font:inherit">16%</b></span><span class="pm" style="--v:20%; --t:2.9s"><b data-contar data-anim style="--i:17; font:inherit">20%</b></span><span class="pa" style="--v:64%; --t:3.3s"><b data-contar data-anim style="--i:20; font:inherit">64%</b></span></div></div>
+    </div>
+    <div class="legenda-temas" style="left:254px; top:680px" data-anim><span><i style="background:#FF8900"></i>Baixo e Muito baixo</span><span><i style="background:#7FB2DC"></i>Mediano</span><span><i style="background:#097CC0"></i>Alto e Muito alto</span></div>
+    <div class="papel-objetivo" style="left:1260px; top:330px; width:420px"><span class="ic alvo" data-icone="target"></span><p>Manter equipes satisfeitas e que se orgulhem de trabalhar na SES</p><small>Objetivo estratégico</small></div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+  <!-- PSO 16 · FECHAMENTO (6:40–7:00). "Mil duzentas e cinquenta e quatro pessoas falaram. A gente ouviu, e vai continuar ouvindo. Obrigado. Mil duzentas e cinquenta e quatro vezes."
+       [Se houver QR code ou link para os resultados completos, mencione em uma frase antes de sair.] -->
+  <section class="slide tela-evento pso pso-fim">
+    <svg class="ondas-evento" viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
+      <g class="oc"><path d="M700 0 C860 90 1100 80 1250 0 Z" fill="#fff" opacity=".14"/><path d="M520 1080 C590 950 760 915 905 985 C960 1012 1000 1048 1022 1080 Z" fill="#fff" opacity=".16"/></g>
+      <g class="oa"><path d="M1080 -20 C1240 -10 1330 60 1470 96 C1610 132 1710 150 1840 250 V-20 Z" fill="#DDF0FC"/><path d="M1230 -20 C1330 20 1430 58 1545 76 C1665 95 1745 112 1840 170 V-20 Z" fill="#fff"/></g>
+      <g class="ob"><path d="M-40 700 C110 712 250 800 340 910 C385 965 410 1030 430 1100 H-40 Z" fill="#DDF0FC"/><path d="M-40 790 C100 800 210 870 275 950 C305 990 325 1040 340 1100 H-40 Z" fill="#fff"/></g>
+    </svg>
+    <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pontos-pessoas" style="left:1040px; top:206px" aria-hidden="true"></div>
+    <div class="pontos-pessoas maos revelado" style="left:1040px; top:206px" aria-hidden="true"><i style="left:0px; top:540px; --k:0"></i><i style="left:180px; top:108px; --k:1"></i><i style="left:486px; top:306px; --k:2"></i><i style="left:216px; top:432px; --k:3"></i><i style="left:504px; top:306px; --k:4"></i><i style="left:468px; top:360px; --k:5"></i><i style="left:558px; top:126px; --k:6"></i><i style="left:252px; top:414px; --k:7"></i><i style="left:468px; top:18px; --k:8"></i><i style="left:450px; top:270px; --k:9"></i><i style="left:630px; top:468px; --k:10"></i><i style="left:72px; top:288px; --k:11"></i><i style="left:630px; top:396px; --k:12"></i><i style="left:432px; top:342px; --k:13"></i><i style="left:612px; top:522px; --k:14"></i><i style="left:252px; top:198px; --k:15"></i><i style="left:558px; top:180px; --k:16"></i><i style="left:90px; top:162px; --k:17"></i><i style="left:288px; top:162px; --k:18"></i><i style="left:630px; top:324px; --k:19"></i><i style="left:486px; top:504px; --k:20"></i><i style="left:36px; top:162px; --k:21"></i><i style="left:378px; top:288px; --k:22"></i><i style="left:288px; top:108px; --k:23"></i><i style="left:612px; top:18px; --k:24"></i><i style="left:234px; top:198px; --k:25"></i><i style="left:450px; top:540px; --k:26"></i><i style="left:342px; top:90px; --k:27"></i><i style="left:270px; top:162px; --k:28"></i><i style="left:234px; top:234px; --k:29"></i><i style="left:216px; top:306px; --k:30"></i><i style="left:414px; top:126px; --k:31"></i><i style="left:612px; top:270px; --k:32"></i><i style="left:576px; top:360px; --k:33"></i><i style="left:432px; top:306px; --k:34"></i><i style="left:342px; top:396px; --k:35"></i><i style="left:630px; top:234px; --k:36"></i><i style="left:468px; top:144px; --k:37"></i><i style="left:396px; top:198px; --k:38"></i><i style="left:216px; top:216px; --k:39"></i><i style="left:540px; top:504px; --k:40"></i><i style="left:72px; top:486px; --k:41"></i><i style="left:36px; top:234px; --k:42"></i><i style="left:90px; top:36px; --k:43"></i><i style="left:666px; top:126px; --k:44"></i><i style="left:432px; top:72px; --k:45"></i><i style="left:306px; top:342px; --k:46"></i><i style="left:90px; top:540px; --k:47"></i><i style="left:594px; top:522px; --k:48"></i><i style="left:594px; top:522px; --k:49"></i><i style="left:504px; top:162px; --k:50"></i><i style="left:0px; top:144px; --k:51"></i><i style="left:36px; top:0px; --k:52"></i><i style="left:414px; top:126px; --k:53"></i><i style="left:504px; top:288px; --k:54"></i><i style="left:468px; top:126px; --k:55"></i><i style="left:594px; top:126px; --k:56"></i><i style="left:252px; top:522px; --k:57"></i><i style="left:72px; top:288px; --k:58"></i><i style="left:0px; top:540px; --k:59"></i><i style="left:432px; top:540px; --k:60"></i><i style="left:0px; top:522px; --k:61"></i><i style="left:126px; top:558px; --k:62"></i><i style="left:378px; top:396px; --k:63"></i></div>
+    <h1 class="obrigado" data-anim>Obrigado.</h1>
+    <p class="vezes" data-anim style="--i:6"><span class="num" data-contar>1.254</span> vezes.</p>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
   <!-- Sorteio · 6 CDL masculinos + 6 CDL femininos + 10 BH · arte da pág. 3 do Canva "Fundos evento" -->
