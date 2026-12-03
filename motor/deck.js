@@ -94,6 +94,29 @@
   ajustarNumeros();
   document.fonts?.ready.then(ajustarNumeros);
 
+  /* Revelação por clique: [data-clique="N"] só aparece no N-ésimo avanço dentro do slide.
+     Dentro de cada grupo, a ordem de entrada (--i) recomeça do zero. [data-esmaece="N"] esmaece no avanço N. */
+  slides.forEach((s) => {
+    const grupos = {};
+    s.querySelectorAll("[data-clique]").forEach((el) => {
+      const n = parseInt(el.dataset.clique, 10) || 1;
+      (grupos[n] ??= []).push(el);
+    });
+    Object.values(grupos).forEach((els) => {
+      let i = 0;
+      els.forEach((g) => [g, ...g.querySelectorAll("[data-anim]")].forEach((el) => {
+        if (el.hasAttribute("data-anim") && !el.style.getPropertyValue("--i")) el.style.setProperty("--i", i++);
+      }));
+    });
+    const marcas = [...s.querySelectorAll("[data-clique], [data-esmaece]")].map((el) => parseInt(el.dataset.clique || el.dataset.esmaece, 10) || 1);
+    if (marcas.length) s.dataset.cliques = Math.max(...marcas);
+  });
+  function mostrarPasso(s, k) {
+    s.dataset.passo = k;
+    s.querySelectorAll("[data-clique]").forEach((el) => el.classList.toggle("revelado", (parseInt(el.dataset.clique, 10) || 1) <= k));
+    s.querySelectorAll("[data-esmaece]").forEach((el) => el.classList.toggle("esmaecido", (parseInt(el.dataset.esmaece, 10) || 1) <= k));
+  }
+
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
   slides.forEach((s) => {
     s.querySelectorAll("[data-anim]").forEach((el, i) => {
@@ -243,6 +266,12 @@
     if (atual >= 0) { finalizarContadores(slides[atual]); sairSons(slides[atual]); sairEmbutido(slides[atual]); }
     slides.forEach((s, i) => s.classList.toggle("ativo", i === n));
     atual = n;
+    // Slide com cliques começa no passo 0; no modo estático, completo. ?passo=K força o passo K (conferência)
+    if (slides[n].dataset.cliques) {
+      const max = +slides[n].dataset.cliques;
+      const k = params.has("passo") ? parseInt(params.get("passo"), 10) || 0 : document.body.classList.contains("estatico") ? max : 0;
+      mostrarPasso(slides[n], Math.min(max, k));
+    }
     history.replaceState(null, "", "#" + (n + 1));
     contador.textContent = `${n + 1} / ${slides.length}`;
     const estatico = reduzido || document.body.classList.contains("estatico") || editando;
@@ -267,6 +296,12 @@
   /* Avançar e voltar: num slide com rodízio, passa os painéis primeiro (passador incluído);
      do último painel segue para o próximo slide, e do primeiro volta para o anterior. */
   function andar(d) {
+    const sl = slides[atual];
+    const semPassos = editando || document.body.classList.contains("estatico");
+    if (sl?.dataset.cliques && !semPassos) {
+      const k = (parseInt(sl.dataset.passo, 10) || 0) + d;
+      if (k >= 0 && k <= +sl.dataset.cliques) { mostrarPasso(sl, k); return; }
+    }
     const r = rodizios.find((x) => x.slide === slides[atual]);
     if (r && !editando && !params.get("painel")) {
       const alvo = r.idx + d;
@@ -278,6 +313,8 @@
     }
     const antes = atual;
     ir(atual + d);
+    // voltando, o slide anterior aparece completo; avançando, começa do passo 0 (trocar já zerou)
+    if (atual !== antes && d < 0 && slides[atual].dataset.cliques) mostrarPasso(slides[atual], +slides[atual].dataset.cliques);
     const r2 = rodizios.find((x) => x.slide === slides[atual]);
     if (r2 && atual !== antes) { mostrarPainel(r2, d > 0 ? 0 : r2.paineis.length - 1, false); rodar(r2, true); }
   }
@@ -345,6 +382,8 @@
     clone.querySelectorAll("[data-gerado]").forEach((el) => el.remove());
     clone.querySelectorAll(".slide, .painel").forEach((s) => s.classList.remove("ativo"));
     clone.querySelectorAll(".cronometro").forEach((c) => c.classList.remove("alerta", "fim", "pausado"));
+    clone.querySelectorAll(".revelado, .esmaecido").forEach((el) => el.classList.remove("revelado", "esmaecido"));
+    clone.querySelectorAll("[data-passo], [data-cliques]").forEach((el) => { el.removeAttribute("data-passo"); el.removeAttribute("data-cliques"); });
     clone.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
     clone.querySelectorAll("[data-final]").forEach((el) => el.removeAttribute("data-final"));
     clone.querySelectorAll("[data-icone]").forEach((el) => (el.innerHTML = ""));

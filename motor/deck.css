@@ -1166,3 +1166,81 @@ kbd {
 @keyframes aest-brilho { 0%, 100% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: .9; } }
 .estatico .slide.sorteio .fundo-sorteio, .editando .slide.sorteio .fundo-sorteio, .estatico .slide.sorteio .brilhos i, .editando .slide.sorteio .brilhos i { animation: none; }
 @media (prefers-reduced-motion: reduce) { .slide.sorteio .fundo-sorteio, .slide.sorteio .brilhos i { animation: none !important; } }
+
+/* ---------- Revelação por clique: [data-clique="N"] e [data-esmaece="N"] (deck.js) ---------- */
+.slide [data-clique]:not(.revelado) { opacity: 0 !important; visibility: hidden; }
+.slide [data-clique]:not(.revelado), .slide [data-clique]:not(.revelado) * { animation: none !important; }
+.slide.ativo .esmaecido { animation: aest-esmaecer .8s ease both !important; }
+.estatico .slide .esmaecido, .editando .slide .esmaecido { opacity: .5 !important; }
+@keyframes aest-esmaecer { from { opacity: 1; } to { opacity: .5; } }
+.editando .slide [data-clique] { opacity: 1 !important; visibility: visible; }
+@media print { .slide [data-clique] { opacity: 1 !important; visibility: visible !important; } }
+@media (prefers-reduced-motion: reduce) { .slide .esmaecido { animation: none !important; opacity: .5 !important; } }
+
+/* ---------- Entradas extras (data-anim) ----------
+   cresce: surge com leve exagero de tamanho · direita: desliza da direita
+   lupa: cresce a partir de um ponto (--origem) e realça a imagem uma vez · cair: cai girada e assenta em --giro */
+.slide.ativo [data-anim="cresce"], [data-tema="evento"] .slide.ativo [data-anim="cresce"] { animation-name: aest-cresce; }
+.slide.ativo [data-anim="direita"], [data-tema="evento"] .slide.ativo [data-anim="direita"] { animation-name: aest-direita; animation-duration: .55s; }
+.slide.ativo [data-anim="lupa"], [data-tema="evento"] .slide.ativo [data-anim="lupa"] { animation-name: aest-lupa; animation-duration: 1.1s; transform-origin: var(--origem, 60% 45%); }
+.slide.ativo [data-anim="lupa"] img { animation: aest-realce 1.1s ease calc(var(--i, 0) * 140ms + 1.35s) 1 both; }
+[data-anim="cair"] { rotate: var(--giro, 0deg); }
+.slide.ativo [data-anim="cair"], [data-tema="evento"] .slide.ativo [data-anim="cair"] { animation-name: aest-cair; animation-duration: 1s; animation-timing-function: cubic-bezier(.3,.9,.4,1.15); }
+@keyframes aest-cresce { 0% { opacity: 0; transform: scale(.55); } 60% { opacity: 1; transform: scale(1.07); } 100% { opacity: 1; transform: none; } }
+@keyframes aest-direita { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
+@keyframes aest-lupa { 0% { opacity: 0; transform: scale(.04); } 15% { opacity: 1; } 75% { transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes aest-realce { 0%, 100% { filter: none; } 45% { filter: saturate(2.2) brightness(1.08) contrast(1.08); } }
+@keyframes aest-cair { 0% { opacity: 0; transform: translateY(-320px) rotate(-14deg); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
+/* Ícone que dá um pulo ao entrar (.salta no item com .bola) e alerta que pulsa uma vez (.pulsa-ic no card) */
+.slide.ativo .salta .bola { animation: aest-salto .75s ease calc(var(--i, 0) * 140ms + 500ms) both; }
+.slide.ativo .pulsa-ic h3 .bola { animation: aest-alerta .9s ease calc(var(--i, 0) * 140ms + 900ms) both; }
+@keyframes aest-salto { 0%, 100% { transform: none; } 30% { transform: translateY(-20px) scale(1.08); } 55% { transform: none; } 75% { transform: translateY(-6px); } }
+@keyframes aest-alerta { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 45% { transform: scale(1.28); box-shadow: 0 0 0 16px rgba(255,255,255,0); } }
+
+/* Rota desenhada no selo hexagonal: <svg class="rota-hex"> com .ponto-a, .trilho (pathLength=1), .ponto-b */
+.selo-hex .rota-hex { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; overflow: visible;
+  fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rota-hex circle { transform-box: fill-box; transform-origin: center; }
+.rota-hex .trilho { stroke-dasharray: 1; }
+.slide.ativo .rota-hex .ponto-a { animation: aest-surgir-no .45s cubic-bezier(.3,1.6,.5,1) .95s both; }
+.slide.ativo .rota-hex .trilho { animation: aest-trilho 1.15s ease-in-out 1.3s both; }
+.slide.ativo .rota-hex .ponto-b { animation: aest-surgir-no .45s cubic-bezier(.3,1.6,.5,1) 2.4s both; }
+@keyframes aest-trilho { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Destaque "11 de 16" com mini mapa de MG por macrorregião (dados-base/regioes-saude/oficial/mg-macros.svg) */
+.destaque-mapa { display: flex; align-items: center; gap: 26px; margin: 0 0 6px; }
+.destaque-mapa .razao { font: 800 92px/1 var(--fonte-titulo); color: var(--azul-ses); white-space: nowrap; letter-spacing: -.01em; }
+.destaque-mapa .razao small { font-size: .5em; color: var(--azul-profundo); margin: 0 .2em; }
+.mini-mg { width: 190px; height: auto; flex: none; }
+.mini-mg path { fill: #DCE6EF; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.mini-mg path.divisa { fill: var(--azul-ses); }
+.slide.ativo .mini-mg path.divisa { animation: aest-acender .5s ease calc(var(--i, 0) * 140ms + 450ms) both; }
+@keyframes aest-acender { from { fill: #DCE6EF; } 60% { fill: #39B9F5; } to { fill: var(--azul-ses); } }
+
+/* Seta tracejada que se desenha (ponte entre cards): <svg class="ponte"><defs><mask>…</mask></defs> */
+.ponte { position: absolute; overflow: visible; pointer-events: none; }
+.ponte .tracejado { fill: none; stroke: var(--azul-ses); stroke-width: 5; stroke-dasharray: 14 12; stroke-linecap: round; }
+.ponte .ponta { fill: var(--azul-ses); }
+.ponte .revela { fill: none; stroke: #fff; stroke-width: 16; stroke-dasharray: 1; }
+.slide.ativo .ponte .revela { animation: aest-trilho 1s ease-in-out calc(var(--i, 0) * 140ms + 250ms) both; }
+.slide.ativo .ponte .ponta { animation: aest-surgir .3s ease calc(var(--i, 0) * 140ms + 1.15s) both; }
+
+/* Legenda de cores ao lado de mapa/figura */
+.legenda-cores { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; font-size: 19px; line-height: 1.25; color: var(--cinza-texto); }
+.legenda-cores span { display: inline-flex; align-items: center; gap: 9px; }
+.legenda-cores i { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.18); }
+
+/* Cenas: animações filhas param no modo estático, na edição e com movimento reduzido */
+.estatico .slide.cena *, .editando .slide.cena * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide.cena * { animation: none !important; } }
+
+/* Rótulo de seção no mesmo estilo do título de card (h3 com bola e ícone), solto no slide */
+.rotulo-card { position: absolute; margin: 0; display: flex; align-items: center; gap: 14px; font: 700 31px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.rotulo-card .bola { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; }
+.rotulo-card .bola .ic { width: 28px; height: 28px; --traco: 2.3; }
+/* Grade de cards mais baixa (cabe abaixo de outro card) */
+.blocos.enxuto .bloco { padding: 18px 24px 16px; }
+.blocos.enxuto .bloco h3 { font-size: 27px; margin-bottom: 8px; gap: 12px; }
+.blocos.enxuto .bloco h3 .bola { width: 46px; height: 46px; }
+.blocos.enxuto .bloco h3 .bola .ic { width: 24px; height: 24px; }

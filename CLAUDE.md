@@ -72,5 +72,5 @@ O botão "Salvar" do modo edição não funciona no artefato (a página publicad
 - Imagens: use as que o Paulo mandar. Na falta, use **bancos de imagem livres** (Unsplash, Pexels…), baixe para `assets/` e registre a origem em `dados/creditos.md`. **Nunca** use imagem de IA que possa passar por foto real de entrega ou de pessoa.
 - Ícones: use o **Lucide** de `marca/icones/` (ver manual §6). Não reutilize ícones extraídos de exportações do Canva (licença).
 - Fontes: **League Spartan** (títulos) + **Nunito** (texto), locais em `marca/fontes/`. Tokens em `marca/tokens.css`.
-- Mapas de MG: use as malhas de `dados-base/regioes-saude/`. Enquanto o arquivo oficial do PDR não chega, existe só o **proxy IBGE** (municípios e contorno, sem regiões de saúde), e mapa por macro ou micro ainda não pode ser feito. MG tem **16 macrorregiões de saúde**; o número de microrregiões vem do arquivo oficial, nunca de memória.
+- Mapas de MG: use as malhas de `dados-base/regioes-saude/`. A tabela oficial município → micro → macro (SES-MG/SUBR, versão 2026) está em `oficial/`; o mapa das macros sai unindo os municípios do proxy IBGE (`gerar-macros-svg.mjs` → `oficial/mg-macros.svg`). MG tem **16 macrorregiões de saúde**; o número de microrregiões vem do arquivo oficial, nunca de memória.
 - Números: escreva no padrão brasileiro (1.234,5), com unidade explícita e período de referência.
