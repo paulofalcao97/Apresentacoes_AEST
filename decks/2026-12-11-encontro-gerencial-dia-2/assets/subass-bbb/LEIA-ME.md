@@ -13,3 +13,6 @@ Os controles deles continuam valendo dentro do slide: M tira o som, B ou "." dei
    (a revelação continua disponível pelo clique no card); no Big Fone, avançar pula a espera da locução.
    Dentro dela valem os atalhos do deck: **número + Enter** pula para um slide do deck, **Esc** (ou End) sai para o slide seguinte do deck,
    e mexer o mouse mostra os controles do deck.
+4. **Revisão de conteúdo (03/12/2026):** a linha do tempo "As Edições" lista as entregas de cada ano; o resultado completo de cada
+   entrega virou 2 ou 3 tópicos curtos; o objetivo estratégico ficou só com o código e um nome curto; o SAMU passou a "853 municípios
+   (antes, 579)"; títulos das entregas e o rótulo "Objetivo Estratégico" em caixa de título.
