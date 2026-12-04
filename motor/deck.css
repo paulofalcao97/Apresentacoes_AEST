@@ -855,7 +855,7 @@ kbd {
 .org-apoio::before { content: ""; position: absolute; left: 100px; right: 100px; top: 50%; border-top: 4px solid #9ED6F5; }
 .org-nucleos { position: relative; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 28px; }
 .org-nucleos::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 0; border-top: 4px solid #9ED6F5; }
-.org-nucleos .org-caixa { min-width: 0; }
+.org-nucleos .org-caixa { min-width: 0; min-height: 134px; }
 .org-nucleos .org-caixa::before { content: ""; position: absolute; left: 50%; top: -30px; height: 28px; border-left: 4px solid #9ED6F5; }
 .org-nucleos .org-caixa small { font-size: 20px; }
 .org-nucleos .org-caixa i { display: block; margin-top: 2px; font: 600 17px/1.15 var(--fonte-texto); font-style: normal; opacity: .9; }
@@ -877,6 +877,9 @@ kbd {
 .citacao blockquote { margin: 0; font: 700 78px/1.1 var(--fonte-titulo); letter-spacing: -.012em; color: var(--azul-titulo);
   background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .citacao cite { display: block; margin-top: 40px; font-size: 32px; color: var(--cinza-texto); }
+/* Em fundo escuro (.m-canto.azul), o clip do gradiente fica ilegível: texto sólido claro */
+.m-canto.azul .citacao blockquote { color: #fff; background: none; -webkit-text-fill-color: initial; }
+.m-canto.azul .citacao cite { color: #CFE6F7; }
 
 /* Barras de progresso em lista (nome em cima, valor grande à direita); .laranja muda a cor */
 .pista-barras { position: absolute; display: grid; gap: 30px; }
@@ -2244,17 +2247,16 @@ kbd {
 /* mural de fotos (colunas em alvenaria) */
 .mural { position: absolute; columns: 6; column-gap: 14px; }
 .mural img { display: block; width: 100%; margin: 0 0 14px; break-inside: avoid; border-radius: 12px; border: 5px solid #fff; box-shadow: 0 8px 18px rgba(12,40,70,.16); }
-/* citação */
-.citacao { position: absolute; margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 60px 70px; border-radius: 30px; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; box-shadow: 0 24px 50px rgba(9,124,192,.3); }
-.citacao .aspas { position: absolute; left: 44px; top: -10px; font: 800 220px/1 var(--fonte-titulo); color: #FFB766; }
-.citacao p { margin: 0 0 26px; font: 600 38px/1.3 var(--fonte-titulo); }
-.citacao strong { color: #FFD27A; }
-.citacao .obrigada { margin: 10px 0 0; font: 800 56px/1 var(--fonte-titulo); color: #FFD27A; }
+/* citação de despedida (cartão com aspas gigante no canto) */
+.citacao-despedida { position: absolute; margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 60px 70px; border-radius: 30px; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; box-shadow: 0 24px 50px rgba(9,124,192,.3); }
+.citacao-despedida .aspas { position: absolute; right: 50px; top: 20px; font: 800 200px/1 var(--fonte-titulo); color: #FFB766; opacity: .45; }
+.citacao-despedida p { margin: 0 0 26px; font: 600 38px/1.3 var(--fonte-titulo); }
+.citacao-despedida strong { color: #FFD27A; }
+.citacao-despedida .obrigada { margin: 10px 0 0; font: 800 56px/1 var(--fonte-titulo); color: #FFD27A; }
 .polaroide video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
 .mural { columns: auto; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; }
 .mural img { height: 100%; min-height: 0; margin: 0; object-fit: cover; }
 .titulo.cancao .destaque-sus { -webkit-text-fill-color: #E8650A; }
-.citacao .aspas { left: auto; right: 50px; top: 20px; font-size: 200px; opacity: .45; }
 
 /* SUBRAS rodada 2 (04/12): menos quadrado, mais orgânico */
 .onda-porque { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
