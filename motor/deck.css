@@ -1978,3 +1978,104 @@ kbd {
 /* lista com setas, sem marcador */
 .setas-lista { list-style: none; padding: 0 !important; }
 .colunas-ic > div > p { margin: 0; font-size: 24px; line-height: 1.36; color: var(--cinza-texto); }
+
+/* ======================================================================
+   SUBVS em clima de samba/pagode (dia 1, 04/12): "Pelas estradas de Minas" com uma música por parada
+   .parada: abertura da frente com selo "Parada N", título grande, participações em lista e disco de vinil (azul da marca)
+   girando, com o ícone da frente no rótulo e notas musicais flutuando. .tocando: a música da parada.
+   ====================================================================== */
+.parada-txt { position: absolute; left: 150px; width: 860px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.chip-parada { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px 10px; border-radius: 999px; background: var(--grad-laranja); color: #fff;
+  font: 800 30px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 10px 24px rgba(255,96,6,.3); }
+.chip-parada .ic { width: 30px; height: 30px; --traco: 2.4; }
+.parada-txt h1 { margin: 30px 0 0; font: 700 128px/1 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-titulo); }
+.parada-txt .part { margin-top: 44px; padding-left: 26px; border-left: 6px solid #FFB766; }
+.parada-txt .part small { display: block; margin-bottom: 12px; font: 700 22px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #E8650A; }
+.parada-txt .part ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 30px; line-height: 1.25; color: var(--cinza-texto); }
+.disco { position: absolute; right: 190px; top: 190px; width: 560px; height: 560px; }
+.vinil { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+  background:
+    conic-gradient(from 20deg, rgba(255,255,255,0) 0 40deg, rgba(255,255,255,.16) 55deg, rgba(255,255,255,0) 75deg 200deg, rgba(255,255,255,.12) 220deg, rgba(255,255,255,0) 240deg),
+    repeating-radial-gradient(circle, #0E3A68 0 3px, #134F88 3px 6px),
+    #0B2B52;
+  box-shadow: 0 0 0 10px #fff, 0 30px 60px rgba(12,40,70,.35); }
+.rotulo-disco { width: 220px; height: 220px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 10px), var(--grad-laranja); box-shadow: inset 0 0 0 6px rgba(255,255,255,.35); }
+.rotulo-disco .ic { width: 96px; height: 96px; --traco: 1.9; }
+.parada.laranja .vinil { background: conic-gradient(from 20deg, rgba(255,255,255,0) 0 40deg, rgba(255,255,255,.16) 55deg, rgba(255,255,255,0) 75deg 200deg, rgba(255,255,255,.12) 220deg, rgba(255,255,255,0) 240deg), repeating-radial-gradient(circle, #0E3A68 0 3px, #134F88 3px 6px), #0B2B52; }
+.parada.laranja .rotulo-disco { background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 10px), linear-gradient(135deg, #0AA0E6, #0C6BAA); }
+.slide.parada.ativo .vinil { animation: aest-gira 5s linear infinite; }
+.disco .nota { position: absolute; width: 58px; height: 58px; color: #FF8900; --traco: 2.2; opacity: .9; }
+.disco .n1 { left: -70px; top: 60px; }
+.disco .n2 { right: -40px; top: -20px; width: 46px; height: 46px; color: var(--azul-ses); }
+.disco .n3 { right: -80px; bottom: 90px; }
+.slide.parada.ativo .disco .nota { animation: aest-nota 2.6s ease-in-out infinite; }
+.slide.parada.ativo .disco .n2 { animation-delay: .8s; }
+.slide.parada.ativo .disco .n3 { animation-delay: 1.5s; }
+@keyframes aest-nota { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-22px) rotate(8deg); } }
+.tocando { position: absolute; right: 190px; width: 560px; top: 800px; margin: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px;
+  font-size: 26px; color: var(--cinza-texto); }
+.tocando .ic { width: 30px; height: 30px; color: #E8650A; }
+.tocando span:not(.ic) { font: 700 18px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #E8650A; }
+.tocando b { font: 700 30px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+
+/* Boas-vindas: retrato grande e texto centrados na mesma linha */
+.boas-vindas { position: absolute; display: grid; grid-template-columns: 500px 1fr; gap: 70px; align-items: center; }
+.retrato-grande { width: 500px; height: 500px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 12px #fff, 0 0 0 20px #FF8900, 0 26px 50px rgba(12,40,70,.25); }
+.retrato-grande img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.boas-vindas small { display: block; font: 700 24px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #E8650A; }
+.boas-vindas .nome { margin: 18px 0 0; font: 700 100px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.boas-vindas .traco { display: block; width: 110px; height: 8px; margin: 30px 0 26px; border-radius: 4px; background: var(--grad-laranja); }
+.boas-vindas .cargo { margin: 0; font-size: 40px; color: var(--cinza-texto); }
+
+/* "Por que foi criado?": coluna de cards de número e objetivo grande */
+.coluna-num { position: absolute; display: grid; grid-template-rows: 1fr 1fr; gap: 28px; }
+.coluna-num .num-card, .grade-num .num-card { display: flex; flex-direction: column; justify-content: center; padding: 30px 44px; }
+.coluna-num .num-card .num { font-size: 120px; }
+.coluna-num .num-card .num.frase, .grade-num .num.frase { font-size: 58px; line-height: 1.08; }
+.coluna-num .num-card .rotulo { font-size: 30px; }
+.num-card.claro .de, .num-card .de { margin-bottom: 8px; }
+.num-card .nota-card { display: block; margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(255,255,255,.32); font-size: 21px; line-height: 1.3; opacity: .92; }
+.num-card.laranja-claro { background: linear-gradient(135deg, #FFC46B 0%, #FF9A2E 100%); box-shadow: 0 16px 34px rgba(255,137,0,.22); }
+.bloco-pilulas { padding: 6px 0 4px; }
+.bloco-pilulas .rot { display: inline-block; margin-bottom: 18px; font: 700 21px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--azul-profundo); background: #E6F3FB; border-radius: 999px; padding: 10px 16px 8px; }
+.bloco-pilulas div { display: flex; flex-wrap: wrap; gap: 14px; }
+.bloco-pilulas .pilula { font-size: 28px; padding: 14px 24px 11px; }
+.obj-grande { position: absolute; display: flex; flex-direction: column; padding: 44px 48px; border-radius: 30px; color: #fff; background: linear-gradient(150deg, #0AA0E6 0%, #0C6BAA 100%); box-shadow: 0 24px 50px rgba(9,124,192,.3); }
+.obj-grande.laranja { background: linear-gradient(150deg, #FFA53A 0%, #FF6A00 100%); box-shadow: 0 24px 50px rgba(255,106,0,.28); }
+.obj-grande .cab { display: flex; align-items: center; gap: 22px; padding-bottom: 26px; border-bottom: 2px solid rgba(255,255,255,.3); }
+.obj-grande .bola { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--azul-ses); flex: none; }
+.obj-grande.laranja .bola { color: #F26A00; }
+.obj-grande .bola .ic { width: 52px; height: 52px; --traco: 2.2; }
+.obj-grande h3 { margin: 0; font: 700 64px/1 var(--fonte-titulo); }
+.obj-grande ul { flex: 1; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-evenly; }
+.obj-grande li { position: relative; padding-left: 48px; font: 700 40px/1.15 var(--fonte-titulo); }
+.obj-grande li::before { content: ""; position: absolute; left: 0; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: #FFD27A; }
+.obj-grande.laranja li::before { background: #fff; }
+
+/* grade 2 × 2 de números (resultados) */
+.grade-num { position: absolute; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+.grade-num .num-card .num { font-size: 88px; }
+.grade-num .num-card .rotulo { font-size: 26px; }
+
+/* Próximo ciclo: painel à esquerda e ciclo ocupando a altura */
+.painel-esq { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 48px 56px; border-radius: 30px; background: #fff; border: 2px solid #D6EAF7; box-shadow: 0 18px 40px rgba(12,107,170,.10); }
+.painel-esq.laranja { border-color: #FFE0C2; box-shadow: 0 18px 40px rgba(255,137,0,.10); }
+.painel-esq > .destaque, .painel-esq > .barra-meta { position: relative; left: auto; top: auto; width: auto; }
+.painel-esq .destaque .frase-grande { font-size: 70px; }
+.ciclo.cheio { grid-template-rows: repeat(3, 1fr); gap: 28px; }
+.ciclo.cheio .lin { padding: 26px 34px 26px 26px; }
+.ciclo.cheio .lin .bola { width: 104px; height: 104px; }
+.ciclo.cheio .lin small { font-size: 23px; }
+.ciclo.cheio .lin p { font-size: 36px; }
+.ciclo.cheio .lin p span { font-size: 25px; }
+
+.estatico .parada *, .editando .parada * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .parada .vinil, .parada .nota { animation: none !important; } }
+@keyframes aest-gira { to { transform: rotate(360deg); } }
+.num-card .frase-card { display: block; font: 700 56px/1.08 var(--fonte-titulo); letter-spacing: -.01em; color: #fff; }
+.coluna-num .num-card .de { font: 700 21px/1.15 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.fluxo.compacto > .passo-card { min-width: 0; padding: 20px 16px 18px; display: flex; flex-direction: column; justify-content: center; }
+.fluxo.compacto > .passo-card h3 { font-size: 26px; margin: 0 0 6px; }
+.fluxo.compacto > .passo-card p { font-size: 19px; margin: 0; line-height: 1.25; }
+.fluxo.compacto > .seta { width: 34px; height: 34px; flex: 0 0 34px; margin: 0 2px; }
+.parada-txt { width: 820px; } .parada-txt h1 { font-size: 112px; }
