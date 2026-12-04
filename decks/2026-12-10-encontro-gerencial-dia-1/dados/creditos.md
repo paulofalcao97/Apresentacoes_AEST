@@ -10,3 +10,11 @@ Extraídas do PPTX "ATI_Encontro_Gerencial_2026_1" enviado pela área e salvas e
 ## Artes do evento (03/12/2026)
 
 - `assets/fundos/`: artes das páginas 1 a 4 do Canva "Fundos evento" (DAHcne1Q6qw), feitas para o evento (Começaremos em breve, logo, Hora do Sorteio azul e dourada).
+
+## Vídeos e músicas recebidos em 04/12/2026
+
+- `assets/videos/subras-hemodialise.mp4`: Hemodiálise e Transporta SUS (Norte e Noroeste), Isaque Manoel dos Reis (1 min 42 s).
+- `assets/videos/subras-doencas-raras.mp4`: Teste do Pezinho (Doenças Raras), Gabriela Scarpelli (1 min 23 s).
+- `assets/videos/vacinacao-relato-deiziany.mp4`: Vacinação, relato de Deiziany (53 s).
+- Enviados pelo Paulo, reencodados em H.264 1080p. Ocupam os antigos espaços reservados de vídeo.
+- `assets/musica-sorteio/`: músicas de Natal enviadas pelo Paulo, uma em cada slide "Hora do Sorteio" (Rockin' Around the Christmas Tree, Jingle Bell Rock, Underneath the Tree, Christmas Tree Farm), reencodadas a 128 kbps. São gravações comerciais; o uso e a publicação seguem decisão do Paulo.

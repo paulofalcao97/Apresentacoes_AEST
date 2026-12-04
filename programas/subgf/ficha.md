@@ -33,6 +33,7 @@ Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". O
 - Vídeo Hospitais Regionais (4:27, 261 MB): fica **fora do Git** (passa do limite de 100 MB) e precisa ser comprimido.
 - Vídeo Rota do Medicamento: a receber.
 - Fotos das entregas: a receber.
+- Atualização de 04/12/2026: o Paulo enviou as versões novas dos vídeos CORE ("As Bases do Cuidado - CORE MG", 4:18) e Hospitais Regionais ("ULTIMA VERSAO", 3:56). Ambas estão no deck do dia 2 (`decks/2026-12-11-encontro-gerencial-dia-2/assets/videos/`), comprimidas em H.264 1080p (35 MB e 56 MB). Rota do Medicamento segue como estava, a confirmar.
 
 ## Logística e Gestão de Insumos (Brenda, dia 1) · fonte: Canva "SUBGF | Encontro Gerencial 2026" (DAHbSx5Hszg), págs. 16–20, 02/12/2026
 
