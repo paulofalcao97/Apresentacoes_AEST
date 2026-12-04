@@ -20,3 +20,7 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 - `assets/videos/vacinacao-relato-deiziany.mp4`: Vacinação, relato de Deiziany (53 s).
 - Enviados pelo Paulo, reencodados em H.264 1080p. Ocupam os antigos espaços reservados de vídeo.
 - `assets/musica-sorteio/`: músicas de Natal enviadas pelo Paulo, uma em cada slide "Hora do Sorteio" (Rockin' Around the Christmas Tree, Jingle Bell Rock, Underneath the Tree, Christmas Tree Farm), reencodadas a 128 kbps. São gravações comerciais; o uso e a publicação seguem decisão do Paulo.
+
+## Vídeos da SUBVS recebidos em 04/12/2026 (pasta "Vídeos e Áudios da apresentação")
+
+`assets/videos/subvs-visa-betim.mp4` (vertical, original 4K HEVC .MOV de 477 MB, reencodado em 720×1280), `subvs-relsp-1-ministerio-saude.mp4` (vertical, 77 MB → 22 MB), `subvs-relsp-2-opas.mp4`, `subvs-vacinacao-medina.mp4` ("Imunização") e `subvs-foguete-ze-gotinha.mp4` (Zé Gotinha e foguete, 16 s, cena animada): enviados pelo Paulo. Ordem completa dos slides em `programas/subvs/ordem-slides-2026-12-04.md`.
