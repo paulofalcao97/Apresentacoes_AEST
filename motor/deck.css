@@ -1146,6 +1146,38 @@ kbd {
 .deck .slide.rota-capa.ativo .capa [data-anim="esmaecer"] { animation-name: rota-esmaecer; animation-duration: .9s; }
 @keyframes rota-esmaecer { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- Mãos e cápsulas (dia 2, Farmácia) ----------
+   .farmacia-capa: capa de projeto com .selo-hex que contém um svg.maos-cena (viewBox 520×820, centro do hexágono em 260,430).
+   Duas mãos (como no símbolo da Farmácia de Minas): a de cima (.mao-cima) solta as cápsulas (.cai, --k = ordem, --queda = altura)
+   na de baixo (.mao-baixo); as mãos se fecham, as outras cápsulas somem (.some) e a última (.sobe) sobe, gira e cresce até
+   o lugar do ícone; o hexágono cresce, o ícone aparece e o título entra (~3,4 s). Fora do .ativo, estático ou impresso: só o selo. */
+.selo-hex .maos-cena { position: absolute; left: -110px; top: -260px; width: 520px; height: 820px; overflow: visible; pointer-events: none; opacity: 0; }
+.maos-cena .maos { transform-box: view-box; transform-origin: 260px 430px; }
+.slide.farmacia-capa.ativo .maos-cena { animation: farm-cena 3.2s linear both; }
+@keyframes farm-cena { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+/* a mão de baixo está girada 180°, então o mesmo translateY local a traz de baixo e a faz subir */
+.slide.farmacia-capa.ativo .mao-cima, .slide.farmacia-capa.ativo .mao-baixo { animation: farm-mao 2.6s cubic-bezier(.4,0,.2,1) both; }
+@keyframes farm-mao { 0% { transform: translateY(-160px); opacity: 0; } 18% { transform: none; opacity: 1; } 77% { transform: none; } 100% { transform: translateY(95px); } }
+.slide.farmacia-capa.ativo .maos-cena .maos { animation: farm-maos-somem .45s ease-in both 2.6s; }
+@keyframes farm-maos-somem { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.72); } }
+.slide.farmacia-capa.ativo .maos-cena .cai { animation: farm-cai .62s linear both; animation-delay: calc(.5s + var(--k, 0) * .15s); }
+@keyframes farm-cai {
+  0% { transform: translateY(var(--queda, -380px)); opacity: 0; animation-timing-function: cubic-bezier(.5,0,.9,.6); }
+  12% { opacity: 1; }
+  70% { transform: none; animation-timing-function: ease-out; }
+  84% { transform: translateY(-14px); animation-timing-function: ease-in; }
+  100% { transform: none; opacity: 1; }
+}
+.slide.farmacia-capa.ativo .maos-cena .some { animation: farm-some .35s ease-in both 2.05s; }
+@keyframes farm-some { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70px) scale(.4); } }
+.slide.farmacia-capa.ativo .maos-cena .sobe { animation: farm-sobe .6s cubic-bezier(.4,0,.2,1) both 2.05s; }
+@keyframes farm-sobe { from { transform: none; } to { transform: translate(-50px, -164px) rotate(-45deg) scale(2); } }
+.slide.farmacia-capa.ativo .selo-hex svg.hex { transform-origin: 50% 57%; animation: farm-selo .7s cubic-bezier(.3,1.5,.5,1) both 2.6s; }
+@keyframes farm-selo { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.slide.farmacia-capa.ativo .selo-hex > .ic { animation: farm-ic .35s ease-out both 2.9s; }
+@keyframes farm-ic { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.deck .slide.farmacia-capa.ativo .capa [data-anim] { animation-delay: calc(var(--i, 0) * 260ms + 3s); }
+
 .titulo .mensagem { margin: 14px 0 0 3px; font: 700 34px/1.2 var(--fonte-titulo); color: #FF7A00; }
 .rotulo-grupo { position: absolute; margin: 0; font: 700 30px/1 var(--fonte-titulo); color: var(--azul-profundo); text-transform: uppercase; letter-spacing: .06em; }
 .bloco .grande.vol { font-size: 46px; margin: 2px 0 8px; }
@@ -1163,7 +1195,7 @@ kbd {
 .slide.scanner-slide.ativo .blocos.depois-scan { animation-delay: 3.3s; }
 
 .etapas-rota .fluxo { --gap: 68px; }
-.etapas-rota .fluxo > .passo-card { position: relative; z-index: 1; padding: 22px 20px 20px; }
+.etapas-rota .fluxo > .passo-card { position: relative; z-index: 1; padding: 22px 20px 20px; justify-content: flex-start; }
 .etapas-rota .passo-card p, .etapas-rota .passo-card li { font-size: 22px; }
 .etapas-rota .passo-card h3 { font-size: 28px; }
 .etapas-rota .estrada { position: absolute; left: -110px; right: -110px; top: calc(100% + 70px); height: 0; border-top: 6px dashed #C9D3DC; }
@@ -1194,11 +1226,11 @@ kbd {
 
 .estatico .rota-linha, .editando .rota-linha { animation: none !important; opacity: 0 !important; }
 .estatico .slide *, .editando .slide * { transition: none !important; }
-.estatico .slide.rota-capa *, .editando .slide.rota-capa *, .estatico .scanner-slide *, .editando .scanner-slide *,
+.estatico .slide.rota-capa *, .editando .slide.rota-capa *, .estatico .slide.farmacia-capa *, .editando .slide.farmacia-capa *, .estatico .scanner-slide *, .editando .scanner-slide *,
 .estatico .etapas-rota *, .editando .etapas-rota *, .estatico .scanner-slide .numeros::before, .estatico .scanner-slide .num-card::after { animation: none !important; }
 .estatico .scanner-slide .depois-scan, .editando .scanner-slide .depois-scan { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .rota-capa *, .scanner-slide *, .scanner-slide .numeros::before, .etapas-rota * { animation: none !important; transition: none !important; }
+  .rota-capa *, .farmacia-capa *, .scanner-slide *, .scanner-slide .numeros::before, .etapas-rota * { animation: none !important; transition: none !important; }
   .rota-linha { opacity: 0 !important; }
   .scanner-slide .depois-scan { opacity: 1; }
 }

@@ -63,16 +63,38 @@
 
 <!-- @@farmacia -->
   <!-- ================= Farmácia Aqui Pertim (Kamilla Jotadiemel, 8 min) ================= -->
-  <section class="slide m-canto azul">
+  <!-- Capa com mãos (inspiradas no símbolo da Farmácia de Minas): a mão de cima solta cápsulas na de baixo, as mãos se
+       fecham numa cápsula, que gira e vira o ícone do selo; o hexágono cresce e o título entra (~3,4 s). Estático: só o selo. -->
+  <section class="slide m-canto azul farmacia-capa">
     <div class="capa projeto azul" style="right:620px">
       <h1 data-anim="esquerda">Farmácia Aqui Pertim</h1>
       <p class="quem" data-anim>Kamilla Jotadiemel</p>
     </div>
-    <div class="selo-hex" style="right:200px" data-anim="zoom">
+    <div class="selo-hex" style="right:200px">
       <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
         <defs><linearGradient id="hx-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
         <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-2)"/>
         <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <svg class="maos-cena" viewBox="0 0 520 820" aria-hidden="true">
+        <defs>
+          <linearGradient id="mao-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C6BAA"/><stop offset="1" stop-color="#0AA0E6"/></linearGradient>
+          <path id="mao-forma" d="M0 30 C70 26 150 18 215 16 C262 14 302 20 323 34 C335 42 333 56 318 57 C296 58 272 57 250 57 C236 57 224 58 214 60 C232 62 252 64 266 68 C278 72 278 81 266 83 C246 87 222 88 200 86 C176 84 160 74 140 70 C100 64 50 62 0 62 Z"/>
+          <g id="capsula-forma"><rect x="-28" y="-12" width="56" height="24" rx="12" fill="#fff"/><path d="M0 -12 H-16 A12 12 0 0 0 -16 12 H0 Z" fill="#FF8900"/><rect x="-28" y="-12" width="56" height="24" rx="12" fill="none" stroke="#0C6BAA" stroke-width="3"/></g>
+        </defs>
+        <g class="caps">
+          <g transform="translate(250 616)"><g class="some"><g class="cai" style="--k:0; --queda:-366px"><use href="#capsula-forma" transform="rotate(-8)"/></g></g></g>
+          <g transform="translate(290 618)"><g class="some"><g class="cai" style="--k:1; --queda:-368px"><use href="#capsula-forma" transform="rotate(6)"/></g></g></g>
+          <g transform="translate(330 616)"><g class="some"><g class="cai" style="--k:2; --queda:-366px"><use href="#capsula-forma" transform="rotate(-4)"/></g></g></g>
+          <g transform="translate(370 614)"><g class="some"><g class="cai" style="--k:3; --queda:-364px"><use href="#capsula-forma" transform="rotate(10)"/></g></g></g>
+          <g transform="translate(270 594)"><g class="some"><g class="cai" style="--k:4; --queda:-344px"><use href="#capsula-forma" transform="rotate(14)"/></g></g></g>
+          <g transform="translate(350 592)"><g class="some"><g class="cai" style="--k:5; --queda:-342px"><use href="#capsula-forma" transform="rotate(-12)"/></g></g></g>
+          <g transform="translate(310 594)"><g class="cai" style="--k:6; --queda:-344px"><g class="sobe"><use href="#capsula-forma"/></g></g></g>
+        </g>
+        <g class="maos">
+          <g transform="translate(95 150) rotate(5 160 48)"><g class="mao-cima"><use href="#mao-forma" fill="url(#mao-g)"/></g></g>
+          <g transform="translate(425 710) rotate(185 0 0)"><g class="mao-baixo"><use href="#mao-forma" fill="url(#mao-g)"/></g></g>
+        </g>
       </svg>
       <span class="ic" data-icone="pill" style="margin-top:-45px"></span>
     </div>
@@ -171,8 +193,8 @@
     <img class="recorte-branco" src="assets/subass/farmacia-digital-logo.jpg" alt="Farmácia Digital" style="left:1040px; top:330px; width:480px" data-anim="zoom">
     <img class="recorte-branco" src="assets/subass/farmacia-cereja.jpg" alt="" style="left:1580px; top:300px; width:220px" data-anim>
     <div class="janela mini" style="left:1040px; top:540px; width:420px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-lancamento.jpg" alt="Lançamento da Farmácia Digital" style="height:236px; object-fit:cover"></div>
-    <div class="janela mini" style="left:1290px; top:640px; width:400px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-evento.jpg" alt="Apresentação da Farmácia Digital em auditório" style="height:225px; object-fit:cover; object-position:center 35%"></div>
-    <p class="data-grande" style="left:1330px; top:850px" data-anim>maio/2026</p>
+    <div class="janela mini" style="left:1290px; top:640px; width:400px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-evento.jpg" alt="Apresentação da Farmácia Digital em auditório" style="height:225px; object-fit:cover; object-position:center 70%; transform:scale(1.5); transform-origin:92% 50%"></div>
+    <p class="data-grande" style="left:985px; top:905px" data-anim>maio/2026</p>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -1141,16 +1163,16 @@
     <div class="cards-3" style="top:500px; left:170px; right:110px; gap:100px; align-items:stretch">
       <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
         <span class="ic hex-ic" data-icone="chart-column"></span>
-        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Resultados da LC 171</h3></div>
+        <div class="card-cab"><h3>Resultados da LC 171</h3></div>
       </div>
       <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
         <span class="ic hex-ic" data-icone="scale"></span>
-        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Compatibilidade entre oferta e demanda</h3></div>
+        <div class="card-cab"><h3>Compatibilidade entre oferta e demanda</h3></div>
         <div class="card-corpo"><p>por financiamento em Minas Gerais</p></div>
       </div>
       <div class="card laranja" style="min-height:250px; margin-top:0" data-anim>
         <span class="ic hex-ic" data-icone="map"></span>
-        <div class="card-cab"><span class="rotulo-card">Painel</span><h3>Financiamento Estadual do SUS</h3></div>
+        <div class="card-cab"><h3>Financiamento Estadual do SUS</h3></div>
         <div class="card-corpo"><p>Semelhanças e diferenças na composição do gasto em saúde dos estados</p></div>
       </div>
     </div>
