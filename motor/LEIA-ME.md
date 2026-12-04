@@ -266,3 +266,4 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.num-ic` | Número grande com ícone e rótulo embaixo. |
 | `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. |
 | `.celular` (`.tela`, `--giro`) + `.selo-tela` + `.recorte-branco` + `.data-grande` | Celular em CSS; selo em pílula sobre um mockup; imagem de fundo branco que se funde ao slide (`multiply`); data grande com contorno branco. |
+| `.slide.farmacia-capa` + `svg.maos-cena` no `.selo-hex` | Capa animada (~3,4 s): duas mãos (gesto do símbolo da Farmácia de Minas) passam cápsulas (`.cai`, `--k`, `--queda`) de uma para a outra, se fecham numa cápsula (`.sobe`) que vira o ícone do selo; o hexágono cresce e o título entra. Estático, edição, impressão e movimento reduzido: só o selo. |
