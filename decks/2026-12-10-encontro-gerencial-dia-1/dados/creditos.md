@@ -5,7 +5,9 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 
 ## Fotos da fala da ATI (02/12/2026)
 
-Extraídas do PPTX "ATI_Encontro_Gerencial_2026_1" enviado pela área e salvas em `assets/ati/`: Hackathon AutorIA, celular com o Minhas Mamografias, prêmio do IV Simpósio CI-IA Saúde e retratos dos quatro coordenadores. Vieram recortadas e pequenas (até 709 px); trocar pelas originais se a ATI mandar.
+Extraídas do PPTX "ATI_Encontro_Gerencial_2026_1" enviado pela área e salvas em `assets/ati/`: Hackathon AutorIA, celular com o Minhas Mamografias e prêmio do IV Simpósio CI-IA Saúde. Vieram recortadas e pequenas (até 709 px).
+
+Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `guilherme-bernardino.jpg`, `thiago-menezes.jpg`) foram trocados em 04/12/2026 por fotos em melhor qualidade enviadas pelo Paulo.
 
 ## Artes do evento (03/12/2026)
 
