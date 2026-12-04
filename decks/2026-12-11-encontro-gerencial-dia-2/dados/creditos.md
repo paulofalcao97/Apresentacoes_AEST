@@ -13,3 +13,18 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 - `assets/subass/farmacia-pulmao.jpg`, `farmacia-familia.jpg`, `farmacia-hemacias.jpg` (pág. 28), `farmacia-digital-logo.jpg`, `farmacia-digital-icone.jpg` e `farmacia-cereja.jpg` (pág. 30): recortados da exportação PNG do Canva "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo), enviado pela área.
 - `assets/subass/farmacia-digital-tela-notebook.jpg` e `farmacia-portal-medico-notebook.jpg`: as mesmas imagens de `farmacia-digital-tela.jpg` e `farmacia-portal-medico.jpg`, sem a margem branca.
 - Ícones dos cartões: Lucide (`marca/icones/`), não os do Canva.
+
+## Vídeos da Regulação 4.0 (04/12/2026)
+
+`assets/videos/regulacao-manchete-core.mp4` (card da Itatiaia, 21/05/2026) e `regulacao-secretario-nanuque.mp4` (depoimento de Ricardo Viana, secretário municipal de Nanuque): enviados pelo Paulo, reencodados em H.264 (1280×704 e 720×1204, cerca de 0,9 MB cada). Originais em 3880×2136 e 2226×3724.
+
+## Vídeos da SUBGF trocados pelas versões novas (04/12/2026)
+
+- `assets/videos/subgf-01-core.mp4`: "As Bases do Cuidado - CORE MG" (4 min 18 s), enviado pelo Paulo, substitui o CORE anterior (4 min 21 s). Reencodado em H.264 1080p (de 98 MB para 35 MB).
+- `assets/videos/subgf-02-hospitais-regionais.mp4`: "Hospitais Regionais ULTIMA VERSAO" (3 min 56 s, o anterior tinha 4 min 27 s), enviado pelo Paulo, original em HEVC 1080p com 212 MB. Reencodado em H.264 1080p (56 MB). A capa `.jpg` foi refeita com um quadro da versão nova.
+
+## SAMU, Teófilo Otoni e músicas (04/12/2026)
+
+- `assets/videos/samu-ana-paula-nonaka.mp4` (1 min 23 s, 854×480, original sem recompressão): entra logo depois do espaço das medalhas da SUBASS.
+- `assets/videos/subgf-teofilo-otoni-imagens.mp4` (1 min 07 s): imagens de corte do Hospital Regional de Teófilo Otoni, entre o vídeo dos Hospitais Regionais e o da Rota do Medicamento. O arquivo original pedia "usar somente imagens, sem áudio": a trilha de som foi removida do arquivo e o slide está `muted`.
+- `assets/musica-sorteio/`: Christmas Tree Farm e Jingle Bell Rock nos sorteios; All I Want for Christmas Is You no sorteio final dourado. Gravações comerciais, enviadas pelo Paulo.

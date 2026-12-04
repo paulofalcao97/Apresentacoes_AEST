@@ -24,4 +24,4 @@
 
 ## Mídias
 - Fotos recortadas do Canva em `assets/regulacao/` do deck do dia 2.
-- A receber: vídeo do depoimento de Ricardo Viana (secretário municipal de Nanuque) e vídeo do card da Itatiaia (21/05/2026, "Varginha adota novo sistema para regulação de vagas na saúde").
+- Recebidos do Paulo em 04/12/2026 e embutidos no dia 2 (slide "O que dizem sobre a CORE"): depoimento de Ricardo Viana (secretário municipal de Nanuque, 12 s, vertical, legenda já gravada no vídeo) e card da Itatiaia (21/05/2026, "Varginha adota novo sistema para regulação de vagas na saúde", 13 s). Arquivos: `decks/2026-12-11-encontro-gerencial-dia-2/assets/videos/regulacao-secretario-nanuque.mp4` e `regulacao-manchete-core.mp4`. Tocam por clique no vídeo.
