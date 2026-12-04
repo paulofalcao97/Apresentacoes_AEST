@@ -16,3 +16,9 @@ Feita pela própria SUBASS (estética BBB com as cores do evento): abertura "Câ
 Prova do Líder (3 entregas por edição, 2023 a 2026, com escolha clicável da vencedora), Prova do Anjo, Sincerão e Big Fone.
 Entra no deck como apresentação embutida, ajustada só ao LED 5:3 (ver `decks/2026-12-11-encontro-gerencial-dia-2/assets/subass-bbb/LEIA-ME.md`).
 Os números das entregas são os do arquivo deles; não foram conferidos com outra fonte.
+
+## SUS Escolha (Ludmilla Diniz, dia 2) · fonte: Canva "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo), págs. 15 a 20, 04/12/2026
+
+- Objetivo: fortalecer a autonomia do usuário do SUS-MG com a escolha do hospital para cirurgia eletiva.
+- Piloto em Montes Claros, ago a nov/2025, 5 procedimentos de cirurgia geral (hérnia e vesícula), pactuado na CIB-SUS/MG.
+- Resultados: 1.210 pacientes escolheram, 366 cirurgias, 96% de aprovação do processo, 85 questionários, 99% recomendam o hospital. Números como no Canva.

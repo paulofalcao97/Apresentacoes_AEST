@@ -20,3 +20,8 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 - `assets/videos/vacinacao-relato-deiziany.mp4`: Vacinação, relato de Deiziany (53 s).
 - Enviados pelo Paulo, reencodados em H.264 1080p. Ocupam os antigos espaços reservados de vídeo.
 - `assets/musica-sorteio/`: músicas de Natal enviadas pelo Paulo, uma em cada slide "Hora do Sorteio" (Rockin' Around the Christmas Tree, Jingle Bell Rock, Underneath the Tree, Christmas Tree Farm), reencodadas a 128 kbps. São gravações comerciais; o uso e a publicação seguem decisão do Paulo.
+
+## Atualização de 04/12/2026 (fim do dia)
+
+- `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg` e `palestra-magna.jpg`: págs. 3, 4 e 5 do Canva "Fundos evento" (DAHcne1Q6qw), exportadas em PNG e recortadas para 5:3. A foto da Dra. Margareth Dalcolmo veio pronta no Canva.
+- `assets/subvs/rep-boletim-agua.jpg`, `amb-adaptasus.jpg`, `amb-el-nino.jpg`, `amb-foto.jpg`, `trab-diretriz.jpg`: capas de documentos e foto recortadas das págs. 25, 27 e 28 do Canva "SUBVS | Encontro Gerencial 2026" (DAHcfEw31WM).
