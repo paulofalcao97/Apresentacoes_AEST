@@ -2306,3 +2306,21 @@ kbd {
 .mural-livre img { height: 182px; width: auto; border: 6px solid #fff; border-radius: 6px; box-shadow: 0 10px 22px rgba(12,40,70,.18); rotate: var(--r, 0deg); }
 .mural-livre { gap: 26px 16px; } .mural-livre img { height: 176px; }
 .mural-livre img { height: 192px; } .mural-livre { gap: 20px 18px; }
+
+/* Quem fala: nome, cargo e cronômetro de 1 minuto, na faixa de baixo entre a onda e os logos */
+.quem-fala { position: absolute; left: 620px; bottom: 34px; z-index: 4; display: inline-flex; align-items: center; gap: 16px; padding: 10px 12px 10px 20px; border-radius: 999px;
+  background: #fff; border: 2px solid #D6EAF7; box-shadow: 0 12px 26px rgba(12,107,170,.16); }
+.quem-fala > .ic { width: 34px; height: 34px; color: #E8650A; }
+.quem-fala .txt { display: flex; flex-direction: column; gap: 4px; padding-right: 6px; }
+.quem-fala b { font: 700 26px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.quem-fala small { font: 600 18px/1.1 var(--fonte-texto); color: #6B7A88; }
+.quem-fala .cronometro { font-size: 34px; padding: 10px 20px 8px 14px; gap: 8px; }
+.quem-fala .cronometro .ic { width: 28px; height: 28px; margin-top: -3px; }
+/* Acesso e informação: cada foto como uma tela, com leve giro */
+.tiles.telas { gap: 30px 34px; }
+.tiles.telas .tile { border: 0; border-radius: 26px; background: #0B2B52; padding: 12px; grid-template-columns: 50% 1fr; box-shadow: 0 20px 40px rgba(12,40,70,.28); rotate: -1deg; }
+.tiles.telas .tile:nth-child(even) { rotate: 1.2deg; }
+.tiles.telas .tile > img { border-radius: 16px; }
+.tiles.telas .tile figcaption { padding: 14px 18px 10px 22px; }
+.tiles.telas .tile h3 { color: #fff; }
+.tiles.telas .tile p { color: #C9DDEE; }
