@@ -252,3 +252,17 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.temas` (`.tema.oportunidade`, `li.baixo`, `.barra-it`, `.acao-tema[data-clique]`) + `.legenda-temas` | Colunas por tema com barras por item e linha do nível Alto (70%). |
 | `.empilhadas` (`.lin-e.atual`, `.pilha .pb/.pm/.pa` com `--v`, `--t`) + `.papel-objetivo` | Barras 100% por faixa que se enchem; objetivo estratégico em "papel" que sobe e flutua. |
 | `.pso-fim` | "Obrigado." com a grade de pontos respirando. |
+
+### Farmácia Aqui Pertim no desenho do Canva (dia 2, 04/12/2026)
+
+| Componente | Para quê |
+|---|---|
+| `.eixo-linhas` > `.eixo-linha` (`.faixa-hex` + `i.ligacao` + `.cartao-ic`) | Eixo em faixa azul com hexágono e ícone, ligado por linha pontilhada a um cartão. Colunas em `--faixa` e `--cartao`. Com `.legenda-eixos` embaixo das faixas. |
+| `.cartao-ic` (`.solto` para posicionar sozinho) | Cartão claro com ícone numa bola à esquerda e texto (`p`, `h3` opcional). |
+| `.cartoes-num` > `.cartao-num` (`.num` + `.rotulo`) | Número grande à esquerda do rótulo, em cartão claro, um por linha. |
+| `.foto-num` (`.janela.mini` + `.num-pilha`) | Imagem em janela pequena com números empilhados ao lado. Largura da foto em `--foto`. |
+| `.etapas-status` > `.etapa-status.ok/.andamento` | Etapa com ícone, título e estado: check verde ou anel girando (parado no `?estatico` e com movimento reduzido). |
+| `.rosca-num` (`circle.arco` com `--p` em %, `.valor`) + `.alerta-linha` | Rosca de proporção que se preenche ao entrar, com o número ao lado; alerta laranja com ícone. Use `.valor`, não `.num`, para o número com `/total`. |
+| `.num-ic` | Número grande com ícone e rótulo embaixo. |
+| `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. |
+| `.celular` (`.tela`, `--giro`) + `.selo-tela` + `.recorte-branco` + `.data-grande` | Celular em CSS; selo em pílula sobre um mockup; imagem de fundo branco que se funde ao slide (`multiply`); data grande com contorno branco. |
