@@ -1174,7 +1174,7 @@ kbd {
 .slide.farmacia-capa.ativo .maos-cena .some { animation: farm-some .35s ease-in both 2.05s; }
 @keyframes farm-some { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70px) scale(.4); } }
 .slide.farmacia-capa.ativo .maos-cena .sobe { animation: farm-sobe .6s cubic-bezier(.4,0,.2,1) both 2.05s; }
-@keyframes farm-sobe { from { transform: none; } to { transform: translate(-50px, -164px) rotate(-45deg) scale(2); } }
+@keyframes farm-sobe { from { transform: none; } to { transform: translate(-50px, -170px) rotate(-45deg) scale(2); } }
 .slide.farmacia-capa.ativo .selo-hex svg.hex { transform-origin: 50% 57%; animation: farm-selo .7s cubic-bezier(.3,1.5,.5,1) both 2.6s; }
 @keyframes farm-selo { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 .slide.farmacia-capa.ativo .selo-hex > .ic { animation: farm-ic .35s ease-out both 2.9s; }
