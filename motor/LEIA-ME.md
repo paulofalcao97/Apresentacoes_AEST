@@ -267,3 +267,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. |
 | `.celular` (`.tela`, `--giro`) + `.selo-tela` + `.recorte-branco` + `.data-grande` | Celular em CSS; selo em pílula sobre um mockup; imagem de fundo branco que se funde ao slide (`multiply`); data grande com contorno branco. |
 | `.slide.farmacia-capa` + `svg.maos-cena` no `.selo-hex` | Capa animada (~3,4 s): duas mãos (gesto do símbolo da Farmácia de Minas) passam cápsulas (`.cai`, `--k`, `--queda`) de uma para a outra, se fecham numa cápsula (`.sobe`) que vira o ícone do selo; o hexágono cresce e o título entra. Estático, edição, impressão e movimento reduzido: só o selo. |
+
+**Sumário e telas do evento (04/12/2026):**
+
+| Recurso | Como usar |
+|---|---|
+| `data-bloco="SUBRAS"` | No primeiro slide de uma fala (em geral a vinheta): abre um subtítulo no sumário (S ou borda esquerda), que divide as apresentações das subsecretarias. |
+| `data-nivel="2"` | Junto de `data-topico`: o tópico entra recuado no sumário (ex.: entrega das medalhas). |
+| `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
+| `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
+| `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. |

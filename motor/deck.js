@@ -208,21 +208,29 @@
   }
   const atualizarRodizios = () => rodizios.forEach((r) => rodar(r, r.slide.classList.contains("ativo")));
 
-  /* Cronômetro: <button class="cronometro" data-segundos="300"> */
+  /* Cronômetro: <button class="cronometro" data-segundos="300">.
+     Com data-grupo="x", os cronômetros do mesmo grupo (em vários slides) dividem um só relógio: o tempo continua de um slide para o outro. */
+  const gruposCrono = new Map();
   const cronos = Array.from(deck.querySelectorAll(".cronometro")).map((el) => {
     const total = parseInt(el.dataset.segundos, 10) || 300;
     let tempo = el.querySelector(".tempo");
     if (!tempo) { tempo = document.createElement("span"); tempo.className = "tempo"; el.appendChild(tempo); }
-    const c = { el, tempo, total, resta: total * 1000, fim: 0, timer: null };
+    const g = el.dataset.grupo;
+    if (g && gruposCrono.has(g)) { const c = gruposCrono.get(g); c.els.push(el); c.tempos.push(tempo); pintarCrono(c); return null; }
+    const c = { el, els: [el], tempo, tempos: [tempo], total, resta: total * 1000, fim: 0, timer: null };
+    if (g) gruposCrono.set(g, c);
     pintarCrono(c);
     return c;
-  });
+  }).filter(Boolean);
   function pintarCrono(c) {
     const s = Math.ceil(c.resta / 1000);
-    c.tempo.textContent = s <= 0 ? "Tempo!" : `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-    c.el.classList.toggle("alerta", s > 0 && s <= 60);
-    c.el.classList.toggle("fim", s <= 0);
-    c.el.classList.toggle("pausado", !c.timer && s > 0 && s < c.total);
+    const txt = s <= 0 ? "Tempo!" : `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    c.tempos.forEach((t) => { t.textContent = txt; });
+    c.els.forEach((el) => {
+      el.classList.toggle("alerta", s > 0 && s <= 60);
+      el.classList.toggle("fim", s <= 0);
+      el.classList.toggle("pausado", !c.timer && s > 0 && s < c.total);
+    });
   }
   function alternarCrono(c) {
     if (c.timer) { clearInterval(c.timer); c.timer = null; c.resta = Math.max(0, c.fim - Date.now()); }
@@ -237,8 +245,8 @@
     pintarCrono(c);
   }
   function zerarCrono(c) { clearInterval(c.timer); c.timer = null; c.resta = c.total * 1000; pintarCrono(c); }
-  const cronoAtivo = () => cronos.find((c) => c.el.closest(".slide").classList.contains("ativo"));
-  cronos.forEach((c) => c.el.addEventListener("click", (e) => { e.stopPropagation(); if (!editando) alternarCrono(c); }));
+  const cronoAtivo = () => cronos.find((c) => c.els.some((el) => el.closest(".slide").classList.contains("ativo")));
+  cronos.forEach((c) => c.els.forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); if (!editando) alternarCrono(c); })));
 
   /* Navegação */
   let atual = -1;
@@ -293,7 +301,7 @@
     entrarEmbutido(slides[n]);
     // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
     cronos.forEach((c) => {
-      if (c.el.closest(".slide") === slides[n] && "iniciar" in c.el.dataset && !c.iniciado && !estatico) {
+      if (c.els.some((el) => el.closest(".slide") === slides[n] && "iniciar" in el.dataset) && !c.iniciado && !estatico) {
         c.iniciado = true;
         if (!c.timer) alternarCrono(c);
       }
@@ -579,7 +587,7 @@
     return c.textContent.replace(/\s+/g, " ").trim();
   };
   function tituloTopico(s) {
-    if (s.dataset.topico) return [s.dataset.topico, 1];
+    if (s.dataset.topico) return [s.dataset.topico, +(s.dataset.nivel || 1)];
     if (s.matches(".pendente")) return [txt(s.querySelector("h2")), 1];
     if (s.matches(".capa-tv")) return ["Casos de Regional · " + txt(s.querySelector(".etiqueta-papel strong, .apresentador strong")), 1];
     if (s.matches(".embutido")) return [s.querySelector("iframe")?.title || "Apresentação", 1];
@@ -591,10 +599,14 @@
     if (capa && !/obrigad|caminhar/i.test(txt(capa))) return [txt(capa), 1];
     const frente = s.querySelector(".frente h1");
     if (frente) return [txt(frente), 2];
+    const parada = s.querySelector(".parada-txt h1");
+    if (parada) return [txt(parada), 2];
     return null;
   }
+  // data-bloco="SUBRAS" no primeiro slide de uma fala abre um subtítulo no sumário (divide as apresentações das subsecretarias)
   const topicos = [];
   slides.forEach((s, i) => {
+    if (s.dataset.bloco) topicos.push({ i, t: s.dataset.bloco, nivel: 0 });
     const t = tituloTopico(s);
     if (t && t[0] && t[0] !== topicos[topicos.length - 1]?.t) topicos.push({ i, t: t[0], nivel: t[1] });
   });

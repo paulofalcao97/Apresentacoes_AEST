@@ -24,3 +24,8 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 ## Vídeos da SUBVS recebidos em 04/12/2026 (pasta "Vídeos e Áudios da apresentação")
 
 `assets/videos/subvs-visa-betim.mp4` (vertical, original 4K HEVC .MOV de 477 MB, reencodado em 720×1280), `subvs-relsp-1-ministerio-saude.mp4` (vertical, 77 MB → 22 MB), `subvs-relsp-2-opas.mp4`, `subvs-vacinacao-medina.mp4` ("Imunização") e `subvs-foguete-ze-gotinha.mp4` (Zé Gotinha e foguete, 16 s, cena animada): enviados pelo Paulo. Ordem completa dos slides em `programas/subvs/ordem-slides-2026-12-04.md`.
+
+## Atualização de 04/12/2026 (fim do dia)
+
+- `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg` e `palestra-magna.jpg`: págs. 3, 4 e 5 do Canva "Fundos evento" (DAHcne1Q6qw), exportadas em PNG e recortadas para 5:3. A foto da Dra. Margareth Dalcolmo veio pronta no Canva.
+- `assets/subvs/rep-boletim-agua.jpg`, `amb-adaptasus.jpg`, `amb-el-nino.jpg`, `amb-foto.jpg`, `trab-diretriz.jpg`: capas de documentos e foto recortadas das págs. 25, 27 e 28 do Canva "SUBVS | Encontro Gerencial 2026" (DAHcfEw31WM).

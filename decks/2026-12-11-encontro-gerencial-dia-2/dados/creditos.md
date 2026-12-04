@@ -28,3 +28,8 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 - `assets/videos/samu-ana-paula-nonaka.mp4` (1 min 23 s, 854×480, original sem recompressão): entra logo depois do espaço das medalhas da SUBASS.
 - `assets/videos/subgf-teofilo-otoni-imagens.mp4` (1 min 07 s): imagens de corte do Hospital Regional de Teófilo Otoni, entre o vídeo dos Hospitais Regionais e o da Rota do Medicamento. O arquivo original pedia "usar somente imagens, sem áudio": a trilha de som foi removida do arquivo e o slide está `muted`.
 - `assets/musica-sorteio/`: Christmas Tree Farm e Jingle Bell Rock nos sorteios; All I Want for Christmas Is You no sorteio final dourado. Gravações comerciais, enviadas pelo Paulo.
+
+## Atualização de 04/12/2026 (fim do dia)
+
+- `assets/fundos/medalhas.jpg` e `com-a-palavra-os-mineiros.jpg`: págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), recortadas para 5:3.
+- `assets/sus-escolha/sistema.jpg`: print do sistema SUS Escolha recortado da pág. 17 do Canva "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo).

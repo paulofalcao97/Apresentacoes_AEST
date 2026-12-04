@@ -20,3 +20,7 @@ Deck: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`. Metáfor
 - Demo ao vivo do AlexSUS (IA da SES) no meio da fala; o slide é só o palco.
 - Pendências: vídeo "A Largada" (2 min); fotos em resolução maior; decidir com o Rafa se o KM 3 fica (repete o bloco A-B-SES-Dados do Guilherme, logo depois).
 - Ponto em aberto: "89 microrregiões participantes" × "88 planos, um por microrregião".
+
+## RMDS · fonte: Canva "ATI | Encontro Gerencial 2026" (DAHbS5FZeCo), pág. 14, 04/12/2026
+
+- "Alicerce da saúde digital em Minas Gerais". Produtos entregues: Cuidar na Hora Certa (Painel de Monitoramento, Profissional Integrador, Minhas Mamografias), Regulação (Fila de Eletivas, Dados do SAMU, Dados da RNDS), Vacinação (Vacina em Dia, Onde Tem Vacina).

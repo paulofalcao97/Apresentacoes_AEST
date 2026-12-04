@@ -36,3 +36,10 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - 2024: multivacinação 431.568 doses; 2025: espera do CRIE de 6 meses para 8 dias, 1º lugar no CONIP Digital; 2026: 160 municípios com Selo Bora Vacinar ouro, multivacinação 794.711 doses.
 - 17 das 19 vacinas acima de 80% (2025); tabela 2021 × 2025 de 6 vacinas.
 - Lacunas: DTP aos 4 anos 72,7% (menor de 2025), febre amarela aos 4 anos 73,4%; hesitação 45,8% / 21,3% / 81,4%.
+
+## Slides novos da fala da SUBVS · fonte: Canva "SUBVS | Encontro Gerencial 2026" (DAHcfEw31WM), versão de 04/12/2026
+
+- Água em Brumadinho (reparação): 16 municípios no monitoramento, 68 pontos com coleta ativa, 35 pontos com tratamento de água em operação. Boletim Informativo 2019-2025.
+- Saúde Ambiental: 5 seminários macrorregionais (1.081 participantes), 6 turmas do curso de inspeção de abastecimento de água, 175 referências técnicas capacitadas. AdaptaSUS-MG e Plano de Enfrentamento ao El Niño.
+- Saúde do Trabalhador: notificações 49.018 (2023), 58.172 (2024), 73.368 (2025), 62.011 (2026 até 23/11), Sinan; produção do Cerest Estadual 79, 325, 375, 239 (2026 em andamento), SIA-SUS; 5 novos Cerest regionais; 3 oficinas e 244 referências em 82 municípios.
+- 326,38% (crescimento acumulado do Cerest) mantido como no Canva por decisão do Paulo, embora 79 → 375 dê +374,68%.

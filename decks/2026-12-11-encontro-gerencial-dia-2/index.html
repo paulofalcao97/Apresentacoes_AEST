@@ -14,7 +14,7 @@
 <main class="deck" data-proporcao="5:3" data-tema="evento">
 
   <!-- Começaremos em breve · arte da pág. 1 do Canva "Fundos evento" (DAHcne1Q6qw). Fica na tela durante o welcome coffee -->
-  <section class="slide fundo-tela" data-topico="Começaremos em breve">
+  <section data-bloco="Abertura" class="slide fundo-tela" data-topico="Começaremos em breve">
     <img src="assets/fundos/comecaremos-em-breve.jpg" alt="Começaremos em breve">
   </section>
 
@@ -35,7 +35,7 @@
 
   <!-- ================= SUBASS ================= -->
   <!-- Vinheta SUBASS: toca ao entrar e passa sozinha para o próximo slide (K pausa) -->
-  <section class="slide video">
+  <section data-bloco="SUBASS" class="slide video">
     <video src="assets/videos/vinheta-subass.mp4" poster="assets/videos/vinheta-subass.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
   </section>
 
@@ -46,14 +46,15 @@
   </section>
 
   <!-- SUBASS · Entrega das medalhas (espaço reservado: proposta a receber do Paulo) -->
-  <section class="slide pendente" data-pendente="medalhas">
-    <div class="pendente-cartao dinamica">
-      <span class="tipo"><span class="ic" data-icone="medal"></span>Medalhas</span>
-      <h2>Entrega das medalhas · SUBASS</h2>
-      <p>Proposta a receber · homenageados das regionais e do nível central</p>
-    </div>
+  <section class="slide fundo-tela" data-topico="Entrega das medalhas · SUBASS" data-nivel="2">
+    <img src="assets/fundos/medalhas.jpg" alt="Foi bom caminhar com você! · Entrega das medalhas">
   </section>
 
+
+  <!-- Com a palavra, os mineiros! · pág. 4 do Canva "Fundos evento" (DAHcne1Q6qw) · abre cada vídeo de cidadão -->
+  <section class="slide fundo-tela">
+    <img src="assets/fundos/com-a-palavra-os-mineiros.jpg" alt="Com a palavra, os mineiros!">
+  </section>
 
   <!-- SUBASS · SAMU (Ana Paula Nonaka, 1 min 23 s): logo depois da SUBASS; toca ao entrar e passa sozinho -->
   <section class="slide video">
@@ -521,13 +522,99 @@
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
-  <section class="slide pendente" data-pendente="apresentacao">
-    <div class="pendente-cartao apresentacao">
-      <span class="tipo"><span class="ic" data-icone="presentation"></span>Apresentação</span>
-      <h2>SUS Escolha</h2>
-      <p>Ludmilla · apresentação a receber</p>
+  <!-- ================= SUS Escolha (Ludmilla Diniz, SUBASS) · págs. 15 a 20 do Canva "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo) ================= -->
+  <section class="slide m-canto azul" data-topico="SUS Escolha">
+    <div class="capa projeto azul" style="right:620px">
+      <h1 data-anim="esquerda">SUS Escolha</h1>
+      <p class="quem" data-anim>Ludmilla Diniz</p>
     </div>
+    <div class="selo-hex" style="right:200px" data-anim="zoom">
+      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="hx-sus-escolha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
+        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-sus-escolha)"/>
+        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <span class="ic" data-icone="hospital" style="margin-top:-45px"></span>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
+
+
+  <!-- pág. 15 · objetivos -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>O usuário escolhe o hospital</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Objetivos</p></div>
+    <div class="obj-grande" style="left:110px; width:700px; top:320px; height:560px" data-anim><div class="cab"><span class="bola"><span class="ic" data-icone="target"></span></span><h3>Objetivo geral</h3></div><ul><li>Fortalecer a autonomia do usuário do SUS-MG por meio da possibilidade de escolha do hospital para realização de cirurgia eletiva</li></ul></div>
+    <ul class="lista-ic" style="left:880px; width:810px; top:360px; gap:50px; font-size:35px">
+      <h4 data-anim>Objetivos específicos</h4>
+      <li data-anim><span class="bola"><span class="ic" data-icone="hand-heart"></span></span>Empoderar os usuários ao permitir envolvimento direto no tratamento</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="users"></span></span>Ampliar a participação social no SUS-MG</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="thumbs-up"></span></span>Avaliar a satisfação do usuário com os serviços prestados</li>
+    </ul>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- pág. 16 · como funciona -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>Escolher, respeitar a fila e avaliar</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Como funciona</p></div>
+    <div class="blocos amplo" style="left:110px; right:110px; top:330px; grid-template-columns:repeat(3,1fr); gap:34px">
+      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="hospital"></span></span>Oportunizar a escolha do hospital</h3><p>Desenvolvimento de ferramenta informatizada</p></div>
+      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="list-ordered"></span></span>Respeitar a regulação do acesso</h3><p>Respeito às filas e à priorização, capacitação dos municípios e das URS. Piloto em Montes Claros</p></div>
+      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="clipboard-check"></span></span>Avaliar a escolha e a assistência recebida</h3><p>Resposta a questionários por meio da ferramenta informatizada</p></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- pág. 17 · piloto (print do sistema recortado do Canva) -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>O piloto</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Montes Claros</p></div>
+    <ul class="lista-ic" style="left:110px; width:640px; top:350px; gap:40px; font-size:32px">
+      <li data-anim><span class="bola"><span class="ic" data-icone="calendar-range"></span></span><span><strong>4 meses</strong> de execução do piloto, de agosto a novembro de 2025</span></li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="scissors"></span></span><span><strong>5 procedimentos</strong> de cirurgia geral (hérnia e vesícula)</span></li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="handshake"></span></span><span>Pactuação na <strong>CIB-SUS/MG</strong></span></li>
+    </ul>
+    <div class="janela" style="left:820px; top:320px; width:880px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>SUS Escolha</span></div><img src="assets/sus-escolha/sistema.jpg" alt="Tela inicial do sistema SUS Escolha: Seja bem-vindo(a) ao SUS Escolha"></div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- pág. 18 · resultados -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>Escolheram e aprovaram</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Resultados do piloto</p></div>
+    <div class="numeros" style="left:110px; right:110px; top:300px; grid-template-columns:1fr 1fr; gap:30px">
+      <div class="num-card azul" data-anim><span class="ic" data-icone="users"></span><span class="num" data-contar>1.210</span><span class="rotulo">pacientes escolheram o hospital</span></div>
+      <div class="num-card azul" data-anim><span class="ic" data-icone="bed-double"></span><span class="num" data-contar>366</span><span class="rotulo">cirurgias realizadas</span></div>
+    </div>
+    <div class="numeros" style="left:110px; right:110px; top:640px; grid-template-columns:repeat(3,1fr); gap:30px">
+      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>96%</span><span class="rotulo">de aprovação do processo de escolha</span></div>
+      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>85</span><span class="rotulo">questionários respondidos</span></div>
+      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>99%</span><span class="rotulo">recomendam o hospital escolhido</span></div>
+    </div>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- pág. 19 · o que os pacientes disseram -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>O que os pacientes disseram</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Questionários do piloto</p></div>
+    <blockquote class="citacao-despedida" style="left:110px; top:300px; width:700px; height:580px; padding:50px 56px" data-anim="esquerda"><span class="aspas">“</span><p style="font-size:32px; line-height:1.4">Cada avanço e meios de facilidade para atendimento e realização dos procedimentos que resolvam as necessidades de saúde dos usuários do SUS são <strong>merecedores de reconhecimento</strong> dessa prestação com eficiência…</p></blockquote>
+    <blockquote class="citacao-despedida" style="left:860px; top:300px; width:830px; height:580px; padding:50px 56px; background:linear-gradient(150deg,#0C6BAA,#0B4F9E)" data-anim="esquerda"><span class="aspas">“</span><p style="font-size:29px; line-height:1.4">Eu estou muito feliz pela forma como consegui ter acesso às informações e agendamentos do risco cirúrgico; em momentos de dor como tenho vivido, trouxe estabilidade e <strong>segurança no meu processo de espera pela cirurgia</strong>. Deus abençoe a todos que trabalham pelo SUS. <strong>Gratidão</strong> é o que resume o meu sentimento.</p></blockquote>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+
+
+  <!-- pág. 20 · desafios -->
+  <section class="slide m-canto azul">
+    <div class="titulo"><h2 data-anim>Desafios que permanecem</h2><p class="sub" data-anim><strong>SUS Escolha</strong></p></div>
+    <ul class="lista-ic" style="left:110px; width:1200px; top:360px; gap:56px; font-size:40px">
+      <li data-anim><span class="bola"><span class="ic" data-icone="star"></span></span>Avaliação dos pacientes sobre os atendimentos recebidos na rede SUS</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="award"></span></span>Reconhecimento dos serviços prestados com qualidade</li>
+      <li data-anim><span class="bola"><span class="ic" data-icone="network"></span></span>Integração das ferramentas de regulação do acesso</li>
+    </ul>
+    <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
+  </section>
+<!-- SUS Escolha: números como estão no Canva; depoimento 2 com "estabilidade" e "é" corrigidos (ok do Paulo, 04/12/2026). -->
 
   <!-- Dinâmica "Cê é fi de quem?" (com uma criança no palco) · tela de abertura animada; o jogo roda no Mentimeter.
        Releitura das págs. 11 a 16 do Canva "Fundos evento" (DAHcne1Q6qw): o boneco sobe, a cabeça cai no lugar e passa a girar como uma roleta,
@@ -594,7 +681,7 @@
 
   <!-- ================= SUBGF ================= -->
   <!-- Vinheta SUBGF: toca ao entrar e passa sozinha para o próximo slide (K pausa) -->
-  <section class="slide video">
+  <section data-bloco="SUBGF" class="slide video">
     <video src="assets/videos/vinheta-subgf.mp4" poster="assets/videos/vinheta-subgf.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
   </section>
 
@@ -1063,12 +1150,8 @@
 
 
   <!-- SUBGF · Entrega das medalhas (espaço reservado: proposta a receber do Paulo) -->
-  <section class="slide pendente" data-pendente="medalhas">
-    <div class="pendente-cartao dinamica">
-      <span class="tipo"><span class="ic" data-icone="medal"></span>Medalhas</span>
-      <h2>Entrega das medalhas · SUBGF</h2>
-      <p>Proposta a receber · homenageados das regionais e do nível central</p>
-    </div>
+  <section class="slide fundo-tela" data-topico="Entrega das medalhas · SUBGF" data-nivel="2">
+    <img src="assets/fundos/medalhas.jpg" alt="Foi bom caminhar com você! · Entrega das medalhas">
   </section>
 
 
@@ -1787,7 +1870,7 @@
   <!-- ================= ENCERRAMENTO E SORTEIO FINAL ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · Fábio e Poli -->
-  <section class="slide fundo-tela">
+  <section data-bloco="Encerramento" class="slide fundo-tela">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
