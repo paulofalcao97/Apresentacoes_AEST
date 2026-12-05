@@ -2541,3 +2541,7 @@ kbd {
 .colunas-foto .icone-foto .ic { width: 92px; height: 92px; --traco: 1.6; }
 /* Pílulas laranja no bloco de pílulas */
 .bloco-pilulas.laranja .rot { color: #C25E00; background: #FFF1E3; }
+/* Comparação antes/agora e par de números sobre card de cor cheia */
+.num-card:not(.contorno) .meta .lado .num, .num-card:not(.contorno) .meta > .ic { color: #fff; }
+.num-card:not(.contorno) .meta .lado small { color: rgba(255,255,255,.8); }
+.num-card:not(.contorno) .par > div + div { border-left-color: rgba(255,255,255,.35); }
