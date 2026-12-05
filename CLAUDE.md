@@ -54,6 +54,8 @@ Alguns decks têm uma versão online (Artifact no claude.ai) para as pessoas ire
 
 Publicando só o `index.html`, os vídeos que já estão no artefato continuam lá. Só mande vídeo quando ele for novo ou trocado, e então com uma **cópia abaixo de 15 MB** (limite por arquivo; a publicação inteira tem limite de 64 MB). Gere a cópia com ffmpeg numa pasta temporária, fora do Git, em 720p, H.264 com taxa calculada pela duração (ex.: `-b:v` ≈ 14×8192/segundos − 96 kbps, duas passagens, `-movflags +faststart`). Os originais do repositório continuam sendo os do LED.
 
+**Limite total do artefato: 256 MiB** somando todos os arquivos guardados (o dia 1 já está perto). Arquivos de versões antigas continuam guardados: ao republicar, passe em `remove` as `img/*` que a página nova não usa mais (compare `list_files` com a lista do `separar-imagens`). Vídeo novo para o artefato pode ir numa cópia mais leve (~5 MB), já que é só para acompanhamento. No dia 1, as quatro vinhetas, os vídeos da RELSP e o de Betim já estão no artefato em cópias de ~5 MB; se faltar espaço de novo, os próximos candidatos são os vídeos de ~14 MB (SUBR, SUBRAS, pelas estradas, regionaliza).
+
 O botão "Salvar" do modo edição não funciona no artefato (a página publicada não pode baixar arquivo); isso é esperado.
 
 ## Regras técnicas dos decks
