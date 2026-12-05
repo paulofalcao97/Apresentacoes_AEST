@@ -519,7 +519,7 @@
     v.addEventListener("ended", () => { if (v.closest(".slide").classList.contains("ativo") && !editando) prox(); }));
 
   /* Sons por momento: <audio class="som" src=(arquivo .mp3) data-inicio="57.6" data-fim="60.5" data-volume=".9"
-     data-entrada=".4" data-saida=".8" data-loop> dentro do slide. Toca ao entrar, com entrada suave; para
+     data-entrada=".4" data-saida=".8" data-loop data-abaixar="15" data-abaixar-para=".45"> dentro do slide. Toca ao entrar, com entrada suave; para
      sozinho no data-fim (com saída suave) e some aos poucos quando o slide sai. M liga e desliga o som do deck. */
   let mudo = false;
   const sons = Array.from(deck.querySelectorAll("audio.som"));
@@ -546,6 +546,9 @@
       a.play().catch(() => {});
       rampa(a, vol, parseFloat(d.entrada || ".4"));
       clearInterval(a._vigia);
+      // data-abaixar="15": depois de 15 s no mesmo slide, a música baixa para data-abaixar-para (fração do volume, padrão .45)
+      clearTimeout(a._abaixa);
+      if (d.abaixar) a._abaixa = setTimeout(() => { if (!a.paused && !a._saindo) rampa(a, vol * parseFloat(d.abaixarPara || ".45"), 2.5); }, parseFloat(d.abaixar) * 1000);
       if (fim > ini) a._vigia = setInterval(() => {
         if (a.currentTime >= fim - saida && !a._saindo) { a._saindo = true; rampa(a, 0, saida, () => { a.pause(); a._saindo = false; }); clearInterval(a._vigia); }
       }, 60);
@@ -553,7 +556,7 @@
   }
   function sairSons(slide) {
     slide.querySelectorAll("audio.som").forEach((a) => {
-      clearInterval(a._vigia);
+      clearInterval(a._vigia); clearTimeout(a._abaixa);
       if (a.paused) return;
       rampa(a, 0, parseFloat(a.dataset.saida || ".6"), () => a.pause());
     });

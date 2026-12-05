@@ -2064,6 +2064,8 @@ kbd {
 .boas-vindas { position: absolute; display: grid; grid-template-columns: 500px 1fr; gap: 70px; align-items: center; }
 .retrato-grande { width: 500px; height: 500px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 12px #fff, 0 0 0 20px #FF8900, 0 26px 50px rgba(12,40,70,.25); }
 .retrato-grande img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Depoimento em vídeo no círculo: --foco centra o rosto, --zoom aproxima */
+.retrato-grande video { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 30%); transform: scale(var(--zoom, 1)); transform-origin: var(--foco, 50% 30%); background: #0B3E73; }
 .boas-vindas small { display: block; font: 700 24px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #E8650A; }
 .boas-vindas .nome { margin: 18px 0 0; font: 700 100px/1 var(--fonte-titulo); color: var(--azul-profundo); }
 .boas-vindas .traco { display: block; width: 110px; height: 8px; margin: 30px 0 26px; border-radius: 4px; background: var(--grad-laranja); }
@@ -2375,7 +2377,7 @@ kbd {
 .lista-grande p strong { color: var(--azul-profundo); }
 
 /* Cronômetro da frente (SUBVS): 3 minutos que seguem de slide em slide, entre a onda e os logos */
-.cronometro.crono-frente { position: absolute; right: 430px; bottom: 30px; font-size: 40px; padding: 12px 24px 10px 18px; gap: 10px; }
+.cronometro.crono-frente { position: absolute; right: 424px; bottom: 50px; font-size: 40px; padding: 12px 24px 10px 18px; gap: 10px; }
 .cronometro.crono-frente .ic { width: 34px; height: 34px; margin-top: -4px; }
 .quem-fala { left: 560px; }
 
@@ -2467,3 +2469,75 @@ kbd {
 
 /* Depoimento em vídeo vertical dentro do celular, centralizado (RELSP, dia 1) */
 .slide.depoimento-cel .aparelho { left: 50%; top: 235px; height: 790px; translate: -50% 0; }
+
+/* Card de número em contorno: branco, borda e número coloridos. Par do card cheio, sem parecer apagado (SUBVS, dia 1) */
+.num-card.contorno { background: #fff; color: var(--azul-profundo, #0B3E73); border: 3px solid #0A8FD6; box-shadow: 0 16px 34px rgba(10,143,214,.14); }
+.num-card.contorno .num { color: #0A8FD6; }
+.num-card.contorno .rotulo { color: #33475B; }
+.num-card.contorno .de { color: #0A8FD6; opacity: 1; }
+.num-card.contorno .frase-card { color: #0C6BAA; }
+.num-card.contorno.laranja { border-color: #FF8900; box-shadow: 0 16px 34px rgba(255,122,0,.14); }
+.num-card.contorno.laranja .num, .num-card.contorno.laranja .de { color: #F07A00; }
+.num-card.contorno.laranja .frase-card { color: #E06A00; }
+
+/* ===== SUBVS · qualificação de hierarquia (dez/2026) ===== */
+/* Grade genérica posicionada: colunas e linhas definidas no style */
+.grade-livre { position: absolute; display: grid; gap: 26px; }
+.grade-livre > * { min-width: 0; min-height: 0; }
+/* Card de número compacto: rótulo menor, "de" como sobretítulo */
+.num-card.compacto { display: flex; flex-direction: column; justify-content: center; padding: 26px 32px; }
+.num-card.compacto .num { font-size: 64px; }
+.num-card.compacto .rotulo { font-size: 23px; margin-top: 8px; }
+.num-card.compacto .num.g118 { font-size: 118px; } .num-card.compacto .num.g96 { font-size: 96px; } .num-card.compacto .num.g80 { font-size: 80px; }
+.num-card .meta > .ic { position: static; width: 64px; height: 64px; opacity: 1; }
+.num-card .meta { width: 100%; }
+.colunas-foto.limpa .corpo b.txt { font-size: 46px; line-height: 1.05; }
+.num-card.compacto .de { font: 700 19px/1.15 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; padding-right: 0; }
+/* Card em linha: número à esquerda, rótulo à direita */
+.num-card.linha { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 30px; }
+.num-card.linha .rotulo { margin: 0; }
+.num-card.linha .de { grid-column: 1 / -1; }
+/* Dois números dentro do mesmo card */
+.num-card .par { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 6px; }
+.num-card .par > div + div { border-left: 2px solid currentColor; border-left-color: rgba(255,137,0,.25); padding-left: 30px; }
+/* Barra de meta e comparação antes/agora dentro de card */
+.num-card .barra-meta, .num-card .meta { position: relative; margin-top: 26px; }
+.num-card.contorno .barra-meta .leg { color: #7A8794; }
+/* Divisor em painel */
+.painel-esq .divisor { height: 2px; background: #D6EAF7; border-radius: 1px; }
+.painel-esq.laranja .divisor { background: #FFE0C2; }
+.painel-esq .nota-alerta { display: flex; gap: 16px; align-items: center; padding: 18px 22px; border-radius: 16px; background: #FFF3E6; color: #8A4A0B; font-size: 24px; line-height: 1.3; }
+.painel-esq .nota-alerta .ic { flex: none; width: 40px; height: 40px; color: #F07800; }
+.painel-esq .nota-alerta strong { color: #C25E00; }
+/* Marcos (data + texto) em linha */
+.marcos-linha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid #D6EAF7; padding-top: 26px; }
+.marcos-linha > div { padding: 0 18px; border-left: 2px solid #D6EAF7; }
+.marcos-linha > div:first-child { padding-left: 0; border-left: 0; }
+.marcos-linha b { display: block; font: 800 32px/1 var(--fonte-titulo); color: var(--azul-ses); }
+.marcos-linha span { display: block; margin-top: 8px; font-size: 20px; line-height: 1.3; color: var(--cinza-texto); }
+/* Manchete: "risco no radar" com cara de notícia */
+.manchete { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 54px 60px; border-radius: 30px; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, #1A5E9E 0%, #0B3E73 55%, #072A50 100%); box-shadow: 0 22px 46px rgba(7,42,80,.30); }
+.manchete .ao-vivo { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 8px; border-radius: 8px; background: #FF7A00; font: 800 21px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; }
+.manchete .ao-vivo i { width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.slide.ativo .manchete .ao-vivo i { animation: aest-piscar 1.4s ease-in-out infinite; }
+@keyframes aest-piscar { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .manchete .ao-vivo i { animation: none !important; } }
+.manchete h3 { margin: 30px 0 0; font: 800 84px/1.02 var(--fonte-titulo); letter-spacing: -.01em; }
+.manchete .linha-fina { margin: 26px 0 0; padding-top: 24px; border-top: 2px solid rgba(255,255,255,.22); font-size: 30px; line-height: 1.3; color: rgba(255,255,255,.88); }
+.manchete .marca-dagua { position: absolute; right: -40px; bottom: -40px; width: 300px; height: 300px; color: #fff; opacity: .07; --traco: 1.4; }
+/* Tablet (moldura para documento em pé) */
+.tablet { position: absolute; padding: 22px; border-radius: 40px; background: linear-gradient(160deg, #2B3542, #121A24); box-shadow: 0 26px 50px rgba(12,40,70,.30), inset 0 0 0 2px rgba(255,255,255,.08); }
+.tablet::before { content: ""; position: absolute; top: 9px; left: 50%; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #3E4C5C; }
+.tablet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 18px; background: #fff; }
+/* Selo de crescimento no cabeçalho de um quadro */
+.quadro .selo-cresc { display: inline-block; margin: -4px 0 12px; padding: 8px 14px 6px; border-radius: 999px; background: #E6F3FB; font: 700 21px/1 var(--fonte-titulo); color: var(--azul-ses); }
+/* Colunas com foto: versão limpa (número + rótulo + detalhe) */
+.colunas-foto.limpa .corpo { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; }
+.colunas-foto.limpa .corpo b { font-size: 64px; }
+.colunas-foto.limpa .corpo p { margin: 10px 0 0; font-size: 22px; }
+.colunas-foto.limpa .corpo small { margin-top: auto; padding-top: 14px; border-top: 2px solid #E6F3FB; width: 100%; font-size: 18px; color: #6B7B8A; }
+.colunas-foto .icone-foto { display: grid; place-items: center; height: 170px; border-radius: 16px; background: linear-gradient(160deg, #0AA0E6, #0C6BAA); color: #fff; box-shadow: 0 10px 22px rgba(12,40,70,.16); }
+.colunas-foto .icone-foto .ic { width: 92px; height: 92px; --traco: 1.6; }
+/* Pílulas laranja no bloco de pílulas */
+.bloco-pilulas.laranja .rot { color: #C25E00; background: #FFF1E3; }

@@ -296,3 +296,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.grade.destaque-grade` | Cartões com borda superior colorida (3 azuis + 3 laranjas). |
 | `.slide.fundo-tela.jornada` (`.jornada-titulo` com `.j-leve`/`.j-forte`, `.jornada-livro`) | "Jornada rumo ao SUS ideal": fundo limpo, título em HTML e tablet do livro girado 15,3° que entra pela direita (a rotação fica no `img`, a entrada no wrapper). |
 | `.slide.depoimento-cel` | Vídeo vertical num `.aparelho` (celular) centralizado, com título e "Depoimento · **Nome** · Instituição" no subtítulo (RELSP). |
+| `.retrato-grande` com `<video>` (em `.boas-vindas`) | Depoimento em vídeo dentro do círculo, no padrão das boas-vindas: sobretítulo "Depoimento", nome grande e cargo. `--foco` (posição do rosto) e `--zoom` no `style` do `.retrato-grande`. Usado em Betim e RELSP. |
+| `.num-card.contorno` (+ `.laranja`) | Card de número branco com borda colorida: substitui o card "esmaecido" quando o número é contexto, não destaque. |
+| `.num-card.compacto` (+ `.linha`, `.par`, `.g118`/`.g96`/`.g80`) | Card de número com sobretítulo `.de` em caixa alta e rótulo menor (23 px). `.linha` põe número e rótulo lado a lado; `.par` põe dois números no mesmo card. **Tamanho do número por classe** (`g118`, `g96`, `g80`): `font-size` inline no `.num` é apagado pelo ajuste automático de texto. |
+| `.grade-livre` | Grade posicionada genérica: colunas, linhas e posição no `style`. Não confundir com `.grade` (itens com bola). |
+| `.manchete` (`.ao-vivo`, `h3`, `.linha-fina`, `.marca-dagua`) | Cartão escuro com cara de notícia ("Risco no radar"): selo laranja piscando, manchete grande e linha fina. |
+| `.tablet` | Moldura de tablet em pé para capa de boletim ou documento (`img` dentro). |
+| `.painel-esq .divisor`, `.painel-esq .nota-alerta`, `.marcos-linha` | Divisor entre dois destaques; nota de alerta com ícone; três marcos (data + texto) em linha. |
+| `.quadro .selo-cresc` | Selo azul no cabeçalho do gráfico com a variação ou a meta (tira o número da nota de rodapé). |
+| `.colunas-foto.limpa` (+ `.icone-foto`, `b.txt`) | Colunas com foto em versão enxuta: número, uma frase e um detalhe no pé; `.icone-foto` substitui a foto que falta. |
+| `audio.som[data-abaixar]` | A música baixa para `data-abaixar-para` (padrão .45) depois de `data-abaixar` segundos no mesmo slide. `data-saida` controla o fade ao sair. |
