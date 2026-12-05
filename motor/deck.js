@@ -458,6 +458,15 @@
         break;
       }
       case "r": case "R": { const c = cronoAtivo(); if (!c) return; zerarCrono(c); break; }
+      // J e L: volta e avança 10 s no vídeo do slide (para pular um trecho ou repetir sem sair do slide)
+      case "j": case "J": case "l": case "L": {
+        const v = slides[atual].querySelector("video");
+        if (!v) return;
+        const d = /l/i.test(e.key) ? 10 : -10;
+        try { v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 0.3, v.currentTime + d)); } catch (_) {}
+        contador.textContent = `vídeo ${d > 0 ? "+" : "−"}10 s`; ctr.classList.add("visivel");
+        break;
+      }
       case "k": case "K": {
         const v = slides[atual].querySelector("video");
         if (!v) return;

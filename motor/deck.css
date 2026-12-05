@@ -539,6 +539,11 @@ kbd {
 /* ---------- Vídeo em tela cheia ---------- */
 .slide.video { background: #000; }
 .slide.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+/* Entrada de todo vídeo em tela cheia: sai do preto com leve aproximação (revisão de 04/12) */
+.slide.video.ativo video { animation: aest-video-entra .9s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes aest-video-entra { from { opacity: 0; transform: scale(1.06); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.estatico .slide.video video, .editando .slide.video video { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.video.ativo video { animation: none; } }
 .video-pendente {
   position: absolute; inset: 0; display: grid; place-content: center; gap: 22px; text-align: center;
   color: #fff; font: 700 72px/1.05 var(--fonte-titulo);
@@ -2376,3 +2381,89 @@ kbd {
 .cronometro.crono-frente { position: absolute; right: 430px; bottom: 30px; font-size: 40px; padding: 12px 24px 10px 18px; gap: 10px; }
 .cronometro.crono-frente .ic { width: 34px; height: 34px; margin-top: -4px; }
 .quem-fala { left: 560px; }
+
+/* .mural-solto: fotos soltas em polaroide, cada uma no seu formato (sem recorte), em posições livres
+   (left/top/height no style, inclinação --r). Mais orgânico que a grade. Dia 1, "O SUS cuidou de mim". */
+.mural-solto { position: absolute; inset: 0; pointer-events: none; }
+.mural-solto img { position: absolute; width: auto; border: 6px solid #fff; border-radius: 6px; box-shadow: 0 12px 26px rgba(12,40,70,.20); rotate: var(--r, 0deg); }
+/* .bloco.legivel: texto do bloco compacto em tamanho de leitura (para blocos altos, que dividem o slide com fotos) */
+.bloco.compacto.legivel p, .bloco.compacto.legivel li { font-size: 24px; line-height: 1.32; }
+.bloco.compacto.legivel p + p { margin-top: 18px; }
+.bloco.compacto.legivel li + li { margin-top: 8px; }
+
+/* .pezinho-evol: evolução em colunas com o símbolo do pezinho. Cada .pe-etapa tem --cor e --h (altura da barra):
+   número que conta no topo, barra que cresce, pezinho em círculo colorido na base e a data embaixo.
+   Dia 1, Doenças Raras (Teste do Pezinho). */
+.pezinho-evol { position: absolute; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 40px; align-items: end; }
+.pe-etapa { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.pe-num { margin: 0 0 12px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.pe-num .num { font: 800 76px/1 var(--fonte-titulo); color: var(--cor); }
+.pe-num small { font: 700 24px/1.1 var(--fonte-titulo); color: var(--cor); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.pe-barra { display: block; width: 150px; height: var(--h); border-radius: 18px 18px 6px 6px; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, var(--cor), color-mix(in srgb, var(--cor) 55%, #fff)); box-shadow: 0 14px 26px color-mix(in srgb, var(--cor) 30%, transparent); }
+.pe-pe { display: grid; place-items: center; width: 96px; height: 96px; margin-top: -30px; border-radius: 50%; background: #fff; color: var(--cor);
+  border: 5px solid var(--cor); box-shadow: 0 10px 22px rgba(12,40,70,.16); position: relative; }
+.pe-pe .ic { width: 48px; height: 48px; }
+.pe-data { margin: 14px 0 0; font: 700 26px/1.15 var(--fonte-titulo); color: var(--azul-profundo); text-align: center; }
+.slide.ativo .pe-barra { animation: aest-crescer-y 1s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--k, 0) * 220ms + 600ms); }
+.estatico .slide .pe-barra, .editando .slide .pe-barra { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .pe-barra { animation: none; } }
+
+/* .mapa-macro: mapa das 16 macrorregiões (malha de dados-base/regioes-saude/oficial/mg-macros.svg) inline,
+   com path.alvo em destaque: entra laranja e vira azul (antes → depois). .rot-macro = nome sobre o mapa (left/top em %).
+   .meta.pequena: o "de → para" em tamanho de coluna estreita. Dia 1, Linhas de Resposta Rápida (Noroeste). */
+.mapa-macro { position: absolute; }
+.mapa-macro svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 20px rgba(12,40,70,.14)); }
+.mapa-macro path { fill: #DCEBF6; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+.mapa-macro path.alvo { fill: var(--azul-ses); stroke-width: 1.6; }
+.slide.ativo .mapa-macro path.alvo { animation: aest-macro-vira 1.4s ease 1.4s both; }
+@keyframes aest-macro-vira { from { fill: #FF8900; } to { fill: var(--azul-ses); } }
+.estatico .slide .mapa-macro path.alvo, .editando .slide .mapa-macro path.alvo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .mapa-macro path.alvo { animation: none; } }
+.rot-macro { position: absolute; transform: translate(-50%, -50%); font: 800 22px/1 var(--fonte-titulo); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.meta.pequena { gap: 14px; }
+.meta.pequena .lado .num { font-size: 58px; }
+.meta.pequena .lado:not(.alvo) .num { color: #E8650A; }
+.meta.pequena .lado.alvo .num { color: var(--azul-ses); }
+.meta.pequena > .ic { width: 44px; height: 44px; }
+/* Mapa com pinos de cidade e logos das instituições (dia 1, Aurora · Rede de Medicina Fetal).
+   .mapa-macro.neutro: todas as macros no mesmo tom. .pino-cidade (left/top em px do quadro, na ponta do pino; .esq põe o nome
+   à esquerda, .duplo = dois serviços na cidade). .logo-inst: logo da instituição em cartão branco. svg.ligacoes: linhas pontilhadas
+   do cartão ao pino (mesmo traço dos .lacos). */
+.mapa-macro.neutro path { fill: #E3F0FA; stroke: #fff; }
+.pino-cidade { position: absolute; display: flex; align-items: center; gap: 4px; transform: translate(-50%, -100%); color: var(--laranja); white-space: nowrap; }
+.pino-cidade .ic { width: 46px; height: 46px; --traco: 2.4; fill: #fff; filter: drop-shadow(0 4px 6px rgba(12,40,70,.25)); }
+.pino-cidade b { position: absolute; left: 100%; top: 6px; margin-left: 2px; font: 800 20px/1 var(--fonte-titulo); color: var(--azul-profundo); text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+.pino-cidade.esq b { left: auto; right: 100%; margin: 0 2px 0 0; }
+.pino-cidade.duplo .ic { filter: drop-shadow(10px -6px 0 var(--laranja)) drop-shadow(0 4px 6px rgba(12,40,70,.25)); }
+.logo-inst { position: absolute; display: grid; place-items: center; padding: 10px 18px; background: #fff; border-radius: 16px; border: 2px solid #D6EAF7; box-shadow: 0 12px 26px rgba(12,107,170,.12); }
+.logo-inst img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ligacoes path { stroke: #FF8900; stroke-width: 3; stroke-dasharray: 2 9; }
+/* .cartao-fundo: cartão claro atrás de um grupo de elementos soltos (título + número + legenda). .laranja = tom pêssego. */
+.cartao-fundo { position: absolute; border-radius: 28px; background: linear-gradient(180deg, #F4FAFF, #E9F4FC); border: 2px solid #D6EAF7; box-shadow: 0 14px 30px rgba(12,107,170,.10); }
+.cartao-fundo.laranja { background: linear-gradient(180deg, #FFF8F1, #FFEFDF); border-color: #FFD9B3; box-shadow: 0 14px 30px rgba(255,137,0,.10); }
+/* .tabela-alyne: tabela densa com nome à esquerda e coluna "Novos" em destaque laranja (dia 1, Aurora · Rede Alyne) */
+.tabela-alyne { font-size: 26px; }
+.tabela-alyne td { padding: 12px 16px; }
+.tabela-alyne td:first-child, .tabela-alyne th:first-child { text-align: left; }
+.tabela-alyne td:first-child { font-weight: 600; color: var(--azul-profundo); line-height: 1.2; }
+.tabela-alyne td.novo { font: 800 30px/1 var(--fonte-titulo); color: #E8650A; background: #FFF4E8; }
+.tabela-alyne th:nth-child(3) { background: var(--laranja); }
+.tabela-alyne td strong { font: 800 29px/1 var(--fonte-titulo); }
+.acoes .acoes-det { display: block; margin-top: 10px; font: 600 25px/1.25 var(--fonte-texto); opacity: .95; }
+/* .grade.destaque-grade: grade miúda com cartões mais vivos (borda colorida no topo, segunda linha em laranja) e texto maior. Dia 1, Aurora "O que foi feito?". */
+.grade.destaque-grade .item { min-height: 280px; background: #fff; border: 2px solid #D6EAF7; border-top: 8px solid var(--azul-ses); border-radius: 24px; box-shadow: 0 14px 30px rgba(12,107,170,.10); }
+.grade.destaque-grade .item:nth-child(n+4) { border-top-color: var(--laranja); }
+.grade.destaque-grade .item:nth-child(n+4) .bola { background: linear-gradient(135deg, #FFA53A, #FF6A00); }
+.grade.destaque-grade h3 { font-size: 31px; color: var(--azul-profundo); }
+.grade.destaque-grade p { font-size: 22px; }
+
+/* Jornada rumo ao SUS ideal: fundo limpo + título em HTML + tablet do livro (rotação no img, entrada no wrapper) */
+.slide.jornada .jornada-titulo { position: absolute; left: 112px; top: 494px; margin: 0; font-family: var(--fonte-texto); line-height: 1; }
+.slide.jornada .jornada-titulo span { display: block; }
+.slide.jornada .j-leve { font-size: 56px; font-weight: 300; color: #1A8CC6; margin-left: 16px; }
+.slide.jornada .j-forte { font-size: 150px; font-weight: 800; letter-spacing: -7.5px; margin-top: -2px;
+  background: linear-gradient(90deg, #0E8DCE, #1678B4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.slide.jornada .jornada-livro { position: absolute; inset: 0; pointer-events: none; }
+.slide.jornada .jornada-livro img { position: absolute; left: 1028.6px; top: -183.9px; width: 1064.6px; transform-origin: 0 0; transform: rotate(15.3deg); filter: drop-shadow(0 30px 40px rgba(6,40,90,.35)); }
+.slide.jornada.ativo .jornada-livro[data-anim] { animation-delay: 650ms; animation-duration: 1s; }

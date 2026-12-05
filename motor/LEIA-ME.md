@@ -176,6 +176,7 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).
 - **M** liga e desliga o som (áudios e vídeos).
+- **J** / **L** voltam e avançam 10 s no vídeo do slide atual (o contador mostra "vídeo ±10 s").
 - **Sumário escondido:** encoste o mouse na borda esquerda (ou tecle **S**) para ver os tópicos e clicar num deles. Os tópicos saem das capas, marcadores pendentes, participações regionais e apresentações embutidas; `data-topico="..."` na `<section>` força um título.
 
 ## Empacotamento
@@ -277,3 +278,20 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
 | `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. |
+
+### Qualificação SUBRAS (dia 1, 05/12/2026)
+
+| Classe | Uso |
+|---|---|
+| `.mural-solto` | Fotos soltas posicionadas uma a uma (`left/top/height` inline, giro em `--r`). |
+| `video` em `.slide.video` | Entra com leve zoom ao abrir o slide; `data-autoplay` toca sozinho. |
+| `.bloco.compacto.legivel` | Bloco com texto maior para slides densos (Ações/Resultados). |
+| `.pezinho-evol` > `.pe-etapa` (`.pe-num`, `.pe-barra`, `.pe-pe`, `.pe-data`) | Evolução em degraus (ex.: Teste do Pezinho, 6 → 64 doenças); cada etapa tem cor própria. |
+| `.mapa-macro` (inline SVG das macros, `path.alvo`, `.rot-macro`) + `.meta.pequena` | Mapa de MG com uma macro em destaque (laranja → azul). `.neutro` deixa o mapa cinza para pinos. |
+| `.pino-cidade` (`.esq`, `.duplo`) + `.logo-inst` + `svg.lacos.ligacoes` | Pinos de cidade no mapa ligados por linha pontilhada a cartões com logo da instituição. |
+| `.numeros.faixa-num` | Números em faixa horizontal abaixo de um mapa. |
+| `.cartao-fundo` (`.laranja`) | Cartão de fundo atrás de um grupo de números. |
+| `table.tabela-alyne` | Tabela de leitos (fonte 26 px, "Novos" com `data-contar`). |
+| `.acoes` com `small.acoes-det` | Lista de ações com detalhe em letra menor. |
+| `.grade.destaque-grade` | Cartões com borda superior colorida (3 azuis + 3 laranjas). |
+| `.slide.fundo-tela.jornada` (`.jornada-titulo` com `.j-leve`/`.j-forte`, `.jornada-livro`) | "Jornada rumo ao SUS ideal": fundo limpo, título em HTML e tablet do livro girado 15,3° que entra pela direita (a rotação fica no `img`, a entrada no wrapper). |
