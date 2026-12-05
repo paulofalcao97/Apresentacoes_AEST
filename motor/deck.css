@@ -887,9 +887,6 @@ kbd {
 .citacao blockquote { margin: 0; font: 700 78px/1.1 var(--fonte-titulo); letter-spacing: -.012em; color: var(--azul-titulo);
   background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .citacao cite { display: block; margin-top: 40px; font-size: 32px; color: var(--cinza-texto); }
-/* Em fundo escuro (.m-canto.azul), o clip do gradiente fica ilegível: texto sólido claro */
-.m-canto.azul .citacao blockquote { color: #fff; background: none; -webkit-text-fill-color: initial; }
-.m-canto.azul .citacao cite { color: #CFE6F7; }
 
 /* Barras de progresso em lista (nome em cima, valor grande à direita); .laranja muda a cor */
 .pista-barras { position: absolute; display: grid; gap: 30px; }
@@ -2467,3 +2464,6 @@ kbd {
 .slide.jornada .jornada-livro { position: absolute; inset: 0; pointer-events: none; }
 .slide.jornada .jornada-livro img { position: absolute; left: 1028.6px; top: -183.9px; width: 1064.6px; transform-origin: 0 0; transform: rotate(15.3deg); filter: drop-shadow(0 30px 40px rgba(6,40,90,.35)); }
 .slide.jornada.ativo .jornada-livro[data-anim] { animation-delay: 650ms; animation-duration: 1s; }
+
+/* Depoimento em vídeo vertical dentro do celular, centralizado (RELSP, dia 1) */
+.slide.depoimento-cel .aparelho { left: 50%; top: 235px; height: 790px; translate: -50% 0; }

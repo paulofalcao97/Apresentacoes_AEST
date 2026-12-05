@@ -217,11 +217,20 @@
     if (!tempo) { tempo = document.createElement("span"); tempo.className = "tempo"; el.appendChild(tempo); }
     const g = el.dataset.grupo;
     if (g && gruposCrono.has(g)) { const c = gruposCrono.get(g); c.els.push(el); c.tempos.push(tempo); pintarCrono(c); return null; }
-    const c = { el, els: [el], tempo, tempos: [tempo], total, resta: total * 1000, fim: 0, timer: null };
+    const c = { el, els: [el], tempo, tempos: [tempo], total, resta: total * 1000, fim: 0, timer: null, chave: "aest-crono:" + location.pathname + ":" + (g || el.closest(".slide") && slides.indexOf(el.closest(".slide"))) };
     if (g) gruposCrono.set(g, c);
     pintarCrono(c);
     return c;
   }).filter(Boolean);
+  /* Com data-palco em qualquer slide do grupo, o cronômetro é "de palco": começa ao entrar em qualquer slide do grupo,
+     não pausa com clique (só R zera), segue correndo fora dele e sobrevive a um F5 (sessionStorage). Ao zerar, pisca em "Tempo!". */
+  const guardar = (c) => { try { c.fim ? sessionStorage.setItem(c.chave, String(c.fim)) : sessionStorage.removeItem(c.chave); } catch (_) {} };
+  cronos.forEach((c) => {
+    c.auto = c.els.some((el) => "palco" in el.dataset);
+    if (!c.auto) return;
+    let fim = 0; try { fim = +sessionStorage.getItem(c.chave) || 0; } catch (_) {}
+    if (fim) { c.iniciado = true; c.resta = Math.max(0, fim - Date.now()); if (c.resta > 0) alternarCrono(c); else pintarCrono(c); c.fim = fim; }
+  });
   function pintarCrono(c) {
     const s = Math.ceil(c.resta / 1000);
     const txt = s <= 0 ? "Tempo!" : `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -236,6 +245,7 @@
     if (c.timer) { clearInterval(c.timer); c.timer = null; c.resta = Math.max(0, c.fim - Date.now()); }
     else if (c.resta > 0) {
       c.fim = Date.now() + c.resta;
+      if (c.auto) guardar(c);
       c.timer = setInterval(() => {
         c.resta = Math.max(0, c.fim - Date.now());
         if (c.resta <= 0) { clearInterval(c.timer); c.timer = null; }
@@ -244,9 +254,9 @@
     }
     pintarCrono(c);
   }
-  function zerarCrono(c) { clearInterval(c.timer); c.timer = null; c.resta = c.total * 1000; pintarCrono(c); }
+  function zerarCrono(c) { clearInterval(c.timer); c.timer = null; c.resta = c.total * 1000; c.fim = 0; c.iniciado = false; if (c.auto) guardar(c); pintarCrono(c); }
   const cronoAtivo = () => cronos.find((c) => c.els.some((el) => el.closest(".slide").classList.contains("ativo")));
-  cronos.forEach((c) => c.els.forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); if (!editando) alternarCrono(c); })));
+  cronos.forEach((c) => c.els.forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); if (!editando && !c.auto) alternarCrono(c); })));
 
   /* Navegação */
   let atual = -1;
@@ -301,7 +311,8 @@
     entrarEmbutido(slides[n]);
     // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
     cronos.forEach((c) => {
-      if (c.els.some((el) => el.closest(".slide") === slides[n] && "iniciar" in el.dataset) && !c.iniciado && !estatico) {
+      const entra = c.auto ? c.els.some((el) => el.closest(".slide") === slides[n]) : c.els.some((el) => el.closest(".slide") === slides[n] && "iniciar" in el.dataset);
+      if (entra && !c.iniciado && !estatico) {
         c.iniciado = true;
         if (!c.timer) alternarCrono(c);
       }
@@ -454,6 +465,7 @@
       case "c": case "C": case ".": case "b": case "B": case "F5": {
         const c = cronoAtivo();
         if (!c) { if (e.key === "F5") break; return; } // F5 nunca recarrega o deck no meio da apresentação
+        if (c.auto) break; // cronômetro de palco (data-palco) não congela: só R zera
         alternarCrono(c);
         break;
       }
