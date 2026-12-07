@@ -3308,44 +3308,41 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .ze-vivo .zv-corpo > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ze-vivo .zv-braco { transform-origin: var(--px, 50%) var(--py, 50%); }
 .ze-vivo .zv-olho { position: absolute; border-radius: 50%; transform-origin: 50% 0; transform: scaleY(0); opacity: 0;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--pele) 70%, transparent 100%);
-  border-bottom: 2px solid rgba(70, 55, 45, .45); }
+  scale: 1.32; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--pele) 80%, transparent 100%); }
+/* olho fechado: cílio curvo no meio da pálpebra (a pálpebra cobre também o contorno do olho) */
+.ze-vivo .zv-olho::after { content: ""; position: absolute; left: 20%; right: 20%; top: 40%; height: 20%;
+  border-bottom: 2.5px solid rgba(60, 45, 35, .75); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
 .slide.ativo .ze-vivo .zv-olho { animation: zv-pisca 5.4s calc(1.6s + var(--d, 0s)) infinite; }
-/* corpo: balança, respira e, de vez em quando, dá um pulinho (agacha, sobe, cai amassando) */
-.slide.ativo .ze-vivo .zv-corpo { animation: zv-vida 6.4s 1.2s ease-in-out infinite; }
-.slide.ativo .zv-aponta .zv-braco { animation: zv-aponta 3.2s 1s ease-in-out infinite; }
-.slide.ativo .zv-mostra .zv-braco { animation: zv-mostra 1.8s 1s ease-in-out infinite alternate; }
-.slide.ativo .zv-lupa .zv-braco { animation: zv-lupa 2.6s 1s ease-in-out infinite alternate; }
-.slide.ativo .zv-aceno .zv-braco { animation: zv-aceno .8s 1s ease-in-out infinite alternate; }
-.slide.ativo .zv-aceno .zv-corpo { animation: zv-ginga 3.2s 1s ease-in-out infinite; }
-.slide.ativo .zv-anda .zv-corpo { animation: zv-anda .7s 1s ease-in-out infinite alternate; }
-.slide.ativo .zv-apoio .zv-corpo { animation: zv-apoio 4.2s 1.2s ease-in-out infinite; }
-.slide.ativo .zv-triste .zv-corpo { animation: zv-suspira 5s 1s ease-in-out infinite; }
-.slide.ativo .zv-empurra .zv-corpo { transform-origin: 30% 100%; animation: zv-forca 2.8s 1.6s ease-in-out infinite; }
-@keyframes zv-vida {
-  0%, 30%, 60%, 100% { transform: none; }
-  15% { transform: translateY(-1.4%) rotate(-2deg) scale(.985, 1.025); }
-  45% { transform: translateY(-1.4%) rotate(2deg) scale(.985, 1.025); }
-  68% { transform: translateY(.6%) scale(1.06, .93); }
-  77% { transform: translateY(-9%) rotate(-3deg) scale(.95, 1.06); }
-  83% { transform: translateY(-10%) rotate(2deg) scale(1, 1); }
-  89% { transform: translateY(0) scale(1.07, .92); }
-  94% { transform: translateY(-1.5%) scale(.98, 1.03); } }
-@keyframes zv-ginga { 0%, 100% { transform: rotate(0); } 25% { transform: translateY(-1.5%) rotate(-3deg); } 75% { transform: translateY(-1.5%) rotate(3deg); } }
-@keyframes zv-apoio { 0%, 40%, 100% { transform: none; } 12% { transform: translateY(-3.5%) rotate(-4deg) scale(.97, 1.04); } 24% { transform: translateY(.5%) scale(1.04, .96); } 32% { transform: translateY(-1.5%) rotate(-1.5deg); } 70% { transform: rotate(-1.5deg) scale(.99, 1.015); } }
-@keyframes zv-suspira { 0%, 100% { transform: none; } 30% { transform: translateY(1.5%) rotate(2.5deg) scale(1.02, .955); } 55% { transform: translateY(-1%) rotate(-1.5deg) scale(.98, 1.035); } 78% { transform: translateY(1%) rotate(2deg) scale(1.02, .965); } }
-@keyframes zv-forca { 0%, 100% { transform: none; } 30% { transform: translateX(-4%) rotate(-4deg) scale(1.04, .95); } 46% { transform: translateX(1.5%) rotate(5deg) scale(.96, 1.04); } 56% { transform: translateX(.5%) rotate(3.5deg) scale(1.03, .96); } 68% { transform: translateX(1.5%) rotate(5deg) scale(.97, 1.03); } 82% { transform: rotate(2deg); } }
+/* corpo: respira devagar, sem pulos (o Paulo pediu movimento sutil, 07/12/2026) */
+.slide.ativo .ze-vivo .zv-corpo { animation: zv-respira 3.4s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-aponta .zv-braco { animation: zv-aponta 3s 1s ease-in-out infinite; }
+.slide.ativo .zv-mostra .zv-braco { animation: zv-mostra 2.4s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-lupa .zv-braco { animation: zv-lupa 3.2s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-aceno .zv-braco { animation: zv-aceno 1.6s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-anda .zv-corpo { animation: zv-anda 1s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-apoio .zv-corpo, .slide.ativo .zv-triste .zv-corpo { animation: zv-suspira 4.8s 1s ease-in-out infinite; }
+.slide.ativo .zv-empurra .zv-corpo { transform-origin: 30% 100%; animation: zv-forca 3s 1.6s ease-in-out infinite; }
+/* zv-aplauso: agradece os aplausos — a mão aberta varre a plateia e ele faz duas reverências curtas, piscando */
+.slide.ativo .zv-aplauso .zv-corpo { animation: zv-reverencia 6s 1.2s ease-in-out infinite; }
+.slide.ativo .zv-aplauso .zv-braco { animation: zv-acena-plateia 6s 1.2s ease-in-out infinite; }
+.slide.ativo .zv-aplauso .zv-olho { animation: zv-olhos-rev 6s 1.2s infinite; }
+@keyframes zv-respira { from { transform: none; } to { transform: translateY(-.6%) scale(.995, 1.014); } }
+@keyframes zv-suspira { 0%, 100% { transform: none; } 40% { transform: translateY(-.6%) scale(.992, 1.018); } 62% { transform: translateY(.2%) scale(1.004, .994); } }
+@keyframes zv-forca { 0%, 100% { transform: none; } 45%, 70% { transform: rotate(2.5deg) scale(1.01, .99); } }
+@keyframes zv-reverencia { 0%, 30%, 100% { transform: none; } 40% { transform: perspective(1600px) rotateX(-11deg) translateY(1.6%) scaleY(.965); } 50% { transform: translateY(-.3%); } 60% { transform: perspective(1600px) rotateX(-8deg) translateY(1.2%) scaleY(.975); } 72% { transform: none; } }
+@keyframes zv-acena-plateia { 0%, 100% { transform: rotate(4deg); } 22% { transform: rotate(-9deg); } 40%, 60% { transform: rotate(3deg); } 82% { transform: rotate(-7deg); } }
+@keyframes zv-olhos-rev { 0%, 37%, 45%, 57%, 65%, 100% { transform: scaleY(0); opacity: 0; } 38%, 58% { opacity: 1; } 40%, 42%, 60%, 62% { transform: scaleY(1); opacity: 1; } 44%, 64% { transform: scaleY(0); opacity: 1; } }
 @keyframes zv-pisca { 0%, 91% { transform: scaleY(0); opacity: 0; } 92% { opacity: 1; } 94%, 96% { transform: scaleY(1); opacity: 1; } 99% { transform: scaleY(0); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
-@keyframes zv-aponta { 0%, 46%, 100% { transform: rotate(0); } 10% { transform: rotate(-13deg); } 20% { transform: rotate(4deg); } 28% { transform: rotate(-10deg); } 36% { transform: rotate(2deg); } }
-@keyframes zv-mostra { from { transform: rotate(-7deg); } to { transform: rotate(11deg); } }
-@keyframes zv-lupa { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
-@keyframes zv-aceno { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
-@keyframes zv-anda { from { transform: translateY(0) rotate(-5deg) scale(1.03, .97); } to { transform: translateY(-6%) rotate(5deg) scale(.98, 1.03); } }
-/* Zé que empurra: ganha impulso, encosta e o card avança aos trancos junto com ele */
+@keyframes zv-aponta { 0%, 40%, 100% { transform: rotate(0); } 14% { transform: rotate(-6deg); } 26% { transform: rotate(1.5deg); } 32% { transform: rotate(-3.5deg); } }
+@keyframes zv-mostra { from { transform: rotate(-2.5deg); } to { transform: rotate(5deg); } }
+@keyframes zv-lupa { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
+@keyframes zv-aceno { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+@keyframes zv-anda { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-2.5%) rotate(2deg); } }
+/* Zé que empurra: inclina e o card avança um pouco junto com ele */
 .empurra-par { position: absolute; inset: 0; pointer-events: none; }
 .empurra-par > * { pointer-events: auto; }
 .slide.ativo .empurra-par { animation: zv-empurra 2.8s 1.6s ease-in-out infinite; }
-@keyframes zv-empurra { 0%, 100% { translate: 0 0; } 30% { translate: -14px 0; } 46% { translate: 70px 0; } 56% { translate: 58px 0; } 68% { translate: 84px 0; } 82% { translate: 60px 0; } }
+@keyframes zv-empurra { 0%, 100% { translate: 0 0; } 45%, 70% { translate: 26px 0; } }
 .estatico .ze-vivo *, .editando .ze-vivo *, .estatico .empurra-par, .editando .empurra-par { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .ze-vivo *, .empurra-par { animation: none !important; } }
 

@@ -28,6 +28,16 @@ for nome,s in SPECS.items():
         Bm=Image.new('L',im.size,0); ImageDraw.Draw(Bm).polygon(s['borracha'],fill=255)
         A=np.asarray(im)[...,3].astype(float)*(1-np.asarray(Bm)/255); im.putalpha(Image.fromarray(A.astype('uint8')))
     im=im.crop(bb); W,H=im.size
+    if s.get('sem_pernas'):
+        # some com o branco do corpo abaixo de y0 (some de vez em y1), sem tocar nos microfones; caixas em 'poupa' ficam intactas
+        y0,y1=s['sem_pernas']; a=np.asarray(im).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]
+        mx=np.maximum(np.maximum(R,G),B); mn=np.minimum(np.minimum(R,G),B)
+        branco=np.clip((mn-80)/35,0,1)*np.clip((62-(mx-mn))/14,0,1)
+        yy=np.arange(H)[:,None]*np.ones((1,W)); rampa=np.clip((yy-y0)/(y1-y0),0,1)
+        k=branco*rampa
+        xa,xb=s.get('faixa_x',(0,W)); k[:,:xa]=0; k[:,xb:]=0
+        for x0,ya,x1,yb in s.get('poupa',[]): k[ya:yb,x0:x1]=0
+        a[...,3]*=1-k; im=Image.fromarray(a.clip(0,255).astype('uint8'))
     e=olhos(im)
     d=dict(w=W,h=H,tipo=s['tipo'],olhos=[{k:(round(v/W*100,2) if k in('x','w') else round(v/H*100,2) if k in('y','h') else v) for k,v in o.items()} for o in e])
     if s['arm']:

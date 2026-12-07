@@ -52,4 +52,5 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - Zé Gotinha animado em todos os slides (respira, pisca, gesticula); o que empurra avança junto com o card.
 - Ajuste do Paulo (07/12/2026): a foto da pesquisa de hesitação foi para o slide de **acesso**, que virou "Resultados: acesso e escuta", em mural (fotos inteiras, levemente giradas). O de **informação** ficou só com o painel num iPad (foto enviada por ele) e o game no Switch.
 - A medalha do recorde saiu (o Paulo não gostou); ficou a frase "Recorde de doses aplicadas no período" com um troféu.
-- Os Zés encostados agora mostram a seringa inteira, ao lado do card. Animações mais ousadas: gestos maiores, um pulinho de vez em quando e o Zé do desafio empurrando o card aos trancos.
+- Os Zés encostados agora mostram a seringa inteira, ao lado do card.
+- Animação: testamos gestos maiores com pulinhos, e o Paulo achou estranho. Ficou **sutil** (respira, pisca, gesto pequeno). O Zé dos microfones ficou sem as pernas (somem atrás dos microfones). O Zé do obrigado agradece aplausos: varre a plateia com a mão aberta e faz duas reverências curtas.
