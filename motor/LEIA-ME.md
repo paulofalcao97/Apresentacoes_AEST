@@ -236,7 +236,7 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | Classe | Uso |
 |---|---|
 | `.slide.tela-evento` (`.laranja`) | Tela azul (ou laranja) do Canva "Fundos evento" em CSS: `svg.ondas-evento` (grupos `.oa`, `.ob`, `.oc` respiram) e `.bolhas` de luz subindo. Logos ficam brancas. Título claro: `.titulo h2 .realce` em laranja. |
-| `.once` (`.mapa-once`, `.pino`, `.titulo-once`) | Abertura da dinâmica "Oncê tá?": contorno de MG se desenha, pinos caem em cidades-polo (`--k` = ordem), título letra a letra e "?" que balança. |
+| `.once` (`.mapa-once`, `.pino`, `.titulo-once`) | Abertura da dinâmica "Oncê tá?": contorno de MG se desenha, pinos caem em cidades-polo (`--k` = ordem), título letra a letra e "?" que balança. "Oncê" fica sobre o mapa, em azul; "tá?" fica fora dele, em branco. |
 | `.cefi` (`svg.boneco` com `.rosto.r0`…`.r4`, `.titulo-cefi`, `.interrogacoes`) | Abertura da dinâmica "Cê é fi de quem?": boneco cuja cabeça gira como roleta trocando de rosto a cada 2 s. Rostos em vetor próprio. |
 | `.pontos-pessoas` (`.enche`, `.maos`) | Grade de pontos, um por pessoa (38 × 33 = 1.254); `.enche` acende linha a linha; `.maos` (com `data-clique`) acende pontos laranja. |
 | `.faixa-mao` | Pílula laranja com mão que acena ("Levante a mão…"). |
@@ -277,7 +277,7 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `data-nivel="2"` | Junto de `data-topico`: o tópico entra recuado no sumário (ex.: entrega das medalhas). |
 | `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
-| `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. |
+| `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. Medalhas, mineiros e as telas "em breve" são redesenhadas em vetor e geradas a 2× (3600×2160) por `dados/fundos/telas.mjs` do dia 1: não exporte do Canva, que lá são imagens de baixa resolução. |
 
 ### Qualificação SUBRAS (dia 1, 05/12/2026)
 
@@ -358,3 +358,16 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.num-card.compacto` (revisto) | Na SUBVS todo card compacto empilha sobretítulo, número (sem quebrar) e legenda, inclusive os `.linha`. |
 | `.painel-esq.distribuir` | Painel da esquerda com o conteúdo do topo à base, alinhado aos cards da direita. |
 | `.onda-trilha.marcos.justo.fecho-equipe` | Trilha de encerramento com rótulos centrados sob os nós. SUBVS. |
+| `.hbarras.painel-graf` | Ranking de barras horizontais dentro de um painel branco, para um personagem se encostar na borda. Vacina Mais Minas · 2021. |
+| `.linhas-ic` | Lista de entregas curtas em linhas com ícone, no lugar de cards que seriam só título. Vacina Mais Minas · qualificação. |
+| `.bloco.congresso-txt` | Bloco de texto centrado verticalmente, ao lado de uma imagem inteira (`.vmm-foto`). |
+| `.fotos-soltas` | Fotos inteiras soltas, levemente giradas (`--r`), com borda branca e sem sombra. Vacina Mais Minas · comunicação. |
+| `.colunas-ic.chapado.vmm-frentes` / `.vmm-pilares`, `.bloco.compacto.vmm-base` | Colunas cheias sem sombra com textos legíveis; base com fotos e "como aparece nos resultados". |
+| `.entrega-vmm` (`.en-foto`, `.chip`, `.en-num`) | Uma entrega em destaque: foto inteira centrada, número grande e texto. Atenção: `.entrega` (sem sufixo) é outro componente, da árvore de marcos. |
+| `.vmm-app-num`, `.vmm-pilulas` | Card de números do app e pílulas de próximos passos. Vacina Mais Minas · aplicativos. |
+| `.recorde-linha` | Frase de recorde em laranja com troféu, sem moldura. Vacina Mais Minas · efeito. |
+| `.mural-vmm` | Entregas em mural: foto inteira levemente girada (`--r`), moldura branca e fio claro, sem sombra; número grande, rótulo e texto embaixo. Chip opcional na foto. |
+| `.info2` | Duas entregas lado a lado, cada uma num aparelho (iPad, console), com título e texto centralizados. |
+| `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`, `zv-empurra`, `zv-aplauso` (agradece aplausos: mão varrendo a plateia e duas reverências curtas). Movimento sutil, sem pulos (pedido do Paulo). Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
+| Zé Gotinha "encostado" | Pose apoiada na seringa, com a parte de baixo da seringa apagada; o card vem **depois** no HTML e cobre o resto, e o antebraço parece apoiado na borda do card. |
+| `.empurra-par` | Envolve o Zé que empurra e o card empurrado; o Zé se inclina e os dois avançam um pouco juntos, em loop (sem mexer na animação de entrada do card). |

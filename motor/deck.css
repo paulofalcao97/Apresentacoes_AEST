@@ -1586,12 +1586,11 @@ kbd {
 /* Título */
 .once .titulo-once { position: absolute; left: 720px; top: 360px; margin: 0; width: 680px; height: 380px; font-family: var(--fonte-titulo); font-weight: 800; }
 .once .titulo-once .l { display: inline-block; }
-.once .titulo-once .once-1 { position: absolute; left: 0; top: 0; font-size: 228px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; color: #1580C6; }
-.once .titulo-once .once-2 { position: absolute; left: 300px; top: 176px; z-index: 0; font-size: 228px; line-height: 1; letter-spacing: -.03em; color: #1475BC; }
-.once .titulo-once .once-2::before { content: ""; position: absolute; left: -22px; right: -14px; top: 40px; bottom: -6px; background: #F3F8FE; border-radius: 0 18px 18px 18px; z-index: -1;
-  box-shadow: 0 18px 34px rgba(6,40,100,.22); }
-.once .titulo-once .interrog { position: absolute; left: 498px; top: 70px; font-size: 360px; line-height: 1; color: #fff; text-shadow: 0 16px 34px rgba(5,40,100,.35); transform-origin: 40% 85%; }
-.once .titulo-once small { position: absolute; left: 40px; top: 250px; width: 210px; text-align: right; font: 400 27px/1.12 var(--fonte-texto); color: #1475BC; }
+.once .titulo-once .once-1 { position: absolute; left: -70px; top: 0; font-size: 228px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; color: #1580C6; }
+/* "tá?" sai do mapa para o azul: branco, como o "?" */
+.once .titulo-once .once-2 { position: absolute; left: 395px; top: 176px; font-size: 228px; line-height: 1; letter-spacing: -.03em; color: #fff; text-shadow: 0 16px 34px rgba(5,40,100,.35); }
+.once .titulo-once .interrog { position: absolute; left: 572px; top: 70px; font-size: 360px; line-height: 1; color: #fff; text-shadow: 0 16px 34px rgba(5,40,100,.35); transform-origin: 40% 85%; }
+.once .titulo-once small { position: absolute; left: 105px; top: 250px; width: 210px; text-align: right; font: 400 27px/1.12 var(--fonte-texto); color: #1475BC; }
 .slide.once.ativo .titulo-once .l { animation: once-letra .8s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(2s + var(--k) * 110ms); }
 .slide.once.ativo .titulo-once small { animation: aest-entrar .8s ease 2.9s both; }
 .slide.once.ativo .titulo-once .interrog { animation: once-interrog-entra 1s cubic-bezier(.3,1.5,.5,1) 2.7s both, once-interrog 3.2s ease-in-out 4s infinite; }
@@ -3238,3 +3237,132 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .onda-trilha.marcos.justo.fecho-equipe .no .rot p { font-size: 22px; }
 .onda-trilha.marcos.justo.fecho-equipe .no.acima .rot { bottom: calc(100% + 30px); }
 .onda-trilha.marcos.justo.fecho-equipe .no.abaixo .rot { top: calc(100% + 30px); }
+
+/* ======================================================================
+   Vacina Mais Minas · rodada de 07/12/2026 (Zé Gotinha novo, sem sombras)
+   ====================================================================== */
+/* gráfico de barras dentro de um quadro claro: o Zé pode ficar atrás dele, encostado na borda */
+.hbarras.painel-graf { background: #fff; border: 2px solid #D6EAF7; border-radius: 24px; padding: 22px 28px; }
+/* foto solta, inteira (só a altura no style; a largura segue a proporção) */
+.vmm-foto { position: absolute; display: block; border-radius: 18px; }
+/* oficinas: dois números grandes lado a lado */
+.vmm-oficinas { display: flex; flex-direction: column; justify-content: space-between; padding: 34px 40px; }
+.vmm-oficinas .of-nums { display: flex; gap: 70px; }
+.vmm-oficinas .of-nums .grande { display: block; font-size: 104px; line-height: 1; color: #fff; }
+.vmm-oficinas .of-nums p { margin: 6px 0 0; font-size: 27px; }
+/* .linhas-ic: itens só com título, em faixas claras com ícone (no lugar de cards vazios) */
+.linhas-ic { position: absolute; display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.linhas-ic > div { display: flex; align-items: center; gap: 26px; padding: 0 32px; border-radius: 24px; background: #EAF5FC; }
+.linhas-ic .bola { flex: 0 0 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #0AA0E6, #0C6BAA); }
+.linhas-ic .bola .ic { width: 44px; height: 44px; }
+.linhas-ic h3 { margin: 0; font: 700 34px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+/* .fotos-soltas: fotos inteiras, de alturas e inclinações diferentes, com moldura branca e fio claro (sem sombra) */
+.fotos-soltas { position: absolute; }
+.fotos-soltas img { position: absolute; display: block; border: 8px solid #fff; border-radius: 12px; outline: 2px solid #D6EAF7; rotate: var(--r, 0deg); }
+/* colunas sólidas das frentes e dos pilares */
+.vmm-frentes h3, .vmm-pilares h3 { font-size: 36px; }
+.vmm-frentes ul { font-size: 23px; }
+.vmm-pilares > div { padding: 34px 30px 30px; }
+.vmm-pilares p { margin: 0; font-size: 22px; line-height: 1.35; color: rgba(255,255,255,.94); }
+.vmm-pilares h3 { margin-bottom: 14px; font-size: 33px; }
+.vmm-pilares .bola { width: 84px; height: 84px; margin-bottom: 20px; }
+.vmm-base { display: flex; flex-direction: column; justify-content: center; }
+.vmm-base .setas-lista li { font-size: 23px; }
+/* .entrega-vmm: uma entrega em destaque (foto inteira, número grande e texto) */
+.entrega-vmm { position: absolute; display: flex; flex-direction: column; align-items: stretch; padding: 34px 38px; border-radius: 28px; background: #EAF5FC; }
+.entrega-vmm img { display: block; border-radius: 18px; }
+.entrega-vmm .en-foto { position: relative; align-self: center; }
+.entrega-vmm .chip { position: absolute; left: 16px; bottom: 16px; padding: 8px 16px 6px; border-radius: 999px; background: #FF8900; color: #fff; font: 800 18px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; }
+.entrega-vmm .en-num { display: flex; align-items: baseline; gap: 18px; margin: 30px 0 10px; }
+.entrega-vmm .en-num .grande { font: 800 96px/1 var(--fonte-titulo); color: var(--azul-ses); white-space: nowrap; }
+.entrega-vmm .en-num b { font: 700 36px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.entrega-vmm p { margin: 0; font-size: 26px; line-height: 1.35; color: var(--cinza-texto); }
+/* números do app empilhados no card */
+.vmm-app-num { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; }
+.vmm-app-num h3 { justify-content: center; margin-bottom: 26px; }
+.vmm-app-num .grande { font-size: 84px; line-height: 1; color: #fff; }
+.vmm-app-num p { margin: 4px 0 22px; font-size: 24px; }
+.vmm-app-num .nota-data { margin: 6px 0 0; font-size: 18px; opacity: .85; }
+.vmm-pilulas { flex-direction: column; align-items: stretch; }
+.vmm-pilulas .pilula { font-size: 22px; white-space: normal; line-height: 1.2; text-align: center; }
+.vmm-frentes > div { padding: 30px 30px 28px; }
+.vmm-frentes .bola { width: 80px; height: 80px; margin-bottom: 18px; }
+.vmm-frentes .bola .ic { width: 40px; height: 40px; }
+.vmm-frentes h3 { margin-bottom: 12px; }
+.vmm-frentes li { margin-bottom: 8px; }
+.colunas-ic.chapado.vmm-pilares p { margin: 0; font-size: 21px; line-height: 1.34; color: rgba(255,255,255,.95); }
+.colunas-ic.chapado.vmm-pilares h3 { font-size: 30px; margin-bottom: 12px; }
+.colunas-ic.chapado.vmm-pilares > div { padding: 28px 28px 26px; }
+.colunas-ic.chapado.vmm-pilares .bola { width: 76px; height: 76px; margin-bottom: 18px; }
+.colunas-ic.chapado.vmm-pilares .bola .ic { width: 38px; height: 38px; }
+.bloco.congresso-txt { justify-content: center; gap: 0; }
+.bloco.congresso-txt h3 { margin-bottom: 18px; }
+.bloco.congresso-txt p { margin: 0; font-size: 25px; }
+
+/* ===== Zé Gotinha vivo · rodada de 07/12/2026 =====
+   .ze-vivo: personagem em camadas (corpo + braço + pálpebras) que respira, pisca e gesticula em loop.
+   --px/--py: pivô do braço (ombro), em % da imagem. Tipos: zv-aponta, zv-mostra, zv-lupa, zv-aceno, zv-anda, zv-apoio, zv-triste. */
+.ze-vivo { display: block; }
+.ze-vivo .zv-corpo { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.ze-vivo .zv-corpo > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ze-vivo .zv-braco { transform-origin: var(--px, 50%) var(--py, 50%); }
+.ze-vivo .zv-olho { position: absolute; border-radius: 50%; transform-origin: 50% 0; transform: scaleY(0); opacity: 0;
+  scale: 1.32; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--pele) 80%, transparent 100%); }
+/* olho fechado: cílio curvo no meio da pálpebra (a pálpebra cobre também o contorno do olho) */
+.ze-vivo .zv-olho::after { content: ""; position: absolute; left: 20%; right: 20%; top: 40%; height: 20%;
+  border-bottom: 2.5px solid rgba(60, 45, 35, .75); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.slide.ativo .ze-vivo .zv-olho { animation: zv-pisca 5.4s calc(1.6s + var(--d, 0s)) infinite; }
+/* corpo: respira devagar, sem pulos (o Paulo pediu movimento sutil, 07/12/2026) */
+.slide.ativo .ze-vivo .zv-corpo { animation: zv-respira 3.4s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-aponta .zv-braco { animation: zv-aponta 3s 1s ease-in-out infinite; }
+.slide.ativo .zv-mostra .zv-braco { animation: zv-mostra 2.4s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-lupa .zv-braco { animation: zv-lupa 3.2s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-aceno .zv-braco { animation: zv-aceno 1.6s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-anda .zv-corpo { animation: zv-anda 1s 1s ease-in-out infinite alternate; }
+.slide.ativo .zv-apoio .zv-corpo, .slide.ativo .zv-triste .zv-corpo { animation: zv-suspira 4.8s 1s ease-in-out infinite; }
+.slide.ativo .zv-empurra .zv-corpo { transform-origin: 30% 100%; animation: zv-forca 3s 1.6s ease-in-out infinite; }
+/* zv-aplauso: agradece os aplausos — a mão aberta varre a plateia e ele faz duas reverências curtas, piscando */
+.slide.ativo .zv-aplauso .zv-corpo { animation: zv-reverencia 6s 1.2s ease-in-out infinite; }
+.slide.ativo .zv-aplauso .zv-braco { animation: zv-acena-plateia 6s 1.2s ease-in-out infinite; }
+.slide.ativo .zv-aplauso .zv-olho { animation: zv-olhos-rev 6s 1.2s infinite; }
+@keyframes zv-respira { from { transform: none; } to { transform: translateY(-.6%) scale(.995, 1.014); } }
+@keyframes zv-suspira { 0%, 100% { transform: none; } 40% { transform: translateY(-.6%) scale(.992, 1.018); } 62% { transform: translateY(.2%) scale(1.004, .994); } }
+@keyframes zv-forca { 0%, 100% { transform: none; } 45%, 70% { transform: rotate(2.5deg) scale(1.01, .99); } }
+@keyframes zv-reverencia { 0%, 30%, 100% { transform: none; } 40% { transform: perspective(1600px) rotateX(-11deg) translateY(1.6%) scaleY(.965); } 50% { transform: translateY(-.3%); } 60% { transform: perspective(1600px) rotateX(-8deg) translateY(1.2%) scaleY(.975); } 72% { transform: none; } }
+@keyframes zv-acena-plateia { 0%, 100% { transform: rotate(4deg); } 22% { transform: rotate(-9deg); } 40%, 60% { transform: rotate(3deg); } 82% { transform: rotate(-7deg); } }
+@keyframes zv-olhos-rev { 0%, 37%, 45%, 57%, 65%, 100% { transform: scaleY(0); opacity: 0; } 38%, 58% { opacity: 1; } 40%, 42%, 60%, 62% { transform: scaleY(1); opacity: 1; } 44%, 64% { transform: scaleY(0); opacity: 1; } }
+@keyframes zv-pisca { 0%, 91% { transform: scaleY(0); opacity: 0; } 92% { opacity: 1; } 94%, 96% { transform: scaleY(1); opacity: 1; } 99% { transform: scaleY(0); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
+@keyframes zv-aponta { 0%, 40%, 100% { transform: rotate(0); } 14% { transform: rotate(-6deg); } 26% { transform: rotate(1.5deg); } 32% { transform: rotate(-3.5deg); } }
+@keyframes zv-mostra { from { transform: rotate(-2.5deg); } to { transform: rotate(5deg); } }
+@keyframes zv-lupa { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
+@keyframes zv-aceno { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+@keyframes zv-anda { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-2.5%) rotate(2deg); } }
+/* Zé que empurra: inclina e o card avança um pouco junto com ele */
+.empurra-par { position: absolute; inset: 0; pointer-events: none; }
+.empurra-par > * { pointer-events: auto; }
+.slide.ativo .empurra-par { animation: zv-empurra 2.8s 1.6s ease-in-out infinite; }
+@keyframes zv-empurra { 0%, 100% { translate: 0 0; } 45%, 70% { translate: 26px 0; } }
+.estatico .ze-vivo *, .editando .ze-vivo *, .estatico .empurra-par, .editando .empurra-par { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ze-vivo *, .empurra-par { animation: none !important; } }
+
+/* .mural-vmm: entrega em mural, com foto inteira levemente inclinada (--r), moldura branca e fio claro, sem sombra; número e texto embaixo */
+.mural-vmm { position: absolute; }
+.mural-vmm > img, .mural-vmm .mv-foto { display: block; width: 100%; rotate: var(--r, 0deg); }
+.mural-vmm img { display: block; width: 100%; box-sizing: border-box; border: 10px solid #fff; border-radius: 14px; outline: 2px solid #D6EAF7; }
+.mural-vmm .mv-foto { position: relative; }
+.mural-vmm .chip { position: absolute; left: 24px; bottom: 24px; padding: 8px 16px 6px; border-radius: 999px; background: #FF8900; color: #fff; font: 800 18px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; }
+.mural-vmm .mv-num { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; margin: 34px 0 8px; }
+.mural-vmm .mv-num .grande { font: 800 88px/1 var(--fonte-titulo); color: var(--azul-ses); white-space: nowrap; }
+.mural-vmm .mv-num b { font: 700 32px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.mural-vmm .mv-num b.so-rot { font-size: 40px; line-height: 1.05; color: var(--azul-ses); }
+.mural-vmm p { margin: 0; font-size: 25px; line-height: 1.35; color: var(--cinza-texto); }
+/* .info2: duas entregas lado a lado, cada uma num aparelho (sem moldura) */
+.info2 { position: absolute; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.info2 > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.info2 .vis { height: 460px; display: grid; place-items: center; }
+.info2 .vis img { display: block; max-width: 100%; object-fit: contain; }
+.info2 h3 { margin: 30px 0 10px; font: 700 40px/1.1 var(--fonte-titulo); color: var(--azul-profundo); }
+.info2 p { margin: 0; max-width: 640px; font-size: 26px; line-height: 1.36; color: var(--cinza-texto); }
+/* .recorde-linha: frase de recorde com troféu, sem medalha */
+.recorde-linha { position: absolute; margin: 0; display: flex; align-items: center; gap: 16px; font: 800 36px/1.1 var(--fonte-titulo); color: #E86F00; }
+.recorde-linha .ic { width: 44px; height: 44px; color: #FF8900; }

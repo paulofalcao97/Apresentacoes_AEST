@@ -2,6 +2,7 @@
 // exportadas em SVG (1.svg … 5.svg, 16:9). Os SVGs não ficam no Git (somam ~100 MB).
 // Em vez de cortar as laterais do 16:9, o script recentra o enquadramento no conteúdo e traz as logos para dentro,
 // todas a 60 unidades do SVG (80 px do quadro) da borda. Nos sorteios as logos saem num PNG à parte, que não entra no zoom.
+// As telas "em breve", medalhas e mineiros saem de telas.mjs, em 2×.
 // Uso: node decks/2026-12-10-encontro-gerencial-dia-1/dados/fundos/recompor.mjs <pasta com 1.svg … 5.svg>
 import fs from "node:fs";
 import os from "node:os";
@@ -23,8 +24,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fundos-"));
 // Camadas = filhos do <svg> raiz, sem o <defs>, na ordem do arquivo. x0: início do recorte 5:3 (1350×810 do viewBox 1440×810).
 const LOGOS_BREVE = { 3: [-30, 16], 4: [-30, 16], 5: [-30, 16], 6: [-30, 16], 7: [-30, 16], 8: [-30, 16], 9: [-30, 16], 10: [-30, 16], 11: [-30, 16] };
 const TELAS = [
-  { saida: "comecaremos-em-breve.jpg", svg: "1.svg", x0: 45, remover: [0, 1, 2], mover: LOGOS_BREVE, breve: "Começaremos", decks: [DIA1, DIA2] },
-  { saida: "voltaremos-em-breve.jpg", svg: "2.svg", x0: 45, remover: [0, 1, 2], mover: LOGOS_BREVE, breve: "Voltaremos", decks: [DIA1] },
+  // Começaremos/Voltaremos em breve agora saem de telas.mjs (2×, logos de logos-evento.svg). Não regerar aqui.
   { saida: "logo-evento.jpg", svg: "3.svg", x0: 45, mover: { 3: [-62, -15], 4: [-62, -15], 5: [-62, -15] }, decks: [DIA1, DIA2] },
   { saida: "hora-do-sorteio.jpg", svg: "4.svg", x0: 30, remover: [6, 7, 8, 9], decks: [DIA1, DIA2] },
   { saida: "hora-do-sorteio-logos.png", svg: "4.svg", x0: 30, manter: [6, 7, 8, 9], mover: { 6: [53, 0], 7: [53, 0], 8: [53, 0], 9: [53, 0] }, decks: [DIA1, DIA2] },

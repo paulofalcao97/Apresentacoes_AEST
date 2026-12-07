@@ -33,3 +33,17 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 ## TeleMais Saúde (07/12/2026)
 
 `assets/subras/tele-fluxo.webp`: recorte do slide do fluxo (Canva "SUBRAS | Encontro Gerencial 2026", da área), exportado em SVG e enviado pelo Paulo; usado inteiro, a pedido dele, com o fundo branco externo transparente.
+
+## Zé Gotinha (07/12/2026)
+
+`assets/ze/*.webp`: imagens enviadas pelo Paulo, com o fundo removido (rembg) ; o Zé triste e o da seringa ficam ao lado dos cards, com a seringa inteira à vista. Substituíram as poses do Canva da ASCOM e as da SUBVS. Em 07/12/2026 foram recortadas de novo (BiRefNet) e separadas em camadas para a animação; ver `dados/ze-camadas/`.
+
+`assets/subvs/vmm-switch-game.webp`: foto do console portátil enviada pelo Paulo (07/12/2026), com a tela do game `vmm-game.jpg` montada em perspectiva.
+
+`assets/subvs/vmm-ipad-painel.webp`: foto de iPad enviada pelo Paulo (07/12/2026), recortada e com a tela do painel `vmm-painel.jpg` encaixada.
+
+`assets/ze/ze-empurra-corpo.webp`: o Zé que empurra (antes `assets/subvs/ze-empurra.png`), agora com pálpebras animadas.
+
+## Telas de transição em alta (07/12/2026)
+
+- `assets/fundos/comecaremos-em-breve.jpg`, `voltaremos-em-breve.jpg`, `medalhas.jpg` e `com-a-palavra-os-mineiros.jpg` passaram a ter 3600×2160 (2× o quadro) e saem de `dados/fundos/telas.mjs` (no dia 1). Medalhas e mineiros foram redesenhados em vetor (`vinhetas.html`) a partir das págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), que lá eram uma imagem só de 1920×1080. Os logos das telas "em breve" vêm da pág. 1 desse Canva exportada em PDF (`logos-evento.svg`).

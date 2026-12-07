@@ -43,3 +43,14 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - Saúde Ambiental: 5 seminários macrorregionais (1.081 participantes), 6 turmas do curso de inspeção de abastecimento de água, 175 referências técnicas capacitadas. AdaptaSUS-MG e Plano de Enfrentamento ao El Niño.
 - Saúde do Trabalhador: notificações 49.018 (2023), 58.172 (2024), 73.368 (2025), 62.011 (2026 até 23/11), Sinan; produção do Cerest Estadual 79, 325, 375, 239 (2026 em andamento), SIA-SUS; 5 novos Cerest regionais; 3 oficinas e 244 referências em 82 municípios.
 - 326,38% (crescimento acumulado do Cerest) mantido como no Canva por decisão do Paulo, embora 79 → 375 dê +374,68%.
+
+## Vacina Mais Minas · rodada de 07/12/2026
+
+- Zé Gotinha: todas as poses trocadas pelas enviadas pelo Paulo (`assets/ze/`); no gráfico de 2021 e na tabela 2021 × 2025 ele aparece "encostado" no card. O Zé que empurra (desafios) continua o mesmo, alinhado ao card.
+- O antigo slide de resultados de acesso e informação virou dois: **acesso** (252 vacimóveis; CRIE de 3 para 17, com o BPMS CRIE: espera de ~6 meses para 14 dias e 38.215 cidadãos atendidos) e **informação** (painel no iPad, foto da pesquisa de hesitação e o game).
+- Game Hesitação Vacinal: tela do jogo montada num console portátil (foto enviada pelo Paulo, 07/12/2026).
+- Zé Gotinha animado em todos os slides (respira, pisca, gesticula); o que empurra avança junto com o card.
+- Ajuste do Paulo (07/12/2026): a foto da pesquisa de hesitação foi para o slide de **acesso**, que virou "Resultados: acesso e escuta", em mural (fotos inteiras, levemente giradas). O de **informação** ficou só com o painel num iPad (foto enviada por ele) e o game no Switch.
+- A medalha do recorde saiu (o Paulo não gostou); ficou a frase "Recorde de doses aplicadas no período" com um troféu.
+- Os Zés encostados agora mostram a seringa inteira, ao lado do card.
+- Animação: testamos gestos maiores com pulinhos, e o Paulo achou estranho. Ficou **sutil** (respira, pisca, gesto pequeno). O Zé dos microfones ficou sem as pernas (somem atrás dos microfones). O Zé do obrigado agradece aplausos: varre a plateia com a mão aberta e faz duas reverências curtas.
