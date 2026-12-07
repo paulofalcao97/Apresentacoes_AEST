@@ -400,3 +400,12 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`, `zv-empurra`, `zv-aplauso` (agradece aplausos: mão varrendo a plateia e duas reverências curtas). Movimento sutil, sem pulos (pedido do Paulo). Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
 | Zé Gotinha "encostado" | Pose apoiada na seringa, com a parte de baixo da seringa apagada; o card vem **depois** no HTML e cobre o resto, e o antebraço parece apoiado na borda do card. |
 | `.empurra-par` | Envolve o Zé que empurra e o card empurrado; o Zé se inclina e os dois avançam um pouco juntos, em loop (sem mexer na animação de entrada do card). |
+| `.vd.num-lado > .lado-ic` | Card número-ao-lado com ícone grande no lugar da bolha (o ícone não pode ir dentro de `.num`, que tem o texto reescrito pela contagem). |
+| `.slide.limpo` | Tira as sombras dos componentes antigos (`.bloco`, `.num-card`, `.passo-card`, `.ciclo .lin`) e alinha o conteúdo dos blocos pelo topo. |
+| `.resultados-27` (`.r27`) | Card laranja largo com três resultados esperados em colunas, cada um com ícone em círculo. |
+| `img.fundo-ondas` em `.tela-evento` | Fundo de ondas oficial do evento (`assets/fundos/tela-azul.jpg` ou `tela-laranja.jpg`), com leve "respiro" em loop. Substitui as ondas desenhadas e as bolhas. |
+| `.cita-pso` | Frase citada com aspas grandes em laranja (título da frase em azul SES). |
+| `.salto-faixas.salto-cx` | Painel com borda do salto entre faixas (de → para, selo de pontos e régua em tons da marca). |
+| `.tabela-faixas.com-ic` | Tabela de faixas com coluna de ícone: `.sobe` (seta para cima laranja, linha com fundo claro) e `.mantem` (check azul). |
+| `.conexoes-pso` | Ações (laranja) ligadas a categorias (azul) por fios que se desenham e pontos de luz que correm. Nome separado do `svg.conexoes` do dia 1. |
+| `.frase-ciclo` | Frase de apoio com fio laranja à esquerda, em telas de evento. |
