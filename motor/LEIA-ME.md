@@ -336,6 +336,6 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.barras-trio` + `.leg-mun` (`.cor-ls/.cor-vp/.cor-ct`) | Barras agrupadas por mês, três séries por município, com legenda. TeleMais · teleorientação. |
 | `table.tabela-mun` | Tabela com cabeçalho colorido por série, coluna e linha de total em negrito; linhas entram em sequência. TeleMais. |
 | `.rosca-mun` (`.arco`, `--p`, `--o`) | Rosca em SVG (`pathLength="100"`) com arcos que se desenham e legenda de percentuais grandes. TeleMais · teleconsulta. |
-| `.fluxo-tele` (`.pn`, `.seta-c`, `.fone`, `.selo-res`, `.pre-req`) | Fluxo em painéis coloridos com setas em círculo, celulares estilizados e selo de resultado. TeleMais · modelo. |
-| `.equipe-rede` (`.marca-centro`, `.area`, `img.rosto`, `svg.lig`) | Marca ao centro, áreas em pílula ligadas à marca e fotos redondas com anel na cor da área. TeleMais · equipe. |
+| `.fluxo-recorte` + `data-anim="surgir"` | Slide da área reproduzido tal qual: a mesma imagem em camadas com `clip-path`, que só esmaecem (sem deslocar) e encaixam. TeleMais · modelo. |
+| `.equipe-orig` (`.marca`, `.nome`, `.area`, `img.rosto`, `svg.lig`) | Equipe nas posições do slide da área: marca ao centro, áreas em pílula ligadas a ela e fotos com anel sólido na cor da área. TeleMais · equipe. |
 | Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |

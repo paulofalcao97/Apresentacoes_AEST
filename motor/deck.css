@@ -2924,62 +2924,24 @@ table.tabela-mun { font-size: 18px; } table.tabela-mun td { padding: 7px 10px; }
 .rosca-mun svg { width: 360px; height: 360px; }
 .rosca-mun li b { font-size: 54px; }
 
-/* .fluxo-tele: fluxo da teleorientação e teleconsulta (TeleMais), recriado do slide da área:
-   painéis azuis (teleorientação), laranja (UBS) e verdes (teleconsultoria e especialista), setas em círculo branco.
-   Peças com posição absoluta (left/top/width/height no style). */
-.fluxo-tele { position: absolute; inset: 0; }
-.fluxo-tele .pn { position: absolute; border-radius: 26px; color: #fff; overflow: hidden; }
-.fluxo-tele .pn.az { background: linear-gradient(150deg, #0AA0E6, #0C7FC4); }
-.fluxo-tele .pn.az2 { background: linear-gradient(150deg, #0C8ED6, #0A6FB0); }
-.fluxo-tele .pn.lj { background: linear-gradient(150deg, #FFA53A, #FF7A00); }
-.fluxo-tele .pn.vd { background: linear-gradient(150deg, #66BE3E, #4E9F2C); }
-.fluxo-tele .pn.vd2 { background: #3C7F22; }
-.fluxo-tele .pn h3 { margin: 0; font: 700 40px/1.05 var(--fonte-titulo); color: #fff; }
-.fluxo-tele .pn h3 small { font-size: .62em; font-weight: 700; opacity: .9; margin-right: 6px; }
-.fluxo-tele .pn h4 { margin: 0; font: 700 30px/1.1 var(--fonte-titulo); color: #fff; }
-.fluxo-tele .pn p { margin: 0; font-size: 21px; line-height: 1.25; color: rgba(255,255,255,.92); }
-.fluxo-tele .seta-c { position: absolute; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: #fff; border: 3px solid currentColor; display: grid; place-items: center; z-index: 3; color: var(--azul-ses); }
-.fluxo-tele .seta-c .ic { width: 36px; height: 36px; --traco: 3; }
-.fluxo-tele .seta-c.vd { color: #3C7F22; } .fluxo-tele .seta-c.lj { color: #FF7A00; }
-.fluxo-tele .ilus { display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); }
-.fluxo-tele .ilus .ic { color: #fff; --traco: 1.6; }
-.fluxo-tele .fone { position: absolute; border-radius: 22px; background: #10233A; padding: 8px; }
-.fluxo-tele .fone > div { width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-.fluxo-tele .fone img.topo { width: 100%; height: auto; flex: none; }
-.fluxo-tele .fone img.tela-img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
-.fluxo-tele .fone .tela-ic { flex: 1; display: grid; place-items: center; background: linear-gradient(160deg, #EAF5FC, #CFE8F8); }
-.fluxo-tele .fone .tela-ic .ic { width: 58px; height: 58px; color: var(--azul-ses); --traco: 1.6; }
-.fluxo-tele .fone .tela-ic.lj { background: linear-gradient(160deg, #FFE9D3, #FFD2A6); } .fluxo-tele .fone .tela-ic.lj .ic { color: #E06A00; }
-.fluxo-tele .logo-app { position: absolute; border-radius: 22px; border: 4px solid #fff; }
-.fluxo-tele .rot-app { position: absolute; font-size: 18px; color: rgba(255,255,255,.9); }
-.fluxo-tele ul.desf { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; text-align: center; }
-.fluxo-tele ul.desf li { font-size: 22px; line-height: 1.15; color: #fff; }
-.fluxo-tele ul.desf li + li { padding-top: 14px; border-top: 1.5px solid rgba(255,255,255,.3); }
-.fluxo-tele .selo-res { position: absolute; display: flex; align-items: center; gap: 12px; color: #3F8A22; }
-.fluxo-tele .selo-res .num { font: 800 66px/1 var(--fonte-titulo); color: #4E9F2C; }
-.fluxo-tele .selo-res span:last-child { font: 700 22px/1.1 var(--fonte-titulo); }
-.fluxo-tele .pre-req { position: absolute; font: 800 22px/1 var(--fonte-titulo); letter-spacing: .08em; color: #4E9F2C; }
-.fluxo-tele svg.curva { position: absolute; overflow: visible; }
-.fluxo-tele svg.curva path { fill: none; stroke: #FF7A00; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.fluxo-tele .item-ic { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.fluxo-tele .item-ic b { font: 700 24px/1.1 var(--fonte-titulo); color: #fff; }
-.fluxo-tele .item-ic span.obs { font-size: 18px; color: rgba(255,255,255,.85); }
-.fluxo-tele .fone::before { content: ""; position: absolute; left: 50%; top: 12px; width: 34px; height: 8px; margin-left: -17px; border-radius: 999px; background: #10233A; z-index: 1; }
-.fluxo-tele .fone img.topo { margin-top: 16px; }
-.fluxo-tele .item-ic b { min-height: 2.2em; display: flex; align-items: flex-start; }
+/* .fluxo-recorte: slide da área reproduzido tal qual, em camadas da mesma imagem (cada uma com
+   clip-path na sua parte) que só esmaecem para dentro, sem deslocar, para encaixarem perfeitamente.
+   TeleMais · modelo (104). */
+.fluxo-recorte { position: absolute; aspect-ratio: 1660 / 650; }
+.fluxo-recorte img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes aest-aparecer-op { from { opacity: 0; } to { opacity: 1; } }
+.slide.ativo [data-anim="surgir"], [data-tema="evento"] .slide.ativo [data-anim="surgir"] { animation-name: aest-aparecer-op; animation-duration: .7s; animation-timing-function: ease-out; }
 
-/* .equipe-rede: logo no centro e as áreas "puxando" dela, cada uma com a sua equipe em círculos
-   (anel na cor da área). As ligações se revelam do centro para fora. TeleMais · equipe. */
-.equipe-rede { position: absolute; inset: 0; }
-.equipe-rede svg.lig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.equipe-rede svg.lig path { fill: none; stroke: #6DBDEB; stroke-width: 4; stroke-linecap: round; }
-.equipe-rede .marca-centro { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.equipe-rede .marca-centro img { width: 100%; height: auto; }
-.equipe-rede .marca-centro .nome { padding: 10px 22px 8px; border-radius: 14px; background: #EEF5FA; font: 400 32px/1 var(--fonte-texto); letter-spacing: .02em; color: var(--azul-ses); white-space: nowrap; }
-.equipe-rede .marca-centro .nome b { font-weight: 800; color: var(--azul-profundo); }
-.equipe-rede .marca-centro .nome i { font-style: normal; font-weight: 800; color: #C8102E; }
-.equipe-rede .area { position: absolute; display: grid; place-items: center; height: 76px; border-radius: 24px; border: 4px solid currentColor; background: #fff; font: 800 34px/1 var(--fonte-titulo); letter-spacing: .02em; }
-.equipe-rede .area.vd { color: #4E9F2C; } .equipe-rede .area.lj { color: #F07F00; } .equipe-rede .area.az { color: var(--azul-ses); }
-.equipe-rede img.rosto { position: absolute; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 7px solid; background: #fff; }
-.equipe-rede img.rosto.vd { border-color: #5BAE3A; } .equipe-rede img.rosto.lj { border-color: #FF8900; } .equipe-rede img.rosto.az { border-color: #0AA0E6; }
-.equipe-rede .marca-centro .nome { font-size: 24px; padding: 9px 16px 7px; }
+/* .equipe-orig: equipe como no slide da área (posições do original), anel sólido em volta da foto. */
+.equipe-orig { position: absolute; inset: 0; }
+.equipe-orig svg.lig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.equipe-orig svg.lig path { fill: none; stroke: #4BA3DB; stroke-width: 3; stroke-linecap: round; }
+.equipe-orig .marca { position: absolute; }
+.equipe-orig .marca img { width: 100%; height: auto; display: block; }
+.equipe-orig .nome { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #F0F3F6; font: 400 28px/1 var(--fonte-texto); letter-spacing: .01em; color: var(--azul-ses); white-space: nowrap; }
+.equipe-orig .nome b { font-weight: 800; color: var(--azul-profundo); }
+.equipe-orig .nome i { font-style: normal; font-weight: 800; color: #C8102E; }
+.equipe-orig .area { position: absolute; display: grid; place-items: center; height: 90px; border-radius: 30px; border: 4px solid currentColor; background: #fff; font: 800 34px/1 var(--fonte-titulo); letter-spacing: .01em; }
+.equipe-orig .area.vd { color: #4E9F2C; } .equipe-orig .area.lj { color: #F2A01E; } .equipe-orig .area.az { color: #1F6FB5; }
+.equipe-orig img.rosto { position: absolute; width: 167px; height: 167px; border-radius: 50%; object-fit: cover; border: 7px solid; background: #fff; }
+.equipe-orig img.rosto.vd { border-color: #5BAE3A; } .equipe-orig img.rosto.lj { border-color: #F59E1B; } .equipe-orig img.rosto.az { border-color: #3B8FD0; }

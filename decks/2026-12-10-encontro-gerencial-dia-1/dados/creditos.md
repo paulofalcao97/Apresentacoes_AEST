@@ -32,4 +32,4 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 
 ## TeleMais Saúde (07/12/2026)
 
-`assets/subras/tele-unimed.webp`, `tele-mgapp.webp`, `tele-feluma.webp` e `tele-govminas.webp`: logos de parceiros extraídos do SVG do slide do fluxo enviado pelo Paulo (exportação do Canva da área). Só logos; as ilustrações do Canva não foram reutilizadas.
+`assets/subras/tele-fluxo.webp`: recorte do slide do fluxo (Canva "SUBRAS | Encontro Gerencial 2026", da área), exportado em SVG e enviado pelo Paulo; usado inteiro, a pedido dele, com o fundo branco externo transparente.

@@ -18,7 +18,8 @@ Fonte dos projetos de 02/12/2026: Canva "SUBRAS | Encontro Gerencial 2026" (DAHb
 - **Nome:** "TeleMais Saúde" (sem "Estratégia"), pedido do Paulo. Na capa: "TeleMais Saúde MG".
 - Gráficos e tabelas refeitos em HTML a partir das imagens da área (Canva "SUBRAS | Encontro Gerencial 2026"):
   - Evolução mensal das teleconsultorias, set/2024 a out/2026 (dados de outubro/2026). As barras de set–dez/2024 e jan–fev/2025 **não têm valor** no original: alturas medidas na imagem, sem rótulo.
-  - Teleorientação por município, abr–nov: o gráfico soma 152 em Vespasiano, mas a tabela diz 151 (total 408 × 407). Mantido como veio; **pendente confirmar com a área**.
+  - Teleorientação por município, abr–nov: o gráfico soma 152 em Vespasiano, mas a tabela diz 151 (total 408 × 407). Mantido como veio (decisão do Paulo).
   - Teleconsulta por município: Contagem 64,4%, Vespasiano 20,2%, Lagoa Santa 15,3%.
-- Fluxo do modelo refeito como o slide da área, com ícones Lucide no lugar das ilustrações do Canva (licença). Logos de parceiros (Unimed, MG App, Feluma, Governo de Minas) extraídos do arquivo da área.
-- Equipe: marca TeleMais ao centro, áreas (SUBRAS/DPAPS/CQPTAV, SUBR/DMPS/CCTA, ATI) ligadas à marca, com as fotos agrupadas por área.
+- Fluxo do modelo (104): a pedido do Paulo, é o próprio slide da área (exportação do Canva), recortado só na área do fluxo e animado em camadas. Sem extrair ícones soltos.
+- Equipe (107): mesmas posições do slide da área; só o anel das fotos mudou para cor sólida em volta da foto toda. O grupo da ATI foi deslocado ~70 px para a esquerda para não encostar nos logos do rodapé.
+- Dados: Vespasiano fica como veio (152 no gráfico, 151 na tabela), decisão do Paulo em 07/12/2026; barras iniciais sem rótulo aprovadas.
