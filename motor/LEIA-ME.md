@@ -288,12 +288,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.bloco.compacto.legivel` | Bloco com texto maior para slides densos (Ações/Resultados). |
 | `.pezinho-evol` > `.pe-etapa` (`.pe-num`, `.pe-barra`, `.pe-pe`, `.pe-data`) | Evolução em degraus (ex.: Teste do Pezinho, 6 → 64 doenças); cada etapa tem cor própria. |
 | `.mapa-macro` (inline SVG das macros, `path.alvo`, `.rot-macro`) + `.meta.pequena` | Mapa de MG com uma macro em destaque (laranja → azul). `.neutro` deixa o mapa cinza para pinos. |
-| `.pino-cidade` (`.esq`, `.duplo`) + `.logo-inst` + `svg.lacos.ligacoes` | Pinos de cidade no mapa ligados por linha pontilhada a cartões com logo da instituição. |
+| `.pino-cidade` (`.esq`, `.duplo`) + `.logo-inst` + `svg.lacos.ligacoes` | Pinos de cidade no mapa ligados por linha pontilhada a cartões com logo da instituição. A ponta do pino é ajustada com a propriedade `translate` (não `transform`), porque a animação de entrada termina em `transform:none`. |
 | `.numeros.faixa-num` | Números em faixa horizontal abaixo de um mapa. |
 | `.cartao-fundo` (`.laranja`) | Cartão de fundo atrás de um grupo de números. |
 | `table.tabela-alyne` | Tabela de leitos (fonte 26 px, "Novos" com `data-contar`). |
 | `.acoes` com `small.acoes-det` | Lista de ações com detalhe em letra menor. |
 | `.grade.destaque-grade` | Cartões com borda superior colorida (3 azuis + 3 laranjas). |
+| `.aurora-feito` | Grade 3×2 com faixa colorida (ícone + título em destaque) e detalhamento menor e cinza embaixo; alturas iguais. Aurora · O que foi feito? |
 | `.slide.fundo-tela.jornada` (`.jornada-titulo` com `.j-leve`/`.j-forte`, `.jornada-livro`) | "Jornada rumo ao SUS ideal": fundo limpo, título em HTML e tablet do livro girado 15,3° que entra pela direita (a rotação fica no `img`, a entrada no wrapper). |
 | `.slide.depoimento-cel` | Vídeo vertical num `.aparelho` (celular) centralizado, com título e "Depoimento · **Nome** · Instituição" no subtítulo (RELSP). |
 | `.retrato-grande` com `<video>` (em `.boas-vindas`) | Depoimento em vídeo dentro do círculo, no padrão das boas-vindas: sobretítulo "Depoimento", nome grande e cargo. `--foco` (posição do rosto) e `--zoom` no `style` do `.retrato-grande`. Usado em Betim e RELSP. |
@@ -316,13 +317,15 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.colunas-ic.chapado.so-titulo` | Colunas cheias só com ícone, número e título grande embaixo (problemas, motivos). Cuidar na Hora Certa. |
 | `.niveis` (+ `.seta`) | Três níveis de atenção ou etapas em faixa, cartões claros com ícone e chevron. Diamantina. |
 | `.fotos-inteiras` | Fotos posicionadas em px, sem corte (tamanho na proporção de cada foto). |
-| `.frentes` (`.frente-a`, `.frente-b`) | Duas frentes de um projeto: painel azul com título e lista em colunas + frase inteira em painel claro. Doenças Raras. |
+| `.frentes` (`.frente-a`, `.frente-b`) | Duas frentes de um projeto: painel azul com título e lista em colunas + frase inteira em painel claro. `.frente-a`/`.frente-b` também podem ser usadas soltas (posição absoluta no slide). Doenças Raras. |
 | `.linha-anos` + `.ano-circ` + `svg.arvore` (`pathLength="1"`, `--d`) + `.entrega` + `.pilulas-mini` | Linha do tempo em árvore: o ano em círculo grande e setas que descem até cada entrega. Doenças Raras (2 slides). |
 | `svg.cresce` | Linha de crescimento que se desenha depois das barras. Teste do Pezinho. |
 | `.mapa-macro.fixo`, `.abrangencia`, `.par-colunas` (`.cor`) | Macros-alvo já azuis; número de municípios sob o mapa; duas colunas simétricas. Doenças Raras · Juiz de Fora. |
+| `.rotulo-card.secao` + `.par-colunas.sim` (`.tag`) | Rótulo de seção com ícone acima de um par de painéis alinhados ao topo, com etiqueta (ex.: Eixo I/II). DR · Juiz de Fora. |
+| `.linha-card ul.maior` | Lista maior no cartão único de uma linha de cuidado. LRR · O que entregamos. |
 | `.caixa-ic` (`.cor`, `.ramo-origem`, `.ramo-lista`) | Caixa com ícone e título em destaque; azul com texto; origem e destino de ramificação (com `svg.arvore`). LRR e Aurora. |
 | `.linha-card` + `.hub` + `svg.conexoes` | Cards claros com aba azul, ligados por pontilhado a um círculo central com check. LRR · O que já entregamos. |
-| `.resultados-linha` (`.rl-card`) | Quatro resultados em colunas iguais, título acima e linha que os liga. LRR · Resultados. |
+| `.resultados-linha` (`.rl-card`) | Quatro resultados em colunas iguais, título acima e linha que os liga (a linha se desenha depois dos cartões). LRR · Resultados. |
 | `.mapa-macro.vira-verde`, `.meta.pequena.verde`, `img.filme` | Macro que fica laranja e vira verde; valor-alvo verde; tira de fotos recortada, sem moldura. LRR · Noroeste. |
-| `.num-card.escada-num` (`.com-ic`) + `img.adesivo` | Números em cartões soltos em escada, com marca ou objeto recortado "colado" no canto. Aurora · Filhos de Minas. |
+| `.num-card.escada-num` (`.com-ic`) + `img.adesivo` | Números em cartões soltos em escada, com marca ou objeto recortado "colado" na borda do cartão. O contorno branco grosso vem no próprio webp; o CSS só põe um filete azul-claro. Aurora · Filhos de Minas. |
 | Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |

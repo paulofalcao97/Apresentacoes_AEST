@@ -2430,7 +2430,7 @@ kbd {
    à esquerda, .duplo = dois serviços na cidade). .logo-inst: logo da instituição em cartão branco. svg.ligacoes: linhas pontilhadas
    do cartão ao pino (mesmo traço dos .lacos). */
 .mapa-macro.neutro path { fill: #E3F0FA; stroke: #fff; }
-.pino-cidade { position: absolute; display: flex; align-items: center; gap: 4px; transform: translate(-50%, -100%); color: var(--laranja); white-space: nowrap; }
+.pino-cidade { position: absolute; display: flex; align-items: center; gap: 4px; translate: -50% -100%; /* translate (não transform): a entrada "cair" usa transform e não pode apagar o ajuste da ponta */ color: var(--laranja); white-space: nowrap; }
 .pino-cidade .ic { width: 46px; height: 46px; --traco: 2.4; fill: #fff; filter: drop-shadow(0 4px 6px rgba(12,40,70,.25)); }
 .pino-cidade b { position: absolute; left: 100%; top: 6px; margin-left: 2px; font: 800 20px/1 var(--fonte-titulo); color: var(--azul-profundo); text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
 .pino-cidade.esq b { left: auto; right: 100%; margin: 0 2px 0 0; }
@@ -2768,3 +2768,49 @@ img.adesivo { position: absolute; height: auto; z-index: 2; filter: drop-shadow(
 .caixa-ic.cor.ramo-origem h3 { margin: 0; font-size: 50px; }
 .caixa-ic.ramo-lista ul { margin: 16px 0 0; padding-left: 28px; font-size: 30px; line-height: 1.4; color: var(--cinza-texto); }
 .caixa-ic.ramo-lista li::marker { color: var(--azul-ses); }
+/* .frente-a / .frente-b soltas (fora de .frentes): posição no style; a lista da frente A ocupa a largura toda, abaixo do título. */
+.frente-a, .frente-b { position: absolute; border-radius: 28px; }
+.frente-a { padding: 40px 44px 40px; }
+.frente-a > .bola { position: absolute; left: 44px; top: 34px; width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; }
+.frente-a > .bola .ic { width: 46px; height: 46px; }
+.frente-a > h3 { margin: 18px 0 44px 120px; font-size: 50px; }
+.frente-a > ul li { padding: 22px 24px; font-size: 27px; }
+.frente-b { padding: 30px 44px 30px 160px; }
+.frente-b > .bola { position: absolute; left: 44px; width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; }
+.frente-b > .bola .ic { width: 46px; height: 46px; }
+.frente-b > p { font-size: 31px; }
+/* .par-colunas.sim: as duas colunas com a mesma estrutura (rótulo .tag, título h4, texto), alinhadas no topo. .rotulo-card.secao: rótulo de seção maior. */
+.rotulo-card.secao { font-size: 36px; }
+.rotulo-card.secao .bola { width: 58px; height: 58px; }
+.par-colunas.sim > div { justify-content: flex-start; padding: 26px 32px; }
+.par-colunas.sim .tag { display: inline-block; align-self: flex-start; margin-bottom: 10px; padding: 6px 14px 5px; border-radius: 999px; background: rgba(255,255,255,.2); font: 700 20px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.par-colunas.sim h4 { margin: 0 0 12px; font-size: 32px; }
+.par-colunas.sim > div:not(.cor) h4 { color: var(--azul-profundo); font-size: 28px; margin-bottom: 8px; }
+.par-colunas.sim > div:not(.cor) p { font-size: 22px; }
+.linha-card ul.maior { font-size: 29px; line-height: 1.32; }
+.linha-card ul.maior li { margin-bottom: 18px; }
+/* LRR · Resultados: a linha que liga os cartões só aparece depois deles. */
+.resultados-linha::before { transform-origin: left center; }
+.slide.ativo .resultados-linha::before { animation: aest-linha-x .9s cubic-bezier(.5,0,.3,1) 1.5s both; }
+@keyframes aest-linha-x { from { transform: scaleX(0); opacity: 0; } 10% { opacity: 1; } to { transform: none; opacity: 1; } }
+.estatico .slide .resultados-linha::before, .editando .slide .resultados-linha::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .resultados-linha::before { animation: none; } }
+
+/* .aurora-feito: grade 3×2 em que o título é o destaque (faixa azul com ícone) e o detalhamento fica embaixo, menor e cinza. Alturas iguais. Dia 1, Aurora "O que foi feito?". */
+.aurora-feito { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 32px 32px; }
+.aurora-feito .item { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #F2F8FD; }
+.aurora-feito .topo { display: flex; align-items: center; gap: 22px; height: 150px; padding: 0 28px; background: linear-gradient(120deg, var(--azul-ses), var(--azul-profundo)); }
+.aurora-feito .item:nth-child(n+4) .topo { background: linear-gradient(120deg, #FF9A2E, #F26A00); }
+.aurora-feito .bola { flex: none; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.55); }
+.aurora-feito .bola .ic { width: 40px; height: 40px; color: #fff; }
+.aurora-feito h3 { margin: 0; font: 700 33px/1.12 var(--fonte-titulo); color: #fff; }
+.aurora-feito p { margin: 0; padding: 22px 30px 0; font-size: 21px; line-height: 1.38; color: #5E6B78; }
+
+/* img.adesivo: o contorno branco grosso já vem no arquivo (webp recortado); sem filtro. */
+img.adesivo { filter: none; }
+.aurora-feito > .item { padding: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; min-height: 0; border: 0; }
+.aurora-feito .topo { flex: none; }
+.aurora-feito h3 { font-size: 31px; }
+/* contorno do adesivo: filete azul-claro em volta do branco, para o recorte aparecer também sobre fundo branco (não é sombra projetada: sem desfoque nem deslocamento único). */
+img.adesivo { filter: drop-shadow(2px 0 0 #BFDDF2) drop-shadow(-2px 0 0 #BFDDF2) drop-shadow(0 2px 0 #BFDDF2) drop-shadow(0 -2px 0 #BFDDF2); }
+.aurora-feito > .item { align-items: stretch; }
