@@ -33,8 +33,8 @@ Deck: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`. Metáfor
 - Laudos de mamografia no layout da pág. 19 do Canva "Modelos Alessa" (DAHb9NLGdqE), em laranja.
 
 ### A-B-SES-Dados (rodada de 07/12/2026)
-- Capa com o nome do apresentador: **Guilherme Bernardino** (pedido do Paulo; no Canva "[Balanço 2026] A-B-SES Dados" aparece "Gerente: Guilherme Amaral").
+- Capa sem nome de apresentador (o pedido do nome foi retirado pelo Paulo em 07/12/2026).
 - "Como começou": Pessoas (alfabetização em dados), Processos (governança de dados) e Tecnologia (Data Lake, Rede de Dados em Saúde).
 - Capacitação: "Incorporada à rotina da SES como processo contínuo".
-- RMDS: produtos entregues com tela. Cuidar na Hora Certa = recorte da tela do celular de `minhas-mamografias.jpg` (`assets/ati/mamografias-tela.webp`); Vacinação = `vmm-app-vacina-em-dia.jpg`; Regulação = monitor com ilustração (falta um print real da Fila de Eletivas).
+- RMDS: produtos entregues só com ícone (sem mockups de tela), a pedido do Paulo em 07/12/2026.
 - Pouso Alegre (SUS Digital) passou para a moldura laranja.
