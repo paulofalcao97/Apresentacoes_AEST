@@ -328,4 +328,14 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.resultados-linha` (`.rl-card`) | Quatro resultados em colunas iguais, título acima e linha que os liga (a linha se desenha depois dos cartões). LRR · Resultados. |
 | `.mapa-macro.vira-verde`, `.meta.pequena.verde`, `img.filme` | Macro que fica laranja e vira verde; valor-alvo verde; tira de fotos recortada, sem moldura. LRR · Noroeste. |
 | `.num-card.escada-num` (`.com-ic`) + `img.adesivo` | Números em cartões soltos em escada, com marca ou objeto recortado "colado" na borda do cartão. O contorno branco grosso vem no próprio webp; o CSS só põe um filete azul-claro. Aurora · Filhos de Minas. |
+| `.par-colunas.sim.centro` | Par de painéis curtos com conteúdo centrado na vertical e padding simétrico. DR · Capacitações. |
+| `data-anim="desenhar"` (`--cx`) | Revela um SVG de linhas a partir de um ponto (clip horizontal); use depois dos cartões no HTML para as linhas entrarem por último. LRR · conexões; TeleMais · equipe. |
+| `img.adesivo` (`--rot`) + `data-anim="colar"` | Adesivo com contorno branco no próprio webp, inclinado por `--rot`, que entra "colando" (escala e giro). Aurora. |
+| `.onda-trilha.marcos` | Linha do tempo em onda simétrica com ano em pílula laranja, título e texto alternando acima/abaixo. TeleMais · nossa história. |
+| `.colunas-mes` (`.a1/.a2/.a3`, `--v`, `--n`) | Colunas mensais com grade, valor acima, meses e faixas de ano; crescem em sequência. TeleMais · evolução. |
+| `.barras-trio` + `.leg-mun` (`.cor-ls/.cor-vp/.cor-ct`) | Barras agrupadas por mês, três séries por município, com legenda. TeleMais · teleorientação. |
+| `table.tabela-mun` | Tabela com cabeçalho colorido por série, coluna e linha de total em negrito; linhas entram em sequência. TeleMais. |
+| `.rosca-mun` (`.arco`, `--p`, `--o`) | Rosca em SVG (`pathLength="100"`) com arcos que se desenham e legenda de percentuais grandes. TeleMais · teleconsulta. |
+| `.fluxo-tele` (`.pn`, `.seta-c`, `.fone`, `.selo-res`, `.pre-req`) | Fluxo em painéis coloridos com setas em círculo, celulares estilizados e selo de resultado. TeleMais · modelo. |
+| `.equipe-rede` (`.marca-centro`, `.area`, `img.rosto`, `svg.lig`) | Marca ao centro, áreas em pílula ligadas à marca e fotos redondas com anel na cor da área. TeleMais · equipe. |
 | Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |

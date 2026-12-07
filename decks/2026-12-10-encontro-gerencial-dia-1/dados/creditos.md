@@ -29,3 +29,7 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 
 - `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg` e `palestra-magna.jpg`: págs. 3, 4 e 5 do Canva "Fundos evento" (DAHcne1Q6qw), exportadas em PNG e recortadas para 5:3. A foto da Dra. Margareth Dalcolmo veio pronta no Canva.
 - `assets/subvs/rep-boletim-agua.jpg`, `amb-adaptasus.jpg`, `amb-el-nino.jpg`, `amb-foto.jpg`, `trab-diretriz.jpg`: capas de documentos e foto recortadas das págs. 25, 27 e 28 do Canva "SUBVS | Encontro Gerencial 2026" (DAHcfEw31WM).
+
+## TeleMais Saúde (07/12/2026)
+
+`assets/subras/tele-unimed.webp`, `tele-mgapp.webp`, `tele-feluma.webp` e `tele-govminas.webp`: logos de parceiros extraídos do SVG do slide do fluxo enviado pelo Paulo (exportação do Canva da área). Só logos; as ilustrações do Canva não foram reutilizadas.

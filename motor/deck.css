@@ -2814,3 +2814,172 @@ img.adesivo { filter: none; }
 /* contorno do adesivo: filete azul-claro em volta do branco, para o recorte aparecer também sobre fundo branco (não é sombra projetada: sem desfoque nem deslocamento único). */
 img.adesivo { filter: drop-shadow(2px 0 0 #BFDDF2) drop-shadow(-2px 0 0 #BFDDF2) drop-shadow(0 2px 0 #BFDDF2) drop-shadow(0 -2px 0 #BFDDF2); }
 .aurora-feito > .item { align-items: stretch; }
+
+/* .par-colunas.sim.centro: painéis claros com conteúdo centrado na vertical e respiro igual nos quatro lados. DR · Juiz de Fora (Capacitações). */
+.par-colunas.sim.centro > div { justify-content: center; padding: 24px 34px; }
+.par-colunas.sim.centro h4 { margin-bottom: 8px; }
+.par-colunas.sim > div { padding-left: 34px; padding-right: 34px; }
+
+/* data-anim="desenhar": as ligações se revelam do centro (--cx) para as pontas, depois dos cartões. LRR · O que entregamos. */
+@keyframes aest-revelar-x { from { clip-path: inset(0 calc(100% - var(--cx, 50%)) 0 var(--cx, 50%)); opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.slide.ativo [data-anim="desenhar"], [data-tema="evento"] .slide.ativo [data-anim="desenhar"] { animation-name: aest-revelar-x; animation-duration: .9s; animation-timing-function: cubic-bezier(.5,0,.3,1); }
+
+/* data-anim="colar": adesivo que "cai" girado e assenta, como figurinha colada. Aurora · Filhos de Minas. */
+img.adesivo { filter: none; rotate: var(--rot, 0deg); }
+@keyframes aest-colar { 0% { opacity: 0; transform: scale(1.35) rotate(-14deg); } 55% { opacity: 1; transform: scale(.94) rotate(3deg); } 78% { transform: scale(1.03) rotate(-1deg); } 100% { opacity: 1; transform: none; } }
+.slide.ativo img.adesivo[data-anim="colar"], [data-tema="evento"] .slide.ativo img.adesivo[data-anim="colar"] { animation-name: aest-colar; animation-duration: .8s; animation-timing-function: cubic-bezier(.3,.7,.4,1); }
+
+/* ======================================================================
+   TeleMais Saúde (dia 1): linha do tempo em onda simétrica e gráficos em HTML
+   ====================================================================== */
+
+/* .onda-trilha.marcos: cinco marcos igualmente espaçados; rótulo centrado no nó (alternando acima/abaixo),
+   com data em pílula, título forte e detalhe menor. Os nós não têm sombra. */
+.onda-trilha.marcos .no { box-shadow: none; }
+.onda-trilha.marcos .no .rot, .onda-trilha.marcos .no.fim .rot { left: 50%; right: auto; width: 390px; margin-left: -195px; text-align: center; }
+.onda-trilha.marcos .halo { stroke-width: 70; }
+.onda-trilha.marcos .no.acima .rot { bottom: calc(100% + 64px); }
+.onda-trilha.marcos .no.abaixo .rot { top: calc(100% + 64px); }
+.onda-trilha.marcos .no .rot .ano { display: inline-block; margin: 0 0 10px; padding: 7px 16px 5px; border-radius: 999px; background: var(--laranja); color: #fff; font: 800 19px/1 var(--fonte-titulo); letter-spacing: .06em; }
+.onda-trilha.marcos .no .rot h3 { margin: 0 0 8px; font: 700 29px/1.12 var(--fonte-titulo); color: var(--azul-profundo); }
+.onda-trilha.marcos .no .rot p { margin: 0; font-size: 19px; line-height: 1.34; color: #6B7A88; }
+.onda-trilha.marcos .no .rot p strong { color: var(--azul-profundo); }
+
+/* .colunas-mes: colunas mensais com eixo em grade, valor acima da coluna e faixa de anos embaixo.
+   Cada .c tem --v (altura em %) e --n (ordem, para a entrada em sequência). Cor por ano: .a1, .a2, .a3. */
+.colunas-mes { position: relative; height: 420px; margin: 18px 0 0 74px; }
+.colunas-mes .grade-y { position: absolute; inset: 0; }
+.colunas-mes .grade-y span { position: absolute; left: 0; right: 0; bottom: var(--y); border-top: 1.5px solid #E3EBF2; }
+.colunas-mes .grade-y span::before { content: attr(data-r); position: absolute; right: calc(100% + 14px); top: -12px; font-size: 17px; color: #8A97A4; white-space: nowrap; }
+.colunas-mes .grade-y span:first-child { border-top: 2.5px solid #C9D6E2; }
+.colunas-mes .cols { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 10px; padding: 0 6px; }
+.colunas-mes .c { flex: 1; position: relative; height: var(--v); border-radius: 8px 8px 0 0; background: #9ED6F5; transform-origin: center bottom; }
+.colunas-mes .c.a2 { background: linear-gradient(180deg, #0AA0E6, #0C7FC4); }
+.colunas-mes .c.a3 { background: linear-gradient(180deg, #FFA53A, #FF7A00); }
+.colunas-mes .c b { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; font: 700 16px/1 var(--fonte-titulo); color: var(--azul-profundo); white-space: nowrap; }
+.colunas-mes .c.a3 b { color: #C95A00; }
+.colunas-mes .meses { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: flex; gap: 10px; padding: 0 6px; }
+.colunas-mes .meses span { flex: 1; text-align: center; font-size: 16px; color: #6B7A88; }
+.colunas-mes .anos { position: absolute; top: calc(100% + 40px); left: 0; right: 0; display: flex; gap: 10px; padding: 0 6px; }
+.colunas-mes .anos span { flex: var(--m); padding-top: 8px; border-top: 4px solid #9ED6F5; text-align: center; font: 800 20px/1 var(--fonte-titulo); color: #6DBDEB; letter-spacing: .04em; }
+.colunas-mes .anos span.a2 { border-color: #0AA0E6; color: var(--azul-ses); }
+.colunas-mes .anos span.a3 { border-color: var(--laranja); color: var(--laranja); }
+.slide.ativo .colunas-mes .c { animation: aest-crescer-y .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 45ms + .5s); }
+.slide.ativo .colunas-mes .c b { animation: aest-surgir .35s ease-out both; animation-delay: calc(var(--n) * 45ms + 1.3s); }
+
+/* .barras-trio: barras agrupadas por mês (três séries) com valor no topo e legenda por cor. */
+.barras-trio { position: relative; height: 380px; margin: 14px 0 0 44px; }
+.barras-trio .grade-y { position: absolute; inset: 0; }
+.barras-trio .grade-y span { position: absolute; left: 0; right: 0; bottom: var(--y); border-top: 1.5px solid #E3EBF2; }
+.barras-trio .grade-y span::before { content: attr(data-r); position: absolute; right: calc(100% + 12px); top: -11px; font-size: 16px; color: #8A97A4; }
+.barras-trio .grade-y span:first-child { border-top: 2.5px solid #C9D6E2; }
+.barras-trio .grupos { position: absolute; inset: 0; display: flex; gap: 18px; padding: 0 4px; }
+.barras-trio .g { flex: 1; display: flex; align-items: flex-end; gap: 3px; position: relative; }
+.barras-trio .g::after { content: attr(data-m); position: absolute; top: calc(100% + 8px); left: 0; right: 0; text-align: center; font-size: 17px; color: #6B7A88; }
+.barras-trio .g i { flex: 1; position: relative; height: var(--v); border-radius: 6px 6px 0 0; transform-origin: center bottom; }
+.barras-trio .g i b { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; font: 700 15px/1 var(--fonte-titulo); font-style: normal; }
+.cor-ls { background: #0AA0E6; color: #0A86C8; } .cor-vp { background: #5BAE3A; color: #3F8A22; } .cor-ct { background: #FF8900; color: #D96F00; }
+.barras-trio .g i.cor-ls, .barras-trio .g i.cor-vp, .barras-trio .g i.cor-ct { color: inherit; }
+.barras-trio .g i.cor-ls b { color: #0A86C8; } .barras-trio .g i.cor-vp b { color: #3F8A22; } .barras-trio .g i.cor-ct b { color: #D96F00; }
+.slide.ativo .barras-trio .g i { animation: aest-crescer-y .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n) * 60ms + .5s); }
+.slide.ativo .barras-trio .g i b { animation: aest-surgir .3s ease-out both; animation-delay: calc(var(--n) * 60ms + 1.2s); }
+.leg-mun { display: flex; gap: 26px; margin: 4px 0 0; font-size: 19px; color: var(--cinza-texto); }
+.leg-mun span { display: inline-flex; align-items: center; gap: 8px; }
+.leg-mun i { width: 16px; height: 16px; border-radius: 50%; }
+
+/* table.tabela-mun: desfecho × município, com o cabeçalho na cor de cada município e o total em destaque. */
+table.tabela-mun { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; color: var(--cinza-texto); }
+table.tabela-mun th { padding: 12px 12px 10px; font: 700 17px/1.1 var(--fonte-titulo); letter-spacing: .04em; text-transform: uppercase; color: #fff; text-align: center; background: var(--azul-profundo); }
+table.tabela-mun th:first-child { text-align: left; border-radius: 12px 0 0 0; } table.tabela-mun th:last-child { border-radius: 0 12px 0 0; }
+table.tabela-mun th.cor-ls { background: #0AA0E6; } table.tabela-mun th.cor-vp { background: #5BAE3A; } table.tabela-mun th.cor-ct { background: #FF8900; }
+table.tabela-mun td { padding: 8px 12px; text-align: center; border-bottom: 1.5px solid #E3EBF2; }
+table.tabela-mun td:first-child { text-align: left; }
+table.tabela-mun td:last-child { font-weight: 800; color: var(--azul-profundo); background: #F2F8FD; }
+table.tabela-mun tr.total td { border-bottom: 0; border-top: 2.5px solid #C9D6E2; font: 800 21px/1.1 var(--fonte-titulo); color: var(--azul-profundo); padding-top: 12px; }
+table.tabela-mun tr.total td:last-child { background: var(--azul-profundo); color: #fff; border-radius: 0 0 12px 0; }
+.slide.ativo table.tabela-mun tbody tr { animation: aest-surgir .4s ease-out both; animation-delay: calc(var(--r) * 70ms + .6s); }
+
+/* .rosca-mun: rosca em SVG (arcos com pathLength 100, --p = fatia, --o = início) e legenda ao lado. */
+.rosca-mun { display: flex; align-items: center; gap: 44px; }
+.rosca-mun svg { flex: none; width: 330px; height: 330px; rotate: -90deg; }
+.rosca-mun circle { fill: none; stroke-width: 20; }
+.rosca-mun circle.fundo { stroke: #EEF4F9; }
+.rosca-mun circle.arco { stroke-dasharray: var(--p) 100; stroke-dashoffset: calc(var(--o) * -1); }
+.rosca-mun circle.cor-ls { stroke: #0AA0E6; } .rosca-mun circle.cor-vp { stroke: #5BAE3A; } .rosca-mun circle.cor-ct { stroke: #FF8900; }
+.rosca-mun ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.rosca-mun li { display: grid; grid-template-columns: 18px auto; column-gap: 14px; align-items: baseline; }
+.rosca-mun li i { width: 18px; height: 18px; border-radius: 50%; align-self: center; }
+.rosca-mun li b { font: 800 46px/1 var(--fonte-titulo); }
+.rosca-mun li span { grid-column: 2; font-size: 22px; color: var(--cinza-texto); }
+@keyframes aest-arco { from { stroke-dasharray: 0 100; } }
+.slide.ativo .rosca-mun circle.arco { animation: aest-arco .9s cubic-bezier(.4,0,.2,1) both; animation-delay: var(--t); }
+.estatico .colunas-mes *, .editando .colunas-mes *, .estatico .barras-trio *, .editando .barras-trio *,
+.estatico .tabela-mun *, .editando .tabela-mun *, .estatico .rosca-mun *, .editando .rosca-mun * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .colunas-mes *, .barras-trio *, .tabela-mun *, .rosca-mun * { animation: none !important; } }
+/* rótulos de cima com o topo alinhado (mesma altura de caixa), como os de baixo */
+.onda-trilha.marcos .no.acima .rot { height: 196px; }
+table.tabela-mun { font-size: 18px; } table.tabela-mun td { padding: 7px 10px; } table.tabela-mun td:first-child { white-space: nowrap; }
+.barras-trio { height: 420px; }
+.rosca-mun { justify-content: center; gap: 80px; margin-top: 8px; }
+.rosca-mun svg { width: 360px; height: 360px; }
+.rosca-mun li b { font-size: 54px; }
+
+/* .fluxo-tele: fluxo da teleorientação e teleconsulta (TeleMais), recriado do slide da área:
+   painéis azuis (teleorientação), laranja (UBS) e verdes (teleconsultoria e especialista), setas em círculo branco.
+   Peças com posição absoluta (left/top/width/height no style). */
+.fluxo-tele { position: absolute; inset: 0; }
+.fluxo-tele .pn { position: absolute; border-radius: 26px; color: #fff; overflow: hidden; }
+.fluxo-tele .pn.az { background: linear-gradient(150deg, #0AA0E6, #0C7FC4); }
+.fluxo-tele .pn.az2 { background: linear-gradient(150deg, #0C8ED6, #0A6FB0); }
+.fluxo-tele .pn.lj { background: linear-gradient(150deg, #FFA53A, #FF7A00); }
+.fluxo-tele .pn.vd { background: linear-gradient(150deg, #66BE3E, #4E9F2C); }
+.fluxo-tele .pn.vd2 { background: #3C7F22; }
+.fluxo-tele .pn h3 { margin: 0; font: 700 40px/1.05 var(--fonte-titulo); color: #fff; }
+.fluxo-tele .pn h3 small { font-size: .62em; font-weight: 700; opacity: .9; margin-right: 6px; }
+.fluxo-tele .pn h4 { margin: 0; font: 700 30px/1.1 var(--fonte-titulo); color: #fff; }
+.fluxo-tele .pn p { margin: 0; font-size: 21px; line-height: 1.25; color: rgba(255,255,255,.92); }
+.fluxo-tele .seta-c { position: absolute; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: #fff; border: 3px solid currentColor; display: grid; place-items: center; z-index: 3; color: var(--azul-ses); }
+.fluxo-tele .seta-c .ic { width: 36px; height: 36px; --traco: 3; }
+.fluxo-tele .seta-c.vd { color: #3C7F22; } .fluxo-tele .seta-c.lj { color: #FF7A00; }
+.fluxo-tele .ilus { display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); }
+.fluxo-tele .ilus .ic { color: #fff; --traco: 1.6; }
+.fluxo-tele .fone { position: absolute; border-radius: 22px; background: #10233A; padding: 8px; }
+.fluxo-tele .fone > div { width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.fluxo-tele .fone img.topo { width: 100%; height: auto; flex: none; }
+.fluxo-tele .fone img.tela-img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+.fluxo-tele .fone .tela-ic { flex: 1; display: grid; place-items: center; background: linear-gradient(160deg, #EAF5FC, #CFE8F8); }
+.fluxo-tele .fone .tela-ic .ic { width: 58px; height: 58px; color: var(--azul-ses); --traco: 1.6; }
+.fluxo-tele .fone .tela-ic.lj { background: linear-gradient(160deg, #FFE9D3, #FFD2A6); } .fluxo-tele .fone .tela-ic.lj .ic { color: #E06A00; }
+.fluxo-tele .logo-app { position: absolute; border-radius: 22px; border: 4px solid #fff; }
+.fluxo-tele .rot-app { position: absolute; font-size: 18px; color: rgba(255,255,255,.9); }
+.fluxo-tele ul.desf { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; text-align: center; }
+.fluxo-tele ul.desf li { font-size: 22px; line-height: 1.15; color: #fff; }
+.fluxo-tele ul.desf li + li { padding-top: 14px; border-top: 1.5px solid rgba(255,255,255,.3); }
+.fluxo-tele .selo-res { position: absolute; display: flex; align-items: center; gap: 12px; color: #3F8A22; }
+.fluxo-tele .selo-res .num { font: 800 66px/1 var(--fonte-titulo); color: #4E9F2C; }
+.fluxo-tele .selo-res span:last-child { font: 700 22px/1.1 var(--fonte-titulo); }
+.fluxo-tele .pre-req { position: absolute; font: 800 22px/1 var(--fonte-titulo); letter-spacing: .08em; color: #4E9F2C; }
+.fluxo-tele svg.curva { position: absolute; overflow: visible; }
+.fluxo-tele svg.curva path { fill: none; stroke: #FF7A00; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.fluxo-tele .item-ic { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.fluxo-tele .item-ic b { font: 700 24px/1.1 var(--fonte-titulo); color: #fff; }
+.fluxo-tele .item-ic span.obs { font-size: 18px; color: rgba(255,255,255,.85); }
+.fluxo-tele .fone::before { content: ""; position: absolute; left: 50%; top: 12px; width: 34px; height: 8px; margin-left: -17px; border-radius: 999px; background: #10233A; z-index: 1; }
+.fluxo-tele .fone img.topo { margin-top: 16px; }
+.fluxo-tele .item-ic b { min-height: 2.2em; display: flex; align-items: flex-start; }
+
+/* .equipe-rede: logo no centro e as áreas "puxando" dela, cada uma com a sua equipe em círculos
+   (anel na cor da área). As ligações se revelam do centro para fora. TeleMais · equipe. */
+.equipe-rede { position: absolute; inset: 0; }
+.equipe-rede svg.lig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.equipe-rede svg.lig path { fill: none; stroke: #6DBDEB; stroke-width: 4; stroke-linecap: round; }
+.equipe-rede .marca-centro { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.equipe-rede .marca-centro img { width: 100%; height: auto; }
+.equipe-rede .marca-centro .nome { padding: 10px 22px 8px; border-radius: 14px; background: #EEF5FA; font: 400 32px/1 var(--fonte-texto); letter-spacing: .02em; color: var(--azul-ses); white-space: nowrap; }
+.equipe-rede .marca-centro .nome b { font-weight: 800; color: var(--azul-profundo); }
+.equipe-rede .marca-centro .nome i { font-style: normal; font-weight: 800; color: #C8102E; }
+.equipe-rede .area { position: absolute; display: grid; place-items: center; height: 76px; border-radius: 24px; border: 4px solid currentColor; background: #fff; font: 800 34px/1 var(--fonte-titulo); letter-spacing: .02em; }
+.equipe-rede .area.vd { color: #4E9F2C; } .equipe-rede .area.lj { color: #F07F00; } .equipe-rede .area.az { color: var(--azul-ses); }
+.equipe-rede img.rosto { position: absolute; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 7px solid; background: #fff; }
+.equipe-rede img.rosto.vd { border-color: #5BAE3A; } .equipe-rede img.rosto.lj { border-color: #FF8900; } .equipe-rede img.rosto.az { border-color: #0AA0E6; }
+.equipe-rede .marca-centro .nome { font-size: 24px; padding: 9px 16px 7px; }

@@ -12,3 +12,13 @@ Fonte dos projetos de 02/12/2026: Canva "SUBRAS | Encontro Gerencial 2026" (DAHb
 - Pedido de tom: slides menos sérios. Fotos de gente em polaroide inclinada (`.polaroide`) e em forma orgânica (`.foto-org`), com `--foco` para não cortar rostos.
 - `assets/subras/sub-rede-4.jpg` saiu do deck: a foto tem a marca "Conteúdo gerado por IA". Volta só se o Paulo confirmar que é foto real sem alteração.
 - **HPP · Resultados (07/12/2026):** separado em dois slides, como a área fez: (1) mapa de MG de onde saem os cards 168 hospitais, Regionalização e Vocacionamento; (2) quatro cards laranja por rede. Os 168 pontos ilustrativos no mapa foram testados e **retirados** a pedido do Paulo (07/12/2026): o mapa fica sem pontos.
+
+## TeleMais Saúde (ajustes de 07/12/2026)
+
+- **Nome:** "TeleMais Saúde" (sem "Estratégia"), pedido do Paulo. Na capa: "TeleMais Saúde MG".
+- Gráficos e tabelas refeitos em HTML a partir das imagens da área (Canva "SUBRAS | Encontro Gerencial 2026"):
+  - Evolução mensal das teleconsultorias, set/2024 a out/2026 (dados de outubro/2026). As barras de set–dez/2024 e jan–fev/2025 **não têm valor** no original: alturas medidas na imagem, sem rótulo.
+  - Teleorientação por município, abr–nov: o gráfico soma 152 em Vespasiano, mas a tabela diz 151 (total 408 × 407). Mantido como veio; **pendente confirmar com a área**.
+  - Teleconsulta por município: Contagem 64,4%, Vespasiano 20,2%, Lagoa Santa 15,3%.
+- Fluxo do modelo refeito como o slide da área, com ícones Lucide no lugar das ilustrações do Canva (licença). Logos de parceiros (Unimed, MG App, Feluma, Governo de Minas) extraídos do arquivo da área.
+- Equipe: marca TeleMais ao centro, áreas (SUBRAS/DPAPS/CQPTAV, SUBR/DMPS/CCTA, ATI) ligadas à marca, com as fotos agrupadas por área.
