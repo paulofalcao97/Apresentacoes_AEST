@@ -338,4 +338,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.rosca-mun` (`.arco`, `--p`, `--o`) | Rosca em SVG (`pathLength="100"`) com arcos que se desenham e legenda de percentuais grandes. TeleMais · teleconsulta. |
 | `.fluxo-recorte` + `data-anim="surgir"` | Slide da área reproduzido tal qual: a mesma imagem em camadas com `clip-path`, que só esmaecem (sem deslocar) e encaixam. TeleMais · modelo. |
 | `.equipe-orig` (`.marca`, `.nome`, `.area`, `img.rosto`, `svg.lig`) | Equipe nas posições do slide da área: marca ao centro, áreas em pílula ligadas a ela e fotos com anel sólido na cor da área. TeleMais · equipe. |
+| `.fluxo-recorte .peca` + `data-anim="fluir"` (`--dir`, `--de`, `--ate`, `--d`) | Camadas do slide da área que se revelam "escorrendo" na direção do fluxo, uma depois da outra. TeleMais · modelo. |
+| `.org2` (`.oc.chefe/.apoio/.nuc`, `svg.lig`) | Organograma com foto dos coordenadores nos núcleos; ligações se desenham depois do chefe. ATI. |
+| `.num-card.centro`, `.num-card.linha` (`.rot-mini`), `.bloco.centro` | Conteúdo centrado na vertical; número grande ao lado do texto. ATI · 33 encontros. |
+| `.onda-trilha.marcos.justo` (`.estreito`), `.no.vazio` | Rótulo colado no nó; etapa futura com bolinha vazada e tracejada. ATI · Farmácia Digital, CORE, percurso da Rede. |
+| `.cards-3.maiores` (`.degrau`) | Cards com título maior, opcionalmente alinhados (sem escada). ATI. |
+| `.destaque.vcentro` | Bloco de número centrado numa altura dada. ATI · RMDS, 673. |
+| `.cmp-num` (`.cn-antes`, `.cn-agora`, `svg.cn-seta`), `.cn-foto`, `.cn-texto` | Antes × agora em cartões sobrepostos com foto e texto encaixado (ref.: Modelos Alessa p. 19). ATI · mamografias. |
+| `.pontos.encher` | Grade toda esmaecida e os pontos "on" se pintando de laranja em ordem. ATI · 673. |
+| `.grade.miuda.tudo` + `.techday` | Grade 3×3 de altura fixa e cartão laranja do compromisso na mesma altura. ATI · Tudo o que fica. |
 | Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |

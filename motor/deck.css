@@ -2945,3 +2945,92 @@ table.tabela-mun { font-size: 18px; } table.tabela-mun td { padding: 7px 10px; }
 .equipe-orig .area.vd { color: #4E9F2C; } .equipe-orig .area.lj { color: #F2A01E; } .equipe-orig .area.az { color: #1F6FB5; }
 .equipe-orig img.rosto { position: absolute; width: 167px; height: 167px; border-radius: 50%; object-fit: cover; border: 7px solid; background: #fff; }
 .equipe-orig img.rosto.vd { border-color: #5BAE3A; } .equipe-orig img.rosto.lj { border-color: #F59E1B; } .equipe-orig img.rosto.az { border-color: #3B8FD0; }
+/* Fluxo do 104: cada camada se revela "escorrendo" na direção do fluxo (--dir), entre --de e --ate
+   (posições da própria camada na imagem), uma depois da outra (--d). */
+@property --rev { syntax: '<percentage>'; inherits: false; initial-value: 200%; }
+.fluxo-recorte .peca { -webkit-mask-image: linear-gradient(var(--dir, to right), #000 calc(var(--rev) - 4%), transparent var(--rev)); mask-image: linear-gradient(var(--dir, to right), #000 calc(var(--rev) - 4%), transparent var(--rev)); }
+@keyframes aest-fluir { from { --rev: var(--de); opacity: 1; } to { --rev: var(--ate); opacity: 1; } }
+.slide.ativo .fluxo-recorte [data-anim="fluir"], [data-tema="evento"] .slide.ativo .fluxo-recorte [data-anim="fluir"] { animation-name: aest-fluir; animation-duration: .7s; animation-timing-function: cubic-bezier(.45,0,.4,1); animation-delay: var(--d); }
+
+/* ================= ATI (dia 1), rodada de 07/12/2026 ================= */
+/* .org2: organograma com fotos dos coordenadores; ligações se desenham depois do chefe. */
+.org2 { position: absolute; inset: 0; }
+.org2 svg.lig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.org2 svg.lig path { fill: none; stroke: #9ED6F5; stroke-width: 4; stroke-linecap: round; }
+.org2 .oc { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 18px; color: #fff; }
+.org2 .oc small { display: block; font: 700 17px/1.1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.org2 .oc b { display: block; margin-top: 6px; font: 700 24px/1.1 var(--fonte-titulo); }
+.org2 .oc.chefe { background: linear-gradient(160deg, #1A6FB0, #134F88); }
+.org2 .oc.chefe b { font-size: 34px; }
+.org2 .oc.apoio { background: #EAF4FB; color: var(--azul-profundo); border: 3px solid #9ED6F5; }
+.org2 .oc.apoio small { color: #0A86C8; font-size: 15px; }
+.org2 .oc.apoio b { font-size: 22px; }
+.org2 .oc.nuc { justify-content: flex-start; padding: 18px 12px 16px; background: linear-gradient(160deg, #FFA53A, #FF6A00); }
+.org2 .oc.nuc img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; margin-bottom: 12px; }
+.org2 .oc.nuc small { font-size: 24px; letter-spacing: .04em; opacity: 1; }
+.org2 .oc.nuc i { display: block; margin-top: 3px; font: 600 17px/1.15 var(--fonte-texto); font-style: normal; opacity: .92; }
+.org2 .oc.nuc b { margin-top: 10px; font-size: 20px; }
+
+/* Cartão de número com conteúdo centrado na vertical; .linha: número grande ao lado do texto. */
+.num-card.centro { justify-content: center; }
+.num-card.centro .num { margin: 0; }
+.num-card.centro .rotulo { margin-top: 8px; }
+.num-card.linha { flex-direction: row; align-items: center; justify-content: flex-start; gap: 36px; padding: 0 44px; }
+.num-card.linha .num { font-size: 140px; line-height: 1; }
+.num-card.linha .rot-mini { display: block; margin-bottom: 10px; font: 800 18px/1.2 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.num-card.linha .rotulo { margin: 0; font: 700 40px/1.12 var(--fonte-titulo); }
+.bloco.centro { display: flex; flex-direction: column; justify-content: center; }
+
+/* Linha do tempo .marcos.justo: rótulo colado no nó (o texto fica perto da sua bolinha), sem altura fixa.
+   .no.vazio: etapa que ainda não aconteceu (bolinha sem preenchimento, borda tracejada). */
+.onda-trilha.marcos.justo .no.acima .rot { height: auto; bottom: calc(100% + 30px); }
+.onda-trilha.marcos.justo .no.abaixo .rot { top: calc(100% + 30px); }
+.onda-trilha.marcos.justo .no .rot { width: 340px; margin-left: -170px; }
+.onda-trilha.marcos.justo.estreito .no .rot { width: 230px; margin-left: -115px; }
+.onda-trilha.marcos.justo.estreito .no .rot h3 { font-size: 25px; }
+.onda-trilha.marcos.justo.estreito .no .rot p { font-size: 17px; }
+.onda-trilha .no.vazio { background: #fff; color: #0A86C8; border: 5px dashed #0AA0E6; }
+.onda-trilha.marcos .no.vazio .rot .ano { background: #fff; color: #0A86C8; border: 2px dashed #0AA0E6; padding: 5px 14px 3px; }
+
+/* Cards de título maior (AutorIA, A-B-SES-Dados); .degrau zerado: cards alinhados. */
+.cards-3.maiores .card-cab h3 { font-size: 40px; }
+.cards-3.maiores .card-corpo { font-size: 28px; line-height: 1.35; }
+.cards-3.maiores .card-corpo.grande { font-size: 31px; }
+.cards-3.maiores.degrau .card:nth-child(2), .cards-3.maiores.degrau .card:nth-child(3) { margin-top: 0; }
+
+/* Bloco de número centrado na vertical numa altura dada */
+.destaque.vcentro { display: flex; flex-direction: column; justify-content: center; }
+
+/* .cmp-num: antes × agora em cartões sobrepostos (ref.: Modelos Alessa p. 19), em laranja. */
+.cmp-num > * { position: absolute; }
+.cn-antes { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 30px 44px; border: 4px solid #FF8900; border-radius: 26px; background: #fff; }
+.cn-antes .n { font: 800 84px/1 var(--fonte-titulo); color: #FF8900; }
+.cn-antes .r { margin-top: 10px; font: 300 40px/1 var(--fonte-texto); color: #5B6B7A; }
+.cn-agora { z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 44px; border-radius: 26px; color: #fff; background: linear-gradient(150deg, #FFA53A, #FF6A00); }
+.cn-agora .n { font: 800 150px/1 var(--fonte-titulo); letter-spacing: -.02em; }
+.cn-agora .r { margin-top: 10px; font: 300 44px/1 var(--fonte-texto); }
+svg.cn-seta { overflow: visible; }
+svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.cn-foto { border-radius: 40px; overflow: hidden; }
+.cn-foto img { width: 100%; height: 100%; object-fit: cover; }
+.cn-texto { position: absolute; z-index: 2; padding: 30px 40px; border-radius: 26px; background: linear-gradient(150deg, #FF9A2E, #F07800); color: #fff; font: 500 29px/1.35 var(--fonte-texto); box-shadow: 0 0 0 14px #fff; }
+.cn-texto strong { font-weight: 800; }
+
+/* 673: a grade inteira aparece esmaecida e os 673 municípios vão se pintando de laranja, em ordem. */
+@keyframes aest-ponto-cor { from { background: #DCE6EF; transform: scale(.7); } 60% { transform: scale(1.15); } to { background: #FF8900; transform: none; } }
+.slide.ativo .pontos.encher i.on { animation: aest-ponto-cor .35s ease-out both; animation-delay: calc(var(--n, 0) * 1.8ms + .5s); }
+
+/* Tudo o que fica: grade de altura fixa e cartão do Tech Day com a mesma altura. */
+.grade.miuda.tudo .item { align-items: center; }
+.grade.miuda.tudo h3 { font-size: 27px; }
+.grade.miuda.tudo p { font-size: 20px; }
+.techday { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 50px 46px; border-radius: 28px; color: #fff; background: linear-gradient(160deg, #FFA53A, #FF6A00); }
+.techday .bola-g { display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.techday .bola-g .ic { width: 60px; height: 60px; --traco: 2; }
+.techday h3 { margin: 34px 0 0; font: 700 50px/1.05 var(--fonte-titulo); }
+.techday .traco { display: block; width: 84px; height: 6px; margin: 26px 0; border-radius: 3px; background: #fff; }
+.techday p { margin: 0; font-size: 31px; line-height: 1.35; }
+.cards-3.maiores .card-cab h3 { font-size: 46px; font-weight: 700; }
+.cards-3.maiores.degrau { align-items: stretch; }
+.bloco.centro { display: flex !important; flex-direction: column; justify-content: center; }
+.bloco.centro p { font-size: 25px; line-height: 1.35; margin: 0; }
