@@ -42,3 +42,5 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 
 - `assets/subass/farmacia-mao-celular.webp`: mão segurando o celular com a Farmácia Digital, recortada da pág. 44 do Canva da gerente "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo), fundo removido. Usada nos slides da Farmácia Digital (tela no notebook e números).
 - `assets/videos/subgf-teofilo-otoni-imagens.mp4` continua sem áudio: o arquivo recebido pedia "usar somente imagens" e a trilha foi removida na entrada; para ter som, é preciso o arquivo original de novo.
+- `assets/regulacao/core-sala-1.jpg` e `core-sala-2.jpg`: fotos da sala da CORE MG recortadas da pág. 10 do mesmo Canva (exportada em 3840×2160), sem as molduras de navegador que vinham na imagem antiga (`sala-core.jpg`, que deixou de ser usada).
+- `assets/sus-escolha/sistema-notebook.jpg`: tela do SUS Escolha (pág. 17 do mesmo Canva, exportada em 3840×2160) montada no notebook da Farmácia Digital (`assets/subass/farmacia-digital-tela-notebook.jpg`). A imagem de origem da tela já é de baixa resolução no Canva; para ficar nítida de verdade, é preciso um print novo do sistema.

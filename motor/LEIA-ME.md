@@ -300,6 +300,12 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
 | `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. Medalhas, mineiros e as telas "em breve" são redesenhadas em vetor e geradas a 2× (3600×2160) por `dados/fundos/telas.mjs` do dia 1: não exporte do Canva, que lá são imagens de baixa resolução. |
 
+| `.foto.moldura` (`.laranja`, `.legenda-foto`) | Foto com moldura branca larga, cantos de 30px e fio claro azul ou laranja; sem sombra. |
+| `.ad-barras.grande` | Antes e depois em barras mais grossas, para quando o gráfico é a peça principal do slide. |
+| `.vd.hero.topo` | Cartão-número com o número no alto e o texto no pé, para alinhar cartões vizinhos com textos de 1 e 2 linhas. |
+| `.itens-ic li > .ic.n` | Bolinha numerada no lugar do ícone (lista de estratégias). |
+| `.depo .aspas` com ícone | Use `<span class="ic" data-icone="quote">` dentro da bolinha: o glifo “ não centraliza. |
+
 ### Qualificação SUBRAS (dia 1, 05/12/2026)
 
 | Classe | Uso |
