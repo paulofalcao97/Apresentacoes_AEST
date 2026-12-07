@@ -236,7 +236,7 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | Classe | Uso |
 |---|---|
 | `.slide.tela-evento` (`.laranja`) | Tela azul (ou laranja) do Canva "Fundos evento" em CSS: `svg.ondas-evento` (grupos `.oa`, `.ob`, `.oc` respiram) e `.bolhas` de luz subindo. Logos ficam brancas. Título claro: `.titulo h2 .realce` em laranja. |
-| `.once` (`.mapa-once`, `.pino`, `.titulo-once`) | Abertura da dinâmica "Oncê tá?": contorno de MG se desenha, pinos caem em cidades-polo (`--k` = ordem), título letra a letra e "?" que balança. |
+| `.once` (`.mapa-once`, `.pino`, `.titulo-once`) | Abertura da dinâmica "Oncê tá?": contorno de MG se desenha, pinos caem em cidades-polo (`--k` = ordem), título letra a letra e "?" que balança. "Oncê" fica sobre o mapa, em azul; "tá?" fica fora dele, em branco. |
 | `.cefi` (`svg.boneco` com `.rosto.r0`…`.r4`, `.titulo-cefi`, `.interrogacoes`) | Abertura da dinâmica "Cê é fi de quem?": boneco cuja cabeça gira como roleta trocando de rosto a cada 2 s. Rostos em vetor próprio. |
 | `.pontos-pessoas` (`.enche`, `.maos`) | Grade de pontos, um por pessoa (38 × 33 = 1.254); `.enche` acende linha a linha; `.maos` (com `data-clique`) acende pontos laranja. |
 | `.faixa-mao` | Pílula laranja com mão que acena ("Levante a mão…"). |
@@ -277,7 +277,7 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `data-nivel="2"` | Junto de `data-topico`: o tópico entra recuado no sumário (ex.: entrega das medalhas). |
 | `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
-| `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. |
+| `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. Medalhas, mineiros e as telas "em breve" são redesenhadas em vetor e geradas a 2× (3600×2160) por `dados/fundos/telas.mjs` do dia 1: não exporte do Canva, que lá são imagens de baixa resolução. |
 
 ### Qualificação SUBRAS (dia 1, 05/12/2026)
 
