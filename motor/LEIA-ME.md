@@ -364,11 +364,10 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.fotos-soltas` | Fotos inteiras soltas, levemente giradas (`--r`), com borda branca e sem sombra. Vacina Mais Minas · comunicação. |
 | `.colunas-ic.chapado.vmm-frentes` / `.vmm-pilares`, `.bloco.compacto.vmm-base` | Colunas cheias sem sombra com textos legíveis; base com fotos e "como aparece nos resultados". |
 | `.entrega-vmm` (`.en-foto`, `.chip`, `.en-num`) | Uma entrega em destaque: foto inteira centrada, número grande e texto. Atenção: `.entrega` (sem sufixo) é outro componente, da árvore de marcos. |
-| `.info3` (`.vis`) | Três entregas lado a lado, cada uma com seu suporte (tablet, foto, videogame), título e texto. |
-| `.ipad-moldura` | Moldura de iPad deitado em volta de uma captura de tela. |
-| `.portatil` | Videogame portátil (foto de Switch) com a tela do game já montada em perspectiva na imagem. |
 | `.vmm-app-num`, `.vmm-pilulas` | Card de números do app e pílulas de próximos passos. Vacina Mais Minas · aplicativos. |
-| `.medalha-recorde` | Medalha dourada com fita e frase de recorde. Vacina Mais Minas · efeito. |
-| `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`. Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
+| `.recorde-linha` | Frase de recorde em laranja com troféu, sem moldura. Vacina Mais Minas · efeito. |
+| `.mural-vmm` | Entregas em mural: foto inteira levemente girada (`--r`), moldura branca e fio claro, sem sombra; número grande, rótulo e texto embaixo. Chip opcional na foto. |
+| `.info2` | Duas entregas lado a lado, cada uma num aparelho (iPad, console), com título e texto centralizados. |
+| `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`, `zv-empurra`. O corpo balança e, de vez em quando, dá um pulinho (agacha, sobe e cai amassando). Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
 | Zé Gotinha "encostado" | Pose apoiada na seringa, com a parte de baixo da seringa apagada; o card vem **depois** no HTML e cobre o resto, e o antebraço parece apoiado na borda do card. |
-| `.empurra-par` | Envolve o Zé que empurra e o card empurrado; os dois avançam juntos em loop (sem mexer na animação de entrada do card). |
+| `.empurra-par` | Envolve o Zé que empurra e o card empurrado; ganha impulso, o Zé se inclina e os dois avançam aos trancos em loop (sem mexer na animação de entrada do card). |

@@ -50,3 +50,6 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - O antigo slide de resultados de acesso e informação virou dois: **acesso** (252 vacimóveis; CRIE de 3 para 17, com o BPMS CRIE: espera de ~6 meses para 14 dias e 38.215 cidadãos atendidos) e **informação** (painel no iPad, foto da pesquisa de hesitação e o game).
 - Game Hesitação Vacinal: tela do jogo montada num console portátil (foto enviada pelo Paulo, 07/12/2026).
 - Zé Gotinha animado em todos os slides (respira, pisca, gesticula); o que empurra avança junto com o card.
+- Ajuste do Paulo (07/12/2026): a foto da pesquisa de hesitação foi para o slide de **acesso**, que virou "Resultados: acesso e escuta", em mural (fotos inteiras, levemente giradas). O de **informação** ficou só com o painel num iPad (foto enviada por ele) e o game no Switch.
+- A medalha do recorde saiu (o Paulo não gostou); ficou a frase "Recorde de doses aplicadas no período" com um troféu.
+- Os Zés encostados agora mostram a seringa inteira, ao lado do card. Animações mais ousadas: gestos maiores, um pulinho de vez em quando e o Zé do desafio empurrando o card aos trancos.

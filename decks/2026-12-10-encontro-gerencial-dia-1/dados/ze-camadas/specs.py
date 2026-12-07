@@ -1,13 +1,13 @@
 SPECS={
  'apontando':dict(n=15,arm=[(20,400),(300,430),(330,490),(352,600),(250,600),(20,590)],piv=(338,552),tipo='aponta'),
  'celular':dict(n=11,arm=[(120,320),(298,330),(305,560),(325,590),(318,630),(250,630),(120,600)],piv=(310,600),tipo='mostra'),
- 'lupa':dict(n=13,arm=[(85,280),(300,280),(305,470),(355,540),(365,630),(250,720),(85,720)],piv=(348,590),tipo='lupa'),
+ 'lupa':dict(n=13,arm=[(85,280),(292,280),(292,470),(355,540),(365,630),(250,720),(85,720)],piv=(348,590),tipo='lupa'),
  'agradece':dict(n=16,arm=[(588,555),(830,590),(830,770),(612,750),(592,660)],piv=(598,615),tipo='mostra'),
  'microfone':dict(n=18,arm=[(612,590),(860,620),(860,810),(640,810),(616,700)],piv=(618,640),tipo='mostra'),
  'microfones':dict(n=14,arm=[(125,450),(282,450),(298,505),(378,540),(376,645),(290,660),(205,625),(150,575)],piv=(362,585),tipo='aceno'),
  'medalha':dict(n=12,arm=None,tipo='anda'),
- 'seringa':dict(n=17,arm=None,tipo='apoio',borracha=[(283,334),(440,334),(440,570),(198,570),(201,459),(233,409),(268,369)]),
- 'triste':dict(n=19,arm=None,tipo='triste',borracha=[(284,440),(512,440),(512,768),(284,768)]),
+ 'seringa':dict(n=17,arm=None,tipo='apoio'),
+ 'triste':dict(n=19,arm=None,tipo='triste'),
 }
 
 # olhos (centro x%, centro y%, largura%, altura%) na imagem recortada

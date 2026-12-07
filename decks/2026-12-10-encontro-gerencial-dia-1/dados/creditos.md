@@ -36,6 +36,10 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 
 ## Zé Gotinha (07/12/2026)
 
-`assets/ze/*.webp`: imagens enviadas pelo Paulo, com o fundo removido (rembg) e, em `ze-triste-apoio` e `ze-seringa-apoio`, o objeto da mão apagado para o Zé se apoiar nos cards. Substituíram as poses do Canva da ASCOM e as da SUBVS. Em 07/12/2026 foram recortadas de novo (BiRefNet) e separadas em camadas para a animação; ver `dados/ze-camadas/`.
+`assets/ze/*.webp`: imagens enviadas pelo Paulo, com o fundo removido (rembg) ; o Zé triste e o da seringa ficam ao lado dos cards, com a seringa inteira à vista. Substituíram as poses do Canva da ASCOM e as da SUBVS. Em 07/12/2026 foram recortadas de novo (BiRefNet) e separadas em camadas para a animação; ver `dados/ze-camadas/`.
 
 `assets/subvs/vmm-switch-game.webp`: foto do console portátil enviada pelo Paulo (07/12/2026), com a tela do game `vmm-game.jpg` montada em perspectiva.
+
+`assets/subvs/vmm-ipad-painel.webp`: foto de iPad enviada pelo Paulo (07/12/2026), recortada e com a tela do painel `vmm-painel.jpg` encaixada.
+
+`assets/ze/ze-empurra-corpo.webp`: o Zé que empurra (antes `assets/subvs/ze-empurra.png`), agora com pálpebras animadas.
