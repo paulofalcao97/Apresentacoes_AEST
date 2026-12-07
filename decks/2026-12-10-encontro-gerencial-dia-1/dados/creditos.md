@@ -33,3 +33,7 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 ## TeleMais Saúde (07/12/2026)
 
 `assets/subras/tele-fluxo.webp`: recorte do slide do fluxo (Canva "SUBRAS | Encontro Gerencial 2026", da área), exportado em SVG e enviado pelo Paulo; usado inteiro, a pedido dele, com o fundo branco externo transparente.
+
+## Telas de transição em alta (07/12/2026)
+
+- `assets/fundos/comecaremos-em-breve.jpg`, `voltaremos-em-breve.jpg`, `medalhas.jpg` e `com-a-palavra-os-mineiros.jpg` passaram a ter 3600×2160 (2× o quadro) e saem de `dados/fundos/telas.mjs` (no dia 1). Medalhas e mineiros foram redesenhados em vetor (`vinhetas.html`) a partir das págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), que lá eram uma imagem só de 1920×1080. Os logos das telas "em breve" vêm da pág. 1 desse Canva exportada em PDF (`logos-evento.svg`).

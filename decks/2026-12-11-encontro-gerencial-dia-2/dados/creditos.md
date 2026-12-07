@@ -33,3 +33,7 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 
 - `assets/fundos/medalhas.jpg` e `com-a-palavra-os-mineiros.jpg`: págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), recortadas para 5:3.
 - `assets/sus-escolha/sistema.jpg`: print do sistema SUS Escolha recortado da pág. 17 do Canva "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo).
+
+## Telas de transição em alta (07/12/2026)
+
+- `assets/fundos/comecaremos-em-breve.jpg`, `voltaremos-em-breve.jpg`, `medalhas.jpg` e `com-a-palavra-os-mineiros.jpg` passaram a ter 3600×2160 (2× o quadro) e saem de `dados/fundos/telas.mjs` (no dia 1). Medalhas e mineiros foram redesenhados em vetor (`vinhetas.html`) a partir das págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), que lá eram uma imagem só de 1920×1080. Os logos das telas "em breve" vêm da pág. 1 desse Canva exportada em PDF (`logos-evento.svg`).
