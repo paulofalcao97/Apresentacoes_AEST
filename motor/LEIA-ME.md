@@ -305,6 +305,8 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.vd.hero.topo` | Cartão-número com o número no alto e o texto no pé, para alinhar cartões vizinhos com textos de 1 e 2 linhas. |
 | `.itens-ic li > .ic.n` | Bolinha numerada no lugar do ícone (lista de estratégias). |
 | `.depo .aspas` com ícone | Use `<span class="ic" data-icone="quote">` dentro da bolinha: o glifo “ não centraliza. |
+| `.itens-ic.linhas` | Lista em linhas de mesma altura, com fio claro entre os itens (desafios × estratégias). |
+| `.num` com `style="--fs:72px"` | Tamanho próprio de um número. **Não use `font-size` direto num `.num`:** o ajuste automático de números apaga esse estilo e volta ao tamanho padrão. |
 
 ### Qualificação SUBRAS (dia 1, 05/12/2026)
 
