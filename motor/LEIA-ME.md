@@ -366,7 +366,9 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.entrega-vmm` (`.en-foto`, `.chip`, `.en-num`) | Uma entrega em destaque: foto inteira centrada, número grande e texto. Atenção: `.entrega` (sem sufixo) é outro componente, da árvore de marcos. |
 | `.info3` (`.vis`) | Três entregas lado a lado, cada uma com seu suporte (tablet, foto, videogame), título e texto. |
 | `.ipad-moldura` | Moldura de iPad deitado em volta de uma captura de tela. |
-| `.portatil` (`.tela`) | Suporte do game. Provisório: só a tela; quando houver a foto de um videogame portátil, a `.tela` vai por cima do visor. |
+| `.portatil` | Videogame portátil (foto de Switch) com a tela do game já montada em perspectiva na imagem. |
 | `.vmm-app-num`, `.vmm-pilulas` | Card de números do app e pílulas de próximos passos. Vacina Mais Minas · aplicativos. |
 | `.medalha-recorde` | Medalha dourada com fita e frase de recorde. Vacina Mais Minas · efeito. |
-| Zé Gotinha "encostado" | Imagem do Zé sem o objeto da mão (`ze-triste-apoio`, `ze-seringa-apoio`), posta **antes** do card no HTML: o card cobre o corte e o braço parece apoiado na borda. Imagens em `assets/ze/`. |
+| `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`. Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
+| Zé Gotinha "encostado" | Pose apoiada na seringa, com a parte de baixo da seringa apagada; o card vem **depois** no HTML e cobre o resto, e o antebraço parece apoiado na borda do card. |
+| `.empurra-par` | Envolve o Zé que empurra e o card empurrado; os dois avançam juntos em loop (sem mexer na animação de entrada do card). |

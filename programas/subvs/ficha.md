@@ -48,4 +48,5 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 
 - Zé Gotinha: todas as poses trocadas pelas enviadas pelo Paulo (`assets/ze/`); no gráfico de 2021 e na tabela 2021 × 2025 ele aparece "encostado" no card. O Zé que empurra (desafios) continua o mesmo, alinhado ao card.
 - O antigo slide de resultados de acesso e informação virou dois: **acesso** (252 vacimóveis; CRIE de 3 para 17, com o BPMS CRIE: espera de ~6 meses para 14 dias e 38.215 cidadãos atendidos) e **informação** (painel no iPad, foto da pesquisa de hesitação e o game).
-- Game Hesitação Vacinal: falta a foto de um videogame portátil (PSP ou Nintendo DS) para pôr a tela do jogo no visor; os bancos de imagem bloquearam o download em 07/12/2026.
+- Game Hesitação Vacinal: tela do jogo montada num console portátil (foto enviada pelo Paulo, 07/12/2026).
+- Zé Gotinha animado em todos os slides (respira, pisca, gesticula); o que empurra avança junto com o card.
