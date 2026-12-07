@@ -109,7 +109,7 @@ Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim d
 |---|---|---|
 | `.card.verde` / `.num-card.verde` | Variação verde dos cards (hexágono verde) | dia 1, fala da SUBGF |
 | `.slide.video` + `<video data-autoplay>` | Vídeo em tela cheia. Só toca com o slide na tela: use `data-autoplay`, **nunca** o atributo `autoplay`, que faz o vídeo escondido tocar sozinho. `data-reiniciar` volta ao início ao entrar; `data-ao-fim="avancar"` passa ao próximo slide ao terminar; **K** pausa e retoma. `.video-pendente` é o espaço reservado | dia 1, fala da SUBGF |
-| `.cronometro[data-segundos]` | Cronômetro regressivo. `data-iniciar` faz começar sozinho na primeira entrada no slide. Pausa e retoma: clique, **C**, ou os botões do passador de "tela preta" (**.** ou **B**) e **F5**, que nunca recarrega o deck. **R** zera. Fica laranja no último minuto e mostra "Tempo!" no fim | dia 1, fala da SUBGF |
+| `.cronometro[data-segundos]` | Cronômetro regressivo. Pausa e retoma: clique, **C**, ou os botões do passador de "tela preta" (**.** ou **B**) e **F5**, que nunca recarrega o deck. **R** zera. Fica laranja no último minuto e pisca em "Tempo!" no fim. `data-iniciar` faz começar sozinho na primeira entrada no slide. Com `data-palco` (em qualquer slide de um `data-grupo`) vira **cronômetro de palco**: começa ao entrar em qualquer slide do grupo, não pausa (clique, C, B e F5 não fazem nada), continua correndo fora dele e sobrevive a recarregar a página; só **R** zera | dia 1, fala da SUBGF |
 | `.rodizio[data-intervalo]` + `.painel` | Painéis que trocam sozinhos no slide ativo, com barra e contador. Avançar e voltar (passador, setas, clique) passam os painéis; depois do último, segue para o próximo slide. Cor: `.painel.laranja`, `.verde` ou `.profundo`. Dentro: `.painel-cab` (`.selo` + `h2`, com `<small>` opcional) e `.painel-corpo` com `.numeros` (`--col`, `.c4`) e `.lista`, com uma entrega por linha na largura toda (`.densa` preenche a altura com listas longas, `.baixa` deixa as linhas mais baixas; o texto de cada item vai dentro de um `<span>`). Com lista longa, os números ficam numa faixa baixa: `.numeros.faixa-num`. Para conferir um painel: `?estatico&painel=N#slide` | dia 1, fala da SUBGF |
 
 **Criados para SUBVS, SUBR e participações regionais (Encontro 2026)** (exemplo vivo: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-subvs.html` e `fonte-regionais.html`):
@@ -176,6 +176,7 @@ Nos decks do Encontro, `dados/montar.mjs` aceita `@INCLUI arquivo.html#chave` pa
 
 - Digite o número do slide e Enter para pular direto (Esc cancela).
 - **M** liga e desliga o som (áudios e vídeos).
+- **J** / **L** voltam e avançam 10 s no vídeo do slide atual (o contador mostra "vídeo ±10 s").
 - **Sumário escondido:** encoste o mouse na borda esquerda (ou tecle **S**) para ver os tópicos e clicar num deles. Os tópicos saem das capas, marcadores pendentes, participações regionais e apresentações embutidas; `data-topico="..."` na `<section>` força um título.
 
 ## Empacotamento
@@ -277,3 +278,73 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
 | `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. |
+
+### Qualificação SUBRAS (dia 1, 05/12/2026)
+
+| Classe | Uso |
+|---|---|
+| `.mural-solto` | Fotos soltas posicionadas uma a uma (`left/top/height` inline, giro em `--r`). |
+| `video` em `.slide.video` | Entra com leve zoom ao abrir o slide; `data-autoplay` toca sozinho. |
+| `.bloco.compacto.legivel` | Bloco com texto maior para slides densos (Ações/Resultados). |
+| `.pezinho-evol` > `.pe-etapa` (`.pe-num`, `.pe-barra`, `.pe-pe`, `.pe-data`) | Evolução em degraus (ex.: Teste do Pezinho, 6 → 64 doenças); cada etapa tem cor própria. |
+| `.mapa-macro` (inline SVG das macros, `path.alvo`, `.rot-macro`) + `.meta.pequena` | Mapa de MG com uma macro em destaque (laranja → azul). `.neutro` deixa o mapa cinza para pinos. |
+| `.pino-cidade` (`.esq`, `.duplo`) + `.logo-inst` + `svg.lacos.ligacoes` | Pinos de cidade no mapa ligados por linha pontilhada a cartões com logo da instituição. A ponta do pino é ajustada com a propriedade `translate` (não `transform`), porque a animação de entrada termina em `transform:none`. |
+| `.numeros.faixa-num` | Números em faixa horizontal abaixo de um mapa. |
+| `.cartao-fundo` (`.laranja`) | Cartão de fundo atrás de um grupo de números. |
+| `table.tabela-alyne` | Tabela de leitos (fonte 26 px, "Novos" com `data-contar`). |
+| `.acoes` com `small.acoes-det` | Lista de ações com detalhe em letra menor. |
+| `.grade.destaque-grade` | Cartões com borda superior colorida (3 azuis + 3 laranjas). |
+| `.aurora-feito` | Grade 3×2 com faixa colorida (ícone + título em destaque) e detalhamento menor e cinza embaixo; alturas iguais. Aurora · O que foi feito? |
+| `.slide.fundo-tela.jornada` (`.jornada-titulo` com `.j-leve`/`.j-forte`, `.jornada-livro`) | "Jornada rumo ao SUS ideal": fundo limpo, título em HTML e tablet do livro girado 15,3° que entra pela direita (a rotação fica no `img`, a entrada no wrapper). |
+| `.slide.depoimento-cel` | Vídeo vertical num `.aparelho` (celular) centralizado, com título e "Depoimento · **Nome** · Instituição" no subtítulo (RELSP). |
+| `.retrato-grande` com `<video>` (em `.boas-vindas`) | Depoimento em vídeo dentro do círculo, no padrão das boas-vindas: sobretítulo "Depoimento", nome grande e cargo. `--foco` (posição do rosto) e `--zoom` no `style` do `.retrato-grande`. Usado em Betim e RELSP. |
+| `.num-card.contorno` (+ `.laranja`) | Card de número branco com borda colorida: substitui o card "esmaecido" quando o número é contexto, não destaque. |
+| `.num-card.compacto` (+ `.linha`, `.par`, `.g118`/`.g96`/`.g80`) | Card de número com sobretítulo `.de` em caixa alta e rótulo menor (23 px). `.linha` põe número e rótulo lado a lado; `.par` põe dois números no mesmo card. **Tamanho do número por classe** (`g118`, `g96`, `g80`): `font-size` inline no `.num` é apagado pelo ajuste automático de texto. |
+| `.grade-livre` | Grade posicionada genérica: colunas, linhas e posição no `style`. Não confundir com `.grade` (itens com bola). |
+| `.manchete` (`.ao-vivo`, `h3`, `.linha-fina`, `.marca-dagua`) | Cartão escuro com cara de notícia ("Risco no radar"): selo laranja piscando, manchete grande e linha fina. |
+| `.tablet` | Moldura de tablet em pé para capa de boletim ou documento (`img` dentro). |
+| `.painel-esq .divisor`, `.painel-esq .nota-alerta`, `.marcos-linha` | Divisor entre dois destaques; nota de alerta com ícone; três marcos (data + texto) em linha. |
+| `.quadro .selo-cresc` | Selo azul no cabeçalho do gráfico com a variação ou a meta (tira o número da nota de rodapé). |
+| `.colunas-foto.limpa` (+ `.icone-foto`, `b.txt`) | Colunas com foto em versão enxuta: número, uma frase e um detalhe no pé; `.icone-foto` substitui a foto que falta. |
+| `audio.som[data-abaixar]` | A música baixa para `data-abaixar-para` (padrão .45) depois de `data-abaixar` segundos no mesmo slide. `data-saida` controla o fade ao sair. |
+| `.raias.tempo` (`--t` nos nós, `--t`/`--dur` + `pathLength="1"` nas setas) | Fluxo em raias contado no tempo: os nós surgem e as setas **se desenham** na ordem do processo, com a ponta aparecendo no fim de cada traço. No modo estático tudo aparece pronto. HPP (dia 1). |
+| `[data-anim="do-mapa"]` (`--dx`, `--dy`, `--t`) | Card que sai encolhido de um ponto do mapa e vai para o lugar. HPP · Resultados. |
+| `.num-card.plano`, `.num-card.eixo`, `.num-card.por-rede` | Card sem sombra; card de eixo (ícone, título e frase); card de rede (rótulo da rede em cima, número grande). |
+| `.cards-2.hier` | Dois cards com título bem maior que o texto (54 px × 28 px). |
+| `.colunas-ic.chapado` | Colunas de cor cheia e sem sombra: a coluna sobe de baixo, o ícone salta e os itens entram em sequência. HR · O que ainda precisa ser feito. |
+| `.mapa.realce` | Silhueta de MG mais azulada, para quando o mapa é o protagonista. |
+| `.pontos-mapa` (`i` com `left/top` em % e `--k`) | Pontinhos sobre o `.mapa`, entram em sequência. HPP · Resultados (168 pontos ilustrativos). |
+| `.colunas-ic.chapado.so-titulo` | Colunas cheias só com ícone, número e título grande embaixo (problemas, motivos). Cuidar na Hora Certa. |
+| `.niveis` (+ `.seta`) | Três níveis de atenção ou etapas em faixa, cartões claros com ícone e chevron. Diamantina. |
+| `.fotos-inteiras` | Fotos posicionadas em px, sem corte (tamanho na proporção de cada foto). |
+| `.frentes` (`.frente-a`, `.frente-b`) | Duas frentes de um projeto: painel azul com título e lista em colunas + frase inteira em painel claro. `.frente-a`/`.frente-b` também podem ser usadas soltas (posição absoluta no slide). Doenças Raras. |
+| `.linha-anos` + `.ano-circ` + `svg.arvore` (`pathLength="1"`, `--d`) + `.entrega` + `.pilulas-mini` | Linha do tempo em árvore: o ano em círculo grande e setas que descem até cada entrega. Doenças Raras (2 slides). |
+| `svg.cresce` | Linha de crescimento que se desenha depois das barras. Teste do Pezinho. |
+| `.mapa-macro.fixo`, `.abrangencia`, `.par-colunas` (`.cor`) | Macros-alvo já azuis; número de municípios sob o mapa; duas colunas simétricas. Doenças Raras · Juiz de Fora. |
+| `.rotulo-card.secao` + `.par-colunas.sim` (`.tag`) | Rótulo de seção com ícone acima de um par de painéis alinhados ao topo, com etiqueta (ex.: Eixo I/II). DR · Juiz de Fora. |
+| `.linha-card ul.maior` | Lista maior no cartão único de uma linha de cuidado. LRR · O que entregamos. |
+| `.caixa-ic` (`.cor`, `.ramo-origem`, `.ramo-lista`) | Caixa com ícone e título em destaque; azul com texto; origem e destino de ramificação (com `svg.arvore`). LRR e Aurora. |
+| `.linha-card` + `.hub` + `svg.conexoes` | Cards claros com aba azul, ligados por pontilhado a um círculo central com check. LRR · O que já entregamos. |
+| `.resultados-linha` (`.rl-card`) | Quatro resultados em colunas iguais, título acima e linha que os liga (a linha se desenha depois dos cartões). LRR · Resultados. |
+| `.mapa-macro.vira-verde`, `.meta.pequena.verde`, `img.filme` | Macro que fica laranja e vira verde; valor-alvo verde; tira de fotos recortada, sem moldura. LRR · Noroeste. |
+| `.num-card.escada-num` (`.com-ic`) + `img.adesivo` | Números em cartões soltos em escada, com marca ou objeto recortado "colado" na borda do cartão. O contorno branco grosso vem no próprio webp; o CSS só põe um filete azul-claro. Aurora · Filhos de Minas. |
+| `.par-colunas.sim.centro` | Par de painéis curtos com conteúdo centrado na vertical e padding simétrico. DR · Capacitações. |
+| `data-anim="desenhar"` (`--cx`) | Revela um SVG de linhas a partir de um ponto (clip horizontal); use depois dos cartões no HTML para as linhas entrarem por último. LRR · conexões; TeleMais · equipe. |
+| `img.adesivo` (`--rot`) + `data-anim="colar"` | Adesivo com contorno branco no próprio webp, inclinado por `--rot`, que entra "colando" (escala e giro). Aurora. |
+| `.onda-trilha.marcos` | Linha do tempo em onda simétrica com ano em pílula laranja, título e texto alternando acima/abaixo. TeleMais · nossa história. |
+| `.colunas-mes` (`.a1/.a2/.a3`, `--v`, `--n`) | Colunas mensais com grade, valor acima, meses e faixas de ano; crescem em sequência. TeleMais · evolução. |
+| `.barras-trio` + `.leg-mun` (`.cor-ls/.cor-vp/.cor-ct`) | Barras agrupadas por mês, três séries por município, com legenda. TeleMais · teleorientação. |
+| `table.tabela-mun` | Tabela com cabeçalho colorido por série, coluna e linha de total em negrito; linhas entram em sequência. TeleMais. |
+| `.rosca-mun` (`.arco`, `--p`, `--o`) | Rosca em SVG (`pathLength="100"`) com arcos que se desenham e legenda de percentuais grandes. TeleMais · teleconsulta. |
+| `.fluxo-recorte` + `data-anim="surgir"` | Slide da área reproduzido tal qual: a mesma imagem em camadas com `clip-path`, que só esmaecem (sem deslocar) e encaixam. TeleMais · modelo. |
+| `.equipe-orig` (`.marca`, `.nome`, `.area`, `img.rosto`, `svg.lig`) | Equipe nas posições do slide da área: marca ao centro, áreas em pílula ligadas a ela e fotos com anel sólido na cor da área. TeleMais · equipe. |
+| `.fluxo-recorte .peca` + `data-anim="fluir"` (`--dir`, `--de`, `--ate`, `--d`) | Camadas do slide da área que se revelam "escorrendo" na direção do fluxo, uma depois da outra. TeleMais · modelo. |
+| `.org2` (`.oc.chefe/.apoio/.nuc`, `svg.lig`) | Organograma com foto dos coordenadores nos núcleos; ligações se desenham depois do chefe. ATI. |
+| `.num-card.centro`, `.num-card.linha` (`.rot-mini`), `.bloco.centro` | Conteúdo centrado na vertical; número grande ao lado do texto. ATI · 33 encontros. |
+| `.onda-trilha.marcos.justo` (`.estreito`), `.no.vazio` | Rótulo colado no nó; etapa futura com bolinha vazada e tracejada. ATI · Farmácia Digital, CORE, percurso da Rede. |
+| `.cards-3.maiores` (`.degrau`) | Cards com título maior, opcionalmente alinhados (sem escada). ATI. |
+| `.destaque.vcentro` | Bloco de número centrado numa altura dada. ATI · RMDS, 673. |
+| `.cmp-num` (`.cn-antes`, `.cn-agora`, `svg.cn-seta`), `.cn-foto`, `.cn-texto` | Antes × agora em cartões sobrepostos com foto e texto encaixado (ref.: Modelos Alessa p. 19). ATI · mamografias. |
+| `.pontos.encher` | Grade toda esmaecida e os pontos "on" se pintando de laranja em ordem. ATI · 673. |
+| `.grade.miuda.tudo` + `.techday` | Grade 3×3 de altura fixa e cartão laranja do compromisso na mesma altura. ATI · Tudo o que fica. |
+| Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |

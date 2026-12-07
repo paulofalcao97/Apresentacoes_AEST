@@ -54,6 +54,8 @@ Alguns decks têm uma versão online (Artifact no claude.ai) para as pessoas ire
 
 Publicando só o `index.html`, os vídeos que já estão no artefato continuam lá. Só mande vídeo quando ele for novo ou trocado, e então com uma **cópia abaixo de 15 MB** (limite por arquivo; a publicação inteira tem limite de 64 MB). Gere a cópia com ffmpeg numa pasta temporária, fora do Git, em 720p, H.264 com taxa calculada pela duração (ex.: `-b:v` ≈ 14×8192/segundos − 96 kbps, duas passagens, `-movflags +faststart`). Os originais do repositório continuam sendo os do LED.
 
+**Limite total do artefato: 256 MiB** somando todos os arquivos guardados (o dia 1 já está perto). Arquivos de versões antigas continuam guardados: ao republicar, passe em `remove` as `img/*` que a página nova não usa mais (compare `list_files` com a lista do `separar-imagens`). Vídeo novo para o artefato pode ir numa cópia mais leve (~5 MB), já que é só para acompanhamento. No dia 1, as quatro vinhetas, os vídeos da RELSP e o de Betim já estão no artefato em cópias de ~5 MB; se faltar espaço de novo, os próximos candidatos são os vídeos de ~14 MB (SUBR, SUBRAS, pelas estradas, regionaliza).
+
 O botão "Salvar" do modo edição não funciona no artefato (a página publicada não pode baixar arquivo); isso é esperado.
 
 ## Regras técnicas dos decks
@@ -73,4 +75,5 @@ O botão "Salvar" do modo edição não funciona no artefato (a página publicad
 - Ícones: use o **Lucide** de `marca/icones/` (ver manual §6). Não reutilize ícones extraídos de exportações do Canva (licença).
 - Fontes: **League Spartan** (títulos) + **Nunito** (texto), locais em `marca/fontes/`. Tokens em `marca/tokens.css`.
 - Mapas de MG: use as malhas de `dados-base/regioes-saude/`. A tabela oficial município → micro → macro (SES-MG/SUBR, versão 2026) está em `oficial/`; o mapa das macros sai unindo os municípios do proxy IBGE (`gerar-macros-svg.mjs` → `oficial/mg-macros.svg`). MG tem **16 macrorregiões de saúde**; o número de microrregiões vem do arquivo oficial, nunca de memória.
+- **Sem sombra projetada** em volta de cards e colunas (em cima, embaixo ou dos lados): o Paulo não gosta. Ver manual §4.
 - Números: escreva no padrão brasileiro (1.234,5), com unidade explícita e período de referência.

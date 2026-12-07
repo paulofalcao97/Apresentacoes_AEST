@@ -71,6 +71,10 @@ Hierarquia (quadro 1920×1080):
 - **Faixa de logos** no rodapé: "Tornar real o SUS ideal" · SES ∞ · logo do evento.
 - **Fundos das molduras são imagens fixas** (`motor/molduras/fundo-*.webp`), recortadas dos PNGs do modelo do Canva: sempre no tamanho nativo 1920×1080 e centralizadas, **nunca esticadas** [Paulo, 02/12/2026]. No 5:3 perdem 60 px de cada lado. Os logos ficam fora da imagem (HTML).
 
+### Sombra [regra do Paulo, 07/12/2026]
+
+- **Nunca use sombra projetada em volta de cards e colunas** (o halo difuso em cima, embaixo ou dos lados, `box-shadow`). Cor chapada, gradiente ou borda resolvem a separação. Nos componentes novos, use `.plano` ou não ponha sombra.
+
 ### Alinhamento e texto nas caixas [aprovado pelo Paulo em 02/12/2026]
 
 - **Alinhe à esquerda.** Nada de texto justificado em caixa estreita (abre buracos entre as palavras) nem centralizado em bloco longo. Centralizado só em frase curta de destaque, rótulo de uma linha e tabela de números.

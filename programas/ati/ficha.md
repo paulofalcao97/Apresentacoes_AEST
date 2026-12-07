@@ -24,3 +24,10 @@ Deck: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`. Metáfor
 ## RMDS · fonte: Canva "ATI | Encontro Gerencial 2026" (DAHbS5FZeCo), pág. 14, 04/12/2026
 
 - "Alicerce da saúde digital em Minas Gerais". Produtos entregues: Cuidar na Hora Certa (Painel de Monitoramento, Profissional Integrador, Minhas Mamografias), Regulação (Fila de Eletivas, Dados do SAMU, Dados da RNDS), Vacinação (Vacina em Dia, Onde Tem Vacina).
+
+## Ajustes de design (07/12/2026, pedido do Paulo)
+
+- Referência visual usada: PPTX "ATI_Encontro_Gerencial_2026_1" (reenviado em 07/12/2026). Capa com hexágono laranja; fundo de canto laranja também em "Qual o nosso legado?".
+- Organograma com as fotos dos quatro coordenadores nos núcleos. "1º modelo estadual de saúde digital" em cartão azul.
+- Linhas do tempo (Farmácia Digital, CORE, percurso da Rede): o que ainda não aconteceu ("próximo", "em teste", "2027 →") aparece com bolinha vazada.
+- Laudos de mamografia no layout da pág. 19 do Canva "Modelos Alessa" (DAHb9NLGdqE), em laranja.
