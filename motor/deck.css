@@ -3034,3 +3034,26 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .cards-3.maiores.degrau { align-items: stretch; }
 .bloco.centro { display: flex !important; flex-direction: column; justify-content: center; }
 .bloco.centro p { font-size: 25px; line-height: 1.35; margin: 0; }
+/* Depois do fluxo, a imagem inteira (sem recortes nem máscara) assume, para o resultado final ficar idêntico ao original. */
+@keyframes aest-fluir-fim { from { opacity: 0; } to { opacity: 1; } }
+.slide.ativo .fluxo-recorte [data-anim="fluir-fim"], [data-tema="evento"] .slide.ativo .fluxo-recorte [data-anim="fluir-fim"] { animation-name: aest-fluir-fim; animation-duration: .25s; animation-delay: 4.4s; }
+/* Ajustes finais ATI (07/12/2026) */
+.org2 .oc.nuc.so-nome { justify-content: center; padding: 20px 14px; }
+.org2 .oc.nuc.so-nome small { font-size: 32px; }
+.org2 .oc.nuc.so-nome i { margin-top: 6px; font-size: 20px; }
+.org2 .oc.nuc.so-nome b { margin-top: 22px; font-size: 24px; }
+.num-card.linha .rot-mini.embaixo { margin: 14px 0 0; }
+.fluxo.sim > .passo-card { height: 290px; justify-content: space-between; align-items: flex-start; }
+.fluxo.sim > .passo-card .bola { margin: 0; }
+.fluxo.sim > .passo-card h3 { min-height: 2.16em; display: flex; align-items: flex-end; margin: 0; }
+.fluxo.sim > .passo-card .grande { margin: 0; }
+.rede.laranja line { stroke: #FFC58A; }
+.rede.laranja circle.no { fill: #FFA53A; }
+.slide.ativo .pontos.encher i.on { animation-name: aest-ponto-cor2; animation-duration: .6s; animation-timing-function: ease; }
+@keyframes aest-ponto-cor2 { from { background: #DCE6EF; } to { background: #FF8900; } }
+.pista-barras.alinhada .pb { grid-template-columns: 1fr 150px; row-gap: 10px; }
+.pista-barras.alinhada .pb .val { grid-row: 2; align-self: center; font-size: 52px; }
+.pista-barras.alinhada .pb .trilho { height: 34px; border-radius: 17px; }
+.pista-barras.alinhada .pb h3 { font-size: 28px; }
+.pista-barras.alinhada .pb .val { font-size: 46px; }
+.pista-barras.alinhada .pb .trilho { height: 30px; }
