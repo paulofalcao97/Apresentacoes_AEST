@@ -9,4 +9,5 @@
 - Rotas da Saúde 100% implementada: 140 capacitados, 28 planos regionais, 28 canais com a imprensa. EMICOM 2025: 28 regionais e outros 23 estados, mais de 20 oficinas.
 - Cerimonial: 1.452 eventos (2023: 311; 2024: 298; 2025: 708; 2026: 135, período eleitoral).
 - Dias D: 9 entre 2024 e 2026, adesão média de 84% dos municípios.
-- Mídias: Zé Gotinha nas poses do Canva da ASCOM (`assets/ascom/`). As ilustrações de pessoas (cerimonial, Dias D) não foram usadas.
+- Mídias: Zé Gotinha nas poses enviadas pelo Paulo em 07/12/2026 (`assets/ze/`: apontando, lupa, microfones, microfone, agradece), que substituíram as do Canva. A capa usa o ícone de megafone no lugar do Zé. O Zé que está dentro da montagem `clipping.jpg` (slide de clipping) ficou como está. As ilustrações de pessoas (cerimonial, Dias D) não foram usadas.
+- **Nome:** a fala passou a se chamar **"SES em Pauta"** (pedido do Paulo, 07/12/2026), não "Ascom em Pauta".

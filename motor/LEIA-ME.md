@@ -358,3 +358,15 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.num-card.compacto` (revisto) | Na SUBVS todo card compacto empilha sobretítulo, número (sem quebrar) e legenda, inclusive os `.linha`. |
 | `.painel-esq.distribuir` | Painel da esquerda com o conteúdo do topo à base, alinhado aos cards da direita. |
 | `.onda-trilha.marcos.justo.fecho-equipe` | Trilha de encerramento com rótulos centrados sob os nós. SUBVS. |
+| `.hbarras.painel-graf` | Ranking de barras horizontais dentro de um painel branco, para um personagem se encostar na borda. Vacina Mais Minas · 2021. |
+| `.linhas-ic` | Lista de entregas curtas em linhas com ícone, no lugar de cards que seriam só título. Vacina Mais Minas · qualificação. |
+| `.bloco.congresso-txt` | Bloco de texto centrado verticalmente, ao lado de uma imagem inteira (`.vmm-foto`). |
+| `.fotos-soltas` | Fotos inteiras soltas, levemente giradas (`--r`), com borda branca e sem sombra. Vacina Mais Minas · comunicação. |
+| `.colunas-ic.chapado.vmm-frentes` / `.vmm-pilares`, `.bloco.compacto.vmm-base` | Colunas cheias sem sombra com textos legíveis; base com fotos e "como aparece nos resultados". |
+| `.entrega-vmm` (`.en-foto`, `.chip`, `.en-num`) | Uma entrega em destaque: foto inteira centrada, número grande e texto. Atenção: `.entrega` (sem sufixo) é outro componente, da árvore de marcos. |
+| `.info3` (`.vis`) | Três entregas lado a lado, cada uma com seu suporte (tablet, foto, videogame), título e texto. |
+| `.ipad-moldura` | Moldura de iPad deitado em volta de uma captura de tela. |
+| `.portatil` (`.tela`) | Suporte do game. Provisório: só a tela; quando houver a foto de um videogame portátil, a `.tela` vai por cima do visor. |
+| `.vmm-app-num`, `.vmm-pilulas` | Card de números do app e pílulas de próximos passos. Vacina Mais Minas · aplicativos. |
+| `.medalha-recorde` | Medalha dourada com fita e frase de recorde. Vacina Mais Minas · efeito. |
+| Zé Gotinha "encostado" | Imagem do Zé sem o objeto da mão (`ze-triste-apoio`, `ze-seringa-apoio`), posta **antes** do card no HTML: o card cobre o corte e o braço parece apoiado na borda. Imagens em `assets/ze/`. |

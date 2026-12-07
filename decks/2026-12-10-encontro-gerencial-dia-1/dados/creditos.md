@@ -33,3 +33,7 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 ## TeleMais Saúde (07/12/2026)
 
 `assets/subras/tele-fluxo.webp`: recorte do slide do fluxo (Canva "SUBRAS | Encontro Gerencial 2026", da área), exportado em SVG e enviado pelo Paulo; usado inteiro, a pedido dele, com o fundo branco externo transparente.
+
+## Zé Gotinha (07/12/2026)
+
+`assets/ze/*.webp`: imagens enviadas pelo Paulo, com o fundo removido (rembg) e, em `ze-triste-apoio` e `ze-seringa-apoio`, o objeto da mão apagado para o Zé se apoiar nos cards. Substituíram as poses do Canva da ASCOM e as da SUBVS.
