@@ -265,9 +265,30 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.etapas-status` > `.etapa-status.ok/.andamento` | Etapa com ícone, título e estado: check verde ou anel girando (parado no `?estatico` e com movimento reduzido). |
 | `.rosca-num` (`circle.arco` com `--p` em %, `.valor`) + `.alerta-linha` | Rosca de proporção que se preenche ao entrar, com o número ao lado; alerta laranja com ícone. Use `.valor`, não `.num`, para o número com `/total`. |
 | `.num-ic` | Número grande com ícone e rótulo embaixo. |
-| `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. |
+| `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. Para pódio de verdade, use `.podio-deg`. |
 | `.celular` (`.tela`, `--giro`) + `.selo-tela` + `.recorte-branco` + `.data-grande` | Celular em CSS; selo em pílula sobre um mockup; imagem de fundo branco que se funde ao slide (`multiply`); data grande com contorno branco. |
 | `.slide.farmacia-capa` + `svg.maos-cena` no `.selo-hex` | Capa animada (~3,4 s): duas mãos (gesto do símbolo da Farmácia de Minas) passam cápsulas (`.cai`, `--k`, `--queda`) de uma para a outra, se fecham numa cápsula (`.sobe`) que vira o ícone do selo; o hexágono cresce e o título entra. Estático, edição, impressão e movimento reduzido: só o selo. |
+
+### SUBASS no desenho da gerente (dia 2, 07/12/2026)
+
+| Componente | Para quê |
+|---|---|
+| `.vd` (`.cheio`, `.laranja`, `.rel`) + `.bolha` | Cartão "vidro" claro (branco → azul-claro, fio fino, sem sombra), posicionado em px. A `.bolha` é o ícone que sai do canto superior esquerdo. |
+| `.vd.num-lado` (`--col`) / `.vd.hero` (`.rot`, `.num`, `p`) | Número ao lado do rótulo / número grande de destaque com rótulo em pílula. |
+| `.vd.com-barra` (`.barra-cab`, `.corpo`) + `.cal-selo` | Cartão com barra de cabeçalho (data) e selo de calendário (mês + ano). |
+| `.cruz` (`.p`, `.l`) | Cruzinha azul-clara (ou laranja) de enfeite, como no Canva da gerente. |
+| `.colunas-fn` (`.fn-foto`, `.vd.rel`, `.fn-nums`) | Três colunas: foto que encaixa no topo do cartão; números no rodapé, alinhados entre as colunas. |
+| `.etapas-status.vidro` (`.rot-and`) | Etapas em cartão de vidro, bola cheia (laranja quando em andamento) e rótulo do estado. |
+| `.podio-deg` (`.p1`, `.p2`, `.p3`, alturas inline) | Pódio de verdade: 2º, 1º e 3º lado a lado, alinhados embaixo. |
+| `.recorte` / `.bolha-foto` | Imagem com transparência posicionada em px / foto em círculo com anel branco e fio claro. |
+| `.itens-2x2`, `.itens-ic`, `.linha-alerta` | Itens com ícone em 2×2; itens com bolinha de ícone (check/x); alerta laranja numa linha. |
+| `.equipe-grupo` (`.cab-grupo`, `.total`) + `.crachas` > `.cracha` | Equipe por grupo, com subtotal e um "crachá" por função (ícone, número, função). |
+| `.ad-barras` > `.ad-linha` > `.ad-barra(.depois)` (`--p`, `--n`) + `.ad-legenda` | Antes × depois em barras que crescem; cada linha na própria escala. |
+| `.ladrilhos` > `.ladrilho(.largo)` + `.cab-col` | Itens numerados em ladrilhos de vidro, com cabeçalho de coluna. |
+| `.pilula-rot` (`.laranja`) | Rótulo em pílula posicionado em px (ex.: "Na imprensa"). |
+| `figure.depo` (`.cheio`, `.aspas`, `blockquote`, `figcaption` com `.avatar`) | Depoimento em cartão com aspas, citação em itálico e assinatura. |
+| `.desafio-n` | Número grande e claro (01, 02…) no canto de um `.vd`. |
+| `.painel .lista li` e `.painel .numeros` | Nos painéis em rodízio: entregas sem degradê/filete à esquerda; número no topo de cada card e detalhe preso embaixo; 5 cards viram 3 + 2 e 7 viram 4 + 3. |
 
 **Sumário e telas do evento (04/12/2026):**
 
@@ -278,6 +299,14 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.parada-txt h1` | As paradas da SUBVS entram sozinhas no sumário, no nível 2. |
 | `.lista-grande` | Números grandes em gradiente com texto ao lado, um por linha (dia 1, Saúde Ambiental). |
 | `section.fundo-tela` com `assets/fundos/medalhas.jpg`, `com-a-palavra-os-mineiros.jpg`, `palestra-magna.jpg` | Artes das págs. 3 a 5 do Canva "Fundos evento": entrega das medalhas, abertura de cada vídeo de cidadão e Palestra Magna. Medalhas, mineiros e as telas "em breve" são redesenhadas em vetor e geradas a 2× (3600×2160) por `dados/fundos/telas.mjs` do dia 1: não exporte do Canva, que lá são imagens de baixa resolução. |
+
+| `.foto.moldura` (`.laranja`, `.legenda-foto`) | Foto com moldura branca larga, cantos de 30px e fio claro azul ou laranja; sem sombra. |
+| `.ad-barras.grande` | Antes e depois em barras mais grossas, para quando o gráfico é a peça principal do slide. |
+| `.vd.hero.topo` | Cartão-número com o número no alto e o texto no pé, para alinhar cartões vizinhos com textos de 1 e 2 linhas. |
+| `.itens-ic li > .ic.n` | Bolinha numerada no lugar do ícone (lista de estratégias). |
+| `.depo .aspas` com ícone | Use `<span class="ic" data-icone="quote">` dentro da bolinha: o glifo “ não centraliza. |
+| `.itens-ic.linhas` | Lista em linhas de mesma altura, com fio claro entre os itens (desafios × estratégias). |
+| `.num` com `style="--fs:72px"` | Tamanho próprio de um número. **Não use `font-size` direto num `.num`:** o ajuste automático de números apaga esse estilo e volta ao tamanho padrão. |
 
 ### Qualificação SUBRAS (dia 1, 05/12/2026)
 
@@ -371,3 +400,12 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.ze-vivo` (`.zv-corpo`, `.zv-base`, `.zv-braco`, `.zv-olho`) | Zé Gotinha em camadas que respira, pisca e gesticula em loop. Tipos: `zv-aponta`, `zv-mostra`, `zv-lupa`, `zv-aceno`, `zv-anda`, `zv-apoio`, `zv-triste`, `zv-empurra`, `zv-aplauso` (agradece aplausos: mão varrendo a plateia e duas reverências curtas). Movimento sutil, sem pulos (pedido do Paulo). Pivô do braço em `--px`/`--py`. Como gerar: `decks/2026-12-10-encontro-gerencial-dia-1/dados/ze-camadas/`. |
 | Zé Gotinha "encostado" | Pose apoiada na seringa, com a parte de baixo da seringa apagada; o card vem **depois** no HTML e cobre o resto, e o antebraço parece apoiado na borda do card. |
 | `.empurra-par` | Envolve o Zé que empurra e o card empurrado; o Zé se inclina e os dois avançam um pouco juntos, em loop (sem mexer na animação de entrada do card). |
+| `.vd.num-lado > .lado-ic` | Card número-ao-lado com ícone grande no lugar da bolha (o ícone não pode ir dentro de `.num`, que tem o texto reescrito pela contagem). |
+| `.slide.limpo` | Tira as sombras dos componentes antigos (`.bloco`, `.num-card`, `.passo-card`, `.ciclo .lin`) e alinha o conteúdo dos blocos pelo topo. |
+| `.resultados-27` (`.r27`) | Card laranja largo com três resultados esperados em colunas, cada um com ícone em círculo. |
+| `img.fundo-ondas` em `.tela-evento` | Fundo de ondas oficial do evento (`assets/fundos/tela-azul.jpg` ou `tela-laranja.jpg`), com leve "respiro" em loop. Substitui as ondas desenhadas e as bolhas. |
+| `.cita-pso` | Frase citada com aspas grandes em laranja (título da frase em azul SES). |
+| `.salto-faixas.salto-cx` | Painel com borda do salto entre faixas (de → para, selo de pontos e régua em tons da marca). |
+| `.tabela-faixas.com-ic` | Tabela de faixas com coluna de ícone: `.sobe` (seta para cima laranja, linha com fundo claro) e `.mantem` (check azul). |
+| `.conexoes-pso` | Ações (laranja) ligadas a categorias (azul) por fios que se desenham e pontos de luz que correm. Nome separado do `svg.conexoes` do dia 1. |
+| `.frase-ciclo` | Frase de apoio com fio laranja à esquerda, em telas de evento. |

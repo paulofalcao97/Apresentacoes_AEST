@@ -37,3 +37,11 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 ## Telas de transição em alta (07/12/2026)
 
 - `assets/fundos/comecaremos-em-breve.jpg`, `voltaremos-em-breve.jpg`, `medalhas.jpg` e `com-a-palavra-os-mineiros.jpg` passaram a ter 3600×2160 (2× o quadro) e saem de `dados/fundos/telas.mjs` (no dia 1). Medalhas e mineiros foram redesenhados em vetor (`vinhetas.html`) a partir das págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), que lá eram uma imagem só de 1920×1080. Os logos das telas "em breve" vêm da pág. 1 desse Canva exportada em PDF (`logos-evento.svg`).
+
+## SUBASS no desenho da gerente (07/12/2026)
+
+- `assets/subass/farmacia-mao-celular.webp`: mão segurando o celular com a Farmácia Digital, recortada da pág. 44 do Canva da gerente "SUBASS | Encontro Gerencial 2026" (DAHbS8yyJEo), fundo removido. Usada nos slides da Farmácia Digital (tela no notebook e números).
+- `assets/videos/subgf-teofilo-otoni-imagens.mp4` continua sem áudio: o arquivo recebido pedia "usar somente imagens" e a trilha foi removida na entrada; para ter som, é preciso o arquivo original de novo.
+- `assets/regulacao/core-sala-1.jpg` e `core-sala-2.jpg`: fotos da sala da CORE MG recortadas da pág. 10 do mesmo Canva (exportada em 3840×2160), sem as molduras de navegador que vinham na imagem antiga (`sala-core.jpg`, que deixou de ser usada).
+- `assets/sus-escolha/sistema-notebook.jpg`: tela do SUS Escolha (pág. 17 do mesmo Canva, exportada em 3840×2160) montada no notebook da Farmácia Digital (`assets/subass/farmacia-digital-tela-notebook.jpg`). A imagem de origem da tela já é de baixa resolução no Canva; para ficar nítida de verdade, é preciso um print novo do sistema.
+- `assets/fundos/tela-azul.jpg` e `tela-laranja.jpg`: fundo de ondas do evento, derivado de `logo-evento.jpg` (logo e logos do rodapé apagados); a versão laranja é uma recoloração. Usados nas telas da Pesquisa de Satisfação.

@@ -22,3 +22,8 @@ Os números das entregas são os do arquivo deles; não foram conferidos com out
 - Objetivo: fortalecer a autonomia do usuário do SUS-MG com a escolha do hospital para cirurgia eletiva.
 - Piloto em Montes Claros, ago a nov/2025, 5 procedimentos de cirurgia geral (hérnia e vesícula), pactuado na CIB-SUS/MG.
 - Resultados: 1.210 pacientes escolheram, 366 cirurgias, 96% de aprovação do processo, 85 questionários, 99% recomendam o hospital. Números como no Canva.
+
+## Rodada de desenho (07/12/2026)
+- Paulo pediu os slides da Farmácia Aqui Pertim e do SUS Escolha mais parecidos com os da gerente (Canva DAHbS8yyJEo): cartões "vidro" claros com ícone saindo do canto, cruzinhas azul-claras, pódio, mão segurando o celular (recorte da pág. 44).
+- Capa da Farmácia sem o nome da gerente e sem a animação das mãos (ficou ruim). Desafios da Farmácia com **Santa Casa de BH**, **Sistema de Compras Expressas (Sicx)** e **Farmácia Digital** em negrito azul.
+- Números inalterados.
