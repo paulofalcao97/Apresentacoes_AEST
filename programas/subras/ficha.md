@@ -11,3 +11,4 @@ Fonte dos projetos de 02/12/2026: Canva "SUBRAS | Encontro Gerencial 2026" (DAHb
 - Estrutura: **SUBPAS (até 2022: SAPS, SRAS, SAF) → SUBRAS (a partir de 2023: SAPS, SPAH, SAE)**. Só siglas no slide: o nome por extenso de SPAH e SAE ainda não foi confirmado.
 - Pedido de tom: slides menos sérios. Fotos de gente em polaroide inclinada (`.polaroide`) e em forma orgânica (`.foto-org`), com `--foco` para não cortar rostos.
 - `assets/subras/sub-rede-4.jpg` saiu do deck: a foto tem a marca "Conteúdo gerado por IA". Volta só se o Paulo confirmar que é foto real sem alteração.
+- **HPP · Resultados (07/12/2026):** separado em dois slides, como a área fez: (1) mapa de MG de onde saem os cards 168 hospitais, Regionalização e Vocacionamento; (2) quatro cards laranja por rede. Os 168 pontos no mapa aguardam a lista de municípios.

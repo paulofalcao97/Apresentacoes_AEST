@@ -2545,3 +2545,57 @@ kbd {
 .num-card:not(.contorno) .meta .lado .num, .num-card:not(.contorno) .meta > .ic { color: #fff; }
 .num-card:not(.contorno) .meta .lado small { color: rgba(255,255,255,.8); }
 .num-card:not(.contorno) .par > div + div { border-left-color: rgba(255,255,255,.35); }
+
+/* ===== SUBRAS · HPP e HR (dez/2026) ===== */
+/* Fluxo em raias com tempo: nós e setas entram na ordem do processo.
+   Cada nó e cada <path> recebem --t (início, em s); o path também --dur. As setas se desenham e a ponta aparece no fim. */
+[data-tema] .slide.ativo .raias.tempo [data-anim], .slide.ativo .raias.tempo [data-anim] { animation-delay: var(--t, 0s); }
+.slide.ativo .raias.tempo .no[data-anim] { animation-name: aest-no-surgir; animation-duration: .55s; animation-timing-function: cubic-bezier(.3,1.35,.5,1); }
+@keyframes aest-no-surgir { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.raias.tempo .setas path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.slide.ativo .raias.tempo .setas path { animation: aest-traco var(--dur, .5s) cubic-bezier(.45,.05,.35,1) var(--t, 0s) both; }
+@keyframes aest-traco { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+.raias.tempo .setas .ponta { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.slide.ativo .raias.tempo .setas .ponta { animation: aest-ponta .3s cubic-bezier(.3,1.4,.5,1) var(--t, 0s) both; }
+@keyframes aest-ponta { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+.estatico .slide .raias.tempo .setas path, .editando .slide .raias.tempo .setas path { stroke-dashoffset: 0; opacity: 1; animation: none !important; }
+.estatico .slide .raias.tempo .setas .ponta, .editando .slide .raias.tempo .setas .ponta { opacity: 1; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .raias.tempo .setas path, .raias.tempo .setas .ponta { stroke-dashoffset: 0; opacity: 1; animation: none !important; } }
+
+/* Cards que "saem" do mapa: partem do ponto (--dx, --dy) encolhidos e vão para o lugar */
+.slide.ativo [data-anim="do-mapa"], [data-tema="evento"] .slide.ativo [data-anim="do-mapa"] { animation-name: aest-do-mapa; animation-duration: .9s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes aest-do-mapa { from { opacity: 0; transform: translate(var(--dx, -500px), var(--dy, 0)) scale(.25); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* Cards planos (sem sombra projetada) */
+.num-card.plano, .bloco.plano { box-shadow: none; }
+.num-card.eixo { display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 32px; }
+.num-card.eixo h3 { margin: 0; font: 800 36px/1.05 var(--fonte-titulo); }
+.num-card.eixo p { margin: 12px 0 0; font-size: 28px; line-height: 1.3; opacity: .95; }
+.num-card.por-rede .de { font: 700 24px/1.15 var(--fonte-titulo); letter-spacing: .02em; padding-right: 90px; opacity: .95; }
+.num-card.por-rede .rotulo { font-size: 30px; }
+
+/* Cards de dois títulos com hierarquia clara: título bem maior que o texto */
+.cards-2.hier .card-cab h3 { font-size: 54px; font-weight: 700; }
+.cards-2.hier .card-corpo { font-size: 28px; }
+
+/* Colunas chapadas: cor cheia, sem sombra; a coluna sobe, o ícone salta e os itens entram em sequência */
+.colunas-ic.chapado > div { border: 0; box-shadow: none; padding: 40px 34px 34px; border-radius: 28px; color: #fff; overflow: hidden;
+  background: var(--cor, linear-gradient(160deg, #0AA0E6, #0C6BAA)); }
+.colunas-ic.chapado .azul { --cor: linear-gradient(160deg, #1479C2, #0B3E73); }
+.colunas-ic.chapado .bola { position: relative; left: auto; top: auto; width: 96px; height: 96px; margin-bottom: 26px; background: #fff; color: var(--tom); box-shadow: none; }
+.colunas-ic.chapado .bola .ic { width: 48px; height: 48px; }
+.colunas-ic.chapado .n { top: 26px; right: 28px; font-size: 96px; color: rgba(255,255,255,.18); }
+.colunas-ic.chapado h3 { color: #fff; }
+.colunas-ic.chapado ul { color: rgba(255,255,255,.94); }
+.colunas-ic.chapado li::marker { color: rgba(255,255,255,.7); }
+.slide.ativo .colunas-ic.chapado > div[data-anim], [data-tema="evento"] .slide.ativo .colunas-ic.chapado > div[data-anim] { animation-name: aest-subir-coluna; animation-duration: .8s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes aest-subir-coluna { from { opacity: 1; clip-path: inset(100% 0 0 0 round 28px); transform: translateY(40px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 28px); transform: none; } }
+.slide.ativo .colunas-ic.chapado .bola { animation: aest-no-surgir .5s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i, 0) * 140ms + 750ms); }
+.slide.ativo .colunas-ic.chapado h3, .slide.ativo .colunas-ic.chapado li { animation: aest-entrar .5s ease-out both; }
+.slide.ativo .colunas-ic.chapado h3 { animation-delay: calc(var(--i, 0) * 140ms + 900ms); }
+.slide.ativo .colunas-ic.chapado li:nth-child(1) { animation-delay: calc(var(--i, 0) * 140ms + 1050ms); }
+.slide.ativo .colunas-ic.chapado li:nth-child(2) { animation-delay: calc(var(--i, 0) * 140ms + 1200ms); }
+.slide.ativo .colunas-ic.chapado li:nth-child(3) { animation-delay: calc(var(--i, 0) * 140ms + 1350ms); }
+.estatico .colunas-ic.chapado *, .editando .colunas-ic.chapado * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .colunas-ic.chapado * { animation: none !important; } }
+[data-tema] .slide.ativo [data-anim="do-mapa"][style*="--t"] { animation-delay: var(--t); }
+.mapa.realce img { filter: saturate(4) brightness(.9); }

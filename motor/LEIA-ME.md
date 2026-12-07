@@ -306,3 +306,9 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.quadro .selo-cresc` | Selo azul no cabeçalho do gráfico com a variação ou a meta (tira o número da nota de rodapé). |
 | `.colunas-foto.limpa` (+ `.icone-foto`, `b.txt`) | Colunas com foto em versão enxuta: número, uma frase e um detalhe no pé; `.icone-foto` substitui a foto que falta. |
 | `audio.som[data-abaixar]` | A música baixa para `data-abaixar-para` (padrão .45) depois de `data-abaixar` segundos no mesmo slide. `data-saida` controla o fade ao sair. |
+| `.raias.tempo` (`--t` nos nós, `--t`/`--dur` + `pathLength="1"` nas setas) | Fluxo em raias contado no tempo: os nós surgem e as setas **se desenham** na ordem do processo, com a ponta aparecendo no fim de cada traço. No modo estático tudo aparece pronto. HPP (dia 1). |
+| `[data-anim="do-mapa"]` (`--dx`, `--dy`, `--t`) | Card que sai encolhido de um ponto do mapa e vai para o lugar. HPP · Resultados. |
+| `.num-card.plano`, `.num-card.eixo`, `.num-card.por-rede` | Card sem sombra; card de eixo (ícone, título e frase); card de rede (rótulo da rede em cima, número grande). |
+| `.cards-2.hier` | Dois cards com título bem maior que o texto (54 px × 28 px). |
+| `.colunas-ic.chapado` | Colunas de cor cheia e sem sombra: a coluna sobe de baixo, o ícone salta e os itens entram em sequência. HR · O que ainda precisa ser feito. |
+| `.mapa.realce` | Silhueta de MG mais azulada, para quando o mapa é o protagonista. |

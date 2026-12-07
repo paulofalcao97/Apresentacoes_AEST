@@ -75,4 +75,5 @@ O botão "Salvar" do modo edição não funciona no artefato (a página publicad
 - Ícones: use o **Lucide** de `marca/icones/` (ver manual §6). Não reutilize ícones extraídos de exportações do Canva (licença).
 - Fontes: **League Spartan** (títulos) + **Nunito** (texto), locais em `marca/fontes/`. Tokens em `marca/tokens.css`.
 - Mapas de MG: use as malhas de `dados-base/regioes-saude/`. A tabela oficial município → micro → macro (SES-MG/SUBR, versão 2026) está em `oficial/`; o mapa das macros sai unindo os municípios do proxy IBGE (`gerar-macros-svg.mjs` → `oficial/mg-macros.svg`). MG tem **16 macrorregiões de saúde**; o número de microrregiões vem do arquivo oficial, nunca de memória.
+- **Sem sombra projetada** em volta de cards e colunas (em cima, embaixo ou dos lados): o Paulo não gosta. Ver manual §4.
 - Números: escreva no padrão brasileiro (1.234,5), com unidade explícita e período de referência.
