@@ -25,3 +25,9 @@
 ## Mídias
 - Fotos recortadas do Canva em `assets/regulacao/` do deck do dia 2.
 - Recebidos do Paulo em 04/12/2026 e embutidos no dia 2 (slide "O que dizem sobre a CORE"): depoimento de Ricardo Viana (secretário municipal de Nanuque, 12 s, vertical, legenda já gravada no vídeo) e card da Itatiaia (21/05/2026, "Varginha adota novo sistema para regulação de vagas na saúde", 13 s). Arquivos: `decks/2026-12-11-encontro-gerencial-dia-2/assets/videos/regulacao-secretario-nanuque.mp4` e `regulacao-manchete-core.mp4`. Tocam por clique no vídeo.
+
+## Rodada de desenho (07/12/2026)
+- Capa sem o nome da gerente. Linha do tempo com o título "Uma nova forma de organizar o acesso à saúde em Minas Gerais" e a frase "Mais do que mudar um sistema, mudamos a forma de enxergar e conduzir a regulação no Estado de Minas Gerais".
+- "+5 Resoluções" e "+60 reuniões" agora com "+" (pedido do Paulo, antes "mais de").
+- Equipe da CORE: 253 na equipe assistencial (4 + 40 + 195 + 14) e 47 na técnica e de apoio (1 + 28 + 1 + 1 + 2 + 6 + 8) = 300. Subtotais calculados a partir dos números da gerente.
+- Espera: barras antes × depois (mediana 2h50 → 1h22; média 15h26 → 12h03), com −52% e −15% (óbitos em fila) em destaque.

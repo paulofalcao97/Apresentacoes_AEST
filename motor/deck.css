@@ -3366,3 +3366,206 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 /* .recorde-linha: frase de recorde com troféu, sem medalha */
 .recorde-linha { position: absolute; margin: 0; display: flex; align-items: center; gap: 16px; font: 800 36px/1.1 var(--fonte-titulo); color: #E86F00; }
 .recorde-linha .ic { width: 44px; height: 44px; color: #FF8900; }
+
+/* ============ SUBASS no desenho da gerente (dia 2, 07/12/2026) ============
+   .vd: cartão "vidro" claro (branco → azul-claro, fio fino, sem sombra). Posicionar com left/top/width.
+   .vd > .bolha: ícone azul cheio que "pula" para fora do canto superior esquerdo do cartão.
+   .cruz: cruzinha azul-clara decorativa (como no Canva da gerente). Posicionar com left/top.
+   .vd.cheio: versão azul cheia, texto branco. .vd.laranja: idem em laranja. */
+.vd { position: absolute; box-sizing: border-box; border-radius: 26px; background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; color: var(--cinza-texto); }
+.vd.rel { position: relative; }
+.vd.cheio { background: linear-gradient(150deg, #0AA0E6 0%, #0C6BAA 100%); border: 0; color: rgba(255,255,255,.95); }
+.vd.laranja { background: linear-gradient(150deg, #FFA53A 0%, #FF6A00 100%); border: 0; color: #fff; }
+.vd.cheio strong, .vd.laranja strong { color: #fff; }
+.vd > .bolha { position: absolute; left: -26px; top: -30px; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(150deg, #0AA0E6, #0C6BAA); border: 6px solid #fff; box-sizing: border-box; }
+.vd > .bolha.laranja, .vd.cheio > .bolha { background: linear-gradient(150deg, #FFA53A, #FF6A00); }
+.vd > .bolha .ic { width: 38px; height: 38px; --traco: 2.2; }
+.vd p { margin: 0; font-size: 27px; line-height: 1.32; }
+.vd strong { color: var(--azul-ses); }
+.vd h3 { margin: 0; font: 700 34px/1.08 var(--fonte-titulo); color: var(--azul-profundo); }
+.vd.cheio h3, .vd.laranja h3 { color: #fff; }
+.cruz { position: absolute; width: 34px; height: 34px; pointer-events: none;
+  background: linear-gradient(#9FD6F6, #9FD6F6) center / 100% 9px no-repeat, linear-gradient(#9FD6F6, #9FD6F6) center / 9px 100% no-repeat; border-radius: 3px; }
+.cruz.p { width: 22px; height: 22px; background-size: 100% 6px, 6px 100%; }
+.cruz.l { background-image: linear-gradient(#FFC27A, #FFC27A), linear-gradient(#FFC27A, #FFC27A); }
+
+/* Número grande à esquerda e rótulo à direita, dentro de .vd (Elenco Complementar) */
+.vd.num-lado { display: grid; grid-template-columns: var(--col, 240px) 1fr; align-items: center; gap: 20px; padding: 0 36px 0 44px; }
+.vd.num-lado .num { font: 800 92px/1 var(--fonte-titulo); letter-spacing: -.02em; color: var(--azul-ses); white-space: nowrap; }
+.vd.num-lado .rotulo { font: 600 28px/1.22 var(--fonte-texto); color: var(--azul-profundo); }
+.vd.num-lado.cheio .num, .vd.num-lado.cheio .rotulo { color: #fff; }
+
+/* Colunas iguais: foto em cima, cartão com título, texto e rodapé de números alinhado (O medicamento perto do cuidado) */
+.colunas-fn { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; column-gap: 44px; row-gap: 0; }
+.colunas-fn > .fn-foto { position: relative; z-index: 1; height: 170px; margin: 0 26px -40px; border-radius: 20px; overflow: hidden; border: 6px solid #fff; outline: 2px solid #D6EAF7; }
+.colunas-fn > .fn-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.colunas-fn > .vd { position: relative; display: flex; flex-direction: column; padding: 62px 30px 26px; }
+.colunas-fn h3 { font-size: 31px; }
+.colunas-fn h3 small { display: block; margin-top: 4px; font: 700 23px/1.1 var(--fonte-titulo); color: var(--azul-ses); }
+.colunas-fn p { margin-top: 14px; font-size: 22px; line-height: 1.34; }
+.colunas-fn .fn-nums { display: flex; gap: 34px; margin-top: auto; padding-top: 18px; border-top: 2px solid #D6EAF7; }
+.colunas-fn .fn-nums div { display: flex; flex-direction: column; }
+.colunas-fn .fn-nums b { font: 800 64px/1 var(--fonte-titulo); letter-spacing: -.02em; color: var(--azul-ses); }
+.colunas-fn .fn-nums small { margin-top: 6px; font: 600 20px/1.2 var(--fonte-texto); color: var(--azul-profundo); }
+.colunas-fn .vd > p + .fn-nums { margin-top: 22px; }
+.colunas-fn .fn-espaco { flex: 1; }
+
+/* Status em cartões de vidro com bola azul cheia */
+.etapas-status.vidro .etapa-status { background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; box-shadow: none; }
+.etapas-status.vidro .etapa-status > .bola { background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; }
+.etapas-status.vidro .etapa-status.andamento .estado { border-color: #FFE2BF; border-top-color: #FF8900; border-right-color: #FF8900; }
+.etapas-status.vidro .etapa-status.andamento > .bola { background: linear-gradient(150deg, #FFA53A, #FF6A00); }
+.etapas-status.vidro .etapa-status.andamento .rot-and { display: block; margin-top: 6px; font: 700 18px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; color: #E06A00; }
+.etapas-status.vidro .etapa-status.ok .rot-and { display: block; margin-top: 6px; font: 700 18px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; color: #3E9A1A; }
+
+/* Pódio de verdade: 2º, 1º e 3º lado a lado, alinhados embaixo, alturas diferentes */
+.podio-deg { position: absolute; display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 16px; }
+.podio-deg > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding-top: 26px; border-radius: 22px 22px 6px 6px; color: #fff;
+  background: linear-gradient(180deg, #3FC0F7 0%, #0A8FD6 100%); }
+.podio-deg > .p1 { background: linear-gradient(180deg, #0AA0E6 0%, #0C6BAA 100%); }
+.podio-deg .pos { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 12px; border-radius: 50%; background: #fff; color: var(--azul-ses); font: 800 28px/1 var(--fonte-titulo); }
+.podio-deg .p1 .pos { background: #FF8900; color: #fff; }
+.podio-deg .num { font: 800 70px/1 var(--fonte-titulo); letter-spacing: -.02em; }
+.podio-deg .p1 .num { font-size: 96px; }
+.podio-deg .cidade { margin-top: 8px; font: 700 25px/1.1 var(--fonte-titulo); }
+.podio-deg .p1 .cidade { font-size: 29px; }
+.podio-deg .rot-cab { grid-column: 1 / -1; }
+
+/* Imagem recortada (PNG/WebP com transparência) posicionada em px */
+.recorte { position: absolute; display: block; height: auto; }
+
+/* Fotos em círculos sobrepostos, com anel branco e fio azul-claro, sem sombra */
+.bolha-foto { position: absolute; border-radius: 50%; overflow: hidden; border: 10px solid #fff; outline: 3px solid #BFE3F8; box-sizing: border-box; }
+.bolha-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.bolha-foto.laranja { outline-color: #FFC27A; }
+
+/* Lista 2×2 de itens com ícone, dentro de um cartão (O que mudou) */
+.itens-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 34px; margin-top: 20px; }
+.itens-2x2 > div { display: grid; grid-template-columns: 58px 1fr; gap: 16px; align-items: start; }
+.itens-2x2 .bola { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.2); color: #fff; }
+.itens-2x2 .bola .ic { width: 30px; height: 30px; --traco: 2.2; }
+.itens-2x2 p { margin: 0; font-size: 25px; line-height: 1.3; }
+.vd:not(.cheio):not(.laranja) .itens-2x2 .bola { background: #E6F3FB; color: var(--azul-ses); }
+.vd ul.lista-pontos { margin: 16px 0 0; padding-left: 26px; font-size: 24px; line-height: 1.34; }
+.vd ul.lista-pontos li { margin-bottom: 8px; }
+.vd ul.lista-pontos li::marker { color: var(--azul-ses); }
+.linha-alerta, .vd .linha-alerta { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; padding: 12px 18px 12px 14px; border-radius: 16px; background: #FFF1E3; color: #A34C00; font-size: 22px; line-height: 1.3; }
+.linha-alerta .ic { flex: none; width: 34px; height: 34px; color: #FF8900; --traco: 2.2; }
+.linha-alerta strong { color: #C25E00; }
+
+/* .sem-sombra: tira a sombra de .foto/.janela e põe fio claro */
+.foto.sem-sombra, .janela.sem-sombra, .galeria.sem-sombra img { box-shadow: none; outline: 2px solid #D6EAF7; }
+
+/* Cartão com barra de cabeçalho azul (data, rótulo) — Regulação 4.0, marcos da CORE */
+.vd.com-barra { overflow: hidden; padding: 0; }
+.vd.com-barra > .barra-cab { display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 30px; background: linear-gradient(90deg, #0AA0E6, #0C6BAA); color: #fff; font: 800 34px/1 var(--fonte-titulo); }
+.vd.com-barra > .barra-cab .ic { width: 34px; height: 34px; --traco: 2.2; }
+.vd.com-barra > .barra-cab.laranja { background: linear-gradient(90deg, #FFA53A, #FF6A00); }
+.vd.com-barra > .corpo { padding: 24px 32px 26px; }
+.vd.com-barra h3 { font-size: 34px; margin-bottom: 10px; }
+.vd.com-barra p { font-size: 25px; }
+
+/* Selo de calendário (mês em cima, ano grande) */
+.cal-selo { position: absolute; z-index: 2; width: 190px; border-radius: 24px; overflow: hidden; background: #fff; border: 3px solid #D6EAF7; text-align: center; }
+.cal-selo .mes { display: block; padding: 12px 0 9px; background: linear-gradient(90deg, #FFA53A, #FF6A00); color: #fff; font: 800 26px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; }
+.cal-selo .ano { display: block; padding: 14px 0 16px; font: 800 60px/1 var(--fonte-titulo); color: var(--azul-ses); letter-spacing: -.01em; }
+.cal-selo::before, .cal-selo::after { content: ""; position: absolute; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.cal-selo::before { left: 40px; } .cal-selo::after { right: 40px; }
+
+/* Equipe: grupos com subtotal e "crachás" por função (número + função) */
+.equipe-grupo > .cab-grupo { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+.equipe-grupo > .cab-grupo h3 { flex: 1; }
+.equipe-grupo > .cab-grupo .total { padding: 9px 18px 7px; border-radius: 999px; background: #E6F3FB; color: var(--azul-ses); font: 800 22px/1 var(--fonte-titulo); white-space: nowrap; }
+.equipe-grupo.cheio > .cab-grupo .total { background: rgba(255,255,255,.2); color: #fff; }
+.crachas { display: grid; gap: 12px; }
+.cracha { display: grid; grid-template-columns: 52px 1fr; align-items: center; column-gap: 14px; padding: 9px 16px; border-radius: 18px; background: #fff; border: 2px solid #D6EAF7; }
+.equipe-grupo.cheio .cracha { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); }
+.cracha .ic { grid-row: span 2; width: 52px; height: 52px; padding: 11px; box-sizing: border-box; border-radius: 50%; background: #E6F3FB; color: var(--azul-ses); --traco: 2.2; }
+.equipe-grupo.cheio .cracha .ic { background: #fff; color: var(--azul-ses); }
+.cracha b { font: 800 40px/1 var(--fonte-titulo); color: var(--azul-ses); letter-spacing: -.01em; }
+.equipe-grupo.cheio .cracha b { color: #fff; }
+.cracha span { font: 600 19px/1.15 var(--fonte-texto); color: var(--azul-profundo); }
+.equipe-grupo.cheio .cracha span { color: rgba(255,255,255,.92); }
+
+/* Antes × depois em barras (cada linha na própria escala: antes = 100%) */
+.ad-barras { position: absolute; display: grid; gap: 22px; }
+.ad-linha { display: grid; grid-template-columns: 150px 1fr; column-gap: 24px; row-gap: 8px; align-items: center; }
+.ad-linha > b { grid-row: span 2; font: 700 30px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.ad-barra { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 16px; }
+.ad-barra .trilho { height: 30px; }
+.ad-barra .trilho i { display: block; height: 100%; width: var(--p); border-radius: 999px; background: #C9D4DE; transform-origin: left center; }
+.ad-barra.depois .trilho i { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
+.ad-barra span { font: 800 30px/1 var(--fonte-titulo); color: #7A8794; white-space: nowrap; }
+.ad-barra.depois span { color: var(--azul-ses); }
+.ad-legenda { display: flex; gap: 30px; font: 600 20px/1 var(--fonte-texto); color: #6B7A88; }
+.ad-legenda i { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; border-radius: 50%; background: #C9D4DE; }
+.ad-legenda i.depois { background: var(--azul-ses); }
+.slide.ativo .ad-barra .trilho i { animation: aest-crescer-x 1.3s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 160ms + .7s); }
+.estatico .ad-barra .trilho i, .editando .ad-barra .trilho i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ad-barra .trilho i { animation: none !important; } }
+
+/* Grande número de destaque dentro de .vd (rótulo em cima, número, frase) */
+.vd.hero { display: flex; flex-direction: column; justify-content: center; padding: 0 44px 0 56px; }
+.vd.hero .rot { align-self: flex-start; margin-bottom: 12px; padding: 8px 16px 6px; border-radius: 999px; background: rgba(255,255,255,.22); font: 800 20px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; }
+.vd.hero .num { font: 800 150px/.95 var(--fonte-titulo); letter-spacing: -.03em; white-space: nowrap; }
+.vd.hero p { margin-top: 12px; font-size: 29px; font-weight: 600; }
+.vd.hero:not(.cheio):not(.laranja) .rot { background: #E6F3FB; color: var(--azul-ses); }
+.vd.hero:not(.cheio):not(.laranja) .num { color: var(--azul-ses); }
+
+/* Itens curtos com bolinha de check, em uma ou duas colunas */
+.itens-ic { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px 30px; }
+.itens-ic li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; font-size: 22px; line-height: 1.3; }
+.itens-ic li > .ic { width: 38px; height: 38px; padding: 7px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; --traco: 3; }
+.vd.laranja .itens-ic li > .ic, .vd.cheio .itens-ic li > .ic { background: #fff; color: #F07800; }
+.vd.cheio .itens-ic li > .ic { color: var(--azul-ses); }
+
+/* Ladrilhos numerados (estratégias) */
+.ladrilhos { position: absolute; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ladrilho { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; padding: 14px 20px 14px 16px; border-radius: 20px; background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; font-size: 22px; line-height: 1.28; color: var(--cinza-texto); }
+.ladrilho > b { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; font: 800 22px/1 var(--fonte-titulo); }
+.ladrilho.largo { grid-column: 1 / -1; }
+.cab-col { position: absolute; margin: 0; display: flex; align-items: center; gap: 14px; font: 700 34px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.cab-col .ic { width: 46px; height: 46px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; --traco: 2.4; }
+.cab-col.laranja .ic { background: linear-gradient(150deg, #FFA53A, #FF6A00); }
+
+/* Pílula de rótulo solta (posicionada em px) */
+.pilula-rot { position: absolute; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 20px 8px; border-radius: 999px; background: #E6F3FB; color: var(--azul-ses); font: 800 21px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; }
+.pilula-rot .ic { width: 24px; height: 24px; --traco: 2.4; }
+.pilula-rot.laranja { background: #FFF1E3; color: #C25E00; }
+
+/* Depoimento em cartão: aspas grandes, citação e assinatura com avatar (SUS Escolha) */
+.depo { position: absolute; margin: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 70px 56px 40px; border-radius: 30px 30px 30px 8px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; color: var(--azul-profundo); }
+.depo.cheio { background: linear-gradient(150deg, #0AA0E6 0%, #0C6BAA 100%); border: 0; color: #fff; }
+.depo .aspas { position: absolute; left: 40px; top: -40px; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; padding-top: 34px; box-sizing: border-box;
+  background: linear-gradient(150deg, #FFA53A, #FF6A00); border: 6px solid #fff; color: #fff; font: 800 110px/1 var(--fonte-titulo); }
+.depo blockquote { margin: 0; flex: 1; font: 600 30px/1.4 var(--fonte-texto); font-style: italic; }
+.depo.cheio blockquote { font-size: 28px; }
+.depo blockquote strong { font-style: normal; font-weight: 800; color: var(--azul-ses); }
+.depo.cheio blockquote strong { color: #FFD27A; }
+.depo figcaption { display: flex; align-items: center; gap: 16px; padding-top: 22px; border-top: 2px solid #D6EAF7; }
+.depo.cheio figcaption { border-top-color: rgba(255,255,255,.3); }
+.depo .avatar { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #E6F3FB; color: var(--azul-ses); }
+.depo.cheio .avatar { background: rgba(255,255,255,.2); color: #fff; }
+.depo .avatar .ic { width: 30px; height: 30px; }
+.depo figcaption b { display: block; font: 700 24px/1.1 var(--fonte-titulo); }
+.depo figcaption small { display: block; margin-top: 4px; font-size: 18px; opacity: .8; }
+/* Número grande e claro no canto do cartão (01, 02, 03) */
+.desafio-n { position: absolute; right: 30px; top: 18px; font: 800 96px/1 var(--fonte-titulo); color: #D6EAF7; }
+.vd.cheio .desafio-n { color: rgba(255,255,255,.25); }
+
+/* Painéis em rodízio (SUBGF, dia 2, 07/12/2026): entregas em cartão limpo, sem a "sombra" de degradê e filete à esquerda */
+.painel .lista li { background: #fff; border: 2px solid color-mix(in srgb, var(--cor, #097CC0) 20%, #fff); border-left-width: 2px; border-radius: 16px; padding-left: 18px; }
+/* Cards dos painéis: número sempre no topo (mesma altura na linha), rótulo logo abaixo e detalhe preso embaixo, sem recuo */
+.painel .painel-corpo > .numeros:not(.faixa-num) .num-card { display: flex; flex-direction: column; justify-content: flex-start; }
+.painel .painel-corpo > .numeros:not(.faixa-num) .num-card .det { margin-top: auto; padding: 12px 0 0; }
+.painel .painel-corpo > .numeros:not(.faixa-num) .num-card .rotulo + .det { margin-top: auto; }
+.painel .painel-corpo > .numeros:not(.faixa-num) .num-card .rotulo { margin-bottom: 14px; }
+/* 5 cards: 3 em cima e 2 embaixo, sem buraco; 7 cards: 4 + 3 */
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(5):last-child) > .num-card { grid-column: span 2; }
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(5):last-child) > .num-card:nth-child(n+4) { grid-column: span 3; }
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(7):last-child) { grid-template-columns: repeat(12, 1fr); }
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(7):last-child) > .num-card { grid-column: span 3; }
+.painel .painel-corpo > .numeros:has(> .num-card:nth-child(7):last-child) > .num-card:nth-child(n+5) { grid-column: span 4; }

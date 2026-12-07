@@ -41,3 +41,7 @@ Os períodos variam entre "até outubro", "até novembro" e "até 23/11/2026". O
 - Termolábeis: 297 t → 483 t (+63%, jan–out 2025 × 2026).
 - Pág. 19 atualizada em 02/12/2026: "Transformação já em curso" (automação, assertividade, agilidade, alcance).
 - Fotos de armazém e mapa da pág. 20 não foram usadas: parecem banco de imagem ou IA.
+
+## Rodada de desenho (07/12/2026)
+- Painéis do rodízio: entregas sem a "sombra" à esquerda; cards com número no topo e detalhe embaixo; 5 cards em 3 + 2, 7 em 4 + 3.
+- Vídeo de Teófilo Otoni segue sem som: o arquivo recebido pedia só imagens; para ter som é preciso o original de novo.

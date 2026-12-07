@@ -265,9 +265,30 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.etapas-status` > `.etapa-status.ok/.andamento` | Etapa com ícone, título e estado: check verde ou anel girando (parado no `?estatico` e com movimento reduzido). |
 | `.rosca-num` (`circle.arco` com `--p` em %, `.valor`) + `.alerta-linha` | Rosca de proporção que se preenche ao entrar, com o número ao lado; alerta laranja com ícone. Use `.valor`, não `.num`, para o número com `/total`. |
 | `.num-ic` | Número grande com ícone e rótulo embaixo. |
-| `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. |
+| `.podio` (`.p1`, `.p2`, `.p3`, `.pos`, `.cidade`) | 1º colocado alto à esquerda, 2º e 3º empilhados. Para pódio de verdade, use `.podio-deg`. |
 | `.celular` (`.tela`, `--giro`) + `.selo-tela` + `.recorte-branco` + `.data-grande` | Celular em CSS; selo em pílula sobre um mockup; imagem de fundo branco que se funde ao slide (`multiply`); data grande com contorno branco. |
 | `.slide.farmacia-capa` + `svg.maos-cena` no `.selo-hex` | Capa animada (~3,4 s): duas mãos (gesto do símbolo da Farmácia de Minas) passam cápsulas (`.cai`, `--k`, `--queda`) de uma para a outra, se fecham numa cápsula (`.sobe`) que vira o ícone do selo; o hexágono cresce e o título entra. Estático, edição, impressão e movimento reduzido: só o selo. |
+
+### SUBASS no desenho da gerente (dia 2, 07/12/2026)
+
+| Componente | Para quê |
+|---|---|
+| `.vd` (`.cheio`, `.laranja`, `.rel`) + `.bolha` | Cartão "vidro" claro (branco → azul-claro, fio fino, sem sombra), posicionado em px. A `.bolha` é o ícone que sai do canto superior esquerdo. |
+| `.vd.num-lado` (`--col`) / `.vd.hero` (`.rot`, `.num`, `p`) | Número ao lado do rótulo / número grande de destaque com rótulo em pílula. |
+| `.vd.com-barra` (`.barra-cab`, `.corpo`) + `.cal-selo` | Cartão com barra de cabeçalho (data) e selo de calendário (mês + ano). |
+| `.cruz` (`.p`, `.l`) | Cruzinha azul-clara (ou laranja) de enfeite, como no Canva da gerente. |
+| `.colunas-fn` (`.fn-foto`, `.vd.rel`, `.fn-nums`) | Três colunas: foto que encaixa no topo do cartão; números no rodapé, alinhados entre as colunas. |
+| `.etapas-status.vidro` (`.rot-and`) | Etapas em cartão de vidro, bola cheia (laranja quando em andamento) e rótulo do estado. |
+| `.podio-deg` (`.p1`, `.p2`, `.p3`, alturas inline) | Pódio de verdade: 2º, 1º e 3º lado a lado, alinhados embaixo. |
+| `.recorte` / `.bolha-foto` | Imagem com transparência posicionada em px / foto em círculo com anel branco e fio claro. |
+| `.itens-2x2`, `.itens-ic`, `.linha-alerta` | Itens com ícone em 2×2; itens com bolinha de ícone (check/x); alerta laranja numa linha. |
+| `.equipe-grupo` (`.cab-grupo`, `.total`) + `.crachas` > `.cracha` | Equipe por grupo, com subtotal e um "crachá" por função (ícone, número, função). |
+| `.ad-barras` > `.ad-linha` > `.ad-barra(.depois)` (`--p`, `--n`) + `.ad-legenda` | Antes × depois em barras que crescem; cada linha na própria escala. |
+| `.ladrilhos` > `.ladrilho(.largo)` + `.cab-col` | Itens numerados em ladrilhos de vidro, com cabeçalho de coluna. |
+| `.pilula-rot` (`.laranja`) | Rótulo em pílula posicionado em px (ex.: "Na imprensa"). |
+| `figure.depo` (`.cheio`, `.aspas`, `blockquote`, `figcaption` com `.avatar`) | Depoimento em cartão com aspas, citação em itálico e assinatura. |
+| `.desafio-n` | Número grande e claro (01, 02…) no canto de um `.vd`. |
+| `.painel .lista li` e `.painel .numeros` | Nos painéis em rodízio: entregas sem degradê/filete à esquerda; número no topo de cada card e detalhe preso embaixo; 5 cards viram 3 + 2 e 7 viram 4 + 3. |
 
 **Sumário e telas do evento (04/12/2026):**
 

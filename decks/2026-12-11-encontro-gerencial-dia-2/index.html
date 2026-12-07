@@ -64,38 +64,16 @@
 
 <!-- @@farmacia -->
   <!-- ================= Farmácia Aqui Pertim (Kamilla Jotadiemel, 8 min) ================= -->
-  <!-- Capa com mãos (inspiradas no símbolo da Farmácia de Minas): a mão de cima solta cápsulas na de baixo, as mãos se
-       fecham numa cápsula, que gira e vira o ícone do selo; o hexágono cresce e o título entra (~3,4 s). Estático: só o selo. -->
-  <section class="slide m-canto azul farmacia-capa">
+  <!-- Capa: selo hexagonal com a pílula, entrada simples (zoom) -->
+  <section class="slide m-canto azul">
     <div class="capa projeto azul" style="right:620px">
       <h1 data-anim="esquerda">Farmácia Aqui Pertim</h1>
-      <p class="quem" data-anim>Kamilla Jotadiemel</p>
     </div>
-    <div class="selo-hex" style="right:200px">
+    <div class="selo-hex" style="right:200px" data-anim="zoom">
       <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
         <defs><linearGradient id="hx-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
         <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-2)"/>
         <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
-      </svg>
-      <svg class="maos-cena" viewBox="0 0 520 820" aria-hidden="true">
-        <defs>
-          <linearGradient id="mao-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C6BAA"/><stop offset="1" stop-color="#0AA0E6"/></linearGradient>
-          <path id="mao-forma" d="M0 40 C80 18 170 4 240 10 C290 15 330 38 350 72 C358 86 350 100 336 96 C318 74 292 60 262 56 C252 56 244 57 236 58 C258 66 280 80 290 96 C295 106 290 118 278 116 C266 114 254 104 244 96 C228 88 212 86 196 84 C150 82 100 80 60 84 C40 86 20 88 0 90 Z"/>
-          <g id="capsula-forma"><rect x="-28" y="-12" width="56" height="24" rx="12" fill="#fff"/><path d="M0 -12 H-16 A12 12 0 0 0 -16 12 H0 Z" fill="#FF8900"/><rect x="-28" y="-12" width="56" height="24" rx="12" fill="none" stroke="#0C6BAA" stroke-width="3"/></g>
-        </defs>
-        <g class="caps">
-          <g transform="translate(250 618)"><g class="some"><g class="cai" style="--k:0; --queda:-353px"><use href="#capsula-forma" transform="rotate(-8)"/></g></g></g>
-          <g transform="translate(290 620)"><g class="some"><g class="cai" style="--k:1; --queda:-355px"><use href="#capsula-forma" transform="rotate(6)"/></g></g></g>
-          <g transform="translate(330 624)"><g class="some"><g class="cai" style="--k:2; --queda:-359px"><use href="#capsula-forma" transform="rotate(-4)"/></g></g></g>
-          <g transform="translate(370 628)"><g class="some"><g class="cai" style="--k:3; --queda:-363px"><use href="#capsula-forma" transform="rotate(10)"/></g></g></g>
-          <g transform="translate(270 598)"><g class="some"><g class="cai" style="--k:4; --queda:-333px"><use href="#capsula-forma" transform="rotate(14)"/></g></g></g>
-          <g transform="translate(350 604)"><g class="some"><g class="cai" style="--k:5; --queda:-339px"><use href="#capsula-forma" transform="rotate(-12)"/></g></g></g>
-          <g transform="translate(310 600)"><g class="cai" style="--k:6; --queda:-335px"><g class="sobe"><use href="#capsula-forma"/></g></g></g>
-        </g>
-        <g class="maos">
-          <g transform="translate(80 140) rotate(5 160 48)"><g class="mao-cima"><use href="#mao-forma" fill="url(#mao-g)"/></g></g>
-          <g transform="translate(520 860) rotate(180) translate(80 140) rotate(5 160 48)"><g class="mao-baixo"><use href="#mao-forma" fill="url(#mao-g)"/></g></g>
-        </g>
       </svg>
       <span class="ic" data-icone="pill" style="margin-top:-45px"></span>
     </div>
@@ -133,13 +111,14 @@
   <!-- pág. 27 · Aproximar · Elenco Complementar -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="map-pin"></span>Aproximar</span><h2 data-anim>Elenco Complementar</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
-    <div class="cartao-ic solto" style="left:100px; top:330px; width:780px" data-anim><span class="bola"><span class="ic" data-icone="pill"></span></span><p>Medicamento especializado obtido <strong>mais perto de casa</strong>, pelo mesmo fluxo utilizado para outros medicamentos da farmácia básica do município, reduzindo etapas e o tempo de espera.</p></div>
-    <div class="foto" style="left:100px; top:560px; width:780px; height:300px" data-anim="zoom"><img src="assets/subass/farmacia-dispensacao.jpg" alt="Farmacêutica entregando medicamento a uma usuária"></div>
-    <div class="cartoes-num" style="left:960px; right:100px; top:330px; grid-auto-rows:162px">
-      <div class="cartao-num" data-anim><span class="num" data-contar>48</span><span class="rotulo">medicamentos no elenco</span></div>
-      <div class="cartao-num" data-anim><span class="num" data-contar>517</span><span class="rotulo">municípios aderidos</span></div>
-      <div class="cartao-num" data-anim><span class="num" data-contar>27,8</span><span class="rotulo">milhares de unidades adquiridas via ARPE pelos municípios</span></div>
-    </div>
+    <div class="vd" style="left:120px; top:335px; width:760px; height:200px; display:flex; align-items:center; padding:0 40px 0 76px" data-anim><span class="bolha"><span class="ic" data-icone="pill"></span></span><p>Medicamento especializado obtido <strong>mais perto de casa</strong>, pelo mesmo fluxo utilizado para outros medicamentos da farmácia básica do município, reduzindo etapas e o tempo de espera.</p></div>
+    <div class="foto sem-sombra" style="left:120px; top:565px; width:760px; height:315px; border-width:6px" data-anim="zoom"><img src="assets/subass/farmacia-dispensacao.jpg" alt="Farmacêutica entregando medicamento a uma usuária"></div>
+    <div class="vd num-lado" style="--col:200px; left:960px; top:335px; width:740px; height:165px" data-anim><span class="num" data-contar>48</span><span class="rotulo">medicamentos no elenco</span></div>
+    <div class="vd num-lado" style="--col:200px; left:960px; top:525px; width:740px; height:165px" data-anim><span class="num" data-contar>517</span><span class="rotulo">municípios aderidos</span></div>
+    <div class="vd num-lado cheio" style="--col:200px; left:960px; top:715px; width:740px; height:165px" data-anim><span class="num" data-contar>27,8</span><span class="rotulo">milhares de unidades adquiridas via ARPE pelos municípios</span></div>
+    <i class="cruz" style="left:938px; top:300px" data-anim="zoom"></i>
+    <i class="cruz p" style="left:868px; top:552px" data-anim="zoom"></i>
+    <i class="cruz l" style="left:1676px; top:868px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -147,22 +126,16 @@
   <!-- pág. 28 · Aproximar · descentralização da dispensação -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="map-pin"></span>Aproximar</span><h2 data-anim>O medicamento perto do cuidado</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Descentralização da dispensação</p></div>
-    <div class="blocos" style="left:100px; right:100px; top:330px; grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto; grid-auto-flow:column; gap:26px 40px">
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="heart-handshake"></span></span><span>Alta Segura<br>Transplantados</span></h3><p>O centro transplantador organiza a solicitação e a 1ª dispensação, com posterior transferência à CAF para continuidade</p></div>
-      <div class="foto-num" data-anim="zoom">
-        <div class="janela mini"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-pulmao.jpg" alt="Ilustração de pulmões em cirurgia de transplante"></div>
-        <div class="num-pilha"><div><b data-contar>10</b><small>instituições<br>hospitalares</small></div><div><b data-contar>575</b><small>dispensações<br>em 2026</small></div></div>
-      </div>
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="dna"></span></span><span>HJPII<br>Mucopolissacaridose</span></h3><p>Solicitação, dispensação e aplicação da terapia gênica no hospital, reduzindo a necessidade de percorrer diferentes serviços</p></div>
-      <div class="foto-num" data-anim="zoom">
-        <div class="janela mini"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-familia.jpg" alt="Ilustração de crianças e jovem em cadeira de rodas com a hélice de DNA"></div>
-        <div class="num-pilha"><div><b data-contar>66</b><small>dispensações<br>em 2026</small></div></div>
-      </div>
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="droplets"></span></span><span>Hemominas<br>Anemia Falciforme</span></h3><p>Solicitação e dispensação da hidroxiureia no Hemominas, aproximando a dispensação do acompanhamento especializado</p></div>
-      <div class="foto-num" data-anim="zoom">
-        <div class="janela mini"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-hemacias.jpg" alt="Ilustração de hemácias em formato de foice"></div>
-        <div class="num-pilha"><div><b data-contar>27</b><small>solicitações<br>enviadas</small></div></div>
-      </div>
+    <div class="colunas-fn" style="left:100px; right:100px; top:300px; height:590px">
+      <div class="fn-foto" data-anim="zoom"><img src="assets/subass/farmacia-pulmao.jpg" alt="Ilustração de pulmões em cirurgia de transplante"></div>
+      <div class="fn-foto" data-anim="zoom"><img src="assets/subass/farmacia-familia.jpg" alt="Ilustração de crianças e jovem em cadeira de rodas com a hélice de DNA"></div>
+      <div class="fn-foto" data-anim="zoom"><img src="assets/subass/farmacia-hemacias.jpg" alt="Ilustração de hemácias em formato de foice"></div>
+      <div class="vd rel" data-anim><h3>Alta Segura<small>Transplantados</small></h3><p>O centro transplantador organiza a solicitação e a 1ª dispensação, com posterior transferência à CAF para continuidade</p>
+        <div class="fn-nums"><div><b data-contar>10</b><small>instituições hospitalares</small></div><div><b data-contar>575</b><small>dispensações em 2026</small></div></div></div>
+      <div class="vd rel" data-anim><h3>HJPII<small>Mucopolissacaridose</small></h3><p>Solicitação, dispensação e aplicação da terapia gênica no hospital, reduzindo a necessidade de percorrer diferentes serviços</p>
+        <div class="fn-nums"><div><b data-contar>66</b><small>dispensações em 2026</small></div></div></div>
+      <div class="vd rel" data-anim><h3>Hemominas<small>Anemia Falciforme</small></h3><p>Solicitação e dispensação da hidroxiureia no Hemominas, aproximando a dispensação do acompanhamento especializado</p>
+        <div class="fn-nums"><div><b data-contar>27</b><small>solicitações enviadas</small></div></div></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
@@ -171,17 +144,18 @@
   <!-- pág. 29 · Assegurar · Credenciamento -->
   <section class="slide m-canto azul">
     <div class="titulo longo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="shield-check"></span>Assegurar</span><h2 data-anim>Credenciamento para aquisição de medicamentos</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
-    <div class="cartao-ic solto" style="left:100px; top:380px; width:780px" data-anim><span class="bola"><span class="ic" data-icone="lightbulb"></span></span><p>O credenciamento foi apontado como uma alternativa diante do histórico de insucesso nas tentativas de compra por Ata de Registro de Preços, elaboradas atualmente pela SEPLAG.</p></div>
-    <div class="rosca-num" style="left:110px; top:620px; width:760px" data-anim>
+    <div class="vd cheio" style="left:120px; top:390px; width:760px; height:200px; display:flex; align-items:center; padding:0 40px 0 76px" data-anim><span class="bolha"><span class="ic" data-icone="lightbulb"></span></span><p>O credenciamento foi apontado como uma alternativa diante do histórico de insucesso nas tentativas de compra por Ata de Registro de Preços, elaboradas atualmente pela SEPLAG.</p></div>
+    <div class="rosca-num" style="left:120px; top:640px; width:760px" data-anim>
       <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="trilho" cx="75" cy="75" r="60" pathLength="100"/><circle class="arco" cx="75" cy="75" r="60" pathLength="100" style="--p:69.35"/></svg>
       <div><span class="valor"><span data-contar>43</span><small>/62</small></span><p>itens sem êxito em novas tentativas</p></div>
     </div>
-    <p class="alerta-linha" style="left:110px; top:806px; width:760px" data-anim><span class="ic" data-icone="triangle-alert"></span><span>Risco de desabastecimento e necessidade de medidas emergenciais</span></p>
-    <div class="etapas-status" style="left:960px; right:100px; top:380px; grid-auto-rows:150px">
-      <div class="etapa-status ok" data-anim><span class="bola"><span class="ic" data-icone="scan-search"></span></span><h4>Análise de alternativas de aquisição concluída</h4><span class="estado"><span class="ic" data-icone="check"></span></span></div>
-      <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="file-chart-column"></span></span><h4>Estudo Técnico Preliminar e Termo de Referência em refinamento</h4><span class="estado"></span></div>
-      <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="file-pen-line"></span></span><h4>Edital de credenciamento</h4><span class="estado"></span></div>
+    <p class="alerta-linha" style="left:120px; top:820px; width:760px" data-anim><span class="ic" data-icone="triangle-alert"></span><span>Risco de desabastecimento e necessidade de medidas emergenciais</span></p>
+    <div class="etapas-status vidro" style="left:960px; right:100px; top:390px; grid-auto-rows:150px">
+      <div class="etapa-status ok" data-anim><span class="bola"><span class="ic" data-icone="scan-search"></span></span><h4>Análise de alternativas de aquisição<span class="rot-and">Concluída</span></h4><span class="estado"><span class="ic" data-icone="check"></span></span></div>
+      <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="file-chart-column"></span></span><h4>Estudo Técnico Preliminar e Termo de Referência<span class="rot-and">Em refinamento</span></h4><span class="estado"></span></div>
+      <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="file-pen-line"></span></span><h4>Edital de credenciamento<span class="rot-and">Em andamento</span></h4><span class="estado"></span></div>
     </div>
+    <i class="cruz" style="left:930px; top:356px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -189,8 +163,9 @@
   <!-- pág. 30 · Facilitar · Farmácia Digital -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Farmácia Digital</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong></p></div>
-    <img class="recorte-branco" src="assets/subass/farmacia-digital-tela-notebook.jpg" alt="Tela inicial da Farmácia Digital num notebook" style="left:100px; top:326px; width:800px" data-anim="zoom">
-    <div class="celular" style="left:760px; top:560px; width:190px; height:380px; --giro:7deg" data-anim><div class="tela"><img src="assets/subass/farmacia-digital-icone.jpg" alt=""><b>FARMÁCIA<span>DIGITAL</span></b></div></div>
+    <img class="recorte-branco" src="assets/subass/farmacia-digital-tela-notebook.jpg" alt="Tela inicial da Farmácia Digital num notebook" style="left:40px; top:352px; width:900px" data-anim="zoom">
+    <img class="recorte" src="assets/subass/farmacia-mao-celular.webp" alt="Mão segurando um celular com a Farmácia Digital" style="left:700px; top:560px; width:300px" data-anim>
+    <i class="cruz" style="left:960px; top:330px" data-anim="zoom"></i>
     <img class="recorte-branco" src="assets/subass/farmacia-digital-logo.jpg" alt="Farmácia Digital" style="left:1040px; top:330px; width:480px" data-anim="zoom">
     <img class="recorte-branco" src="assets/subass/farmacia-cereja.jpg" alt="" style="left:1580px; top:300px; width:220px" data-anim>
     <div class="janela mini" style="left:1040px; top:540px; width:420px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i></div><img src="assets/subass/farmacia-lancamento.jpg" alt="Lançamento da Farmácia Digital" style="height:236px; object-fit:cover"></div>
@@ -203,15 +178,17 @@
   <!-- pág. 31 · Facilitar · Farmácia Digital em números -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Farmácia Digital em números</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Dados até 25/11/2026</p></div>
-    <div class="num-ic" style="left:110px; top:340px" data-anim><span class="ic" data-icone="file-stack"></span><span class="num" data-contar>1.199</span><span class="rotulo">solicitações</span></div>
-    <div class="num-ic" style="left:520px; top:340px" data-anim><span class="ic" data-icone="map-pinned"></span><span class="num" data-contar>104</span><span class="rotulo">municípios</span></div>
-    <div class="podio" style="left:100px; top:540px; width:760px; height:320px">
-      <div class="p1" data-anim><span class="pos">1º</span><span class="num" data-contar>518</span><span class="cidade">Belo Horizonte</span></div>
-      <div class="p2" data-anim><span class="pos">2º</span><span class="num" data-contar>126</span><span class="cidade">Uberlândia</span></div>
-      <div class="p3" data-anim><span class="pos">3º</span><span class="num" data-contar>116</span><span class="cidade">Contagem</span></div>
+    <div class="vd num-lado" style="left:100px; top:320px; width:370px; height:150px; grid-template-columns:1fr; gap:6px; align-content:center; padding:0 30px 0 70px" data-anim><span class="bolha"><span class="ic" data-icone="file-stack"></span></span><span class="num" data-contar style="font-size:76px">1.199</span><span class="rotulo">solicitações</span></div>
+    <div class="vd num-lado" style="left:500px; top:320px; width:370px; height:150px; grid-template-columns:1fr; gap:6px; align-content:center; padding:0 30px 0 70px" data-anim><span class="bolha"><span class="ic" data-icone="map-pinned"></span></span><span class="num" data-contar style="font-size:76px">104</span><span class="rotulo">municípios</span></div>
+    <p class="frase-apoio" style="left:100px; top:512px; font: 700 22px/1 var(--fonte-titulo); letter-spacing:.08em; text-transform:uppercase; color:var(--azul-ses)" data-anim>Municípios com mais solicitações</p>
+    <div class="podio-deg" style="left:100px; top:560px; width:770px; height:330px">
+      <div class="p2" style="height:240px" data-anim><span class="pos">2º</span><span class="num" data-contar>126</span><span class="cidade">Uberlândia</span></div>
+      <div class="p1" style="height:330px" data-anim><span class="pos">1º</span><span class="num" data-contar>518</span><span class="cidade">Belo Horizonte</span></div>
+      <div class="p3" style="height:200px" data-anim><span class="pos">3º</span><span class="num" data-contar>116</span><span class="cidade">Contagem</span></div>
     </div>
-    <img src="assets/subass/farmacia-mapa.png" alt="Mapa de Minas Gerais com as solicitações por região" style="position:absolute; left:1030px; top:290px; width:660px" data-anim="zoom">
-    <div class="celular" style="left:950px; top:560px; width:170px; height:340px; --giro:-6deg" data-anim><div class="tela"><img src="assets/subass/farmacia-digital-icone.jpg" alt=""><b style="font-size:26px">FARMÁCIA<span>DIGITAL</span></b></div></div>
+    <img src="assets/subass/farmacia-mapa.png" alt="Mapa de Minas Gerais com as solicitações por região" style="position:absolute; left:1040px; top:290px; width:660px" data-anim="zoom">
+    <img class="recorte" src="assets/subass/farmacia-mao-celular.webp" alt="Mão segurando um celular com a Farmácia Digital" style="left:930px; top:620px; width:260px" data-anim>
+    <i class="cruz" style="left:880px; top:300px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -220,8 +197,10 @@
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="door-open"></span>Facilitar</span><h2 data-anim>Os próximos módulos</h2><p class="sub" data-anim><strong>Farmácia Aqui Pertim</strong> · Farmácia Digital</p></div>
     <img class="recorte-branco" src="assets/subass/farmacia-portal-medico-notebook.jpg" alt="Tela do Portal do Médico num notebook" style="left:100px; top:384px; width:820px" data-anim="zoom">
+    <i class="cruz" style="left:930px; top:340px" data-anim="zoom"></i>
+    <i class="cruz p l" style="left:120px; top:360px" data-anim="zoom"></i>
     <span class="selo-tela" style="left:510px; top:346px" data-anim>Portal do Médico<span class="ok"><span class="ic" data-icone="check"></span></span></span>
-    <div class="etapas-status" style="left:980px; right:100px; top:370px; grid-auto-rows:150px">
+    <div class="etapas-status vidro" style="left:980px; right:100px; top:370px; grid-auto-rows:150px">
       <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="microscope"></span></span><h4>Portal do Analista</h4><span class="estado"></span></div>
       <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="monitor-up"></span></span><h4>Cadastro de solicitações da via física</h4><span class="estado"></span></div>
       <div class="etapa-status andamento" data-anim><span class="bola"><span class="ic" data-icone="brain-circuit"></span></span><h4>IA: conferência e análise preditiva</h4><span class="estado"></span></div>
@@ -237,17 +216,17 @@
       <div class="eixo-linha" data-anim="esquerda">
         <div class="faixa-hex"><span class="hex"><svg viewBox="0 0 152 132" aria-hidden="true"><polygon points="38,2 114,2 150,66 114,130 38,130 2,66" fill="#097CC0" stroke="#fff" stroke-width="5"/></svg><span class="ic" data-icone="map-pin"></span></span><b>Aproximar</b></div>
         <i class="ligacao"></i>
-        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="syringe"></span></span><p>Realizar o piloto de descentralização dos medicamentos infusionais para a Santa Casa de BH e estruturar as experiências de descentralização em uma só política.</p></div>
+        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="syringe"></span></span><p>Realizar o piloto de descentralização dos medicamentos infusionais para a <strong style="color:var(--azul-ses)">Santa Casa de BH</strong> e estruturar as experiências de descentralização em uma só política.</p></div>
       </div>
       <div class="eixo-linha" data-anim="esquerda">
         <div class="faixa-hex"><span class="hex"><svg viewBox="0 0 152 132" aria-hidden="true"><polygon points="38,2 114,2 150,66 114,130 38,130 2,66" fill="#097CC0" stroke="#fff" stroke-width="5"/></svg><span class="ic" data-icone="shield-check"></span></span><b>Assegurar</b></div>
         <i class="ligacao"></i>
-        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="truck"></span></span><p>Aguardar a regulamentação do Sistema de Compras Expressas (Sicx) para ampliação das alternativas de aquisição de medicamentos.</p></div>
+        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="truck"></span></span><p>Aguardar a regulamentação do <strong style="color:var(--azul-ses)">Sistema de Compras Expressas (Sicx)</strong> para ampliação das alternativas de aquisição de medicamentos.</p></div>
       </div>
       <div class="eixo-linha" data-anim="esquerda">
         <div class="faixa-hex"><span class="hex"><svg viewBox="0 0 152 132" aria-hidden="true"><polygon points="38,2 114,2 150,66 114,130 38,130 2,66" fill="#097CC0" stroke="#fff" stroke-width="5"/></svg><span class="ic" data-icone="door-open"></span></span><b>Facilitar</b></div>
         <i class="ligacao"></i>
-        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="smartphone"></span></span><p>Conduzir os usuários, médicos e farmacêuticos na transição das solicitações de medicamentos especializados para o Farmácia Digital.</p></div>
+        <div class="cartao-ic"><span class="bola"><span class="ic" data-icone="smartphone"></span></span><p>Conduzir os usuários, médicos e farmacêuticos na transição das solicitações de medicamentos especializados para o <strong style="color:var(--azul-ses)">Farmácia Digital</strong>.</p></div>
       </div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
@@ -257,23 +236,29 @@
   <!-- REG · Uberlândia (Farmácia Aqui Pertim) -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg"><span class="ic" data-icone="map-pin"></span>Participação regional</span><h2 data-anim>Farmácia Aqui Pertim</h2><p class="sub" data-anim><strong>URS Uberlândia</strong></p></div>
-    <div class="blocos amplo" style="left:100px; width:1060px; top:330px; grid-template-columns:1fr 1fr">
-      <div class="bloco compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="map-pinned"></span></span>No território</h3><ul>
-        <li>Implantação gradual da descentralização</li>
-        <li>Articulação entre a Regional, os farmacêuticos e os gestores municipais</li>
-        <li>Capacitação, reuniões técnicas, monitoramento e suporte constante</li>
-        <li><strong>Desafios:</strong> capacidade administrativa, equipes e adequação de processos</li></ul></div>
-      <div class="bloco cor compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="trending-up"></span></span>O que mudou</h3><ul>
-        <li>Medicamento mais perto e mais rápido, com mais acesso e continuidade do tratamento</li>
-        <li>Mais autonomia para a gestão municipal</li>
-        <li>Melhor planejamento, compra e controle de estoque</li>
-        <li>Assistência farmacêutica mais integrada à rede de saúde</li></ul></div>
+    <div class="vd cheio" style="left:120px; top:310px; width:1000px; height:318px; padding:36px 44px 0 64px" data-anim><span class="bolha"><span class="ic" data-icone="trending-up"></span></span>
+      <h3 style="font-size:40px">O que mudou</h3>
+      <div class="itens-2x2">
+        <div><span class="bola"><span class="ic" data-icone="map-pin-check"></span></span><p>Medicamento mais perto e mais rápido, com mais acesso e continuidade do tratamento</p></div>
+        <div><span class="bola"><span class="ic" data-icone="building-2"></span></span><p>Mais autonomia para a gestão municipal</p></div>
+        <div><span class="bola"><span class="ic" data-icone="package-check"></span></span><p>Melhor planejamento, compra e controle de estoque</p></div>
+        <div><span class="bola"><span class="ic" data-icone="network"></span></span><p>Assistência farmacêutica mais integrada à rede de saúde</p></div>
+      </div>
     </div>
-    <div class="galeria" style="left:1200px; top:300px; width:500px; height:620px; grid-template-columns:1fr; grid-template-rows:1fr 1fr 1fr" data-anim="zoom">
-      <img src="assets/regionais/uberlandia-1.jpg" alt="Fachada da Farmácia de Minas">
-      <img src="assets/regionais/uberlandia-2.jpg" alt="Equipe na farmácia">
-      <img src="assets/regionais/uberlandia-3.jpg" alt="Visita técnica">
+    <div class="vd" style="left:120px; top:655px; width:1000px; height:238px; padding:26px 40px 0 64px" data-anim><span class="bolha"><span class="ic" data-icone="map-pinned"></span></span>
+      <h3>No território</h3>
+      <div class="itens-3" style="display:grid; grid-template-columns:1fr 1.25fr 1.25fr; gap:28px; margin-top:12px; font-size:22px; line-height:1.3">
+        <p style="font-size:22px">Implantação gradual da descentralização</p>
+        <p style="font-size:22px">Articulação entre a Regional, os farmacêuticos e os gestores municipais</p>
+        <p style="font-size:22px">Capacitação, reuniões técnicas, monitoramento e suporte constante</p>
+      </div>
+      <p class="linha-alerta"><span class="ic" data-icone="triangle-alert"></span><span><strong>Desafios:</strong> capacidade administrativa, equipes e adequação de processos</span></p>
     </div>
+    <div class="bolha-foto" style="left:1250px; top:290px; width:400px; height:400px" data-anim="zoom"><img src="assets/regionais/uberlandia-1.jpg" alt="Fachada da Farmácia de Minas"></div>
+    <div class="bolha-foto laranja" style="left:1180px; top:640px; width:250px; height:250px" data-anim="zoom"><img src="assets/regionais/uberlandia-2.jpg" alt="Equipe na farmácia"></div>
+    <div class="bolha-foto" style="left:1460px; top:630px; width:220px; height:220px" data-anim="zoom"><img src="assets/regionais/uberlandia-3.jpg" alt="Visita técnica"></div>
+    <i class="cruz" style="left:1200px; top:300px" data-anim="zoom"></i>
+    <i class="cruz p l" style="left:1680px; top:600px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -282,7 +267,6 @@
   <section class="slide m-canto azul" data-topico="Regulação 4.0">
     <div class="capa projeto azul" style="right:760px">
       <h1 data-anim="esquerda">Regulação 4.0</h1>
-      <p class="quem" data-anim>Laura Reis</p>
     </div>
     <img src="assets/regulacao/capa-centrais.png" alt="13 Centrais Regionais de Regulação Assistencial unidas na CORE Saúde MG" style="position:absolute; right:120px; top:190px; width:600px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
@@ -290,17 +274,17 @@
 
 
   <section class="slide m-canto azul">
-    <div class="titulo"><h2 data-anim>Do diagnóstico à política estadual</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Mais do que mudar um sistema, mudamos a forma de conduzir a regulação</p></div>
-    <div class="onda-trilha azul densa">
+    <div class="titulo longo"><h2 data-anim>Uma nova forma de organizar o acesso à saúde em Minas Gerais</h2><p class="sub" data-anim>Mais do que mudar um sistema, mudamos a forma de <strong>enxergar e conduzir a regulação</strong> no Estado de Minas Gerais</p></div>
+    <div class="onda-trilha azul densa marcos justo">
       <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="ot-3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset=".45" stop-color="#0AA0E6"/><stop offset=".8" stop-color="#0C6BAA"/><stop offset="1" stop-color="#FF8900"/></linearGradient></defs>
-        <path class="halo" stroke="url(#ot-3)" d="M-40 690 C240 690 380 570 640 600 S1010 680 1220 570 S1560 490 1840 520"/>
-        <path class="guia" stroke="url(#ot-3)" d="M-40 690 C240 690 380 570 640 600 S1010 680 1220 570 S1560 490 1840 520"/>
+        <path class="halo" stroke="url(#ot-3)" d="M-40 670 C22 663 205 623 330 630 C455 637 583 710 710 710 C837 710 963 630 1090 630 C1217 630 1345 703 1470 710 C1595 717 1778 677 1840 670"/>
+        <path class="guia" stroke="url(#ot-3)" d="M-40 670 C22 663 205 623 330 630 C455 637 583 710 710 710 C837 710 963 630 1090 630 C1217 630 1345 703 1470 710 C1595 717 1778 677 1840 670"/>
       </svg>
-      <div class="no acima" data-t=".14" data-anim="zoom"><span class="ic" data-icone="clipboard-list"></span><div class="rot"><span class="ano">2022</span><h3>Relatório Diagnóstico</h3><p>Remodelagem da governança e da gestão das Centrais Regionais de Regulação Assistencial</p></div></div>
-      <div class="no abaixo" data-t=".38" data-anim="zoom"><span class="ic" data-icone="lightbulb"></span><div class="rot"><span class="ano">2023 e 2024</span><h3>Projeto Regulação 4.0</h3><p>Construção do novo modelo de regulação assistencial e da nova ferramenta</p></div></div>
-      <div class="no acima" data-t=".62" data-anim="zoom"><span class="ic" data-icone="scale"></span><div class="rot"><span class="ano">2025</span><h3>Política Estadual de Regulação do Acesso</h3><p>Institucionalização do projeto e da mudança de paradigma</p></div></div>
-      <div class="no azul abaixo" data-t=".86" data-anim="zoom"><span class="ic" data-icone="radio-tower"></span><div class="rot"><span class="ano">2026</span><h3>CORE Saúde MG</h3><p>Capacitação da rede e entrada em operação</p></div></div>
+      <div class="no menor acima" data-t="0.1947" data-anim="zoom"><span class="ic" data-icone="clipboard-list"></span><div class="rot"><span class="ano">2022</span><h3>Relatório Diagnóstico</h3><p>Remodelagem da governança e da gestão das Centrais Regionais de Regulação Assistencial</p></div></div>
+      <div class="no menor abaixo" data-t="0.3982" data-anim="zoom"><span class="ic" data-icone="lightbulb"></span><div class="rot"><span class="ano">2023 e 2024</span><h3>Projeto Regulação 4.0</h3><p>Construção do novo modelo de regulação assistencial e da nova ferramenta</p></div></div>
+      <div class="no menor acima" data-t="0.6018" data-anim="zoom"><span class="ic" data-icone="scale"></span><div class="rot"><span class="ano">2025</span><h3>Política Estadual de Regulação do Acesso</h3><p>Institucionalização do projeto e da mudança de paradigma</p></div></div>
+      <div class="no menor azul abaixo" data-t="0.8053" data-anim="zoom"><span class="ic" data-icone="radio-tower"></span><div class="rot"><span class="ano">2026</span><h3>CORE Saúde MG</h3><p>Capacitação da rede e entrada em operação</p></div></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
@@ -336,8 +320,8 @@
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2025 · Regulação 4.0</span><h2 data-anim>A mudança virou regra do Estado</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Institucionalização</p></div>
     <div class="numeros" style="left:110px; width:680px; top:330px; grid-template-columns:1fr; gap:26px">
-      <div class="num-card azul" data-anim><span class="ic" data-icone="scale"></span><span class="de">mais de</span><span class="num medio" data-contar>5</span><span class="rotulo">Resoluções SES/MG, incluindo a Política Estadual de Regulação do Acesso à Assistência</span></div>
-      <div class="num-card" data-anim><span class="ic" data-icone="handshake"></span><span class="de">mais de</span><span class="num medio" data-contar>60</span><span class="rotulo">reuniões entre GTs e agendas com MPMG, CES, ALMG, parceiros e benchmarkings</span></div>
+      <div class="num-card azul" data-anim><span class="ic" data-icone="scale"></span><span class="num medio" data-contar>+5</span><span class="rotulo">Resoluções SES/MG, incluindo a Política Estadual de Regulação do Acesso à Assistência</span></div>
+      <div class="num-card" data-anim><span class="ic" data-icone="handshake"></span><span class="num medio" data-contar>+60</span><span class="rotulo">reuniões entre GTs e agendas com MPMG, CES, ALMG, parceiros e benchmarkings</span></div>
     </div>
     <img src="assets/regulacao/agendas-2025.jpg" alt="Reuniões e visitas técnicas da Regulação 4.0 em 2025" style="position:absolute; left:880px; top:290px; width:790px" data-anim="zoom">
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
@@ -346,47 +330,50 @@
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2026 · Capacitação Remota Estadual</span><h2 data-anim>A rede toda se preparou</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Preparação da rede para o uso do sistema em todo o estado</p></div>
-    <div class="numeros" style="left:110px; width:1040px; top:420px; grid-template-columns:1fr 1.25fr 1fr; gap:24px">
-      <div class="num-card azul" data-anim><span class="num medio" data-contar>24</span><span class="rotulo">dias de capacitação remota</span></div>
-      <div class="num-card" data-anim><span class="num medio" data-contar>21.590</span><span class="rotulo">participantes</span></div>
-      <div class="num-card azul" data-anim><span class="num medio" data-contar>47</span><span class="rotulo">capacitações realizadas</span></div>
-    </div>
-    <div class="retrato" style="left:1230px; top:300px; width:470px; height:470px" data-anim="zoom"><img src="assets/regulacao/capacitacao-2026.jpg" alt="Turma de capacitação da CORE Saúde MG"></div>
+    <div class="vd hero cheio" style="left:110px; top:370px; width:1030px; height:225px" data-anim><span class="bolha laranja"><span class="ic" data-icone="users"></span></span><span class="rot">Participantes</span><span class="num" data-contar>21.590</span></div>
+    <div class="vd num-lado" style="--col:150px; left:110px; top:625px; width:500px; height:185px" data-anim><span class="num" data-contar>24</span><span class="rotulo">dias de capacitação remota</span></div>
+    <div class="vd num-lado" style="--col:150px; left:640px; top:625px; width:500px; height:185px" data-anim><span class="num" data-contar>47</span><span class="rotulo">capacitações realizadas</span></div>
+    <i class="cruz" style="left:1150px; top:340px" data-anim="zoom"></i>
+    <div class="bolha-foto" style="left:1200px; top:350px; width:470px; height:470px" data-anim="zoom"><img src="assets/regulacao/capacitacao-2026.jpg" alt="Turma de capacitação da CORE Saúde MG"></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg" style="background:var(--azul-ses)"><span class="ic" data-icone="calendar"></span>2026 · Marcos</span><h2 data-anim>Maio de 2026: a CORE no ar</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Implantação gradual, com segurança assistencial</p></div>
-    <div class="marcos" style="left:110px; width:880px; top:320px">
-      <div class="marco" data-anim><span class="data">05/05/2026</span><h3>Início da implantação da CORE</h3><p>Transição para o novo modelo de regulação do acesso sob gestão estadual, planejada de forma gradual para garantir a continuidade do cuidado.</p></div>
-      <div class="marco" data-anim><span class="data">19/05/2026</span><h3>Entrada em operação do sistema</h3><p>A CORE Saúde MG passa a operar a regulação do acesso hospitalar de urgência e emergência.</p></div>
-    </div>
-    <div class="janela" style="left:1080px; top:300px; width:610px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>CORE Saúde MG</span></div><img src="assets/regulacao/equipe-core.jpg" alt="Equipe diante do painel da CORE MG"></div>
+    <div class="vd com-barra" style="left:110px; top:330px; width:880px; height:260px" data-anim><div class="barra-cab"><span class="ic" data-icone="calendar-check"></span>05/05/2026</div><div class="corpo"><h3>Início da implantação da CORE</h3><p>Transição para o novo modelo de regulação do acesso sob gestão estadual, planejada de forma gradual para garantir a continuidade do cuidado.</p></div></div>
+    <div class="vd com-barra" style="left:110px; top:620px; width:880px; height:260px" data-anim><div class="barra-cab laranja"><span class="ic" data-icone="radio-tower"></span>19/05/2026</div><div class="corpo"><h3>Entrada em operação do sistema</h3><p>A CORE Saúde MG passa a operar a regulação do acesso hospitalar de urgência e emergência.</p></div></div>
+    <div class="foto sem-sombra" style="left:1100px; top:330px; width:590px; height:550px; border-width:8px" data-anim="zoom"><img src="assets/regulacao/equipe-core.jpg" alt="Equipe diante do painel da CORE MG"></div>
+    <div class="cal-selo" style="left:1030px; top:290px" data-anim="zoom"><span class="mes">maio</span><span class="ano">2026</span></div>
+    <i class="cruz" style="left:1670px; top:860px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <section class="slide m-canto azul">
-    <div class="titulo"><h2 data-anim>300 profissionais, 24 horas por dia</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Equipes em escala, 7 dias por semana</p></div>
-    <div class="blocos" style="left:110px; right:110px; top:310px; grid-template-columns:1fr 1fr; gap:30px">
-      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="stethoscope"></span></span>Equipe assistencial</h3>
-        <ul style="font-size:27px; line-height:1.5">
-          <li><strong>4</strong> médicos coordenadores estaduais</li>
-          <li><strong>40</strong> médicos autoridades sanitárias</li>
-          <li><strong>195</strong> médicos auxiliares</li>
-          <li><strong>14</strong> enfermeiros</li></ul></div>
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="briefcase"></span></span>Equipe técnica e de apoio</h3>
-        <ul style="font-size:27px; line-height:1.5; columns:2; column-gap:30px">
-          <li><strong>1</strong> diretora</li>
-          <li><strong>28</strong> apoios administrativos</li>
-          <li><strong>1</strong> administrador</li>
-          <li><strong>1</strong> analista de dados</li>
-          <li><strong>2</strong> advogados</li>
-          <li><strong>6</strong> auxiliares de limpeza</li>
-          <li><strong>8</strong> porteiros</li></ul></div>
-    </div>
-    <div class="destaque" style="left:110px; top:720px; width:1580px; display:flex; align-items:center; gap:36px" data-anim><span class="num" data-contar>300</span><p style="margin:0; max-width:1100px">profissionais compõem a operação da CORE e se revezam em escalas para garantir o funcionamento <strong>24 horas por dia, 7 dias por semana</strong></p></div>
+    <div class="titulo"><h2 data-anim>A equipe da CORE</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Equipes em escala, 24 horas por dia, 7 dias por semana</p></div>
+    <div class="vd hero cheio" style="left:110px; top:350px; width:470px; height:540px; padding:0 40px 0 50px" data-anim><span class="bolha laranja"><span class="ic" data-icone="users-round"></span></span>
+      <span class="num" data-contar style="font-size:170px">300</span><p style="font-size:38px; font-weight:800; font-family:var(--fonte-titulo); margin-top:6px">profissionais</p>
+      <p style="font-size:25px; font-weight:500; margin-top:26px; padding-top:22px; border-top:2px solid rgba(255,255,255,.3)">compõem a operação da CORE e se revezam em escalas para garantir o funcionamento <strong>24 horas por dia, 7 dias por semana</strong></p></div>
+    <div class="vd equipe-grupo" style="left:620px; top:350px; width:1080px; height:236px; padding:22px 32px" data-anim>
+      <div class="cab-grupo"><span class="ic" data-icone="stethoscope" style="width:44px;height:44px;color:var(--azul-ses)"></span><h3>Equipe assistencial</h3><span class="total">253 profissionais</span></div>
+      <div class="crachas" style="grid-template-columns:repeat(4,1fr)">
+        <div class="cracha"><span class="ic" data-icone="stethoscope"></span><b>4</b><span>médicos coordenadores estaduais</span></div>
+        <div class="cracha"><span class="ic" data-icone="shield-check"></span><b>40</b><span>médicos autoridades sanitárias</span></div>
+        <div class="cracha"><span class="ic" data-icone="user-round"></span><b>195</b><span>médicos auxiliares</span></div>
+        <div class="cracha"><span class="ic" data-icone="heart-pulse"></span><b>14</b><span>enfermeiros</span></div>
+      </div></div>
+    <div class="vd equipe-grupo" style="left:620px; top:610px; width:1080px; height:280px; padding:22px 32px" data-anim>
+      <div class="cab-grupo"><span class="ic" data-icone="briefcase" style="width:44px;height:44px;color:var(--azul-ses)"></span><h3>Equipe técnica e de apoio</h3><span class="total">47 profissionais</span></div>
+      <div class="crachas" style="grid-template-columns:repeat(4,1fr)">
+        <div class="cracha"><span class="ic" data-icone="user-round-check"></span><b>1</b><span>diretora</span></div>
+        <div class="cracha"><span class="ic" data-icone="folder-open"></span><b>28</b><span>apoios administrativos</span></div>
+        <div class="cracha"><span class="ic" data-icone="clipboard-list"></span><b>1</b><span>administrador</span></div>
+        <div class="cracha"><span class="ic" data-icone="chart-column"></span><b>1</b><span>analista de dados</span></div>
+        <div class="cracha"><span class="ic" data-icone="scale"></span><b>2</b><span>advogados</span></div>
+        <div class="cracha"><span class="ic" data-icone="sparkles"></span><b>6</b><span>auxiliares de limpeza</span></div>
+        <div class="cracha"><span class="ic" data-icone="door-open"></span><b>8</b><span>porteiros</span></div>
+      </div></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -416,60 +403,70 @@
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>A espera mediana caiu pela metade</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Tempo de espera para internação</p></div>
-    <div class="quadro" style="left:110px; width:900px; top:320px" data-anim>
-      <h4>Tempo de espera para internação</h4>
-      <table class="tabela" style="font-size:34px"><tr><th></th><th>Antes · SUSfácilMG</th><th>Depois · CORE Saúde MG</th></tr>
-        <tr><td><strong>Mediana</strong></td><td>2h50</td><td><strong>1h22</strong></td></tr>
-        <tr><td><strong>Média</strong></td><td>15h26</td><td><strong>12h03</strong></td></tr></table>
+    <div class="vd hero cheio" style="left:110px; top:335px; width:780px; height:290px" data-anim><span class="bolha laranja"><span class="ic" data-icone="timer"></span></span><span class="rot">Mediana da espera</span><span class="num" data-contar>−52%</span><p>no tempo de espera para internação</p></div>
+    <div class="vd hero laranja" style="left:920px; top:335px; width:780px; height:290px" data-anim><span class="bolha"><span class="ic" data-icone="heart-pulse"></span></span><span class="rot">Óbitos em fila</span><span class="num" data-contar>−15%</span><p>de óbitos de pacientes na fila</p></div>
+    <div class="vd" style="left:110px; top:650px; width:1590px; height:235px; padding:26px 40px" data-anim>
+      <div class="ad-legenda" style="justify-content:flex-end; margin-bottom:6px"><span><i></i>Antes · SUSfácilMG</span><span><i class="depois"></i>Depois · CORE Saúde MG</span></div>
+      <div class="ad-barras" style="position:static">
+        <div class="ad-linha"><b>Mediana</b>
+          <div class="ad-barra" style="--n:0"><div class="trilho"><i style="--p:100%"></i></div><span>2h50</span></div>
+          <div class="ad-barra depois" style="--n:1"><div class="trilho"><i style="--p:48.2%"></i></div><span>1h22</span></div></div>
+        <div class="ad-linha"><b>Média</b>
+          <div class="ad-barra" style="--n:2"><div class="trilho"><i style="--p:100%"></i></div><span>15h26</span></div>
+          <div class="ad-barra depois" style="--n:3"><div class="trilho"><i style="--p:78.1%"></i></div><span>12h03</span></div></div>
+      </div>
     </div>
-    <div class="destaque" style="left:1090px; top:320px; width:600px" data-anim><span class="rot">Mediana</span><span class="num" data-contar>−52%</span><p>no tempo de espera para internação</p></div>
-    <div class="destaque laranja" style="left:1090px; top:640px; width:600px" data-anim><span class="rot">Óbitos em fila</span><span class="num" data-contar>−15%</span></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>A ferramenta não para de crescer</h2><p class="sub" data-anim><strong>CORE Saúde MG</strong> · Novos módulos e novas funcionalidades</p></div>
-    <div class="blocos" style="left:110px; width:700px; top:320px; grid-template-columns:1fr; gap:22px">
-      <div class="bloco cor" data-anim><h3 style="margin:0"><span class="bola"><span class="ic" data-icone="smartphone"></span></span>Acesso pelo cidadão</h3></div>
-      <div class="bloco cor" data-anim><h3 style="margin:0"><span class="bola"><span class="ic" data-icone="ambulance"></span></span>Transporte</h3></div>
-      <div class="bloco cor" data-anim><h3 style="margin:0"><span class="bola"><span class="ic" data-icone="calendar-check"></span></span>Eletivo Hospitalar</h3></div>
+    <p class="pilula-rot" style="left:110px; top:315px" data-anim><span class="ic" data-icone="layout-grid"></span>Novos módulos</p>
+    <div class="vd cheio" style="left:130px; top:390px; width:620px; height:140px; display:flex; align-items:center; padding:0 36px 0 82px" data-anim><span class="bolha"><span class="ic" data-icone="smartphone"></span></span><h3 style="font-size:40px">Acesso pelo cidadão</h3></div>
+    <div class="vd cheio" style="left:130px; top:565px; width:620px; height:140px; display:flex; align-items:center; padding:0 36px 0 82px" data-anim><span class="bolha"><span class="ic" data-icone="ambulance"></span></span><h3 style="font-size:40px">Transporte</h3></div>
+    <div class="vd cheio" style="left:130px; top:740px; width:620px; height:140px; display:flex; align-items:center; padding:0 36px 0 82px" data-anim><span class="bolha"><span class="ic" data-icone="calendar-check"></span></span><h3 style="font-size:40px">Eletivo Hospitalar</h3></div>
+    <p class="pilula-rot laranja" style="left:830px; top:315px" data-anim><span class="ic" data-icone="sparkles"></span>Novas funcionalidades no módulo U/E</p>
+    <div class="vd" style="left:830px; top:390px; width:870px; height:490px; padding:36px 44px" data-anim>
+      <ul class="itens-ic" style="height:100%; align-content:space-evenly; font-size:30px">
+        <li style="font-size:30px; grid-template-columns:52px 1fr; align-items:center"><span class="ic" data-icone="bed" style="width:52px;height:52px;padding:11px"></span>Previsão de liberação do leito</li>
+        <li style="font-size:30px; grid-template-columns:52px 1fr; align-items:center"><span class="ic" data-icone="search" style="width:52px;height:52px;padding:11px"></span>Consulta W.U.</li>
+        <li style="font-size:30px; grid-template-columns:52px 1fr; align-items:center"><span class="ic" data-icone="bell-ring" style="width:52px;height:52px;padding:11px"></span>Aviso de leito disponível</li>
+        <li style="font-size:30px; grid-template-columns:52px 1fr; align-items:center"><span class="ic" data-icone="heart-pulse" style="width:52px;height:52px;padding:11px"></span><span>Protocolos específicos para linhas prioritárias<br><small style="font-size:23px; color:#6B7A88">SCA, AVC, Saúde Mental e Cardioped</small></span></li>
+      </ul>
     </div>
-    <p class="frase-apoio" style="left:112px; top:276px; font-size:24px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--azul-ses)">Novos módulos</p>
-    <p class="frase-apoio" style="left:902px; top:276px; font-size:24px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--azul-ses)">Novas funcionalidades no módulo U/E</p>
-    <ul class="lista-ic" style="left:900px; right:110px; top:330px; gap:24px; font-size:29px">
-      <li data-anim><span class="bola"><span class="ic" data-icone="bed"></span></span>Previsão de liberação do leito</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="search"></span></span>Consulta W.U.</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="bell-ring"></span></span>Aviso de leito disponível</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="heart-pulse"></span></span><span>Protocolos específicos para linhas prioritárias<br><small style="font-size:24px">SCA, AVC, Saúde Mental e Cardioped</small></span></li>
-    </ul>
+    <i class="cruz" style="left:1680px; top:360px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <section class="slide m-canto azul">
-    <p class="frase" style="left:110px; top:250px; width:900px" data-anim>Uma operação estadual integrada, que torna mais visíveis <span class="grad">a demanda, a oferta e os caminhos para o cuidado</span>.</p>
-    <p class="frase-apoio" style="left:112px; top:700px; width:880px" data-anim>Cada solicitação representa uma pessoa. Cada dado ajuda a construir uma resposta melhor para o SUS mineiro.</p>
-    <div class="blocos" style="left:1080px; right:110px; top:230px; grid-template-columns:1fr; gap:24px">
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="eye"></span></span>Visibilidade</h3><p>Fila regulatória e ocupação de leitos em evidência</p></div>
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="network"></span></span>Integração</h3><p>Uma operação estadual conectada aos territórios</p></div>
-      <div class="bloco" data-anim><h3><span class="bola"><span class="ic" data-icone="users"></span></span>Pessoas</h3><p>Profissionais que fazem a CORE acontecer 24 horas por dia, 7 dias por semana</p></div>
-    </div>
+    <p class="frase" style="left:110px; top:330px; width:820px; font-size:60px" data-anim>Uma operação estadual integrada, que torna mais visíveis <span class="grad">a demanda, a oferta e os caminhos para o cuidado</span>.</p>
+    <p class="frase-apoio" style="left:110px; top:720px; width:800px; padding-left:28px; border-left:6px solid #FF8900" data-anim>Cada solicitação representa uma pessoa. Cada dado ajuda a construir uma resposta melhor para o SUS mineiro.</p>
+    <div class="vd" style="left:1060px; top:300px; width:640px; height:170px; padding:0 36px 0 80px; display:flex; flex-direction:column; justify-content:center" data-anim><span class="bolha"><span class="ic" data-icone="eye"></span></span><h3>Visibilidade</h3><p style="font-size:24px; margin-top:8px">Fila regulatória e ocupação de leitos em evidência</p></div>
+    <div class="vd" style="left:1060px; top:500px; width:640px; height:170px; padding:0 36px 0 80px; display:flex; flex-direction:column; justify-content:center" data-anim><span class="bolha"><span class="ic" data-icone="network"></span></span><h3>Integração</h3><p style="font-size:24px; margin-top:8px">Uma operação estadual conectada aos territórios</p></div>
+    <div class="vd cheio" style="left:1060px; top:700px; width:640px; height:170px; padding:0 36px 0 80px; display:flex; flex-direction:column; justify-content:center" data-anim><span class="bolha"><span class="ic" data-icone="users"></span></span><h3>Pessoas</h3><p style="font-size:24px; margin-top:8px">Profissionais que fazem a CORE acontecer 24 horas por dia, 7 dias por semana</p></div>
+    <i class="cruz" style="left:1000px; top:280px" data-anim="zoom"></i>
+    <i class="cruz p l" style="left:1690px; top:880px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>O que dizem sobre a CORE</h2><p class="sub" data-anim><strong>Regulação 4.0</strong> · Na imprensa e nos municípios</p></div>
-    <div class="foto" style="left:150px; top:310px; width:1100px; height:605px; background:#F4F9FC" data-anim="zoom"><video src="assets/videos/regulacao-manchete-core.mp4" poster="assets/videos/regulacao-manchete-core.jpg" playsinline preload="auto" data-reiniciar onclick="this.paused?this.play():this.pause()" style="cursor:pointer" aria-label="Itatiaia, 21/05/2026: Varginha adota novo sistema para regulação de vagas na saúde"></video></div>
-    <div class="foto" style="left:1370px; top:280px; width:388px; height:650px" data-anim="zoom"><video src="assets/videos/regulacao-secretario-nanuque.mp4" poster="assets/videos/regulacao-secretario-nanuque.jpg" playsinline preload="auto" data-reiniciar onclick="this.paused?this.play():this.pause()" style="cursor:pointer" aria-label="Depoimento de Ricardo Viana, secretário municipal de Nanuque"></video></div>
+    <p class="pilula-rot" style="left:110px; top:315px" data-anim><span class="ic" data-icone="newspaper"></span>Na imprensa</p>
+    <div class="vd" style="left:110px; top:385px; width:900px; height:505px; padding:12px; overflow:hidden" data-anim="zoom"><video src="assets/videos/regulacao-manchete-core.mp4" poster="assets/videos/regulacao-manchete-core.jpg" playsinline preload="auto" data-reiniciar onclick="this.paused?this.play():this.pause()" style="display:block; width:100%; height:100%; object-fit:cover; border-radius:18px; cursor:pointer" aria-label="Itatiaia, 21/05/2026: Varginha adota novo sistema para regulação de vagas na saúde"></video></div>
+    <p class="pilula-rot laranja" style="left:1080px; top:315px" data-anim><span class="ic" data-icone="map-pin"></span>Nos municípios</p>
+    <div class="bolha-foto laranja" style="left:1080px; top:385px; width:300px; height:505px; border-radius:34px" data-anim="zoom"><video src="assets/videos/regulacao-secretario-nanuque.mp4" poster="assets/videos/regulacao-secretario-nanuque.jpg" playsinline preload="auto" data-reiniciar onclick="this.paused?this.play():this.pause()" style="display:block; width:100%; height:100%; object-fit:cover; cursor:pointer" aria-label="Depoimento de Ricardo Viana, secretário municipal de Nanuque"></video></div>
+    <div class="vd cheio" style="left:1410px; top:600px; width:290px; height:220px; padding:24px 26px; display:flex; flex-direction:column; justify-content:center" data-anim><span class="aspas-mini" style="font:800 80px/.6 var(--fonte-titulo); color:#FFD27A">“</span><h3 style="font-size:28px; margin-top:8px">Ricardo Viana</h3><p style="font-size:20px; margin-top:6px">Secretário Municipal de Nanuque</p></div>
+    <i class="cruz" style="left:1030px; top:360px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
 <!-- PENDÊNCIAS (lacunas e dúvidas de dados, 03/12/2026):
      1. [resolvido em 04/12] Vídeos da pág. 13 (depoimento de Ricardo Viana e card da Itatiaia) recebidos do Paulo e embutidos.
-     2. "+5 Resoluções" e "+60 Reuniões": o "+" é "mais de"? Escrito como "mais de".
+     2. [resolvido em 07/12] "+5 Resoluções" e "+60 Reuniões": escritos com "+", como pediu o Paulo.
      3. [removido do slide em 03/12] Período dos resultados (46.536, 647.469, +200, 1.521 estabelecimentos, 631 municípios) e dos tempos antes × depois.
      4. [543 removido do slide em 03/12] "15% · 543 pacientes": 543 é a redução absoluta de óbitos ou o total de óbitos em fila?
      5. "+65 milhões de registros em 6 meses" × deck da ATI (dia 1): "+500 mil registros" em out/2026.
@@ -480,23 +477,26 @@
   <!-- REG · Sete Lagoas (Regulação 4.0, parte 1: desafios e estratégias; o slide do Canva é único para JF e Sete Lagoas) -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg"><span class="ic" data-icone="map-pin"></span>Participação regional</span><h2 data-anim>Regulação 4.0</h2><p class="sub" data-anim><strong>URS Sete Lagoas e URS Juiz de Fora</strong> · Desafios e estratégias</p></div>
-    <div class="blocos" style="left:100px; right:100px; top:320px; grid-template-columns:1fr 1.2fr">
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="triangle-alert"></span></span>Desafios</h3><ul>
-        <li>Aproximação com a central municipal de Juiz de Fora</li>
-        <li>Resistência à mudança por parte dos prestadores</li>
-        <li>Representar a grade para a CORE onde há regulação municipal</li>
-        <li>Bloqueio inadvertido de leitos</li>
-        <li>Reduzir o impacto da implantação da CORE</li>
-        <li>Baixa atuação dos NIR e da supervisão de leitos</li>
-        <li>Baixa resolubilidade dos HPP e sobrecarga dos hospitais microrregionais</li></ul></div>
-      <div class="bloco cor compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="lightbulb"></span></span>Estratégias</h3><ul>
-        <li>Fazer os prestadores se sentirem parte do processo</li>
-        <li>Treinamentos presenciais intensivos, visitas técnicas e suporte (quase) 24h</li>
-        <li>Supervisão diária do processo regulatório, com sinalização para a mesa reguladora</li>
-        <li>Monitoramento, reporte, visita mensal aos hospitais, desbloqueio de leitos pela CASES e adequação do CNES</li>
-        <li>Capacitação in loco de todos os prestadores da RUE antes da implantação</li>
-        <li>Atuação "corpo a corpo" da CASES e formação dos profissionais envolvidos</li>
-        <li>Visitas técnicas "ampliadas" aos estabelecimentos da RUE após a implantação da CORE</li></ul></div>
+    <div class="vd laranja" style="left:120px; top:330px; width:600px; height:560px; padding:30px 34px 0 70px" data-anim><span class="bolha"><span class="ic" data-icone="triangle-alert"></span></span>
+      <h3 style="font-size:36px">Desafios</h3>
+      <ul class="itens-ic" style="margin-top:20px; gap:13px; color:#fff">
+        <li><span class="ic" data-icone="x"></span>Aproximação com a central municipal de Juiz de Fora</li>
+        <li><span class="ic" data-icone="x"></span>Resistência à mudança por parte dos prestadores</li>
+        <li><span class="ic" data-icone="x"></span>Representar a grade para a CORE onde há regulação municipal</li>
+        <li><span class="ic" data-icone="x"></span>Bloqueio inadvertido de leitos</li>
+        <li><span class="ic" data-icone="x"></span>Reduzir o impacto da implantação da CORE</li>
+        <li><span class="ic" data-icone="x"></span>Baixa atuação dos NIR e da supervisão de leitos</li>
+        <li><span class="ic" data-icone="x"></span>Baixa resolubilidade dos HPP e sobrecarga dos hospitais microrregionais</li>
+      </ul></div>
+    <p class="cab-col" style="left:770px; top:325px" data-anim><span class="ic" data-icone="lightbulb"></span>Estratégias</p>
+    <div class="ladrilhos" style="left:770px; right:100px; top:395px; height:495px; grid-auto-rows:1fr">
+      <div class="ladrilho" data-anim><b>1</b><span>Fazer os prestadores se sentirem parte do processo</span></div>
+      <div class="ladrilho" data-anim><b>2</b><span>Treinamentos presenciais intensivos, visitas técnicas e suporte (quase) 24h</span></div>
+      <div class="ladrilho" data-anim><b>3</b><span>Supervisão diária do processo regulatório, com sinalização para a mesa reguladora</span></div>
+      <div class="ladrilho" data-anim><b>4</b><span>Monitoramento, reporte, visita mensal aos hospitais, desbloqueio de leitos pela CASES e adequação do CNES</span></div>
+      <div class="ladrilho" data-anim><b>5</b><span>Capacitação in loco de todos os prestadores da RUE antes da implantação</span></div>
+      <div class="ladrilho" data-anim><b>6</b><span>Atuação "corpo a corpo" da CASES e formação dos profissionais envolvidos</span></div>
+      <div class="ladrilho largo" data-anim><b>7</b><span>Visitas técnicas "ampliadas" aos estabelecimentos da RUE após a implantação da CORE</span></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
@@ -505,20 +505,19 @@
   <!-- REG · Juiz de Fora (Regulação 4.0, parte 2: resultados) -->
   <section class="slide m-canto azul">
     <div class="titulo"><span class="etiqueta-reg"><span class="ic" data-icone="map-pin"></span>Participação regional</span><h2 data-anim>Regulação 4.0</h2><p class="sub" data-anim><strong>URS Juiz de Fora e URS Sete Lagoas</strong> · Resultados</p></div>
-    <div class="num-card azul" style="position:absolute; left:100px; top:320px; width:380px" data-anim><span class="num" data-contar>−40%</span><span class="rotulo">nos bloqueios de leitos</span></div>
-    <div class="bloco cor compacto" style="position:absolute; left:520px; top:320px; width:640px" data-anim><h3><span class="bola"><span class="ic" data-icone="circle-check"></span></span>Resultados</h3><ul>
-      <li>Cogestão efetiva da regulação</li>
-      <li>Apropriação da ferramenta, menos demandas e retornos positivos</li>
-      <li>Menos encaminhamentos incorretos e interferências da CASES</li>
-      <li>Menos resistência à mudança por parte dos prestadores</li>
-      <li>Laudos mais qualificados, com menos contestações infundadas e bloqueios de leitos</li>
-      <li>Municípios-polo conhecendo melhor a RUE e início da contrarreferência dos hospitais microrregionais para os HPP</li></ul></div>
-    <div class="galeria" style="left:100px; top:600px; width:380px; height:320px; grid-template-columns:1fr" data-anim="zoom">
-      <img src="assets/regionais/reg40-1.jpg" alt="Capacitação da CORE">
-    </div>
-    <div class="galeria" style="left:1200px; top:360px; width:500px; height:500px; grid-template-columns:1fr" data-anim="zoom">
-      <img src="assets/regionais/reg40-2.jpg" alt="Encontros com os prestadores" style="object-fit:contain; background:#fff">
-    </div>
+    <div class="vd hero laranja" style="left:120px; top:330px; width:520px; height:270px" data-anim><span class="bolha"><span class="ic" data-icone="bed-double"></span></span><span class="rot">Bloqueios de leitos</span><span class="num" data-contar style="font-size:130px">−40%</span></div>
+    <div class="vd" style="left:680px; top:330px; width:1020px; height:560px; padding:36px 44px 0 64px" data-anim><span class="bolha"><span class="ic" data-icone="circle-check"></span></span>
+      <h3 style="font-size:36px">Resultados</h3>
+      <ul class="itens-ic" style="margin-top:30px; grid-template-columns:1fr 1fr; gap:40px 40px">
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Cogestão efetiva da regulação</li>
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Apropriação da ferramenta, menos demandas e retornos positivos</li>
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Menos encaminhamentos incorretos e interferências da CASES</li>
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Menos resistência à mudança por parte dos prestadores</li>
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Laudos mais qualificados, com menos contestações infundadas e bloqueios de leitos</li>
+        <li style="font-size:26px; grid-template-columns:42px 1fr"><span class="ic" data-icone="check" style="width:42px;height:42px"></span>Municípios-polo conhecendo melhor a RUE e início da contrarreferência dos hospitais microrregionais para os HPP</li>
+      </ul></div>
+    <div class="bolha-foto" style="left:150px; top:630px; width:260px; height:260px" data-anim="zoom"><img src="assets/regionais/reg40-1.jpg" alt="Capacitação da CORE"></div>
+    <div class="bolha-foto laranja" style="left:400px; top:650px; width:230px; height:230px; --foco:100% 0%" data-anim="zoom"><img src="assets/regionais/reg40-2.jpg" alt="Encontros com os prestadores" style="object-position:100% 0; transform:scale(2); transform-origin:100% 0"></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -557,11 +556,13 @@
   <!-- pág. 16 · como funciona -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Escolher, respeitar a fila e avaliar</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Como funciona</p></div>
-    <div class="blocos amplo" style="left:110px; right:110px; top:330px; grid-template-columns:repeat(3,1fr); gap:34px">
-      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="hospital"></span></span>Oportunizar a escolha do hospital</h3><p>Desenvolvimento de ferramenta informatizada</p></div>
-      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="list-ordered"></span></span>Respeitar a regulação do acesso</h3><p>Respeito às filas e à priorização, capacitação dos municípios e das URS. Piloto em Montes Claros</p></div>
-      <div class="bloco cor" data-anim><h3><span class="bola"><span class="ic" data-icone="clipboard-check"></span></span>Avaliar a escolha e a assistência recebida</h3><p>Resposta a questionários por meio da ferramenta informatizada</p></div>
-    </div>
+    <div class="vd cheio" style="left:130px; top:330px; width:640px; height:160px; display:flex; align-items:center; padding:0 36px 0 84px" data-anim><span class="bolha"><span class="ic" data-icone="hospital"></span></span><h3 style="font-size:36px">Oportunizar a escolha do hospital</h3></div>
+    <div class="vd" style="left:800px; top:330px; width:900px; height:160px; display:flex; align-items:center; padding:0 44px" data-anim><p>Desenvolvimento de ferramenta informatizada</p></div>
+    <div class="vd cheio" style="left:130px; top:520px; width:640px; height:160px; display:flex; align-items:center; padding:0 36px 0 84px" data-anim><span class="bolha"><span class="ic" data-icone="list-ordered"></span></span><h3 style="font-size:36px">Respeitar a regulação do acesso</h3></div>
+    <div class="vd" style="left:800px; top:520px; width:900px; height:160px; display:flex; align-items:center; padding:0 44px" data-anim><p>Respeito às filas e à priorização, capacitação dos municípios e das URS. Piloto em Montes Claros</p></div>
+    <div class="vd cheio" style="left:130px; top:710px; width:640px; height:160px; display:flex; align-items:center; padding:0 36px 0 84px" data-anim><span class="bolha"><span class="ic" data-icone="clipboard-check"></span></span><h3 style="font-size:36px">Avaliar a escolha e a assistência recebida</h3></div>
+    <div class="vd" style="left:800px; top:710px; width:900px; height:160px; display:flex; align-items:center; padding:0 44px" data-anim><p>Resposta a questionários por meio da ferramenta informatizada</p></div>
+    <i class="cruz" style="left:1680px; top:300px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -569,12 +570,12 @@
   <!-- pág. 17 · piloto (print do sistema recortado do Canva) -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>O piloto</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Montes Claros</p></div>
-    <ul class="lista-ic" style="left:110px; width:640px; top:350px; gap:40px; font-size:32px">
-      <li data-anim><span class="bola"><span class="ic" data-icone="calendar-range"></span></span><span><strong>4 meses</strong> de execução do piloto, de agosto a novembro de 2025</span></li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="scissors"></span></span><span><strong>5 procedimentos</strong> de cirurgia geral (hérnia e vesícula)</span></li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="handshake"></span></span><span>Pactuação na <strong>CIB-SUS/MG</strong></span></li>
-    </ul>
-    <div class="janela" style="left:820px; top:320px; width:880px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>SUS Escolha</span></div><img src="assets/sus-escolha/sistema.jpg" alt="Tela inicial do sistema SUS Escolha: Seja bem-vindo(a) ao SUS Escolha"></div>
+    <div class="vd hero cheio" style="left:120px; top:330px; width:600px; height:250px" data-anim><span class="bolha laranja"><span class="ic" data-icone="calendar-range"></span></span><span class="num" data-contar style="font-size:84px">4 meses</span><p>de execução do piloto, de agosto a novembro de 2025</p></div>
+    <div class="vd num-lado" style="--col:auto; left:120px; top:610px; width:600px; height:130px; padding:0 30px 0 70px" data-anim><span class="bolha"><span class="ic" data-icone="scissors"></span></span><span class="num" data-contar style="font-size:80px">5</span><span class="rotulo">procedimentos de cirurgia geral (hérnia e vesícula)</span></div>
+    <div class="vd num-lado" style="--col:auto; left:120px; top:770px; width:600px; height:120px; padding:0 30px 0 70px" data-anim><span class="bolha"><span class="ic" data-icone="handshake"></span></span><span class="rotulo" style="grid-column:1 / -1">Pactuação na <strong>CIB-SUS/MG</strong></span></div>
+    <div class="janela sem-sombra" style="left:790px; top:330px; width:910px" data-anim="zoom"><div class="barra"><i></i><i></i><i></i><span>SUS Escolha</span></div><img src="assets/sus-escolha/sistema.jpg" alt="Tela inicial do sistema SUS Escolha: Seja bem-vindo(a) ao SUS Escolha"></div>
+    <i class="cruz" style="left:760px; top:300px" data-anim="zoom"></i>
+    <i class="cruz p l" style="left:1690px; top:880px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -582,15 +583,11 @@
   <!-- pág. 18 · resultados -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Escolheram e aprovaram</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Resultados do piloto</p></div>
-    <div class="numeros" style="left:110px; right:110px; top:300px; grid-template-columns:1fr 1fr; gap:30px">
-      <div class="num-card azul" data-anim><span class="ic" data-icone="users"></span><span class="num" data-contar>1.210</span><span class="rotulo">pacientes escolheram o hospital</span></div>
-      <div class="num-card azul" data-anim><span class="ic" data-icone="bed-double"></span><span class="num" data-contar>366</span><span class="rotulo">cirurgias realizadas</span></div>
-    </div>
-    <div class="numeros" style="left:110px; right:110px; top:640px; grid-template-columns:repeat(3,1fr); gap:30px">
-      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>96%</span><span class="rotulo">de aprovação do processo de escolha</span></div>
-      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>85</span><span class="rotulo">questionários respondidos</span></div>
-      <div class="num-card" style="padding:22px 30px" data-anim><span class="num medio" data-contar>99%</span><span class="rotulo">recomendam o hospital escolhido</span></div>
-    </div>
+    <div class="vd hero cheio" style="left:120px; top:330px; width:775px; height:270px" data-anim><span class="bolha laranja"><span class="ic" data-icone="users"></span></span><span class="num" data-contar style="font-size:130px">1.210</span><p>pacientes escolheram o hospital</p></div>
+    <div class="vd hero cheio" style="left:925px; top:330px; width:775px; height:270px" data-anim><span class="bolha laranja"><span class="ic" data-icone="bed-double"></span></span><span class="num" data-contar style="font-size:130px">366</span><p>cirurgias realizadas</p></div>
+    <div class="vd hero laranja" style="left:120px; top:630px; width:505px; height:260px" data-anim><span class="num" data-contar style="font-size:100px">96%</span><p>de aprovação do processo de escolha</p></div>
+    <div class="vd hero laranja" style="left:658px; top:630px; width:505px; height:260px" data-anim><span class="num" data-contar style="font-size:100px">85</span><p>questionários respondidos</p></div>
+    <div class="vd hero laranja" style="left:1195px; top:630px; width:505px; height:260px" data-anim><span class="num" data-contar style="font-size:100px">99%</span><p>recomendam o hospital escolhido</p></div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -598,8 +595,16 @@
   <!-- pág. 19 · o que os pacientes disseram -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>O que os pacientes disseram</h2><p class="sub" data-anim><strong>SUS Escolha</strong> · Questionários do piloto</p></div>
-    <blockquote class="citacao-despedida" style="left:110px; top:300px; width:700px; height:580px; padding:50px 56px" data-anim="esquerda"><span class="aspas">“</span><p style="font-size:32px; line-height:1.4">Cada avanço e meios de facilidade para atendimento e realização dos procedimentos que resolvam as necessidades de saúde dos usuários do SUS são <strong>merecedores de reconhecimento</strong> dessa prestação com eficiência…</p></blockquote>
-    <blockquote class="citacao-despedida" style="left:860px; top:300px; width:830px; height:580px; padding:50px 56px; background:linear-gradient(150deg,#0C6BAA,#0B4F9E)" data-anim="esquerda"><span class="aspas">“</span><p style="font-size:29px; line-height:1.4">Eu estou muito feliz pela forma como consegui ter acesso às informações e agendamentos do risco cirúrgico; em momentos de dor como tenho vivido, trouxe estabilidade e <strong>segurança no meu processo de espera pela cirurgia</strong>. Deus abençoe a todos que trabalham pelo SUS. <strong>Gratidão</strong> é o que resume o meu sentimento.</p></blockquote>
+    <figure class="depo" style="left:120px; top:330px; width:720px; height:540px" data-anim="esquerda">
+      <span class="aspas">“</span>
+      <blockquote>Cada avanço e meios de facilidade para atendimento e realização dos procedimentos que resolvam as necessidades de saúde dos usuários do SUS são <strong>merecedores de reconhecimento</strong> dessa prestação com eficiência…</blockquote>
+      <figcaption><span class="avatar"><span class="ic" data-icone="user-round"></span></span><span><b>Paciente do piloto</b><small>Questionário do SUS Escolha · Montes Claros</small></span></figcaption>
+    </figure>
+    <figure class="depo cheio" style="left:880px; top:330px; width:820px; height:540px" data-anim="esquerda">
+      <span class="aspas">“</span>
+      <blockquote>Eu estou muito feliz pela forma como consegui ter acesso às informações e agendamentos do risco cirúrgico; em momentos de dor como tenho vivido, trouxe estabilidade e <strong>segurança no meu processo de espera pela cirurgia</strong>. Deus abençoe a todos que trabalham pelo SUS. <strong>Gratidão</strong> é o que resume o meu sentimento.</blockquote>
+      <figcaption><span class="avatar"><span class="ic" data-icone="user-round"></span></span><span><b>Paciente do piloto</b><small>Questionário do SUS Escolha · Montes Claros</small></span></figcaption>
+    </figure>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
@@ -607,11 +612,11 @@
   <!-- pág. 20 · desafios -->
   <section class="slide m-canto azul">
     <div class="titulo"><h2 data-anim>Desafios que permanecem</h2><p class="sub" data-anim><strong>SUS Escolha</strong></p></div>
-    <ul class="lista-ic" style="left:110px; width:1200px; top:360px; gap:56px; font-size:40px">
-      <li data-anim><span class="bola"><span class="ic" data-icone="star"></span></span>Avaliação dos pacientes sobre os atendimentos recebidos na rede SUS</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="award"></span></span>Reconhecimento dos serviços prestados com qualidade</li>
-      <li data-anim><span class="bola"><span class="ic" data-icone="network"></span></span>Integração das ferramentas de regulação do acesso</li>
-    </ul>
+    <div class="vd" style="left:120px; top:420px; width:510px; height:400px; padding:110px 40px 0 44px" data-anim><span class="desafio-n">01</span><span class="bolha laranja" style="left:40px; top:-44px; width:104px; height:104px"><span class="ic" data-icone="star" style="width:48px;height:48px"></span></span><h3 style="font-size:38px; line-height:1.15">Avaliação dos pacientes sobre os atendimentos recebidos na rede SUS</h3></div>
+    <div class="vd cheio" style="left:655px; top:420px; width:510px; height:400px; padding:110px 40px 0 44px" data-anim><span class="desafio-n">02</span><span class="bolha" style="left:40px; top:-44px; width:104px; height:104px"><span class="ic" data-icone="award" style="width:48px;height:48px"></span></span><h3 style="font-size:38px; line-height:1.15">Reconhecimento dos serviços prestados com qualidade</h3></div>
+    <div class="vd" style="left:1190px; top:420px; width:510px; height:400px; padding:110px 40px 0 44px" data-anim><span class="desafio-n">03</span><span class="bolha laranja" style="left:40px; top:-44px; width:104px; height:104px"><span class="ic" data-icone="network" style="width:48px;height:48px"></span></span><h3 style="font-size:38px; line-height:1.15">Integração das ferramentas de regulação do acesso</h3></div>
+    <i class="cruz" style="left:1690px; top:390px" data-anim="zoom"></i>
+    <i class="cruz p l" style="left:100px; top:850px" data-anim="zoom"></i>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 <!-- SUS Escolha: números como estão no Canva; depoimento 2 com "estabilidade" e "é" corrigidos (ok do Paulo, 04/12/2026). -->
