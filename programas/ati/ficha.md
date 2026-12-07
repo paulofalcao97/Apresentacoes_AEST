@@ -31,3 +31,10 @@ Deck: `decks/2026-12-10-encontro-gerencial-dia-1/dados/fonte-ati.html`. Metáfor
 - Organograma com as fotos dos quatro coordenadores nos núcleos. "1º modelo estadual de saúde digital" em cartão azul.
 - Linhas do tempo (Farmácia Digital, CORE, percurso da Rede): o que ainda não aconteceu ("próximo", "em teste", "2027 →") aparece com bolinha vazada.
 - Laudos de mamografia no layout da pág. 19 do Canva "Modelos Alessa" (DAHb9NLGdqE), em laranja.
+
+### A-B-SES-Dados (rodada de 07/12/2026)
+- Capa sem nome de apresentador (o pedido do nome foi retirado pelo Paulo em 07/12/2026).
+- "Como começou": Pessoas (alfabetização em dados), Processos (governança de dados) e Tecnologia (Data Lake, Rede de Dados em Saúde).
+- Capacitação: "Incorporada à rotina da SES como processo contínuo".
+- RMDS: produtos entregues só com ícone (sem mockups de tela), a pedido do Paulo em 07/12/2026.
+- Pouso Alegre (SUS Digital) passou para a moldura laranja.

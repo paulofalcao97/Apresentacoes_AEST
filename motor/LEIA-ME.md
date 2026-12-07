@@ -348,3 +348,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.pontos.encher` | Grade toda esmaecida e os pontos "on" se pintando de laranja em ordem. ATI · 673. |
 | `.grade.miuda.tudo` + `.techday` | Grade 3×3 de altura fixa e cartão laranja do compromisso na mesma altura. ATI · Tudo o que fica. |
 | Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |
+| `.dados-capa` (`.hx-fundo`, `.hx-contorno`, `.hx-mini`) | Capa: o contorno do hexágono se desenha, o laranja preenche, o hexágono pequeno encaixa e o ícone sobe; título entra junto (~1,8 s). A-B-SES-Dados. |
+| `.trilho-dados` (`.td-rotulos`, `.td-cards`, `.td-ponto`) | Quatro cards ligados por linha; rótulos de grupo com colchete. Sem clique: o ponto corre sozinho pela linha, a seta pisca e cada card acende em laranja quando ele chega (~7 s). A-B-SES-Dados · Como começou. |
+| `.estrada-passos` (com `.onda-trilha`) | A faixa escura da trilha se desenha até cada marco (um clique por marco, `data-clique` nos `.no`); `.no.carimbo` entra como carimbo; no fim, a estrada segue até a borda. A-B-SES-Dados · reformulação. |
+| `.dados-degraus` | Cards dos degraus sobem um a um, do mais baixo ao mais alto. A-B-SES-Dados · Como está hoje. |
+| `.rmds-faixa` + `.prod-dados` (`.pd`, `.pd-ic`) | Faixa larga da rede e, abaixo, produtos com ícone grande em círculo, nome e itens. A-B-SES-Dados · RMDS. |
+| `.pouso-alegre` (`.pa-nums` > `.pa-num`, `.pa-res`, `.pa-des`, `.pa-fotos`) | Participação regional: faixa de quatro números em cima; resultados, desafios e duas fotos empilhadas embaixo. |
+| `.bloco.res-km` (`.rk-rot`, `.rk-leg`) | Card de resultado com um número em destaque e o restante como lista abaixo de um fio. TeleMais · Uberaba. |
+| `.num-card.compacto` (revisto) | Na SUBVS todo card compacto empilha sobretítulo, número (sem quebrar) e legenda, inclusive os `.linha`. |
+| `.painel-esq.distribuir` | Painel da esquerda com o conteúdo do topo à base, alinhado aos cards da direita. |
+| `.onda-trilha.marcos.justo.fecho-equipe` | Trilha de encerramento com rótulos centrados sob os nós. SUBVS. |

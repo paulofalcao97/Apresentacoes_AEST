@@ -303,16 +303,6 @@
   </section>
 
 
-  <!-- Com a palavra, os mineiros! · pág. 4 do Canva "Fundos evento" (DAHcne1Q6qw) · abre cada vídeo de cidadão -->
-  <section class="slide fundo-tela">
-    <img src="assets/fundos/com-a-palavra-os-mineiros.jpg" alt="Com a palavra, os mineiros!">
-  </section>
-
-  <!-- SUBRAS · Vídeo Hemodiálise e Transporta SUS (Norte e Noroeste), Isaque Manoel dos Reis, 1 min 42 s: toca ao entrar e passa sozinho -->
-  <section class="slide video">
-    <video src="assets/videos/subras-hemodialise.mp4" poster="assets/videos/subras-hemodialise.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video>
-  </section>
-
 <!-- @@opera-mais -->
   <!-- ================= Opera Mais, Minas Gerais (Rosana Parra, 6 min) ================= -->
   <section class="slide m-canto azul">
@@ -1774,8 +1764,8 @@
         <p>Aprovação na CIB e no PATE, integração ao PAR do SUS Digital e webinários formativos para a rede</p></div>
     </div>
     <p class="frase-apoio" style="left:104px; top:800px; width:1040px; font-size:22px" data-anim><strong>Governança regionalizada.</strong> Intersetorial: HC-UFTM, URS e SMS. Intrassetorial: ASPAR, AEST, SUBRAS (SAPS e SAE) e ATI (NSDIGI).</p>
-    <div class="bloco cor compacto" style="position:absolute; left:1180px; right:100px; top:330px" data-anim><h3><span class="bola"><span class="ic" data-icone="circle-check"></span></span>Resultados</h3>
-      <span class="grande" style="font-size:54px" data-contar>158.132,2 km</span><p>que os pacientes deixaram de percorrer</p><ul>
+    <div class="bloco cor res-km" style="position:absolute; left:1180px; right:100px; top:330px; height:560px" data-anim><span class="rk-rot"><span class="ic" data-icone="circle-check"></span>Resultados</span>
+      <span class="grande" data-contar>158.132,2 km</span><p class="rk-leg">que os pacientes deixaram de percorrer</p><ul>
       <li>Mais de 70% dos atendimentos resolvidos sem deslocamento</li>
       <li>HC-UFTM consolidado nas políticas estaduais e federais</li>
       <li>Teleducação implantada</li>
@@ -2213,96 +2203,114 @@
 
 <!-- @@absesdados -->
   <!-- ================= A-B-SES-Dados (Guilherme, ATI, 8 min) ================= -->
-  <section class="slide m-canto">
+  <section class="slide m-canto dados-capa">
+    <!-- Capa: o contorno do hexágono se desenha, o laranja preenche, o hexágono pequeno encaixa e o ícone sobe;
+         o título entra junto. Estático: selo e título. -->
     <div class="capa projeto" style="right:620px">
-      <h1 data-anim="esquerda">A-B-SES-Dados</h1>
+      <h1 data-anim>A-B-SES-Dados</h1>
     </div>
-    <div class="selo-hex" style="right:200px" data-anim="zoom">
-      <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
-        <defs><linearGradient id="hx-16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AA0E6"/><stop offset="1" stop-color="#0C6BAA"/></linearGradient></defs>
-        <polygon points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-16)"/>
-        <polygon points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#097CC0" stroke="#fff" stroke-width="8"/>
-      </svg>
-      <span class="ic" data-icone="database" style="margin-top:-45px"></span>
+    <div class="selo-hex" style="right:200px">
+      <div class="absorve">
+        <svg class="hex" viewBox="0 0 300 300" aria-hidden="true">
+          <defs><linearGradient id="hx-16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA53A"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>
+          <polygon class="hx-fundo" points="270,170 210,274 90,274 30,170 90,66 210,66" fill="url(#hx-16)"/>
+          <polygon class="hx-contorno" points="270,170 210,274 90,274 30,170 90,66 210,66" pathLength="1" fill="none" stroke="#FF8900" stroke-width="6" stroke-linejoin="round"/>
+          <polygon class="hx-mini" points="290,58 267,98 221,98 198,58 221,18 267,18" fill="#E86A00" stroke="#fff" stroke-width="8"/>
+        </svg>
+        <span class="ic" data-icone="database" style="margin-top:-45px"></span>
+      </div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <section class="slide m-canto">
+  <section class="slide m-canto dados-trilho">
+    <!-- Uma linha fina se desenha por trás dos cards; sozinho, um ponto laranja percorre a linha:
+         a seta pisca quando ele passa e o card acende (do cinza claro para o laranja) quando ele chega. -->
     <div class="titulo"><h2 data-anim>A-B-SES-Dados</h2><p class="sub" data-anim>Como começou</p></div>
-    <div class="fluxo" style="left:110px; right:110px; top:380px" data-anim>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="users"></span></span><h3>Pessoas</h3><p>Alfabetização em dados</p></div><span class="ic seta" data-icone="chevron-right" data-anim></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="settings"></span></span><h3>Processos</h3><p>Governança de dados</p></div><span class="ic seta" data-icone="chevron-right" data-anim></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="database"></span></span><h3>Tecnologia</h3><p>Data Lake</p></div><span class="ic seta" data-icone="chevron-right" data-anim></span>
-      <div class="passo-card laranja"><span class="bola"><span class="ic" data-icone="network"></span></span><h3>Tecnologia</h3><p>Rede de Dados em Saúde</p></div>
+    <div class="trilho-dados" style="left:110px; right:110px; top:450px">
+      <div class="td-rotulos" data-anim><span style="grid-column:1">Pessoas</span><span style="grid-column:3">Processos</span><span style="grid-column:5 / 8">Tecnologia</span></div>
+      <div class="td-linha"></div>
+      <i class="td-ponto"></i>
+      <div class="td-cards">
+        <div class="td-card"><span class="bola"><span class="ic" data-icone="users"></span></span><h3>Alfabetização em dados</h3></div><span class="ic seta" data-icone="chevron-right"></span>
+        <div class="td-card"><span class="bola"><span class="ic" data-icone="settings"></span></span><h3>Governança de dados</h3></div><span class="ic seta" data-icone="chevron-right"></span>
+        <div class="td-card"><span class="bola"><span class="ic" data-icone="database"></span></span><h3>Data Lake</h3></div><span class="ic seta" data-icone="chevron-right"></span>
+        <div class="td-card"><span class="bola"><span class="ic" data-icone="network"></span></span><h3>Rede de Dados em Saúde</h3></div>
+      </div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <section class="slide m-canto">
-    <div class="titulo"><h2 data-anim>CIEGES-MG</h2><p class="sub" data-anim>Como o projeto foi reformulado</p></div>
-    <div class="onda-trilha azul ">
+  <section class="slide m-canto estrada-passos">
+    <!-- A faixa escura da estrada se desenha pela curva e para em cada marco (um clique por marco). O círculo surge
+         com um leve aumento e o texto sobe; o Decreto entra como carimbo. Depois do último marco, a estrada segue até
+         a borda direita, no tom laranja do fim do degradê. -->
+    <div class="titulo"><h2 data-anim>A-B-SES-Dados</h2><p class="sub" data-anim>Como o projeto foi reformulado</p></div>
+    <div class="onda-trilha azul">
       <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="ot-17" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset=".45" stop-color="#0AA0E6"/><stop offset=".8" stop-color="#0C6BAA"/><stop offset="1" stop-color="#FF8900"/></linearGradient></defs>
         <path class="halo" stroke="url(#ot-17)" d="M-40 740 C240 740 380 570 640 600 S1010 700 1220 550 S1560 430 1840 480"/>
         <path class="guia" stroke="url(#ot-17)" d="M-40 740 C240 740 380 570 640 600 S1010 700 1220 550 S1560 430 1840 480"/>
       </svg>
-      <div class="no acima" data-t=".18" data-anim="zoom"><span class="ic" data-icone="presentation"></span><div class="rot"><span class="ano">jun/2023</span><h3>Oficina CIEGES na SES-MG</h3></div></div>
-      <div class="no abaixo" data-t=".5" data-anim="zoom"><span class="ic" data-icone="scale"></span><div class="rot"><span class="ano">ago/2023</span><h3>Decreto de competências cria a ATI</h3></div></div>
-      <div class="no acima" data-t=".82" data-anim="zoom"><span class="ic" data-icone="refresh-cw"></span><div class="rot"><span class="ano">mar/2024</span><h3>Reestruturação da ATI e do A-B-SES-Dados</h3></div></div>
+      <div class="no acima" data-t=".18" data-clique="1"><span class="ic" data-icone="presentation"></span><div class="rot"><span class="ano">jun/2023</span><h3>Oficina CIEGES na SES-MG</h3></div></div>
+      <div class="no abaixo carimbo" data-t=".5" data-clique="2"><span class="ic" data-icone="scale"></span><div class="rot" style="width:520px"><span class="ano">ago/2023</span><h3>Decreto de competências cria a ATI</h3></div></div>
+      <div class="no acima" data-t=".82" data-clique="3"><span class="ic" data-icone="refresh-cw"></span><div class="rot"><span class="ano">mar/2024</span><h3>Reestruturação da ATI e do A-B-SES-Dados</h3></div></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
-  <section class="slide m-canto">
+  <section class="slide m-canto dados-degraus">
+    <!-- Os três cards sobem de baixo, um de cada vez, do mais baixo para o mais alto (degraus sendo assentados). -->
     <div class="titulo"><h2 data-anim>A-B-SES-Dados</h2><p class="sub" data-anim>Como está hoje</p></div>
-    <div class="cards-3">
-      <div class="card vidro" data-anim><span class="ic hex-ic" data-icone="graduation-cap"></span><div class="card-cab"><h3>Capacitação</h3></div><div class="card-corpo"><p>Ficou fora do projeto: é contínua e já está consolidada como processo na SES.</p></div></div>
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="network"></span><div class="card-cab"><h3>Redes de Dados</h3></div><div class="card-corpo"><p>A RMDS é a ponte entre os sistemas estaduais e a RNDS, com interoperabilidade e troca segura de dados em saúde.</p></div></div>
-      <div class="card laranja" data-anim><span class="ic hex-ic" data-icone="monitor-smartphone"></span><div class="card-cab"><h3>Saúde Digital</h3></div><div class="card-corpo"><p>A Estratégia Saúde Digital MG foi construída com uma metodologia de construção de políticas públicas e adoção tecnológica.</p></div></div>
+    <div class="cards-3" style="top:440px">
+      <div class="card vidro" data-anim="degrau"><span class="ic hex-ic" data-icone="graduation-cap"></span><div class="card-cab"><h3>Capacitação</h3></div><div class="card-corpo"><p>Incorporada à rotina da SES como processo contínuo.</p></div></div>
+      <div class="card laranja" data-anim="degrau"><span class="ic hex-ic" data-icone="network"></span><div class="card-cab"><h3>Redes de Dados</h3></div><div class="card-corpo"><p>A RMDS é a ponte entre os sistemas estaduais e a RNDS, com interoperabilidade e troca segura de dados em saúde.</p></div></div>
+      <div class="card laranja" data-anim="degrau"><span class="ic hex-ic" data-icone="monitor-smartphone"></span><div class="card-cab"><h3>Saúde Digital</h3></div><div class="card-corpo"><p>A Estratégia Saúde Digital MG foi elaborada com metodologia de políticas públicas e adoção tecnológica.</p></div></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 
   <!-- ATI · A-B-SES-Dados · RMDS · pág. 14 do Canva (versão de 04/12). Prints: Minhas Mamografias (ATI) e Vacina em Dia (SUBVS), já no deck -->
-  <section class="slide m-canto">
+  <section class="slide m-canto dados-produtos">
     <div class="titulo"><h2 data-anim>RMDS</h2><p class="sub" data-anim>O que conecta tudo</p></div>
-    <div class="bloco laranja" style="position:absolute; left:110px; top:300px; width:560px; font-size:28px" data-anim><h3><span class="bola"><span class="ic" data-icone="network"></span></span>Rede Mineira de Dados em Saúde</h3><p style="font-size:26px; line-height:1.38">É o <strong>alicerce da saúde digital</strong> em Minas Gerais, onde <strong>dados</strong> são conectados de forma segura e padronizada para a <strong>tomada de decisão</strong>.</p></div>
-    <div class="foto" style="left:110px; top:640px; width:270px; height:260px" data-anim="zoom"><img src="assets/ati/minhas-mamografias.jpg" alt="Celular com o Minhas Mamografias no MG App"></div>
-    <div class="foto" style="left:400px; top:640px; width:270px; height:260px" data-anim="zoom"><img src="assets/subvs/vmm-app-vacina-em-dia.jpg" alt="Vacina em Dia no MG App"></div>
-    <p class="rotulo-card" style="position:absolute; left:740px; top:300px; margin:0" data-anim><span class="bola"><span class="ic" data-icone="package-check"></span></span>Produtos entregues</p>
-    <div class="blocos amplo" style="left:740px; right:110px; top:390px; grid-template-columns:repeat(3,1fr); gap:24px">
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="clock"></span></span>Cuidar na Hora Certa</h3><ul><li>Painel de Monitoramento</li><li>Profissional Integrador</li><li>Minhas Mamografias</li></ul></div>
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="list-ordered"></span></span>Regulação</h3><ul><li>Fila de Eletivas</li><li>Dados do SAMU</li><li>Dados da RNDS</li></ul></div>
-      <div class="bloco laranja compacto" data-anim><h3><span class="bola"><span class="ic" data-icone="syringe"></span></span>Vacinação</h3><ul><li>Vacina em Dia</li><li>Onde Tem Vacina</li></ul></div>
+    <div class="rmds-faixa" data-anim><span class="bola"><span class="ic" data-icone="network"></span></span><div><h3>Rede Mineira de Dados em Saúde</h3><p>É o <strong>alicerce da saúde digital</strong> em Minas Gerais, onde <strong>dados</strong> são conectados de forma segura e padronizada para a <strong>tomada de decisão</strong>.</p></div></div>
+    <p class="rotulo-card prod-rot" data-anim><span class="bola"><span class="ic" data-icone="package-check"></span></span>Produtos entregues</p>
+    <div class="prod-dados">
+      <div class="pd" data-anim><span class="pd-ic"><span class="ic" data-icone="clock"></span></span>
+        <h3>Cuidar na Hora Certa</h3><ul><li>Painel de Monitoramento</li><li>Profissional Integrador</li><li>Minhas Mamografias</li></ul></div>
+      <div class="pd" data-anim><span class="pd-ic"><span class="ic" data-icone="list-ordered"></span></span>
+        <h3>Regulação</h3><ul><li>Fila de Eletivas</li><li>Dados do SAMU</li><li>Dados da RNDS</li></ul></div>
+      <div class="pd" data-anim><span class="pd-ic"><span class="ic" data-icone="syringe"></span></span>
+        <h3>Vacinação</h3><ul><li>Vacina em Dia</li><li>Onde Tem Vacina</li></ul></div>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
 
 <!-- @@pouso-alegre -->
   <!-- REG · Pouso Alegre (SUS Digital / A-B-SES-Dados) -->
-  <section class="slide m-canto azul">
+  <section class="slide m-canto pouso-alegre">
+    <!-- Em cima, a faixa dos quatro números; embaixo, resultados (cor), desafios e as duas fotos empilhadas. -->
     <div class="titulo"><span class="etiqueta-reg"><span class="ic" data-icone="map-pin"></span>Participação regional</span><h2 data-anim>SUS Digital</h2><p class="sub" data-anim><strong>URS Pouso Alegre</strong> · A-B-SES-Dados</p></div>
-    <div class="blocos" style="left:100px; right:100px; top:320px; grid-template-columns:repeat(4,1fr); gap:20px">
-      <div class="bloco compacto" data-anim><span class="grande" data-contar>10</span><p><strong>encontros estratégicos:</strong> 3 oficinas microrregionais (com 31 representantes municipais), 6 reuniões de ajuste e 1 oficina macro</p></div>
-      <div class="bloco compacto" data-anim><span class="grande" data-contar>3</span><p><strong>planos microrregionais</strong> de ações estratégicas desenhados e aprovados</p></div>
-      <div class="bloco compacto" data-anim><span class="grande" data-contar>3</span><p><strong>grupos condutores</strong> instituídos para liderar a governança microrregional</p></div>
-      <div class="bloco compacto" data-anim><span class="grande" data-contar>36</span><p><strong>líderes</strong>, 12 em cada microrregião</p></div>
+    <div class="pa-nums">
+      <div class="pa-num" data-anim><span class="grande" data-contar>10</span><p><strong>encontros estratégicos</strong><small>3 oficinas microrregionais (31 representantes municipais), 6 reuniões de ajuste e 1 oficina macro</small></p></div>
+      <div class="pa-num" data-anim><span class="grande" data-contar>3</span><p><strong>planos microrregionais</strong><small>desenhados e aprovados</small></p></div>
+      <div class="pa-num" data-anim><span class="grande" data-contar>3</span><p><strong>grupos condutores</strong><small>da governança microrregional</small></p></div>
+      <div class="pa-num" data-anim><span class="grande" data-contar>36</span><p><strong>líderes</strong><small>12 em cada microrregião</small></p></div>
     </div>
-    <div class="bloco cor compacto" style="position:absolute; left:100px; top:610px; width:600px" data-anim><h3><span class="bola"><span class="ic" data-icone="circle-check"></span></span>Principais resultados</h3><ul>
+    <div class="bloco cor compacto pa-res" data-anim><h3><span class="bola"><span class="ic" data-icone="circle-check"></span></span>Principais resultados</h3><ul>
       <li>Os 3 planos saíram do papel e estão em execução</li>
-      <li><strong>55 ações pactuadas na CIB</strong>, como análise de dados e priorização de temas relevantes, entre eles o TeleMaisSaúde</li>
+      <li><strong>55 ações pactuadas na CIB</strong>, como análise de dados e priorização de temas, entre eles o TeleMaisSaúde</li>
       <li>Referências técnicas municipais capacitadas</li>
-      <li>Ações registradas no sistema RADAR e monitoradas pelo grupo condutor</li></ul></div>
-    <div class="bloco laranja compacto" style="position:absolute; left:730px; top:610px; width:420px" data-anim><h3><span class="bola"><span class="ic" data-icone="triangle-alert"></span></span>Desafios</h3><ul>
+      <li>Ações registradas no RADAR e monitoradas pelo grupo condutor</li></ul></div>
+    <div class="bloco compacto pa-des" data-anim><h3><span class="bola"><span class="ic" data-icone="triangle-alert"></span></span>Desafios</h3><ul>
       <li>Alta rotatividade de profissionais</li>
       <li>Manter o engajamento municipal no SUS Digital</li>
       <li>Domínio e uso dos recursos tecnológicos</li></ul></div>
-    <div class="galeria" style="left:1190px; top:610px; width:510px; height:300px; grid-template-columns:1fr 1fr" data-anim="zoom">
+    <div class="galeria pa-fotos" data-anim="zoom">
       <img src="assets/regionais/pouso-alegre-1.jpg" alt="Oficina de planejamento local">
       <img src="assets/regionais/pouso-alegre-2.jpg" alt="Equipe na oficina">
     </div>
@@ -2523,8 +2531,8 @@
   <section class="slide m-canto">
     <audio class="som" src="assets/subvs/musicas/01-abertura.mp3" data-volume=".9" data-entrada=".6" data-saida="3.5" data-abaixar="15" data-abaixar-para=".45"></audio>
     <div class="capa">
-      <h1 data-anim="esquerda">Vigilância em Saúde Minas Gerais</h1>
-      <p class="sub" data-anim><strong>SUBVS</strong> · Uma trajetória de integração, inovação e compromisso com a saúde dos mineiros</p>
+      <h1 data-anim="esquerda">Subsecretaria de Vigilância em Saúde</h1>
+      <p class="sub" style="white-space:nowrap; font-size:31px" data-anim>Uma trajetória de integração, inovação e compromisso com a saúde dos mineiros</p>
     </div>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
   </section>
@@ -2563,7 +2571,7 @@
   <section class="slide m-canto azul depoimento-circ">
     <div class="titulo"><h2 data-anim>Vigilância Sanitária Certificada</h2><p class="sub" data-anim><strong>VISA</strong> · A voz do município</p></div>
     <div class="boas-vindas" style="left:140px; right:200px; top:260px; height:560px">
-      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 30%; --zoom:1.35"><video src="assets/videos/subvs-visa-betim.mp4" poster="assets/videos/subvs-visa-betim.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
+      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 21%; --zoom:1"><video src="assets/videos/subvs-visa-betim.mp4" poster="assets/videos/subvs-visa-betim.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
       <div class="texto" data-anim="esquerda"><small>Depoimento</small><p class="nome">Jaqueline Santana</p><span class="traco"></span><p class="cargo">Secretária Municipal de Betim</p></div>
     </div>
     <button type="button" class="cronometro crono-frente" data-palco data-grupo="frente-1" data-segundos="180" title="Tempo da parada · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">03:00</span></button>
@@ -2659,7 +2667,7 @@
     <div class="grade-livre" style="left:920px; right:110px; top:290px; height:590px; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr); gap:24px">
       <div class="num-card azul compacto" data-anim><span class="num" data-contar>−92%</span><span class="rotulo">de dengue em 2025, frente a 2024</span></div>
       <div class="num-card azul compacto" data-anim><span class="num" data-contar>612.997</span><span class="rotulo">doses contra a dengue até out/2026</span></div>
-      <div class="num-card azul compacto" data-anim><span class="num" data-contar>497 mil ha</span><span class="rotulo">mapeados por drones (2º ciclo)</span></div>
+      <div class="num-card azul compacto" data-anim><span class="num" data-contar>497 mil ha</span><span class="rotulo">mapeados por drones&nbsp;(2º&nbsp;ciclo)</span></div>
       <div class="num-card azul compacto" data-anim><span class="num" data-contar>R$ 35,1 milhões</span><span class="rotulo">repassados a consórcios para o controle vetorial</span></div>
       <div class="num-card compacto linha" style="grid-column:span 2" data-anim><span class="num" data-contar>~R$ 300 milhões</span><span class="rotulo">investidos em arboviroses desde 2023</span></div>
     </div>
@@ -2827,15 +2835,15 @@
 
   <section class="slide m-canto azul">
     <div class="titulo longo"><h2 data-anim>Resposta estruturada em campo</h2><p class="sub" data-anim><strong>Emergências em Saúde Pública</strong> · Resultados e entregas</p></div>
-    <div class="painel-esq" style="left:110px; width:760px; top:290px; height:590px; gap:34px" data-anim>
+    <div class="painel-esq distribuir" style="left:110px; width:760px; top:290px; height:590px" data-anim>
       <div class="destaque" data-anim><span class="rot">Zona da Mata · fev/2026</span><span class="num medio" data-contar>R$ 58 milhões+</span><p>mobilizados após as chuvas</p></div>
       <div class="marcos-linha" data-anim><div><b>fev/2025</b><span>Força Estadual do SUS</span></div><div><b>2025–26</b><span>Coordenação de Vírus Respiratórios</span></div><div><b>fev/2026</b><span>Resolução 10.926: síndromes respiratórias</span></div></div>
     </div>
     <div class="grade-livre" style="left:920px; right:110px; top:290px; height:590px; grid-template-rows:repeat(3,1fr); gap:24px">
-      <div class="num-card azul compacto linha" data-anim><span class="num" style="min-width:230px" data-contar>≤ 3 dias</span><span class="rotulo">para repor insumos na emergência em Ubá (2026)</span></div>
-      <div class="num-card azul compacto linha" data-anim><span class="num" style="min-width:230px" data-contar>24h</span><span class="rotulo">o Cievs-Minas recebe alertas todos os dias</span></div>
+      <div class="num-card azul compacto linha" data-anim><span class="num g80" data-contar>≤ 3 dias</span><span class="rotulo">para repor insumos na emergência em Ubá (2026)</span></div>
+      <div class="num-card azul compacto linha" data-anim><span class="num g80" data-contar>24h</span><span class="rotulo">o Cievs-Minas recebe alertas todos os dias</span></div>
       <!-- [confirmar] 440 eventos no Cievs de Montes Claros em 2025 (Paulo vai ver com a área) -->
-      <div class="num-card azul compacto linha" data-anim><span class="num" style="min-width:230px" data-contar>440</span><span class="rotulo">eventos no Cievs de Montes Claros em 2025</span></div>
+      <div class="num-card azul compacto linha" data-anim><span class="num g80" data-contar>440</span><span class="rotulo">eventos no Cievs de Montes Claros em 2025</span></div>
     </div>
     <button type="button" class="cronometro crono-frente" data-palco data-grupo="frente-4" data-segundos="180" title="Tempo da parada · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">03:00</span></button>
     <div class="logos"><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"><img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026"></div>
@@ -2844,7 +2852,7 @@
 
   <section class="slide m-canto azul">
     <div class="titulo longo"><h2 data-anim>Medir e treinar antes da crise</h2><p class="sub" data-anim><strong>Emergências em Saúde Pública</strong> · Próximo ciclo</p></div>
-    <div class="painel-esq" style="left:110px; width:760px; top:290px; height:590px; gap:36px" data-anim>
+    <div class="painel-esq distribuir" style="left:110px; width:760px; top:290px; height:590px" data-anim>
       <div class="destaque" data-anim><span class="rot">O que falta</span><span class="frase-grande">Medir o tempo de resposta</span></div>
       <div class="nota-alerta" data-anim><span class="ic" data-icone="cloud-sun-rain"></span><p style="margin:0"><strong>El Niño previsto:</strong> mais um motivo para treinar antes</p></div>
     </div>
@@ -2897,7 +2905,7 @@
   <!-- SUBVS · Reparação · pág. 25 do Canva (versão de 04/12): monitoramento da água em Brumadinho -->
   <section class="slide m-canto azul">
     <div class="titulo longo"><h2 data-anim>Escutar, avaliar e reparar</h2><p class="sub" data-anim><strong>Reparação em Saúde</strong> · Resultados e entregas</p></div>
-    <div class="bloco cor" style="position:absolute; left:110px; width:1000px; top:290px; height:190px; display:flex; flex-direction:column; justify-content:center" data-anim><h3><span class="bola"><span class="ic" data-icone="droplets"></span></span>Água em Brumadinho</h3><p style="font-size:25px; margin:0">Monitoramento da água para consumo humano no contexto da reparação</p></div>
+    <div class="bloco cor" style="position:absolute; left:110px; width:1000px; top:290px; height:190px; display:flex; flex-direction:column; justify-content:center" data-anim><h3 class="titulo-card"><span class="bola"><span class="ic" data-icone="droplets"></span></span>Água em Brumadinho</h3><p style="font-size:27px; margin:0">Monitoramento da água para consumo humano no contexto da reparação</p></div>
     <div class="grade-livre" style="left:110px; width:1000px; top:510px; height:370px; grid-template-columns:repeat(3,1fr); gap:24px">
       <div class="num-card azul compacto" style="justify-content:flex-start" data-anim><span class="ic" data-icone="map-pin"></span><span class="num g96" style="margin-top:70px" data-contar>16</span><span class="rotulo">municípios contemplados</span></div>
       <div class="num-card azul compacto" style="justify-content:flex-start" data-anim><span class="ic" data-icone="test-tube"></span><span class="num g96" style="margin-top:70px" data-contar>68</span><span class="rotulo">pontos com coleta ativa</span></div>
@@ -2992,7 +3000,7 @@
   <section class="slide m-canto azul depoimento-circ">
     <div class="titulo"><h2 data-anim>RELSP</h2><p class="sub" data-anim><strong>RELSP</strong> · Parceiros da rede</p></div>
     <div class="boas-vindas" style="left:140px; right:200px; top:260px; height:560px">
-      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 30%; --zoom:1.15"><video src="assets/videos/subvs-relsp-1-ministerio-saude.mp4" poster="assets/videos/subvs-relsp-1-ministerio-saude.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
+      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 44%; --zoom:1"><video src="assets/videos/subvs-relsp-1-ministerio-saude.mp4" poster="assets/videos/subvs-relsp-1-ministerio-saude.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
       <div class="texto" data-anim="esquerda"><small>Depoimento</small><p class="nome">Carolina Senra</p><span class="traco"></span><p class="cargo">Ministério da Saúde</p></div>
     </div>
     <button type="button" class="cronometro crono-frente" data-palco data-grupo="frente-6" data-segundos="180" title="Tempo da parada · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">03:00</span></button>
@@ -3004,7 +3012,7 @@
   <section class="slide m-canto azul depoimento-circ">
     <div class="titulo"><h2 data-anim>RELSP</h2><p class="sub" data-anim><strong>RELSP</strong> · Parceiros da rede</p></div>
     <div class="boas-vindas" style="left:140px; right:200px; top:260px; height:560px">
-      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 30%; --zoom:1.15"><video src="assets/videos/subvs-relsp-2-opas.mp4" poster="assets/videos/subvs-relsp-2-opas.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
+      <div class="retrato-grande" data-anim="zoom" style="--foco:50% 41%; --zoom:1"><video src="assets/videos/subvs-relsp-2-opas.mp4" poster="assets/videos/subvs-relsp-2-opas.jpg" data-autoplay playsinline preload="auto" data-reiniciar data-ao-fim="avancar"></video></div>
       <div class="texto" data-anim="esquerda"><small>Depoimento</small><p class="nome">Jaqueline</p><span class="traco"></span><p class="cargo">OPAS</p></div>
     </div>
     <button type="button" class="cronometro crono-frente" data-palco data-grupo="frente-6" data-segundos="180" title="Tempo da parada · R: zerar"><span class="ic" data-icone="timer"></span><span class="tempo">03:00</span></button>
@@ -3118,16 +3126,16 @@
   <!-- SUBVS. Síntese -->
   <section class="slide m-rodape">
     <div class="titulo"><h2 data-anim>Minas que se constrói em equipe</h2><p class="sub" data-anim>Sete frentes conectadas em um mesmo cuidado</p></div>
-    <div class="onda-trilha azul ">
+    <div class="onda-trilha azul marcos justo fecho-equipe">
       <svg viewBox="0 0 1800 1080" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="ot-19" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0" stop-color="#5CC3F2"/><stop offset=".45" stop-color="#0AA0E6"/><stop offset=".8" stop-color="#0C6BAA"/><stop offset="1" stop-color="#FF8900"/></linearGradient></defs>
-        <path class="halo" stroke="url(#ot-19)" d="M-40 740 C240 740 380 570 640 600 S1010 700 1220 550 S1560 430 1840 480"/>
-        <path class="guia" stroke="url(#ot-19)" d="M-40 740 C240 740 380 570 640 600 S1010 700 1220 550 S1560 430 1840 480"/>
+        <path class="halo" stroke="url(#ot-19)" d="M-40 660 C240 660 380 490 640 520 S1010 620 1220 470 S1560 350 1840 400"/>
+        <path class="guia" stroke="url(#ot-19)" d="M-40 660 C240 660 380 490 640 520 S1010 620 1220 470 S1560 350 1840 400"/>
       </svg>
-      <div class="no azul acima" data-t=".14" data-anim="zoom"><span class="ic" data-icone="shield-plus"></span><div class="rot"><h3>Prevenir</h3><p>Vacinação, Arboviroses e VISA</p></div></div>
-      <div class="no azul acima" data-t=".38" data-anim="zoom"><span class="ic" data-icone="stethoscope"></span><div class="rot"><h3>Detectar e cuidar</h3><p>Condições crônicas e RELSP</p></div></div>
-      <div class="no acima" data-t=".62" data-anim="zoom"><span class="ic" data-icone="ambulance"></span><div class="rot"><h3>Responder</h3><p>Emergências em Saúde Pública</p></div></div>
-      <div class="no acima" data-t=".86" data-anim="zoom"><span class="ic" data-icone="hospital"></span><div class="rot"><h3>Reparar</h3><p>Reparação em Saúde</p></div></div>
+      <div class="no azul abaixo" data-t=".14" data-anim="zoom"><span class="ic" data-icone="shield-plus"></span><div class="rot"><h3>Prevenir</h3><p>Vacinação, Arboviroses e VISA</p></div></div>
+      <div class="no azul abaixo" data-t=".38" data-anim="zoom"><span class="ic" data-icone="stethoscope"></span><div class="rot"><h3>Detectar e cuidar</h3><p>Condições crônicas e RELSP</p></div></div>
+      <div class="no abaixo" data-t=".62" data-anim="zoom"><span class="ic" data-icone="ambulance"></span><div class="rot"><h3>Responder</h3><p>Emergências em Saúde Pública</p></div></div>
+      <div class="no abaixo" data-t=".86" data-anim="zoom"><span class="ic" data-icone="hospital"></span><div class="rot"><h3>Reparar</h3><p>Reparação em Saúde</p></div></div>
     </div>
     <img class="logo-evento-topo" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026">
     <div class="logos"><span class="tag-sus">Tornar real<br>o SUS ideal</span><img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG"></div>
@@ -3139,7 +3147,7 @@
     <audio class="som" src="assets/subvs/musicas/10-encerramento.mp3" data-volume=".9" data-entrada=".6" data-saida="3.5" data-abaixar="15" data-abaixar-para=".45"></audio>
     <div class="capa" style="left:200px; right:200px; align-items:center; text-align:center; padding-bottom:120px">
       <p class="sub" style="margin:0 0 26px; color:#E8650A; font-weight:700" data-anim>Uma caminhada construída por todos</p>
-      <h1 data-anim>Foi bom caminhar com você!</h1>
+      <h1 class="fecho" data-anim>Foi bom caminhar<br><span class="maior">com você!</span></h1>
       <p class="sub" data-anim>Mais do que entregas, construímos histórias.<br>Mais do que resultados, protegemos vidas.</p>
     </div>
     <img class="logo-evento-topo" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026">
