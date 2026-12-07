@@ -23,3 +23,5 @@ Fonte dos projetos de 02/12/2026: Canva "SUBRAS | Encontro Gerencial 2026" (DAHb
 - Fluxo do modelo (104): a pedido do Paulo, é o próprio slide da área (exportação do Canva), recortado só na área do fluxo e animado em camadas. Sem extrair ícones soltos.
 - Equipe (107): mesmas posições do slide da área; só o anel das fotos mudou para cor sólida em volta da foto toda. O grupo da ATI foi deslocado ~70 px para a esquerda para não encostar nos logos do rodapé.
 - Dados: Vespasiano fica como veio (152 no gráfico, 151 na tabela), decisão do Paulo em 07/12/2026; barras iniciais sem rótulo aprovadas.
+- TeleMais · Uberaba: card de resultados destaca **158.132,2 km** que os pacientes deixaram de percorrer; os demais resultados ficam como lista abaixo.
+- Vídeo da hemodiálise e o slide "Com a palavra, os mineiros!" antes dele saíram do dia 1 (07/12/2026).

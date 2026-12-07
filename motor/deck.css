@@ -3057,3 +3057,209 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .pista-barras.alinhada .pb h3 { font-size: 28px; }
 .pista-barras.alinhada .pb .val { font-size: 46px; }
 .pista-barras.alinhada .pb .trilho { height: 30px; }
+
+/* ======================================================================
+   A-B-SES-Dados (dia 1, rodada de 07/12/2026)
+   ====================================================================== */
+
+/* .dados-capa: pontos laranja (.pontos-voo i, com --x/--y de partida, --mx/--my no meio do caminho, --s tamanho e --k ordem)
+   deslizam para dentro do hexágono e somem; o hexágono (.absorve) pulsa e o título sobe. Estático: só selo e título. */
+.dados-capa .absorve { position: absolute; inset: 0; }
+.dados-capa .pontos-voo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.dados-capa .pontos-voo i { position: absolute; left: calc(var(--s) * -.7); top: calc(var(--s) * -.7); width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); border-radius: 50%; background: #FF8900; opacity: 0; }
+@keyframes dados-ponto {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0); }
+  16% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+  42% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+  74% { opacity: 1; transform: translate(var(--mx), var(--my)) scale(.85); }
+  100% { opacity: 0; transform: translate(0, 20px) scale(.25); }
+}
+@keyframes dados-absorve { 0%, 100% { transform: none; } 40% { transform: scale(1.12); } 70% { transform: scale(.98); } }
+@keyframes dados-hex-entra { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+.slide.dados-capa.ativo .absorve { animation: dados-hex-entra .45s ease-out both, dados-absorve .6s ease-in-out 2.05s both; }
+.slide.dados-capa.ativo .pontos-voo i { animation: dados-ponto 1.5s cubic-bezier(.45,0,.55,1) both; animation-delay: calc(var(--k) * 35ms + .1s); }
+[data-tema="evento"] .slide.dados-capa.ativo .capa h1[data-anim] { animation-delay: 2.25s; }
+[data-tema="evento"] .slide.dados-capa.ativo .capa .quem[data-anim] { animation-delay: 2.45s; }
+.estatico .dados-capa .pontos-voo, .editando .dados-capa .pontos-voo { display: none; }
+.estatico .dados-capa .absorve, .editando .dados-capa .absorve { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .dados-capa .pontos-voo { display: none; } .dados-capa .absorve { animation: none !important; } }
+
+/* .trilho-dados: quatro cards ligados por uma linha fina, com rótulos de grupo e colchete por cima.
+   Um ponto (.td-ponto) anda pela linha a cada clique (data-passo do slide): a seta pisca quando ele passa
+   e o card acende, do cinza claro para o laranja, quando ele chega. A marca .td-marca[data-clique="4"] dá os 4 cliques. */
+.trilho-dados { position: absolute; --g: 80px; --w: calc((100% - 3 * var(--g)) / 4); }
+.trilho-dados .td-rotulos, .trilho-dados .td-cards { display: grid; grid-template-columns: 1fr var(--g) 1fr var(--g) 1fr var(--g) 1fr; }
+.trilho-dados .td-rotulos { height: 74px; margin-bottom: 26px; }
+.trilho-dados .td-rotulos span { position: relative; text-align: center; font: 700 30px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: #E8650A; }
+.trilho-dados .td-rotulos span::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50px; height: 18px; border: 3px solid #FFB566; border-bottom: 0; border-radius: 10px 10px 0 0; }
+.trilho-dados .td-cards { position: relative; z-index: 1; height: 250px; }
+.trilho-dados .td-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px;
+  padding: 30px 32px; border-radius: 22px; background: #EEF1F5; color: #8C96A3; transition: color .5s ease;
+}
+.trilho-dados .td-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(160deg, #FFA53A, #FF6A00); opacity: 0; transition: opacity .5s ease; }
+.trilho-dados .td-card .bola { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #DCE2EA; color: #fff; transition: background .5s ease; }
+.trilho-dados .td-card .bola .ic { width: 38px; height: 38px; }
+.trilho-dados .td-card h3 { margin: 0; font: 700 36px/1.1 var(--fonte-titulo); color: inherit; }
+.trilho-dados .td-cards > .seta { align-self: center; justify-self: center; width: 52px; height: 52px; color: #FFB566; --traco: 2.6; background: #fff; border-radius: 50%; }
+.trilho-dados .td-linha { position: absolute; left: -90px; right: -60px; top: 225px; height: 4px; border-radius: 2px; background: #FFC58A; transform-origin: left; }
+.trilho-dados .td-ponto { position: absolute; top: 227px; left: -70px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #FF6A00; z-index: 0; transition: left 1s linear; }
+.slide[data-passo="1"] .trilho-dados .td-ponto { left: calc(var(--w) / 2); }
+.slide[data-passo="2"] .trilho-dados .td-ponto { left: calc(var(--w) * 1.5 + var(--g)); }
+.slide[data-passo="3"] .trilho-dados .td-ponto { left: calc(var(--w) * 2.5 + var(--g) * 2); }
+.slide[data-passo="4"] .trilho-dados .td-ponto { left: calc(var(--w) * 3.5 + var(--g) * 3); }
+.trilho-dados .td-card.aceso, .slide[data-passo="1"] .td-card:nth-of-type(1),
+.slide[data-passo="2"] .td-card:nth-of-type(-n+2), .slide[data-passo="3"] .td-card:nth-of-type(-n+3), .slide[data-passo="4"] .td-card { color: #fff; transition-delay: .6s; }
+.slide[data-passo="1"] .td-card:nth-of-type(1)::before, .slide[data-passo="2"] .td-card:nth-of-type(-n+2)::before,
+.slide[data-passo="3"] .td-card:nth-of-type(-n+3)::before, .slide[data-passo="4"] .td-card::before { opacity: 1; transition-delay: .6s; }
+.slide[data-passo="1"] .td-card:nth-of-type(1) .bola, .slide[data-passo="2"] .td-card:nth-of-type(-n+2) .bola,
+.slide[data-passo="3"] .td-card:nth-of-type(-n+3) .bola, .slide[data-passo="4"] .td-card .bola { background: rgba(255,255,255,.24); transition-delay: .6s; }
+.slide[data-passo="1"] .td-card:nth-of-type(1), .slide[data-passo="1"] .td-card:nth-of-type(1)::before, .slide[data-passo="1"] .td-card:nth-of-type(1) .bola { transition-delay: .3s; }
+.slide[data-passo="2"] .td-cards > .seta:nth-of-type(1), .slide[data-passo="3"] .td-cards > .seta:nth-of-type(2), .slide[data-passo="4"] .td-cards > .seta:nth-of-type(3) { animation: td-pisca .55s ease-in-out .42s both; }
+.slide[data-passo="2"] .td-cards > .seta:nth-of-type(-n+1), .slide[data-passo="3"] .td-cards > .seta:nth-of-type(-n+2), .slide[data-passo="4"] .td-cards > .seta { color: #FF8900; }
+@keyframes td-pisca { 0%, 100% { transform: none; color: #FF8900; } 45% { transform: scale(1.4); color: #FF6A00; background: #FFE7CC; } }
+@keyframes td-linha { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes td-ponto-entra { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+.slide.ativo .trilho-dados .td-linha { animation: td-linha 1.3s cubic-bezier(.45,.05,.25,1) .5s both; }
+.slide.ativo .trilho-dados .td-ponto { animation: td-ponto-entra .4s ease-out 1.7s both; }
+.trilho-dados .td-marca { display: none; }
+.estatico .trilho-dados .td-ponto, .editando .trilho-dados .td-ponto { display: none; }
+.estatico .trilho-dados *, .editando .trilho-dados *, .estatico .trilho-dados *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .trilho-dados * { animation: none !important; transition: none !important; } }
+
+/* .estrada-passos (com .onda-trilha): a faixa escura (.guia) se desenha até cada marco, um clique por marco (data-clique
+   nos .no); o círculo surge com um leve aumento e o texto sobe; .no.carimbo entra como carimbo. No último passo a estrada
+   segue até a borda direita. A faixa clara (.halo) já aparece inteira. */
+.slide.estrada-passos .onda-trilha > svg .guia { stroke-dasharray: calc(var(--comp, 3000) * 1px); stroke-dashoffset: calc(var(--comp, 3000) * 1px); transition: stroke-dashoffset 1.1s cubic-bezier(.45,.05,.3,1); }
+.slide.estrada-passos.ativo .onda-trilha > svg .guia { animation: none; }
+.slide.estrada-passos.ativo .onda-trilha > svg .halo { animation: estrada-halo .6s ease both .2s; stroke-dasharray: none; }
+@keyframes estrada-halo { from { opacity: 0; } to { opacity: .13; } }
+.slide.estrada-passos[data-passo="1"] .onda-trilha > svg .guia { stroke-dashoffset: calc(var(--comp, 3000) * .82px); }
+.slide.estrada-passos[data-passo="2"] .onda-trilha > svg .guia { stroke-dashoffset: calc(var(--comp, 3000) * .5px); }
+.slide.estrada-passos[data-passo="3"] .onda-trilha > svg .guia { stroke-dashoffset: 0; }
+.slide.estrada-passos.ativo[data-passo="3"] .onda-trilha > svg .guia { animation: estrada-fim 2.6s cubic-bezier(.4,0,.4,1) both; }
+@keyframes estrada-fim {
+  0% { stroke-dashoffset: calc(var(--comp, 3000) * .5px); }
+  42% { stroke-dashoffset: calc(var(--comp, 3000) * .18px); }
+  62% { stroke-dashoffset: calc(var(--comp, 3000) * .18px); }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes estrada-no { 0% { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.14); } 100% { opacity: 1; transform: none; } }
+@keyframes estrada-carimbo { 0% { opacity: 0; transform: scale(2.3) rotate(-10deg); } 55% { opacity: 1; transform: scale(.9) rotate(2deg); } 78% { transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes estrada-rot { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.slide.estrada-passos.ativo .onda-trilha .no.revelado { animation: estrada-no .6s cubic-bezier(.3,1.4,.5,1) .85s both; }
+.slide.estrada-passos.ativo .onda-trilha .no.carimbo.revelado { animation: estrada-carimbo .7s cubic-bezier(.3,1.2,.5,1) .85s both; }
+.slide.estrada-passos.ativo .onda-trilha .no.revelado .rot { animation: estrada-rot .6s ease-out 1.25s both; }
+.slide.estrada-passos.ativo[data-passo="3"] .onda-trilha .no[data-clique="3"].revelado { animation-delay: .95s; }
+.slide.estrada-passos.ativo[data-passo="3"] .onda-trilha .no[data-clique="3"].revelado .rot { animation-delay: 1.35s; }
+.estatico .slide.estrada-passos .onda-trilha *, .editando .slide.estrada-passos .onda-trilha * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide.estrada-passos .onda-trilha * { animation: none !important; transition: none !important; } }
+
+/* .dados-degraus: os cards sobem de baixo, um por vez, como degraus sendo assentados; depois a seta tracejada
+   (.seta-degraus: traço revelado por máscara e ponta que corre pelo mesmo caminho) percorre o topo e sai pela direita. */
+@keyframes dados-degrau { 0% { opacity: 0; transform: translateY(220px); } 70% { opacity: 1; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+.slide.dados-degraus.ativo .cards-3 [data-anim="degrau"], [data-tema="evento"] .slide.dados-degraus.ativo .cards-3 [data-anim="degrau"] {
+  animation-name: dados-degrau; animation-duration: .75s; animation-timing-function: cubic-bezier(.3,.9,.4,1); animation-delay: calc(var(--n) * .6s + .5s);
+}
+.dados-degraus .cards-3 .card:nth-child(1) { --n: 0; } .dados-degraus .cards-3 .card:nth-child(2) { --n: 1; } .dados-degraus .cards-3 .card:nth-child(3) { --n: 2; }
+.seta-degraus { position: absolute; inset: 0; pointer-events: none; }
+.seta-degraus svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seta-degraus .traco { fill: none; stroke: #FF8900; stroke-width: 5; stroke-dasharray: 16 13; stroke-linecap: round; stroke-linejoin: round; }
+.seta-degraus .revela { fill: none; stroke: #fff; stroke-width: 14; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.seta-degraus .ponta { position: absolute; left: 0; top: 0; width: 34px; height: 30px; margin: -15px 0 0 -20px; background: #FF8900; clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 50%);
+  offset-path: path("M150 365 H615 L695 315 H1155 L1235 265 H1690 L1870 230"); offset-distance: 100%; offset-rotate: auto; opacity: 0; }
+@keyframes sd-revela { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sd-ponta { 0% { offset-distance: 0%; opacity: 0; } 3% { opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+.slide.dados-degraus.ativo .seta-degraus .revela { animation: sd-revela 2.2s cubic-bezier(.45,.05,.4,1) 2.4s both; }
+.slide.dados-degraus.ativo .seta-degraus .ponta { animation: sd-ponta 2.2s cubic-bezier(.45,.05,.4,1) 2.4s both; }
+.estatico .seta-degraus *, .editando .seta-degraus * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .seta-degraus * { animation: none !important; } }
+
+/* .dados-produtos: faixa da rede na largura toda e, abaixo, cada produto com a sua tela (celular ou monitor). */
+.rmds-faixa { position: absolute; left: 110px; right: 110px; top: 270px; display: flex; align-items: center; gap: 30px; padding: 30px 40px; border-radius: 26px; color: #fff; background: linear-gradient(160deg, #FFA53A, #FF6A00); }
+.rmds-faixa .bola { flex: 0 0 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.22); }
+.rmds-faixa .bola .ic { width: 50px; height: 50px; }
+.rmds-faixa h3 { margin: 0 0 6px; font: 700 38px/1.05 var(--fonte-titulo); }
+.rmds-faixa p { margin: 0; font-size: 27px; line-height: 1.35; }
+.prod-rot { position: absolute; left: 110px; top: 462px; margin: 0; }
+.prod-dados { position: absolute; left: 110px; right: 110px; top: 520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.prod-dados .pd { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 26px; height: 340px; padding: 26px 28px; border-radius: 26px; background: #FFF4E8; }
+.prod-dados .pd:nth-child(2) { grid-template-columns: 230px 1fr; }
+.prod-dados .pd-tela { position: relative; height: 100%; display: grid; place-items: center; }
+.prod-dados .aparelho { position: relative; height: 288px; box-shadow: none; }
+.prod-dados .monitor { position: relative; width: 230px; }
+.prod-dados .monitor .tela { padding: 10px 10px 24px; border-radius: 12px; box-shadow: none; }
+.prod-dados .monitor .tela::after { bottom: 8px; width: 8px; height: 8px; margin-left: -4px; }
+.prod-dados .monitor .pe { width: 70px; height: 26px; }
+.prod-dados .monitor .base { width: 120px; height: 8px; box-shadow: none; }
+.prod-dados .tela-ilustra { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 126px; border-radius: 5px; background: linear-gradient(160deg, #FFA53A, #FF6A00); color: #fff; }
+.prod-dados .tela-ilustra .ic { width: 46px; height: 46px; }
+.prod-dados .tela-ilustra b { font: 700 18px/1 var(--fonte-titulo); }
+.prod-dados h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 700 31px/1.08 var(--fonte-titulo); color: #E8650A; }
+.prod-dados h3 .ic { flex: 0 0 34px; width: 34px; height: 34px; }
+.prod-dados ul { margin: 0; padding-left: 24px; }
+.prod-dados li { font-size: 24px; line-height: 1.3; margin-bottom: 8px; color: var(--cinza-texto); }
+.prod-dados li::marker { color: #FF8900; }
+
+/* .pouso-alegre: resultados (2/3) e desafios (1/3) em cima; números sólidos e fotos embaixo. */
+.pouso-alegre .pa-res { position: absolute; left: 100px; top: 330px; width: 1030px; height: 310px; }
+.pouso-alegre .pa-des { position: absolute; left: 1160px; top: 330px; width: 540px; height: 310px; }
+.pouso-alegre .pa-nums { left: 100px; top: 670px; width: 1030px; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pouso-alegre .pa-nums .bloco { height: 290px; }
+.pouso-alegre .pa-fotos { left: 1160px; top: 670px; width: 540px; height: 290px; grid-template-columns: 1fr 1fr; }
+.estrada-passos .onda-trilha .no .rot h3 { text-wrap: balance; }
+/* produtos empilhados: tela em cima, nome e itens embaixo (cabe cada item numa linha) */
+.prod-dados .pd, .prod-dados .pd:nth-child(2) { grid-template-columns: 1fr; grid-template-rows: 214px auto; align-items: start; gap: 20px; height: auto; padding: 24px 34px 26px; }
+.prod-dados .aparelho { height: 214px; }
+.prod-dados .monitor { width: 250px; margin-top: 30px; }
+.prod-dados .tela-ilustra { height: 120px; }
+.prod-dados h3 { margin-bottom: 12px; }
+.prod-dados li { margin-bottom: 4px; }
+.pouso-alegre .pa-res li, .pouso-alegre .pa-des li { font-size: 25px; line-height: 1.34; margin-bottom: 10px; }
+.pouso-alegre .pa-res h3, .pouso-alegre .pa-des h3 { font-size: 32px; }
+.pouso-alegre .pa-nums { grid-template-columns: 1.7fr 1fr 1fr 1fr; }
+.pouso-alegre .pa-nums .bloco p { font-size: 20px; line-height: 1.3; }
+.pouso-alegre .pa-nums .bloco .grande { font-size: 70px; margin: 0 0 8px; }
+.pouso-alegre .pa-nums .bloco { display: flex; flex-direction: column; justify-content: flex-start; }
+/* .res-km: card de resultado com um número em destaque (km) e o restante como complemento, abaixo de um fio. */
+.bloco.res-km { display: flex; flex-direction: column; padding: 34px 36px; }
+.res-km .rk-rot { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
+.res-km .rk-rot .ic { width: 26px; height: 26px; }
+.res-km .grande { margin: 26px 0 6px; font-size: 70px; line-height: 1; white-space: nowrap; }
+.res-km .rk-leg { margin: 0; font-size: 27px; line-height: 1.25; font-weight: 700; }
+.res-km ul { margin: 26px 0 0; padding: 24px 0 0 22px; border-top: 2px solid rgba(255,255,255,.35); }
+.res-km li { font-size: 21px; line-height: 1.3; margin-bottom: 8px; opacity: .92; }
+
+/* ===== SUBVS · rodada de 07/12/2026: cards com a mesma estrutura interna ===== */
+/* Todo card compacto empilha: sobretítulo (.de), número (sem quebrar) e legenda; nada lado a lado. */
+.num-card.compacto, .num-card.compacto.linha { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding: 26px 32px; text-align: left; }
+.num-card.compacto .num { font-size: 64px; line-height: 1; white-space: nowrap; min-width: 0; }
+.num-card.compacto .rotulo { margin: 10px 0 0; font-size: 23px; line-height: 1.28; }
+.num-card.compacto .de { margin: 0 0 10px; }
+.num-card.compacto .par .rotulo { margin-top: 8px; }
+/* Painel da esquerda: conteúdo distribuído do topo à base, alinhado aos cards da direita. */
+.painel-esq.distribuir { justify-content: space-between; gap: 30px; }
+.painel-esq.distribuir .destaque .num.medio { font-size: 92px; }
+.painel-esq.distribuir .destaque p { font-size: 28px; }
+.painel-esq.distribuir .marcos-linha b { font-size: 34px; }
+.painel-esq.distribuir .marcos-linha span { font-size: 22px; }
+.painel-esq.distribuir .destaque .frase-grande { font-size: 84px; line-height: 1.04; }
+.painel-esq.distribuir .nota-alerta { font-size: 26px; padding: 22px 26px; }
+.bloco h3.titulo-card { font-size: 46px; margin-bottom: 14px; }
+.bloco h3.titulo-card .bola { width: 64px; height: 64px; }
+.capa h1 .menor { font-size: .62em; }
+.num-card.compacto.linha .rotulo, .num-card.compacto .rotulo { font-family: var(--fonte-texto); font-weight: 600; font-size: 23px; letter-spacing: 0; text-transform: none; }
+.num-card.compacto.linha .num { font-size: 64px; }
+.num-card.compacto .num.g80 { font-size: 80px; }
+/* Retrato em vídeo "afastado": o vídeo vertical encolhe (--zoom < 1) para mostrar mais da pessoa; a borda
+   do círculo é preenchida pelo próprio quadro de capa, desfocado, para não aparecer faixa vazia. */
+.retrato-grande.afastado { position: relative; }
+.retrato-grande.afastado .fundo-borrado { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) saturate(.9); }
+.retrato-grande.afastado video { position: relative; background: transparent; }
+.retrato-grande.afastado video { -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); }
+/* Encerramento SUBVS: quatro frentes com rótulos centrados, alternando acima/abaixo da trilha */
+.onda-trilha.marcos.justo.equipe .no .rot { width: 420px; margin-left: -210px; }
+.onda-trilha.marcos.justo.equipe .no .rot h3 { font-size: 36px; }
+.onda-trilha.marcos.justo.equipe .no .rot p { font-size: 22px; }
+.onda-trilha.marcos.justo.equipe .no.acima .rot { bottom: calc(100% + 30px); }
+.onda-trilha.marcos.justo.equipe .no.abaixo .rot { top: calc(100% + 30px); }
