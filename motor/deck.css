@@ -2435,7 +2435,7 @@ kbd {
 .pino-cidade b { position: absolute; left: 100%; top: 6px; margin-left: 2px; font: 800 20px/1 var(--fonte-titulo); color: var(--azul-profundo); text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
 .pino-cidade.esq b { left: auto; right: 100%; margin: 0 2px 0 0; }
 .pino-cidade.duplo .ic { filter: drop-shadow(10px -6px 0 var(--laranja)) drop-shadow(0 4px 6px rgba(12,40,70,.25)); }
-.logo-inst { position: absolute; display: grid; place-items: center; padding: 10px 18px; background: #fff; border-radius: 16px; border: 2px solid #D6EAF7; box-shadow: 0 12px 26px rgba(12,107,170,.12); }
+.logo-inst { position: absolute; display: grid; place-items: center; padding: 10px 18px; background: #fff; border-radius: 16px; border: 2px solid #D6EAF7; }
 .logo-inst img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .ligacoes path { stroke: #FF8900; stroke-width: 3; stroke-dasharray: 2 9; }
 /* .cartao-fundo: cartão claro atrás de um grupo de elementos soltos (título + número + legenda). .laranja = tom pêssego. */
@@ -2599,3 +2599,172 @@ kbd {
 @media (prefers-reduced-motion: reduce) { .colunas-ic.chapado * { animation: none !important; } }
 [data-tema] .slide.ativo [data-anim="do-mapa"][style*="--t"] { animation-delay: var(--t); }
 .mapa.realce img { filter: saturate(4) brightness(.9); }
+
+/* .pontos-mapa: pontinhos sobre o .mapa (left/top em %), entram em sequência (--k). Dia 1, HPP (168 hospitais). */
+.pontos-mapa { position: absolute; inset: 0; pointer-events: none; }
+.pontos-mapa i { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #FF8900; border: 2.5px solid #fff; }
+.slide.ativo .pontos-mapa i { animation: aest-pontinho .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--k) * 7ms + .7s); }
+@keyframes aest-pontinho { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+.estatico .slide .pontos-mapa i, .editando .slide .pontos-mapa i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .pontos-mapa i { animation: none; } }
+
+/* .colunas-ic.chapado.so-titulo: colunas só com título grande, ancorado embaixo (problemas, motivos). Dia 1, Cuidar na Hora Certa. */
+.colunas-ic.chapado.so-titulo > div { display: flex; flex-direction: column; justify-content: space-between; padding: 44px 36px 42px; }
+.colunas-ic.chapado.so-titulo .bola { width: 112px; height: 112px; margin: 0; }
+.colunas-ic.chapado.so-titulo .bola .ic { width: 56px; height: 56px; }
+.colunas-ic.chapado.so-titulo h3 { margin: 0; font-size: 42px; line-height: 1.08; }
+
+/* Regra do Paulo (07/12/2026, manual §4): nenhuma sombra projetada em volta de cards, blocos e colunas.
+   Fica valendo para todos os decks; fotos e selos circulares mantêm a sua. */
+.num-card, .num-card.azul, .num-card.verde, .num-card.claro, .num-card.invest, .bloco, .bloco.cor, .bloco.laranja,
+.card, .card.vidro, .fluxo > .passo-card, .quadro, .local, .colunas-ic > div, .escada .degrau, .org-caixa, .org-caixa.laranja,
+.de-para .depois, .acoes li, .acoes li.laranja, .grafico-area, .desafio, .paradigma .para, .ciclo .lin, .grade .item, .logo-inst { box-shadow: none; }
+.grade.destaque-grade .item { border-top: 2px solid #D6EAF7; }
+
+/* .niveis: três níveis de atenção (ou etapas) em faixa horizontal, cartões claros com ícone e chevron entre eles.
+   .fotos-inteiras: fotos posicionadas em px sem corte (tamanho na proporção da foto). Dia 1, Cuidar na Hora Certa (Diamantina). */
+.niveis { position: absolute; display: flex; align-items: stretch; gap: 10px; }
+.niveis > div { flex: 1; display: flex; align-items: center; gap: 22px; padding: 22px 28px; border-radius: 24px; background: #EAF5FC; }
+.niveis .bola { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; }
+.niveis .bola .ic { width: 42px; height: 42px; }
+.niveis h3 { margin: 0 0 6px; font: 700 32px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.niveis p { margin: 0; font-size: 22px; line-height: 1.3; color: var(--cinza-texto); }
+.niveis > .seta { align-self: center; flex: none; width: 40px; height: 40px; color: #FF8900; --traco: 3; }
+.fotos-inteiras { position: absolute; }
+.fotos-inteiras img { position: absolute; object-fit: contain; border-radius: 14px; border: 2px solid #fff; display: block; }
+.grade.destaque-grade .item:nth-child(n+4) { border-top-color: #D6EAF7; }
+
+/* .frentes: duas frentes de um projeto. .frente-a = painel azul com título e lista em colunas; .frente-b = frase inteira em painel claro.
+   Dia 1, Doenças Raras "Por que o projeto foi criado?". */
+.frentes { position: absolute; display: grid; grid-template-rows: 1.25fr 1fr; gap: 26px; }
+.frentes > div { position: relative; border-radius: 28px; padding: 34px 40px 34px 150px; }
+.frentes .bola { position: absolute; left: 34px; top: 34px; width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; }
+.frentes .bola .ic { width: 46px; height: 46px; }
+.frente-a { background: linear-gradient(150deg, #0AA0E6, #0C5F9E); color: #fff; }
+.frente-a .bola { background: #fff; color: var(--azul-ses); }
+.frente-a h3 { margin: 6px 0 26px; font: 700 44px/1.05 var(--fonte-titulo); }
+.frente-a ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.frente-a li { display: flex; gap: 10px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.14); font-size: 24px; line-height: 1.25; }
+.frente-a li .ic { flex: none; width: 26px; height: 26px; margin-top: 2px; --traco: 3; }
+.frente-b { display: flex; align-items: center; background: #EAF5FC; }
+.frente-b .bola { top: 50%; margin-top: -45px; background: var(--azul-ses); color: #fff; }
+.frente-b p { margin: 0; font-size: 32px; line-height: 1.32; color: var(--cinza-texto); }
+.frente-b strong { color: var(--azul-profundo); }
+
+/* Linha do tempo em árvore: .linha-anos (linha horizontal com seta), .ano-circ (ano em círculo grande, 150px),
+   svg.arvore (tronco que desce do ano e ramos com seta até cada .entrega), .pilulas-mini (municípios em pílula).
+   Dia 1, Doenças Raras "Principais avanços" (dois slides). */
+.linha-anos, .arvore { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.linha-anos path { fill: none; stroke: #BFE0F5; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.linha-anos .seta-fim { stroke: #FF8900; stroke-width: 8; }
+.ano-circ { position: absolute; width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 2px;
+  background: linear-gradient(160deg, #0AA0E6, #0C5F9E); color: #fff; border: 8px solid #fff; outline: 4px solid #BFE0F5; }
+.ano-circ .ic { width: 38px; height: 38px; }
+.ano-circ b { font: 800 40px/1 var(--fonte-titulo); }
+.arvore path { fill: none; stroke: var(--azul-ses); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.arvore path:not(.ponta) { stroke-dasharray: 1; }
+.arvore .ponta { stroke: var(--azul-ses); }
+.slide.ativo .arvore path:not(.ponta) { animation: aest-traco .7s cubic-bezier(.45,.05,.35,1) both; animation-delay: calc(var(--i, 0) * 140ms + 300ms + var(--d, 0ms)); }
+.slide.ativo .arvore .ponta { animation: aest-entrar .3s ease-out both; animation-delay: calc(var(--i, 0) * 140ms + 300ms + var(--d, 0ms)); }
+.estatico .slide .arvore path, .editando .slide .arvore path { animation: none !important; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .arvore path { animation: none; } }
+.entrega { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 28px; border-radius: 20px;
+  background: #EAF5FC; color: var(--cinza-texto); line-height: 1.28; }
+.entrega p { margin: 0; }
+.entrega strong { color: var(--azul-profundo); }
+.pilulas-mini { display: flex; flex-wrap: wrap; gap: 6px; }
+.pilulas-mini span { padding: 5px 11px 4px; border-radius: 999px; background: #fff; border: 2px solid #FF8900; color: #C85A00; font: 700 17px/1 var(--fonte-titulo); }
+
+/* svg.cresce: linha de crescimento que se desenha sobre um gráfico, depois das barras (dia 1, Doenças Raras, Teste do Pezinho). */
+.cresce { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.cresce path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.cresce path:not(.ponta) { stroke-dasharray: 1; }
+.slide.ativo .cresce path:not(.ponta) { animation: aest-traco 1.8s cubic-bezier(.5,0,.3,1) 1.9s both; }
+.slide.ativo .cresce .ponta { animation: aest-entrar .3s ease-out 3.6s both; }
+.estatico .slide .cresce path, .editando .slide .cresce path { animation: none !important; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .cresce path { animation: none; } }
+
+/* .mapa-macro.fixo: macros-alvo já em azul, sem a virada laranja → azul. .abrangencia: número de municípios sob o mapa.
+   .par-colunas: duas colunas simétricas (.cor = azul cheio; sem classe = claro). Dia 1, Doenças Raras (URS Juiz de Fora). */
+.slide.ativo .mapa-macro.fixo path.alvo { animation: none; }
+.abrangencia { position: absolute; text-align: center; }
+.abrangencia .num { display: block; font: 800 104px/.9 var(--fonte-titulo); color: var(--azul-ses); }
+.abrangencia b { display: block; margin-top: 6px; font: 700 34px/1 var(--fonte-titulo); color: var(--azul-profundo); }
+.abrangencia p { margin: 14px 0 0; font-size: 21px; line-height: 1.3; color: var(--cinza-texto); }
+.par-colunas { position: absolute; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.par-colunas > div { display: flex; flex-direction: column; justify-content: center; padding: 24px 30px; border-radius: 24px; background: #EAF5FC; color: var(--cinza-texto); }
+.par-colunas > div.cor { background: linear-gradient(150deg, #0AA0E6, #0C5F9E); color: rgba(255,255,255,.95); justify-content: flex-start; }
+.par-colunas h4 { margin: 0 0 14px; font: 700 29px/1.1 var(--fonte-titulo); color: #fff; }
+.par-colunas ul { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.32; }
+.par-colunas li { margin: 0 0 6px; }
+.par-colunas p { margin: 0; font-size: 23px; line-height: 1.34; }
+.par-colunas strong { color: var(--azul-profundo); }
+
+/* .caixa-ic: caixa com ícone e título em destaque (clara; .cor = azul cheio, com texto). Dia 1, LRR "Por que o projeto foi criado?". */
+.caixa-ic { position: absolute; display: flex; align-items: center; gap: 30px; padding: 34px 40px; border-radius: 28px; background: #EAF5FC; }
+.caixa-ic .bola { flex: none; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; }
+.caixa-ic .bola .ic { width: 56px; height: 56px; }
+.caixa-ic h3 { margin: 0; font: 700 46px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.caixa-ic.cor { flex-direction: column; align-items: flex-start; justify-content: center; gap: 30px; background: linear-gradient(150deg, #0AA0E6, #0C5F9E); color: #fff; padding: 44px 54px; }
+.caixa-ic.cor .bola { background: #fff; color: var(--azul-ses); }
+.caixa-ic.cor h3 { color: #fff; font-size: 54px; margin-bottom: 18px; }
+.caixa-ic.cor p { margin: 0; font-size: 31px; line-height: 1.38; color: rgba(255,255,255,.94); }
+
+/* .linha-card: card claro com aba azul (ícone + nome da linha) por cima; .hub: círculo central com check;
+   svg.conexoes: ligações pontilhadas do hub aos cards, desenhadas na entrada. Dia 1, LRR "O que já entregamos?". */
+.linha-card { position: absolute; padding: 50px 34px 24px; border-radius: 24px; background: #EAF5FC; color: var(--cinza-texto); display: flex; flex-direction: column; justify-content: center; }
+.linha-card h3 { position: absolute; left: 30px; top: -34px; margin: 0; display: flex; align-items: center; gap: 14px; padding: 14px 30px 12px 20px; border-radius: 18px;
+  background: linear-gradient(150deg, #0AA0E6, #0C5F9E); color: #fff; font: 700 38px/1 var(--fonte-titulo); }
+.linha-card h3 .ic { width: 40px; height: 40px; }
+.linha-card ul { margin: 0; padding-left: 26px; font-size: 24px; line-height: 1.3; }
+.linha-card li { margin: 0 0 7px; }
+.linha-card li::marker { color: var(--azul-ses); }
+.hub { position: absolute; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(150deg, #0AA0E6, #0C5F9E); color: #fff; border: 7px solid #fff; outline: 3px solid #BFE0F5; }
+.hub .ic { width: 50px; height: 50px; --traco: 3; }
+.conexoes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.conexoes path { fill: none; stroke: var(--azul-ses); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 13; }
+.slide.ativo .conexoes { animation: aest-entrar .6s ease-out both; animation-delay: calc(var(--i, 0) * 140ms + 250ms); }
+
+/* .resultados-linha: quatro resultados em colunas iguais, título da linha acima, cartões ligados por uma linha horizontal.
+   Dia 1, LRR "Quais são os nossos resultados?" (inspirado na página 68 do Canva da área). */
+.resultados-linha { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.resultados-linha::before { content: ""; position: absolute; left: 6%; right: 6%; top: 330px; height: 6px; border-radius: 3px; background: #BFE0F5; }
+.resultados-linha > div { position: relative; display: grid; grid-template-rows: 92px 1fr; }
+.resultados-linha h3 { margin: 0; align-self: end; padding-bottom: 18px; text-align: center; font: 700 40px/1.02 var(--fonte-titulo); color: var(--azul-profundo); }
+.rl-card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 26px 30px; border-radius: 26px;
+  background: linear-gradient(160deg, #0AA0E6, #0C5F9E); color: #fff; }
+.rl-card .bola { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--azul-ses); }
+.rl-card .bola .ic { width: 46px; height: 46px; }
+.rl-card .num { margin: 26px 0 10px; font: 800 96px/1 var(--fonte-titulo); color: #fff; }
+.rl-card .num.txt { font-size: 60px; line-height: 96px; }
+.rl-card p { margin: 0; font-size: 25px; line-height: 1.3; color: rgba(255,255,255,.94); }
+
+/* .mapa-macro.vira-verde: a macro-alvo fica laranja por um tempo e vira verde (antes → depois). .meta.pequena.verde: valor-alvo em verde.
+   img.filme: tira de fotos recortada (fundo transparente), sem moldura. Dia 1, LRR (Noroeste). */
+.mapa-macro.vira-verde path.alvo { fill: #3E9A1A; }
+.slide.ativo .mapa-macro.vira-verde path.alvo { animation: aest-macro-verde 3.6s ease .6s both; }
+@keyframes aest-macro-verde { 0%, 62% { fill: #FF8900; } 100% { fill: #3E9A1A; } }
+.meta.pequena.verde .lado.alvo .num { color: #3E9A1A; }
+img.filme { position: absolute; display: block; height: auto; }
+.estatico .slide .mapa-macro.vira-verde path.alvo, .editando .slide .mapa-macro.vira-verde path.alvo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .mapa-macro.vira-verde path.alvo { animation: none; } }
+
+/* .escada-num: números em cartões azuis soltos (posição no style), em escada; .com-ic = ícone grande à esquerda do número.
+   img.adesivo: marca ou objeto recortado "colado" no canto do cartão, com contorno branco. Dia 1, Aurora · Filhos de Minas (Canva p. 29). */
+.num-card.escada-num { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 36px 48px; border-radius: 30px; }
+.num-card.escada-num .num { font-size: 120px; line-height: .95; }
+.num-card.escada-num .num.g80 { font-size: 54px; }
+.num-card.escada-num .rotulo { font-size: 34px; font-weight: 500; }
+.num-card.escada-num.com-ic { flex-direction: row; align-items: center; gap: 30px; }
+.num-card.escada-num.com-ic > .ic { position: static; flex: none; width: 110px; height: 110px; opacity: 1; }
+img.adesivo { position: absolute; height: auto; z-index: 2; filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff); }
+/* Rede Alyne: a tabela entra inteira; os "Novos" acendem linha a linha (--r no <tr>) enquanto contam. */
+.slide.ativo .tabela-alyne td.novo span { display: inline-block; animation: aest-no-surgir .45s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i, 0) * 140ms + 500ms + var(--r, 0) * 110ms); }
+.estatico .tabela-alyne td.novo span, .editando .tabela-alyne td.novo span { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide.ativo .tabela-alyne td.novo span { animation: none; } }
+/* Ramificação (dia 1, Aurora · cardiopatia congênita, a partir da página 46 do Canva): .caixa-ic.ramo-origem = caixa azul de onde saem os ramos
+   (svg.arvore); .caixa-ic.ramo-lista = caixa clara com título e lista. */
+.caixa-ic.cor.ramo-origem { flex-direction: row; align-items: center; gap: 30px; padding: 34px 44px; }
+.caixa-ic.cor.ramo-origem h3 { margin: 0; font-size: 50px; }
+.caixa-ic.ramo-lista ul { margin: 16px 0 0; padding-left: 28px; font-size: 30px; line-height: 1.4; color: var(--cinza-texto); }
+.caixa-ic.ramo-lista li::marker { color: var(--azul-ses); }

@@ -312,3 +312,17 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.cards-2.hier` | Dois cards com título bem maior que o texto (54 px × 28 px). |
 | `.colunas-ic.chapado` | Colunas de cor cheia e sem sombra: a coluna sobe de baixo, o ícone salta e os itens entram em sequência. HR · O que ainda precisa ser feito. |
 | `.mapa.realce` | Silhueta de MG mais azulada, para quando o mapa é o protagonista. |
+| `.pontos-mapa` (`i` com `left/top` em % e `--k`) | Pontinhos sobre o `.mapa`, entram em sequência. HPP · Resultados (168 pontos ilustrativos). |
+| `.colunas-ic.chapado.so-titulo` | Colunas cheias só com ícone, número e título grande embaixo (problemas, motivos). Cuidar na Hora Certa. |
+| `.niveis` (+ `.seta`) | Três níveis de atenção ou etapas em faixa, cartões claros com ícone e chevron. Diamantina. |
+| `.fotos-inteiras` | Fotos posicionadas em px, sem corte (tamanho na proporção de cada foto). |
+| `.frentes` (`.frente-a`, `.frente-b`) | Duas frentes de um projeto: painel azul com título e lista em colunas + frase inteira em painel claro. Doenças Raras. |
+| `.linha-anos` + `.ano-circ` + `svg.arvore` (`pathLength="1"`, `--d`) + `.entrega` + `.pilulas-mini` | Linha do tempo em árvore: o ano em círculo grande e setas que descem até cada entrega. Doenças Raras (2 slides). |
+| `svg.cresce` | Linha de crescimento que se desenha depois das barras. Teste do Pezinho. |
+| `.mapa-macro.fixo`, `.abrangencia`, `.par-colunas` (`.cor`) | Macros-alvo já azuis; número de municípios sob o mapa; duas colunas simétricas. Doenças Raras · Juiz de Fora. |
+| `.caixa-ic` (`.cor`, `.ramo-origem`, `.ramo-lista`) | Caixa com ícone e título em destaque; azul com texto; origem e destino de ramificação (com `svg.arvore`). LRR e Aurora. |
+| `.linha-card` + `.hub` + `svg.conexoes` | Cards claros com aba azul, ligados por pontilhado a um círculo central com check. LRR · O que já entregamos. |
+| `.resultados-linha` (`.rl-card`) | Quatro resultados em colunas iguais, título acima e linha que os liga. LRR · Resultados. |
+| `.mapa-macro.vira-verde`, `.meta.pequena.verde`, `img.filme` | Macro que fica laranja e vira verde; valor-alvo verde; tira de fotos recortada, sem moldura. LRR · Noroeste. |
+| `.num-card.escada-num` (`.com-ic`) + `img.adesivo` | Números em cartões soltos em escada, com marca ou objeto recortado "colado" no canto. Aurora · Filhos de Minas. |
+| Regra sem sombra (fim do `deck.css`) | Cards, blocos, colunas, quadros e `.logo-inst` sem `box-shadow` em todos os decks (regra do Paulo, manual §4). |
