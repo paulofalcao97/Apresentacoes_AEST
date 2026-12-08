@@ -54,7 +54,7 @@ Em 2022, 87% dos mineiros eram cobertos pela Atenção Primária. A gente entreg
 Só metade dos mineiros podia chamar o SAMU. A gente levou o SAMU para todas as regiões. ▶ Hoje, todo mineiro pode chamar o SAMU, nos 853 municípios.
 
 **[15 · Hospitais Regionais] · 1 clique**
-Tinha cinco hospitais regionais parados. A gente abriu Teófilo Otoni e Divinópolis. ▶ Hoje, os dois estão atendendo. E os outros três já têm caminho: concessão ou licitação.
+Tinha cinco hospitais regionais parados. A gente foi abrindo, um por um. ▶ Hoje, três estão abertos, atendendo. E os outros dois estão quase lá.
 
 **[16 · Farmácia Digital] · 1 clique**
 Para pegar remédio, a pessoa enfrentava fila. A gente criou a Farmácia Digital. ▶ Hoje o cidadão pede medicamento pelo celular, em vez de enfrentar fila. Já são quase 1.200 pedidos, de 104 municípios.
@@ -106,9 +106,9 @@ Fontes: repositório da Avaliação do PE (`anexos-pes/sus-02` a `sus-08`, capí
 | "Reconheço a importância do trabalho que realizo na SES" (PSO) | — | 96% (2026) | |
 | Cobertura da APS (eSF) | 87,36% (linha de base do PES 2024-2027) | 98,47% (2º RDQA 2026) | 215 UBS entregues de 445 financiadas desde 2019 (o paper do governador trazia 180) |
 | SAMU | ~50% (10,5 mi de pessoas, 579 municípios, 2018) | 100% (mais de 21 mi, 853 municípios) | O percentual de 50% é conta, não vem da fonte |
-| Hospitais regionais | 5 parados (2022) | 2 abertos (Teófilo Otoni em 15/05/2026; Divinópolis em 18/06/2026) | Os outros 3 em concessão ou licitação. **A confirmar:** o deck da SUBR fala em 3 hospitais em funcionamento |
-| Mortalidade infantil | 11,37 por mil (2022), 1 em 88 | 10,76 por mil (2025), 1 em 93 | Acima da meta de 9,9. **A confirmar:** o deck do Aurora traz 11,11 "hoje" |
-| Mortalidade materna | 47,23 por 100 mil (2022) | 32,96 por 100 mil (2025) | Queda de 30%. **A confirmar:** o deck do Aurora traz 40,00 "hoje" |
+| Hospitais regionais | 5 parados (2022) | 3 abertos (deck da SUBR; confirmado em 08/12/2026) | Os outros 2 "quase lá". Teófilo Otoni abriu em 15/05/2026 e Divinópolis em 18/06/2026 |
+| Mortalidade infantil | 11,37 por mil (2022), 1 em 88 | 10,76 por mil (2025), 1 em 93 | Acima da meta de 9,9. O deck do Aurora traz 11,11 "hoje"; o Paulo manteve 10,76 |
+| Mortalidade materna | 47,23 por 100 mil (2022) | 32,96 por 100 mil (2025) | Queda de 30%. O deck do Aurora traz 40,00 "hoje"; o Paulo manteve 32,96 |
 | Vacinação | nenhuma das 19 na meta (2021) | 17 de 19 acima de 80% (2025) | |
 | Resolubilidade | macros com resolubilidade ideal ou boa: 53,8% | 75% | Valora Minas: hospitais com resolubilidade baixa ou crítica de 38,5% para 6,3%. Não usar a microrregional (caiu) |
 | Espera para internação (CORE), mediana | 2h50 | 1h22 (−52%) | Mesmo dado da Regulação no dia 2. Troca a média que o Paulo passou (15h50 → 13h01); no dia 2 a média é 15h26 → 12h03 |
@@ -116,7 +116,6 @@ Fontes: repositório da Avaliação do PE (`anexos-pes/sus-02` a `sus-08`, capí
 
 ## Pendências
 
-- Segundo exato em que o narrador diz "o sonho do hexa está adiado" (o corte hoje fecha em 9:25,8).
-- Descrição do Valora Minas na tela 17 ("hospital valorizado pelo resultado").
+- Corte do pênalti fecha em 9:25,8, que é uma estimativa para "o sonho do hexa está adiado": conferir no ensaio e ajustar se precisar.
 - QR code do Forms da cápsula do tempo (tela 24) e quando a cápsula será aberta.
 - Os números da PSO são apresentados de novo no dia 2: avisar a equipe da PSO.
