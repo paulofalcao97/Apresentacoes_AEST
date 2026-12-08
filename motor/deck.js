@@ -20,12 +20,24 @@
     const logo = document.querySelector("img.painel-logo")?.getAttribute("src") || "";
     /* Campo do logo por slide: data-ala="cor marinho" (classes de .ala; o logo fica branco) e/ou
        <img class="painel-arte" src=(fundo) hidden> dentro do slide (imagem de fundo do campo, logo branco).
-       Sem nada: campo branco com o logo colorido. */
+       data-ala-logo="#89320a" pinta o logo dessa cor. Sem nada: campo branco com o logo colorido. */
     const campo = (pos, s) => {
-      const arte = s.querySelector(":scope > img.painel-arte")?.getAttribute("src");
+      // Copia o <img> inteiro: no empacotado, imagem repetida vira classe ref-N (o src é um GIF vazio)
+      const arte = s.querySelector(":scope > img.painel-arte")?.cloneNode();
+      if (arte) { arte.removeAttribute("hidden"); arte.classList.remove("painel-arte"); }
       const tipo = s.dataset.ala || (arte ? "arte" : "logo-branco");
-      const fundo = arte ? `<img src="${arte}" alt="">` : "";
-      return `<div class="ala ${tipo}${arte && !/\barte\b/.test(tipo) ? " arte" : ""} ${pos}" data-gerado-painel>${fundo}<img class="logo-ala completo" src="${logo}" alt=""></div>`;
+      const fundo = arte ? arte.outerHTML : "";
+      const cor = s.dataset.alaLogo;
+      // Pinta via filtro SVG da própria página (mask-image falha em file:// por regra de origem)
+      let tinta = "";
+      if (cor) {
+        const id = "tinta-" + cor.replace(/[^\w]/g, "");
+        if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend",
+          `<svg width="0" height="0" style="position:absolute" aria-hidden="true" data-gerado-painel><filter id="${id}" color-interpolation-filters="sRGB"><feFlood flood-color="${cor}"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>`);
+        tinta = ` style="filter:url(#${id}); opacity:1"`;
+      }
+      const marca = `<img class="logo-ala completo" src="${logo}" alt=""${tinta}>`;
+      return `<div class="ala ${tipo}${arte && !/\barte\b/.test(tipo) ? " arte" : ""} ${pos}" data-gerado-painel>${fundo}${marca}</div>`;
     };
     const COPIAR = ["data-topico", "data-nivel", "data-bloco", "data-transicao"];
     let par = 0;
@@ -37,6 +49,8 @@
       s.before(q);
       s.dataset.quadro = "orig";
       if (s.matches(".video")) { q.classList.add("painel-video"); s.classList.add("t-video"); q.append(s); return; }
+      // data-painel-pos="so-logo": o painel inteiro branco, só com o logo colorido no meio (o slide fica escondido)
+      if (s.dataset.painelPos === "so-logo") { s.classList.add("t1", "painel-oculto"); q.append(s); q.insertAdjacentHTML("beforeend", campo("t2", s)); return; }
       // data-painel-pos="centro": o slide sozinho no meio e os campos dos lados (ex.: a capa)
       if (s.matches(".embutido") || s.dataset.painelPos === "centro") { s.classList.add("t2"); q.insertAdjacentHTML("beforeend", campo("t1", s)); q.append(s); q.insertAdjacentHTML("beforeend", campo("t3", s)); return; }
       // o que precisa andar junto nas duas cópias ganha um par
@@ -478,7 +492,7 @@
     if (painel) { // o arquivo salvo volta a ser o deck 5:3; o painel é montado de novo ao abrir
       clone.querySelectorAll(".deck > .slide.painel-4b").forEach((q) => {
         const o = q.querySelector(':scope > [data-quadro="orig"]');
-        o.classList.remove("t1", "t2", "t-video", "ativo");
+        o.classList.remove("t1", "t2", "t-video", "painel-oculto", "ativo");
         o.removeAttribute("data-quadro");
         q.replaceWith(o);
       });
@@ -486,6 +500,7 @@
       d.dataset.proporcaoOriginal ? (d.dataset.proporcao = d.dataset.proporcaoOriginal) : d.removeAttribute("data-proporcao");
       d.removeAttribute("data-proporcao-original");
       clone.querySelectorAll("[data-par]").forEach((el) => el.removeAttribute("data-par"));
+      clone.querySelectorAll("body > svg[data-gerado-painel]").forEach((el) => el.remove());
       clone.querySelectorAll('.cronometro[data-grupo^="painel-"]').forEach((el) => el.removeAttribute("data-grupo"));
     }
     clone.querySelectorAll("[data-gerado]").forEach((el) => el.remove());
