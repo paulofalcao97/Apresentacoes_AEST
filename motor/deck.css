@@ -3822,3 +3822,5 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .slide .slide.t-video { left: calc((var(--w) - 1920px) / 2); width: 1920px; }
 /* Campo sem logo (ex.: lados da capa centralizada no painel) */
 .ala.sem-logo .logo-ala { display: none; }
+/* Campo no fundo da apresentação BBB da SUBASS: azul-marinho liso, mais claro no centro (sem ondas) */
+.ala.bbb { background: radial-gradient(ellipse 80% 90% at 50% 50%, #0B2342 0%, #041330 60%, #010714 100%); }
