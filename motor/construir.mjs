@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Constrói um deck: gera assets/icones.js e empacota em dist/.
-   Uso: node motor/construir.mjs decks/AAAA-MM-DD-tema [--pasta]
+   Uso: node motor/construir.mjs decks/AAAA-MM-DD-tema [--pasta | --unico]
+  - --unico: embute também os vídeos (só para vídeos leves; arquivo para enviar).
    - Padrão: arquivo único (CSS, JS, fontes, imagens e ícones embutidos).
    - Vira pasta + .zip quando há vídeo, quando o arquivo único passa de 25 MB, ou com --pasta. */
 import fs from "node:fs";
@@ -46,7 +47,8 @@ const ehLocal = (u) => u && !/^(data:|https?:|\/\/|#|mailto:)/i.test(u);
 const temVideo = [...html.matchAll(/<(?:video|audio|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()))
   || /<iframe\b[^>]*\bsrc="(?!https?:|data:)[^"]+"/.test(html); // apresentação embutida (.slide.embutido) vai como arquivo
 
-const modoPasta = forcarPasta || temVideo;
+const unico = process.argv.includes("--unico"); // vídeo pequeno vai embutido, para mandar um arquivo só
+const modoPasta = forcarPasta || (temVideo && !unico);
 const copiar = []; // arquivos que vão como arquivo no modo pasta
 
 function dataUri(arq) {
@@ -107,7 +109,7 @@ html = html.replace(/\b(src|poster)=["']([^"']+)["']/g, (m, attr, u) => {
     return m;
   }
   const arq = resolver(DECK, u);
-  if (VIDEO.has(path.extname(arq).toLowerCase()) || /\.html?$/i.test(arq)) { copiar.push([arq, u]); return m; }
+  if ((!unico && VIDEO.has(path.extname(arq).toLowerCase())) || /\.html?$/i.test(arq)) { copiar.push([arq, u]); return m; }
   return `${attr}="${dataUri(arq)}"`;
 });
 // style="...url(...)..." e <style> inline do próprio deck

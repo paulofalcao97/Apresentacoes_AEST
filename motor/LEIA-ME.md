@@ -409,3 +409,23 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.tabela-faixas.com-ic` | Tabela de faixas com coluna de ícone: `.sobe` (seta para cima laranja, linha com fundo claro) e `.mantem` (check azul). |
 | `.conexoes-pso` | Ações (laranja) ligadas a categorias (azul) por fios que se desenham e pontos de luz que correm. Nome separado do `svg.conexoes` do dia 1. |
 | `.frase-ciclo` | Frase de apoio com fio laranja à esquerda, em telas de evento. |
+
+**Painel 15:3 (LED único do Minascentro, testes de 07/12/2026)** (exemplo vivo: `decks/2026-12-07-testes-15-3/`, gerado por `dados/gerar.mjs`):
+
+| Classe | Uso |
+|---|---|
+| `data-proporcao="15:3"` + `.slide .slide` (`.t1` / `.t2` / `.t3`, `.largo`) | Um slide 15:3 (5400×1080) com quadros 5:3 dentro: o motor ativa os quadros junto e as cópias do mesmo slide entram juntas. `.largo` = quadro redesenhado em 9:3 (3240 px) no meio. |
+| `.ala` (`.t1`/`.t2`/`.t3`, `.b-esq`/`.b-dir`) + `img.logo-ala` | Preenche as sobras do painel, sempre com o logo do evento em branco no centro (`--lx` = posição). Tipos: `.canto-esq` / `.canto-dir` / `.canto-meio` (o branco do slide recua e a onda azul toma a ala, com faixas que se movem devagar; SVG em `molduras/ala-canto-azul-*.svg`), `.desfoque` (mesma imagem espelhada e desfocada; `--zoom` e `--origem` cortam texto e logos da arte), `.escura` (vídeo), `.capa-meio`. |
+| `.slide.capa-pan` | Capa panorâmica: degradê, ondas brancas nas pontas e logo do evento em branco. |
+| `.slide.cenario` | Divisória do deck de testes, com as guias dos três quadros. |
+| `.ala.cor` (`.azul`, `.laranja`, `.sorteio`, `.escura`, `.verde`, `.marinho`, `.clara`) | Campo nas cores do slide com véu de ondas translúcidas (`molduras/veu-ondas.svg`). Variantes B dos testes; não foi a escolhida. |
+| `.ala.logo-branco` + `img.logo-ala.completo` | Campo branco com o logo completo (Encontro Gerencial + SES) colorido. É o que o modo painel usa. |
+| `.slide .slide.sem-moldura.m-canto` | Quadro de slide branco sem a onda de canto. |
+
+**Modo painel 15:3 (escolhido em 08/12/2026: cenário 4B)**. O deck continua escrito em 5:3; o motor monta o painel ao abrir:
+
+- `<main class="deck" data-proporcao="5:3" data-painel="4b">` e, fora do `<main>`, `<img class="painel-logo" src="../../marca/logos/encontro-ses-2026.webp" alt="" hidden>` (o logo do meio; fica no HTML para o `construir.mjs` embutir).
+- Cada slide vira `section.slide.painel-4b`: o slide à esquerda (`.t1`, `data-quadro="orig"`), o campo branco com o logo no meio (`.ala.logo-branco.t2`) e uma cópia à direita (`.t3`, `data-quadro="copia"`, inerte, sem áudio e com vídeo mudo). Cliques, contadores, rodízios (`data-par`) e cronômetros (grupo `painel-N`) andam juntos nas duas cópias.
+- `.slide.video` (slide só de vídeo) fica sozinho no centro, em altura cheia (1920 px), com preto em volta. `.slide.embutido` fica no meio, com o campo do logo dos dois lados.
+- Nos quadros saem as mini logos (as imagens de `.logos`, que só têm SES e Encontro; `.logo-evento-topo`; `.logos-sorteio`) e as molduras `.m-canto` e `.m-rodape`. Logos que fazem parte de uma arte em imagem ficam.
+- **Plano B:** `?5x3` na URL abre o deck como sempre foi (5:3, sem painel). "Salvar" do modo edição grava o deck de volta em 5:3.
