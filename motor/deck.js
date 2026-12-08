@@ -50,7 +50,13 @@
       s.dataset.quadro = "orig";
       if (s.matches(".video")) { q.classList.add("painel-video"); s.classList.add("t-video"); q.append(s); return; }
       // data-painel-pos="so-logo": o painel inteiro branco, só com o logo colorido no meio (o slide fica escondido)
-      if (s.dataset.painelPos === "so-logo") { s.classList.add("t1", "painel-oculto"); q.append(s); q.insertAdjacentHTML("beforeend", campo("t2", s)); return; }
+      if (s.dataset.painelPos === "so-logo") {
+        s.classList.add("t1", "painel-oculto"); q.append(s); q.insertAdjacentHTML("beforeend", campo("t2", s));
+        // .logo-vira-video: sai do slide escondido e fica por cima do painel inteiro
+        const lv = s.querySelector(".logo-vira-video");
+        if (lv) q.append(lv);
+        return;
+      }
       // data-painel-pos="centro": o slide sozinho no meio e os campos dos lados (ex.: a capa)
       if (s.matches(".embutido") || s.dataset.painelPos === "centro") { s.classList.add("t2"); q.insertAdjacentHTML("beforeend", campo("t1", s)); q.append(s); q.insertAdjacentHTML("beforeend", campo("t3", s)); return; }
       // o que precisa andar junto nas duas cópias ganha um par
@@ -181,7 +187,7 @@
     const marcas = [...s.querySelectorAll("[data-clique], [data-esmaece]")].map((el) => parseInt(el.dataset.clique || el.dataset.esmaece, 10) || 1);
     if (marcas.length) s.dataset.cliques = Math.max(...marcas);
   });
-  function mostrarPasso(s, k) {
+  function mostrarPasso(s, k, completo) {
     s.dataset.passo = k;
     s.querySelectorAll("[data-clique]").forEach((el) => {
       const antes = el.classList.contains("revelado");
@@ -191,6 +197,27 @@
         [el, ...el.querySelectorAll("[data-contar]")].filter((x) => x.hasAttribute("data-contar")).forEach(contar);
     });
     s.querySelectorAll("[data-esmaece]").forEach((el) => el.classList.toggle("esmaecido", (parseInt(el.dataset.esmaece, 10) || 1) <= k));
+    logoViraVideo(s, completo);
+  }
+  /* .logo-vira-video[data-clique]: no clique, a logo do campo vai para a posição em que o vídeo começa e o vídeo
+     segue dali (com som), parando no último quadro. Voltando ao slide, no estático ou sem movimento: já no fim. */
+  function logoViraVideo(s, completo) {
+    s.querySelectorAll(".logo-vira-video").forEach((lv) => {
+      const v = lv.querySelector("video");
+      if (!v) return;
+      clearTimeout(lv._t);
+      const on = lv.classList.contains("revelado");
+      const fim = () => { const ir = () => { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch (_) {} }; v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true }); };
+      lv.classList.remove("tocando");
+      if (!on) { v.pause(); lv.classList.remove("no-fim"); try { v.currentTime = 0; } catch (_) {} return; }
+      if (completo || reduzido || editando || document.body.classList.contains("estatico") || !s.classList.contains("ativo")) {
+        v.pause(); lv.classList.add("no-fim"); fim(); return;
+      }
+      lv.classList.remove("no-fim");
+      try { v.currentTime = 0; } catch (_) {}
+      lv.classList.add("tocando");
+      lv._t = setTimeout(() => { v.muted = mudo; v.play?.().catch(() => {}); }, (parseFloat(lv.dataset.atraso) || 1.3) * 1000);
+    });
   }
 
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
@@ -424,7 +451,7 @@
     const antes = atual;
     ir(atual + d);
     // voltando, o slide anterior aparece completo; avançando, começa do passo 0 (trocar já zerou)
-    if (atual !== antes && d < 0 && slides[atual].dataset.cliques) mostrarPasso(slides[atual], +slides[atual].dataset.cliques);
+    if (atual !== antes && d < 0 && slides[atual].dataset.cliques) mostrarPasso(slides[atual], +slides[atual].dataset.cliques, true);
     const r2 = rodizios.find((x) => x.slide === slides[atual]);
     if (r2 && atual !== antes) { mostrarPainel(r2, d > 0 ? 0 : r2.paineis.length - 1, false); rodar(r2, true); }
   }
