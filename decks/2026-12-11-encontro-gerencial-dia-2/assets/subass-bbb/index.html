@@ -2787,10 +2787,8 @@ const SPRITE = (() => { const c = document.createElement('canvas'); c.width = c.
 /* ================= PASSADOR DE SLIDES & TECLADO (nada aparece na tela) ================= */
 const startEl = $('#start'), blackEl = $('#black');
 const AVANCAR = ['PageDown','ArrowRight','ArrowDown',' ','Enter'], VOLTAR = ['PageUp','ArrowLeft','ArrowUp','Backspace'];
-function telaCheia(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); }
 function begin(id='cameras'){
   if(cur>=0) return;
-  telaCheia();
   startEl.classList.add('hide');
   goSlide(slides.findIndex(slide => slide.dataset.id === id));
 }
@@ -2817,7 +2815,7 @@ addEventListener('mousemove', () => {
   timerMouse = setTimeout(() => document.documentElement.classList.add('mouse-oculto'), MOUSE_OCULTA);
 }, { passive: true });
 addEventListener('keydown', e => {
-  if(e.key==='F5'){ e.preventDefault(); begin(); telaCheia(); return; }            // botão "iniciar" do passador: nunca recarregar
+  if(e.key==='F5'){ e.preventDefault(); begin(); return; }            // botão "iniciar" do passador: nunca recarregar
   if(e.key==='b'||e.key==='B'||e.key==='.'){ blackEl.classList.toggle('on'); return; }   // botão "tela preta"
   if(cur<0){
     if(AVANCAR.includes(e.key)){ e.preventDefault(); begin(); }
@@ -2830,7 +2828,6 @@ addEventListener('keydown', e => {
   const noFone = slides[cur].dataset.id==='fone';
   if(AVANCAR.includes(e.key)){ e.preventDefault(); if(!noFone || !e.repeat) next(); }
   else if(VOLTAR.includes(e.key)){ e.preventDefault(); prev(); }
-  else if(e.key==='f'||e.key==='F'){ document.fullscreenElement ? document.exitFullscreen() : telaCheia(); }
   else if(e.key==='m'||e.key==='M'){ toggleMute(); }
   else if(noFone && !busy && !e.repeat && e.key.toLowerCase()==='v' && step>0){ setStep(1); }
   else if(noFone && !busy && !e.repeat && e.key.toLowerCase()==='r'){
