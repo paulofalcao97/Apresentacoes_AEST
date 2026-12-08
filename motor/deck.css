@@ -3844,8 +3844,9 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .fp .logos img { height: 72px; }
 .fl-centro { position: absolute; left: 140px; right: 140px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 /* Frase principal */
-.fl-frase { margin: 0; font: 800 124px/1.04 var(--fonte-titulo); letter-spacing: -.025em; padding-bottom: .06em;
-  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--azul-titulo); }
+.fl-frase { margin: 0; font: 800 124px/1.04 var(--fonte-titulo); letter-spacing: -.025em; padding-bottom: .06em; color: var(--azul-ses); }
+/* O gradiente azul vai em cada trecho (.az), nunca na frase inteira: gradiente no pai pinta por baixo da chave laranja e deixa um contorno azul */
+.fl-frase .az, .fp-tit .az { background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
 .fl-frase.g { font-size: 168px; }
 .fl-frase.m { font-size: 104px; }
 /* Palavra-chave: tinta laranja que corre da esquerda para a direita */
@@ -3880,29 +3881,35 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .fl-par .fl-num { font-size: 230px; }
 .fl-par .fl-apoio { font-size: 44px; }
 
-/* PAULO · O SUS em 2022 (cartões em cinza) e títulos dos painéis brancos */
-.fp .titulo { left: 100px; right: 100px; top: 90px; }
-.cards-antes { position: absolute; left: 100px; right: 100px; top: 300px; height: 520px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
-.card-antes { display: flex; flex-direction: column; padding: 44px 36px; border-radius: 32px; background: #F3F5F7; border: 2px solid #E0E5EA; }
-.card-antes .bola { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 50%; background: #CDD5DD; color: #fff; }
-.card-antes .bola .ic { width: 58px; height: 58px; --traco: 2; }
-.card-antes .num { display: block; margin-top: auto; font: 800 96px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #5E6B78; }
-.card-antes p { height: 120px; margin: 16px 0 0; font: 600 32px/1.25 var(--fonte-texto); color: #6B7A88; }
+/* PAULO · Título centrado no topo dos painéis brancos */
+.fp-tit { position: absolute; left: 100px; right: 100px; top: 96px; margin: 0; text-align: center; font: 800 80px/1.05 var(--fonte-titulo); letter-spacing: -.02em; color: var(--azul-ses); }
+.fp-tit .cinza { color: #9AA6B2; }
+.fp-tit .chave { background: var(--grad-laranja); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+.slide.fp.ativo .fp-tit { animation: fala-entra .9s cubic-bezier(.2,.75,.25,1) both .15s; }
+
+/* PAULO · O SUS em 2022: quatro cartões cinza iguais, conteúdo centrado (ícone, número, texto) */
+.cards-antes { position: absolute; left: 100px; right: 100px; top: 290px; height: 580px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.card-antes { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 40px 30px; border-radius: 36px; background: #F3F5F7; border: 2px solid #E0E5EA; text-align: center; }
+.card-antes .bola { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: #CDD5DD; color: #fff; }
+.card-antes .bola .ic { width: 62px; height: 62px; --traco: 2; }
+.card-antes .num { display: block; margin-top: 44px; font: 800 104px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #5E6B78; }
+.card-antes p { height: 108px; margin: 18px 0 0; font: 600 29px/1.24 var(--fonte-texto); color: #7A8794; }
 .slide.ativo .card-antes.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
 
-/* PAULO · Objetivos (SUS e SES); no 3º clique o fim comum das duas frases se acende */
-.objetivo-par { position: absolute; left: 100px; right: 100px; top: 280px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.objetivo { padding: 46px 50px 50px; border-radius: 32px; background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; }
-.objetivo.laranja { background: linear-gradient(160deg, #FFFFFF 0%, #FFF3E4 100%); border-color: #FFDDB5; }
-.objetivo h3 { margin: 0; font: 800 44px/1.05 var(--fonte-titulo); color: var(--azul-ses); }
-.objetivo.laranja h3 { color: #F07800; }
-.objetivo p { margin: 26px 0 0; font: 500 37px/1.38 var(--fonte-texto); color: var(--azul-profundo); }
-.objetivo mark { background: none; color: inherit; border-radius: 10px; padding: 0 4px; transition: background-color .6s ease, color .6s ease; }
-.slide[data-passo="3"] .objetivo mark, .estatico .objetivo mark { background: #FFE1B8; color: #8A3B00; font-weight: 700; }
+/* PAULO · Objetivos (SUS e SES) em cartões sólidos; no 3º clique o fim comum das duas frases se acende em branco */
+.objetivo-par { position: absolute; left: 100px; right: 100px; top: 280px; height: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.objetivo { display: flex; flex-direction: column; padding: 54px 56px; border-radius: 36px; background: linear-gradient(150deg, #0AA0E6 0%, #0C6BAA 100%); color: #fff; }
+.objetivo.laranja { background: linear-gradient(150deg, #FFA126 0%, #FF6A06 100%); }
+.objetivo h3 { margin: 0; font: 800 26px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.objetivo h3 b { display: block; margin-top: 10px; font-size: 76px; letter-spacing: -.02em; text-transform: none; opacity: 1; }
+.objetivo p { margin: 48px 0 0; font: 500 35px/1.36 var(--fonte-texto); }
+.objetivo mark { background: none; color: inherit; border-radius: 10px; padding: 0 6px; transition: background-color .6s ease, color .6s ease; }
+.slide[data-passo="3"] .objetivo mark, .estatico .objetivo mark { background: #fff; color: #0C6BAA; font-weight: 700; }
+.slide[data-passo="3"] .objetivo.laranja mark, .estatico .objetivo.laranja mark { color: #E05A00; }
 .slide.ativo .objetivo.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
 
 /* PAULO · O SUS de hoje: antes (cinza) × hoje (azul), uma linha por clique; barras crescem e números contam */
-.evol { position: absolute; left: 100px; right: 100px; top: 250px; display: grid; gap: 16px; }
+.evol { position: absolute; left: 100px; right: 100px; top: 290px; display: grid; gap: 16px; }
 .ev-linha { display: grid; grid-template-columns: 96px 590px 1fr; column-gap: 30px; align-items: center; height: 122px; padding: 0 34px 0 20px; border-radius: 28px;
   background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; }
 .evol.quatro .ev-linha { height: 146px; }
@@ -3923,7 +3930,7 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .ev-graf.texto .ev-barra { grid-template-columns: 1fr; }
 .ev-graf.texto .ev-barra.antes .v { font: 600 28px/1 var(--fonte-texto); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: rgba(137,149,161,.6); }
 .ev-graf.texto .ev-barra.hoje .v .num { font: inherit; }
-.ev-leg { position: absolute; right: 100px; top: 196px; margin: 0; display: flex; align-items: center; gap: 12px; font: 600 22px/1 var(--fonte-texto); color: #6B7A88; }
+.ev-leg { position: absolute; right: 100px; top: 236px; margin: 0; display: flex; align-items: center; gap: 12px; font: 600 22px/1 var(--fonte-texto); color: #6B7A88; }
 .ev-leg i { display: inline-block; width: 34px; height: 14px; border-radius: 999px; background: #CDD5DD; margin-left: 14px; }
 .ev-leg i.hoje { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
 .slide.ativo .ev-linha.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
@@ -3987,3 +3994,42 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .capsula h3 { margin: 28px 0 0; display: flex; align-items: center; gap: 12px; font: 800 38px/1 var(--fonte-titulo); color: #F07800; }
 .capsula h3 .ic { width: 38px; height: 38px; }
 .capsula p { margin: 10px 0 0; font: 500 28px/1.3 var(--fonte-texto); color: var(--azul-profundo); }
+
+/* PAULO · 63%: pilha centrada (número + apoio) que aparece no clique */
+.fl-pilha { display: grid; justify-items: center; margin-top: 30px; }
+.fl-pilha .fl-num { font-size: 250px; }
+.fl-pilha .fl-apoio { margin-top: 6px; }
+
+/* PAULO · Uma entrega por slide: antes (cinza) → o que fizemos (laranja) → hoje (azul, no clique) */
+.ent { position: absolute; left: 100px; right: 100px; top: 270px; height: 640px; display: grid; grid-template-columns: 1fr 380px 1fr; gap: 0; align-items: stretch; }
+.ent-card { display: flex; flex-direction: column; border-radius: 36px; overflow: hidden; text-align: center; }
+.ent-card figure { margin: 0; height: 320px; flex: none; background: #E9EDF1; }
+.ent-card figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.ent-card figure.contem img { object-fit: contain; }
+.ent-card .txt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 34px 30px; }
+.ent-card .rot { font: 800 22px/1 var(--fonte-titulo); letter-spacing: .16em; text-transform: uppercase; }
+.ent-card .v { display: block; margin-top: 12px; font: 800 104px/1 var(--fonte-titulo); letter-spacing: -.03em; white-space: nowrap; }
+.ent-card p { margin: 10px 0 0; font: 600 29px/1.25 var(--fonte-texto); }
+.ent-antes { background: #F3F5F7; border: 2px solid #E0E5EA; color: #6B7A88; }
+.ent-antes figure img { filter: grayscale(1) contrast(.9) brightness(1.05); opacity: .9; }
+.ent-antes .v { color: #6B7A88; font-size: 90px; }
+.ent-antes.sem-foto .txt { padding-top: 40px; }
+.ent-antes.sem-foto .v { font-size: 130px; }
+.ent-hoje { background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 3px solid #7CC8EF; color: var(--azul-profundo); }
+.ent-hoje .rot { color: var(--azul-ses); }
+.ent-hoje .v { background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .04em; }
+.ent-hoje.sem-foto .v { font-size: 150px; }
+.ent-meio { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; text-align: center; }
+.ent-meio::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 99px; background: linear-gradient(90deg, #CDD5DD, #FF8900 40%, #FF8900 60%, #0AA0E6); z-index: 0; transform-origin: left center; }
+.ent-meio::after { content: ""; position: absolute; right: -2px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-top: 6px solid #0AA0E6; border-right: 6px solid #0AA0E6; border-radius: 3px; transform: rotate(45deg); }
+.ent-meio > * { position: relative; z-index: 1; }
+.ent-meio .bola { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(150deg, #FFA126, #FF6A06); color: #fff; outline: 14px solid #fff; }
+.ent-meio .bola .ic { width: 72px; height: 72px; --traco: 2; }
+.ent-meio b { display: block; margin-top: 26px; padding: 0 6px; background: #fff; font: 800 42px/1.05 var(--fonte-titulo); color: #F07800; }
+.ent-meio p { margin: 10px 0 0; padding: 0 6px; background: #fff; font: 600 25px/1.25 var(--fonte-texto); color: #5E6B78; }
+.slide.fp.ativo .ent-antes { animation: fala-entra .8s cubic-bezier(.2,.75,.25,1) both .35s; }
+.slide.fp.ativo .ent-meio::before { animation: aest-crescer-x 1s cubic-bezier(.2,.7,.2,1) both .9s; }
+.slide.fp.ativo .ent-meio .bola { animation: fala-entra .7s cubic-bezier(.3,1.5,.5,1) both 1.1s; }
+.slide.fp.ativo .ent-meio b, .slide.fp.ativo .ent-meio p { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both 1.3s; }
+.slide.fp.ativo .ent-meio::after { animation: fala-entra .4s ease both 1.6s; }
+.slide.fp.ativo .ent-hoje.revelado { animation: fala-entra .8s cubic-bezier(.2,.75,.25,1) both; }
