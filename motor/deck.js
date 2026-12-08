@@ -18,7 +18,15 @@
     deck.dataset.proporcaoOriginal = deck.dataset.proporcao || "";
     deck.dataset.proporcao = "15:3";
     const logo = document.querySelector("img.painel-logo")?.getAttribute("src") || "";
-    const campo = (pos) => `<div class="ala logo-branco ${pos}" data-gerado-painel><img class="logo-ala completo" src="${logo}" alt=""></div>`;
+    /* Campo do logo por slide: data-ala="cor marinho" (classes de .ala; o logo fica branco) e/ou
+       <img class="painel-arte" src=(fundo) hidden> dentro do slide (imagem de fundo do campo, logo branco).
+       Sem nada: campo branco com o logo colorido. */
+    const campo = (pos, s) => {
+      const arte = s.querySelector(":scope > img.painel-arte")?.getAttribute("src");
+      const tipo = s.dataset.ala || (arte ? "arte" : "logo-branco");
+      const fundo = arte ? `<img src="${arte}" alt="">` : "";
+      return `<div class="ala ${tipo}${arte && !/\barte\b/.test(tipo) ? " arte" : ""} ${pos}" data-gerado-painel>${fundo}<img class="logo-ala completo" src="${logo}" alt=""></div>`;
+    };
     const COPIAR = ["data-topico", "data-nivel", "data-bloco", "data-transicao"];
     let par = 0;
     deck.querySelectorAll(":scope > .slide").forEach((s) => {
@@ -29,7 +37,8 @@
       s.before(q);
       s.dataset.quadro = "orig";
       if (s.matches(".video")) { q.classList.add("painel-video"); s.classList.add("t-video"); q.append(s); return; }
-      if (s.matches(".embutido")) { s.classList.add("t2"); q.insertAdjacentHTML("beforeend", campo("t1")); q.append(s); q.insertAdjacentHTML("beforeend", campo("t3")); return; }
+      // data-painel-pos="centro": o slide sozinho no meio e os campos dos lados (ex.: a capa)
+      if (s.matches(".embutido") || s.dataset.painelPos === "centro") { s.classList.add("t2"); q.insertAdjacentHTML("beforeend", campo("t1", s)); q.append(s); q.insertAdjacentHTML("beforeend", campo("t3", s)); return; }
       // o que precisa andar junto nas duas cópias ganha um par
       s.querySelectorAll(".rodizio").forEach((r) => (r.dataset.par = ++par));
       s.querySelectorAll(".cronometro:not([data-grupo])").forEach((c) => (c.dataset.grupo = "painel-" + ++par));
@@ -43,7 +52,7 @@
       s.classList.add("t1");
       c.classList.add("t3");
       q.append(s);
-      q.insertAdjacentHTML("beforeend", campo("t2"));
+      q.insertAdjacentHTML("beforeend", campo("t2", s));
       q.append(c);
     });
   }

@@ -3820,3 +3820,5 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 /* Slide só de vídeo: sozinho no centro, em altura cheia (16:9 = 1920 px), com o painel preto em volta */
 .slide.painel-4b.painel-video { background: #000; }
 .slide .slide.t-video { left: calc((var(--w) - 1920px) / 2); width: 1920px; }
+/* Campo sem logo (ex.: lados da capa centralizada no painel) */
+.ala.sem-logo .logo-ala { display: none; }
