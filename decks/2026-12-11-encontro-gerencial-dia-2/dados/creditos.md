@@ -45,3 +45,9 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 - `assets/regulacao/core-sala-1.jpg` e `core-sala-2.jpg`: fotos da sala da CORE MG recortadas da pág. 10 do mesmo Canva (exportada em 3840×2160), sem as molduras de navegador que vinham na imagem antiga (`sala-core.jpg`, que deixou de ser usada).
 - `assets/sus-escolha/sistema-notebook.jpg`: tela do SUS Escolha (pág. 17 do mesmo Canva, exportada em 3840×2160) montada no notebook da Farmácia Digital (`assets/subass/farmacia-digital-tela-notebook.jpg`). A imagem de origem da tela já é de baixa resolução no Canva; para ficar nítida de verdade, é preciso um print novo do sistema.
 - `assets/fundos/tela-azul.jpg` e `tela-laranja.jpg`: fundo de ondas do evento, derivado de `logo-evento.jpg` (logo e logos do rodapé apagados); a versão laranja é uma recoloração. Usados nas telas da Pesquisa de Satisfação.
+
+## Logo SES que vira esfera (08/12/2026)
+
+- `assets/videos/logo-ses-esfera.mp4` (10 s, 1280×720, com som): vídeo "nova logo SES" enviado pelo Paulo. O fundo cinza do estúdio foi clareado para o branco do painel (cada quadro dividido pelo fundo vazio estimado, com o cinza residual fora da esfera levado ao branco); a trilha é a original.
+- `assets/videos/logo-ses-esfera-inicio.png`: `marca/logos/ses-2023-2026-grande.png` recortada rente ao desenho, para casar com o primeiro quadro do vídeo.
+- `assets/videos/logo-ses-esfera-loop.mp4` (2 s, sem som): quadros finais do vídeo acima (a partir de 7,92 s), com o fim fundido no começo, para os brilhos seguirem em loop em volta da esfera.
