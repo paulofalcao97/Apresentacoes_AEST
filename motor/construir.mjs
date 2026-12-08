@@ -43,7 +43,7 @@ fs.writeFileSync(path.join(DECK, "assets/icones.js"),
 console.log(`Ícones: ${usados.length}`);
 
 /* 2. Empacotamento */
-const ehLocal = (u) => u && !/^(data:|https?:|\/\/|#|mailto:)/i.test(u);
+const ehLocal = (u) => u && !/^(data:|https?:|\/\/|#|mailto:)/i.test(u) && !u.includes("${"); // ${...} é modelo dentro do JS do motor
 const temVideo = [...html.matchAll(/<(?:video|audio|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()))
   || /<iframe\b[^>]*\bsrc="(?!https?:|data:)[^"]+"/.test(html); // apresentação embutida (.slide.embutido) vai como arquivo
 
