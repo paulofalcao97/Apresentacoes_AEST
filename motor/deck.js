@@ -210,6 +210,21 @@
       const fim = () => { const ir = () => { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch (_) {} }; v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true }); };
       lv.classList.remove("tocando");
       if (!on) { v.pause(); lv.classList.remove("no-fim"); try { v.currentTime = 0; } catch (_) {} return; }
+      const de = parseFloat(v.dataset.loopDe);
+      if (!v._loop && de >= 0) {
+        v._loop = true;
+        // data-loop-de="7.92": no fim, volta a esse ponto e segue em loop, sem som (ex.: brilhos em volta da esfera)
+        v.addEventListener("ended", () => {
+          if (!lv.classList.contains("revelado") || !v.closest(".slide.ativo") || editando) return;
+          v.muted = true; v.currentTime = de; v.play?.().catch(() => {});
+        });
+      }
+      if (completo && de >= 0 && !reduzido && !editando && !document.body.classList.contains("estatico") && s.classList.contains("ativo")) {
+        lv.classList.add("no-fim"); v.muted = true;
+        const ir = () => { try { v.currentTime = de; } catch (_) {} v.play?.().catch(() => {}); };
+        v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true });
+        return;
+      }
       if (completo || reduzido || editando || document.body.classList.contains("estatico") || !s.classList.contains("ativo")) {
         v.pause(); lv.classList.add("no-fim"); fim(); return;
       }
