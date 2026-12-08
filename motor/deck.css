@@ -3822,7 +3822,21 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .slide .slide.t-video { left: calc((var(--w) - 1920px) / 2); width: 1920px; }
 /* Campo sem logo (ex.: lados da capa centralizada no painel) */
 .ala.sem-logo .logo-ala { display: none; }
-/* Campo no fundo da apresentação BBB da SUBASS: azul-marinho liso, mais claro no centro (sem ondas) */
-.ala.bbb { background: radial-gradient(ellipse 80% 90% at 50% 50%, #0B2342 0%, #041330 60%, #010714 100%); }
+/* Campo da apresentação BBB da SUBASS: azul liso */
+.ala.bbb { background: #06172e; } /* mesma cor das faixas finas do BBB (subass-bbb: html,body), viram uma moldura só */
 /* Slide escondido no painel (data-painel-pos="so-logo"): continua na navegação, mas não aparece */
 .slide .slide.painel-oculto { visibility: hidden; }
+/* Campo com zoom lento junto do slide (data-ala="arte zoom", ex.: sorteios): mesmo ritmo do .fundo-sorteio,
+   então a arte dos dois lados da emenda se afasta do eixo por igual e a continuidade se mantém */
+.ala.zoom > img:not(.logo-ala) { transform-origin: 50% 50%; }
+.slide.painel-4b.ativo > .ala.zoom > img:not(.logo-ala) { animation: aest-sorteio-zoom 14s ease-in-out infinite alternate; }
+.estatico .ala.zoom > img, .editando .ala.zoom > img { animation: none !important; }
+/* Campo dos slides de estúdio do Casos de Regional (data-ala="arte tarja"): a tarja atravessa o campo e sobe junto
+   com a dos slides; as pontas têm a cor das pontas da tarja vizinha */
+.ala.tarja::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; z-index: 2;
+  background: linear-gradient(90deg, #C04F06 0%, #E8650A 24%, #F08A1C 50%, #E8650A 76%, #B84A06 100%);
+  border-top: 6px solid #FFD27A; box-shadow: 0 -12px 30px rgba(80,25,0,.35); }
+.ala.tarja .logo-ala.completo { top: 40.7%; --lh: 560px; } /* centro da área acima da tarja */
+.slide.painel-4b.ativo > .ala.tarja::after { animation: aest-tarja .7s cubic-bezier(.2,.7,.2,1) both 2.9s; }
+.estatico .ala.tarja::after, .editando .ala.tarja::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ala.tarja::after { animation: none !important; } }
