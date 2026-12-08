@@ -50,3 +50,4 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 
 - `assets/videos/logo-ses-esfera.mp4` (10 s, 1280×720, com som): vídeo "nova logo SES" enviado pelo Paulo. O fundo cinza do estúdio foi clareado para o branco do painel (cada quadro dividido pelo fundo vazio estimado, com o cinza residual fora da esfera levado ao branco); a trilha é a original.
 - `assets/videos/logo-ses-esfera-inicio.png`: `marca/logos/ses-2023-2026-grande.png` recortada rente ao desenho, para casar com o primeiro quadro do vídeo.
+- `assets/videos/logo-ses-esfera-loop.mp4` (2 s, sem som): quadros finais do vídeo acima (a partir de 7,92 s), com o fim fundido no começo, para os brilhos seguirem em loop em volta da esfera.

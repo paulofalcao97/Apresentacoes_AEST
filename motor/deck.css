@@ -3832,8 +3832,9 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .slide.painel-4b:has(> .logo-vira-video.revelado) .logo-ala { opacity: 0; transition: opacity .5s ease; }
 .logo-vira-video.tocando .lv-logo { animation: aest-lv-logo 1.9s both; }
-.logo-vira-video.tocando video { animation: aest-lv-video .45s ease 1.25s both; }
-.logo-vira-video.no-fim video { opacity: 1; }
+.logo-vira-video.tocando video:not(.lv-loop) { animation: aest-lv-video .45s ease 1.25s both; }
+.logo-vira-video.no-fim video:not(.lv-loop), .logo-vira-video.em-loop video.lv-loop { opacity: 1; }
+.logo-vira-video.em-loop video.lv-loop { animation: none; }
 @keyframes aest-lv-logo {
   0% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(var(--s)); animation-timing-function: cubic-bezier(.65,0,.35,1); }
   68% { opacity: 1; transform: none; }

@@ -203,27 +203,22 @@
      segue dali (com som), parando no último quadro. Voltando ao slide, no estático ou sem movimento: já no fim. */
   function logoViraVideo(s, completo) {
     s.querySelectorAll(".logo-vira-video").forEach((lv) => {
-      const v = lv.querySelector("video");
+      const v = lv.querySelector("video:not(.lv-loop)");
       if (!v) return;
       clearTimeout(lv._t);
       const on = lv.classList.contains("revelado");
       const fim = () => { const ir = () => { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch (_) {} }; v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true }); };
+      // <video class="lv-loop" loop muted>: trecho curto que continua quando o vídeo acaba (ex.: brilhos em volta da esfera).
+      // Fica parado no primeiro quadro por baixo e só aparece e toca no fim, sem busca dentro do vídeo (não trava).
+      const lp = lv.querySelector("video.lv-loop");
+      const pararLoop = () => { if (!lp) return; lp.pause(); lv.classList.remove("em-loop"); try { lp.currentTime = 0; } catch (_) {} };
+      const loop = () => { if (!lp || !lv.classList.contains("revelado") || !v.closest(".slide.ativo") || editando) return; lv.classList.add("em-loop"); lp.play?.().catch(() => {}); };
+      if (lp && !v._loop) { v._loop = true; v.addEventListener("ended", loop); }
+      pararLoop();
       lv.classList.remove("tocando");
       if (!on) { v.pause(); lv.classList.remove("no-fim"); try { v.currentTime = 0; } catch (_) {} return; }
-      const de = parseFloat(v.dataset.loopDe);
-      if (!v._loop && de >= 0) {
-        v._loop = true;
-        // data-loop-de="7.92": no fim, volta a esse ponto e segue em loop, sem som (ex.: brilhos em volta da esfera)
-        v.addEventListener("ended", () => {
-          if (!lv.classList.contains("revelado") || !v.closest(".slide.ativo") || editando) return;
-          v.muted = true; v.currentTime = de; v.play?.().catch(() => {});
-        });
-      }
-      if (completo && de >= 0 && !reduzido && !editando && !document.body.classList.contains("estatico") && s.classList.contains("ativo")) {
-        lv.classList.add("no-fim"); v.muted = true;
-        const ir = () => { try { v.currentTime = de; } catch (_) {} v.play?.().catch(() => {}); };
-        v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true });
-        return;
+      if (completo && lp && !reduzido && !editando && !document.body.classList.contains("estatico") && s.classList.contains("ativo")) {
+        v.pause(); lv.classList.add("no-fim"); fim(); loop(); return;
       }
       if (completo || reduzido || editando || document.body.classList.contains("estatico") || !s.classList.contains("ativo")) {
         v.pause(); lv.classList.add("no-fim"); fim(); return;
