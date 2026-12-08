@@ -429,3 +429,24 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 - `.slide.video` (slide só de vídeo) fica sozinho no centro, em altura cheia (1920 px), com preto em volta. `.slide.embutido` fica no meio, com o campo do logo dos dois lados.
 - Nos quadros saem as mini logos (as imagens de `.logos`, que só têm SES e Encontro; `.logo-evento-topo`; `.logos-sorteio`) e as molduras `.m-canto` e `.m-rodape`. Logos que fazem parte de uma arte em imagem ficam.
 - **Plano B:** `?5x3` na URL abre o deck como sempre foi (5:3, sem painel). "Salvar" do modo edição grava o deck de volta em 5:3.
+
+**Fala de abertura do Paulo (dia 1, 08/12/2026)** (exemplo vivo: dia 1, slides 3 a 26; roteiro em `dados/fala-abertura-paulo.md`). Linguagem própria, **não** a das telas do evento nem a da PSO:
+
+| Classe | Uso |
+|---|---|
+| `.slide.fp` | Fundo branco limpo, sem moldura; entradas próprias (frase inteira com leve escala, sem desfoque). |
+| `.fl-centro` / `.fl-lado` | Conteúdo centrado no slide / coluna de frase à esquerda. |
+| `.fl-frase` (`.g`, `.m`) + `.az` + `.chave` | Frase solta em League Spartan. O gradiente azul vai em cada trecho `.az`, **nunca na frase inteira** (gradiente no pai deixa contorno azul em volta da chave laranja). A palavra-chave "pinta" de laranja da esquerda para a direita depois que a frase entra. |
+| `.fp-tit` (`.az`, `.chave`) | Título centrado no topo dos slides com conteúdo (2022, objetivos, entregas, resultados). |
+| `.fl-apoio` (`strong` laranja), `.fl-fonte`, `.fl-fio` | Texto de apoio em Nunito; fonte discreta no pé; fio curto azul → laranja que cresce acima da frase. |
+| `.fl-num` (`.laranja`), `.fl-par`, `.fl-pilha` | Número gigante em gradiente; número ao lado de um texto de apoio; número e apoio empilhados e centrados (aparece no clique). |
+| `.cards-antes` + `.card-antes` | Situação "antes" em quatro cartões cinza iguais, conteúdo centrado (ícone, número, texto), um por clique. |
+| `.ent` + `.ent-card.ent-antes/.ent-hoje` (`.sem-foto`, `figure` com `--foco`, `.det`, `.ent-man`) + `.ent-meio .seta` (`b.n`, `.sub`) | Uma entrega por slide: antes (cinza, foto em P&B) → o que fizemos (medalhão redondo laranja entre os cartões, com anel tracejado girando) → hoje (cartão sólido azul com foto, número e manchete; `data-clique="1"`). |
+| `.hr-res` (`.antes`/`.depois`) + `.hr5` + `.hr-c.pronto/.quase` (`.selo .a/.b`, `--k`) | Cinco itens lado a lado em cinza; no clique (`data-passo="1"`) os prontos ficam azuis com foto colorida e os outros, laranja "quase lá". |
+| `.cap` (SVG próprio) + `.cap-qr` (`.vaga` ou `img`) | Cápsula do tempo desenhada, que pousa ao entrar; o QR code fica na janela da frente. |
+| `.evol` (`.quatro`) + `.ev-linha` (`.ev-nome`, `.ev-graf`, `.ev-barra.antes/.hoje`, `.selo-ev`) + `.ev-leg` | Antes × hoje em linhas, uma por clique: barra cinza e barra azul que crescem, número que conta. `.ev-graf.texto` = sem barra. |
+| `.objetivo-par` + `.objetivo` (`.laranja`, `mark`) | Dois objetivos em cartões sólidos (azul e laranja, texto branco); o `mark` acende no último clique (`.slide[data-passo="N"]`). |
+| `.fl-lista` | Frases empilhadas, uma por clique ("mais eficiente", "mais humana"...). |
+| `.placar` (`.bandeira` com SVG próprio, `.gols.deles`) | Placar com bandeiras em círculo, nas cores da marca. |
+| `.hexa` + `.estrelas` (`.nova`) | "Hexa!" com cinco estrelas cheias e a sexta tracejada, piscando. |
+| `.confete` | Confete azul e laranja que cai uma vez (com `data-clique`). |

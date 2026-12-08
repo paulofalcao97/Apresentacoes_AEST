@@ -47,3 +47,9 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 ## Telas de transição em alta (07/12/2026)
 
 - `assets/fundos/comecaremos-em-breve.jpg`, `voltaremos-em-breve.jpg`, `medalhas.jpg` e `com-a-palavra-os-mineiros.jpg` passaram a ter 3600×2160 (2× o quadro) e saem de `dados/fundos/telas.mjs` (no dia 1). Medalhas e mineiros foram redesenhados em vetor (`vinhetas.html`) a partir das págs. 3 e 4 do Canva "Fundos evento" (DAHcne1Q6qw), que lá eram uma imagem só de 1920×1080. Os logos das telas "em breve" vêm da pág. 1 desse Canva exportada em PDF (`logos-evento.svg`).
+
+## Fala de abertura do Paulo (08/12/2026)
+
+- Telas de entregas (slides 15 a 19) reaproveitam fotos que já estavam no deck: `subras/aps-ubs-2.jpg`, `subr-casos/b5-ubs-bela-vista.jpg`, `subr-casos/b3-samu-uberlandia.jpg`, `subr-casos/b6-teofilo-otoni.jpg`, `regionais/teofilo-otoni-1.jpg` e `projetos/opera-cirurgia.jpg` (origens nas seções acima).
+- `assets/fala/farmacia-dispensacao.jpg` e `assets/fala/farmacia-mao-celular.webp`: copiadas do deck do dia 2 (`assets/subass/`), material da SUBASS para a Farmácia Digital.
+- Vídeos `assets/videos/copa-2022/`: cortes da transmissão de Brasil × Croácia (Copa de 2022) cedidos pela ASCOM.
