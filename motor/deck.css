@@ -1016,13 +1016,11 @@ kbd {
 .legenda-depo b { display: block; font: 700 32px/1.1 var(--fonte-titulo); }
 .legenda-depo span { display: block; margin-top: 6px; font-size: 20px; line-height: 1.3; opacity: .92; }
 
-/* Hora do Sorteio: arte do Canva recomposta no quadro (dados/fundos/recompor.mjs do dia 1); zoom lento e brilhos
-   piscando enquanto o slide está na tela. As logos ficam numa camada à parte (.logos-sorteio), fora do zoom,
-   para não chegarem perto da borda */
+/* Hora do Sorteio: arte do Canva recomposta no quadro (dados/fundos/recompor.mjs do dia 1); brilhos piscando
+   enquanto o slide está na tela (sem zoom: tirado no painel 15:3). As logos ficam numa camada à parte (.logos-sorteio) */
 .slide.sorteio { background: #0B2F8F; overflow: hidden; }
 .slide.sorteio .fundo-sorteio { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
 .slide.sorteio .logos-sorteio { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-.slide.sorteio.ativo .fundo-sorteio { animation: aest-sorteio-zoom 14s ease-in-out infinite alternate; }
 .slide.sorteio .brilhos i { position: absolute; width: 26px; height: 26px; opacity: 0;
   background: radial-gradient(circle, #fff 0 12%, rgba(255,255,255,.75) 18%, transparent 60%); filter: drop-shadow(0 0 8px #fff); }
 .slide.sorteio .brilhos i::before, .slide.sorteio .brilhos i::after { content: ""; position: absolute; left: 50%; top: -14px; bottom: -14px; width: 2px; margin-left: -1px;
@@ -1041,7 +1039,6 @@ kbd {
 .slide.sorteio .brilhos i:nth-child(10) { left: 72%; top: 9%;  animation-delay: .9s; transform: scale(1.2); }
 .slide.sorteio .brilhos i:nth-child(11) { left: 52%; top: 56%; animation-delay: 2.5s; transform: scale(.7); }
 .slide.sorteio .brilhos i:nth-child(12) { left: 94%; top: 80%; animation-delay: .3s; }
-@keyframes aest-sorteio-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes aest-brilho { 0%, 100% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: .9; } }
 .estatico .slide.sorteio .fundo-sorteio, .editando .slide.sorteio .fundo-sorteio, .estatico .slide.sorteio .brilhos i, .editando .slide.sorteio .brilhos i { animation: none; }
 @media (prefers-reduced-motion: reduce) { .slide.sorteio .fundo-sorteio, .slide.sorteio .brilhos i { animation: none !important; } }
@@ -3826,11 +3823,6 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .ala.bbb { background: #06172e; } /* mesma cor das faixas finas do BBB (subass-bbb: html,body), viram uma moldura só */
 /* Slide escondido no painel (data-painel-pos="so-logo"): continua na navegação, mas não aparece */
 .slide .slide.painel-oculto { visibility: hidden; }
-/* Campo com zoom lento junto do slide (data-ala="arte zoom", ex.: sorteios): mesmo ritmo do .fundo-sorteio,
-   então a arte dos dois lados da emenda se afasta do eixo por igual e a continuidade se mantém */
-.ala.zoom > img:not(.logo-ala) { transform-origin: 50% 50%; }
-.slide.painel-4b.ativo > .ala.zoom > img:not(.logo-ala) { animation: aest-sorteio-zoom 14s ease-in-out infinite alternate; }
-.estatico .ala.zoom > img, .editando .ala.zoom > img { animation: none !important; }
 /* Campo dos slides de estúdio do Casos de Regional (data-ala="arte tarja"): a tarja atravessa o campo e sobe junto
    com a dos slides; as pontas têm a cor das pontas da tarja vizinha */
 .ala.tarja::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; z-index: 2;
