@@ -3835,127 +3835,114 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 
 /* ======================================================================
    Fala de abertura do Paulo (Encontro 2026, dia 1): "Tornar real o SUS ideal"
-   Exemplo vivo: decks/2026-12-10-encontro-gerencial-dia-1/ (slides PAULO 1–19; roteiro em dados/fala-abertura-paulo.md).
-   Frases soltas na tela azul/laranja do evento; painéis brancos "antes" (cinza) e "hoje" (barras que crescem por clique).
+   Exemplo vivo: decks/2026-12-10-encontro-gerencial-dia-1/ (slides PAULO; roteiro em dados/fala-abertura-paulo.md).
+   Linguagem própria: fundo branco, frases soltas em League Spartan com o gradiente azul do título e uma palavra-chave
+   que "pinta" de laranja da esquerda para a direita depois que a frase entra. Textos menores em Nunito.
    ====================================================================== */
-.tela-evento .sobre-frase, .tela-evento .pergunta-sobre { position: absolute; left: 130px; top: 200px; margin: 0; font: 600 48px/1.1 var(--fonte-texto); color: #DDF0FC; }
-.tela-evento .fonte-tela { position: absolute; left: 112px; bottom: 70px; margin: 0; display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 40px;
-  background: rgba(255,255,255,.18); font: 700 20px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; }
-.tela-evento .fonte-tela .ic { width: 26px; height: 26px; }
+.slide.fp { background: #fff; color: var(--azul-profundo); }
+.fp .logos { position: absolute; right: 64px; bottom: 44px; gap: 30px; }
+.fp .logos img { height: 72px; }
+.fl-centro { position: absolute; left: 140px; right: 140px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+/* Frase principal */
+.fl-frase { margin: 0; font: 800 124px/1.04 var(--fonte-titulo); letter-spacing: -.025em; padding-bottom: .06em;
+  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--azul-titulo); }
+.fl-frase.g { font-size: 168px; }
+.fl-frase.m { font-size: 104px; }
+/* Palavra-chave: tinta laranja que corre da esquerda para a direita */
+.fl-frase .chave { display: inline-block; background: linear-gradient(90deg, #FFA126 0%, #FF6A06 48%, #0C6BAA 52%, #134F88 100%) 100% 0 / 210% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+.estatico .fl-frase .chave, .editando .fl-frase .chave { background-position: 0 0; }
+/* Texto de apoio (Nunito) */
+.fl-apoio { margin: 0; font: 500 50px/1.25 var(--fonte-texto); color: #3D5268; }
+.fl-apoio strong { font-weight: 800; color: #F07800; }
+.fl-apoio + .fl-frase { margin-top: 18px; }
+.fl-frase + .fl-apoio { margin-top: 34px; }
+.fl-fonte { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0; text-align: center; font: 600 22px/1 var(--fonte-texto); color: #8995A1; }
+/* Assinatura: fio curto azul → laranja que cresce do centro */
+.fl-fio { display: block; width: 150px; height: 8px; margin: 0 auto 46px; border-radius: 99px; background: linear-gradient(90deg, #0AA0E6, #0C6BAA 55%, #FF8900); transform-origin: center; }
+/* Números grandes em gradiente */
+.fl-num { margin: 0; font: 800 300px/.92 var(--fonte-titulo); letter-spacing: -.045em; padding-bottom: .04em;
+  background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.fl-num.laranja { background: var(--grad-laranja); -webkit-background-clip: text; background-clip: text; }
+.fl-num .num { font: inherit; }
 
-/* PAULO 1 · data gigante */
-.fala-data .pergunta-sobre { top: 250px; }
-.data-gigante { position: absolute; left: 124px; top: 330px; margin: 0; font: 800 190px/.98 var(--fonte-titulo); letter-spacing: -.03em; text-shadow: 0 14px 34px rgba(5,40,100,.28); }
-.data-gigante .p { display: inline-block; }
-.slide.ativo .data-gigante .p { animation: aest-evento .8s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(.3s + var(--k) * 140ms); }
-.data-gigante .ano { color: #FFB347; }
+/* Entradas: frase inteira (leve escala, sem desfoque); depois a tinta da chave; fio cresce */
+.slide.fp.ativo .fl-frase, .slide.fp.ativo .fl-apoio, .slide.fp.ativo .fl-num, .slide.fp.ativo .fl-bloco { animation: fala-entra .9s cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(.2s + var(--i, 0) * 260ms); }
+.slide.fp.ativo .fl-frase .chave { animation: fala-tinta 1s cubic-bezier(.6,0,.3,1) both; animation-delay: calc(.95s + var(--i, 0) * 260ms); }
+.slide.fp.ativo .fl-fio { animation: aest-crescer-x .9s cubic-bezier(.2,.7,.2,1) both .1s; }
+@keyframes fala-entra { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes fala-tinta { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.estatico .slide.fp *, .editando .slide.fp * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide.fp * { animation: none !important; } .fl-frase .chave { background-position: 0 0; } }
 
-/* Placar (Brasil × Croácia; Brasil × Noruega) */
-.placar { position: absolute; left: 150px; right: 150px; top: 200px; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; column-gap: 40px;
-  padding: 44px 60px 30px; border-radius: 40px; background: rgba(255,255,255,.96); color: var(--azul-profundo); }
-.placar .time { font: 800 64px/1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: .02em; }
-.placar .time:first-child { text-align: right; }
-.placar .gols { font: 800 150px/1 var(--fonte-titulo); color: var(--azul-ses); white-space: nowrap; }
-.placar .gols small { font-size: 62px; color: #7A8794; vertical-align: middle; }
-.placar .x { font: 400 80px/1 var(--fonte-titulo); color: #9AA8B5; }
-.placar .fase { grid-column: 1 / -1; justify-self: center; margin-top: 18px; font: 700 24px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #7A8794; }
-.placar.pequeno { top: 420px; left: 250px; right: 250px; padding: 34px 50px; }
-.placar.pequeno .time { font-size: 54px; }
-.placar.pequeno .gols { font-size: 120px; }
-.fala-placar .frase-tela.fala-dor { top: auto; bottom: 170px; transform: none; width: 1500px; }
+/* PAULO · E a SES em 2022? (frase em cima, número aparece no clique) */
+.fl-par { display: grid; grid-template-columns: auto auto; align-items: center; gap: 50px; margin-top: 40px; text-align: left; }
+.fl-par .fl-num { font-size: 230px; }
+.fl-par .fl-apoio { font-size: 44px; }
 
-/* PAULO 6 · E a SES em 2022? (pista da pesquisa à direita) */
-.fala-ses2022 .frase-tela { width: 820px; }
-.fala-ses2022 .pista { position: absolute; left: 1050px; top: 270px; width: 640px; }
-.fala-ses2022 .pista .rot { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 40px; background: rgba(255,255,255,.18);
-  font: 700 21px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; }
-.fala-ses2022 .pista .rot .ic { width: 26px; height: 26px; }
-.fala-ses2022 .pista .num { display: block; margin-top: 20px; font: 800 200px/.95 var(--fonte-titulo); letter-spacing: -.04em; text-shadow: 0 18px 40px rgba(5,40,100,.3); }
-.fala-ses2022 .pista p { margin: 14px 0 0; font: 400 46px/1.15 var(--fonte-texto); }
-.fala-ses2022 .pista p strong { font-weight: 800; color: #FFB347; }
+/* PAULO · O SUS em 2022 (cartões em cinza) e títulos dos painéis brancos */
+.fp .titulo { left: 100px; right: 100px; top: 90px; }
+.cards-antes { position: absolute; left: 100px; right: 100px; top: 300px; height: 520px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+.card-antes { display: flex; flex-direction: column; padding: 44px 36px; border-radius: 32px; background: #F3F5F7; border: 2px solid #E0E5EA; }
+.card-antes .bola { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 50%; background: #CDD5DD; color: #fff; }
+.card-antes .bola .ic { width: 58px; height: 58px; --traco: 2; }
+.card-antes .num { display: block; margin-top: auto; font: 800 96px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #5E6B78; }
+.card-antes p { height: 120px; margin: 16px 0 0; font: 600 32px/1.25 var(--fonte-texto); color: #6B7A88; }
+.slide.ativo .card-antes.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
 
-/* PAULO 7 · O SUS em 2022: cartões em cinza (o "antes") */
-.cards-antes { position: absolute; left: 100px; right: 100px; top: 330px; height: 540px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-.card-antes { display: flex; flex-direction: column; padding: 44px 36px; border-radius: 32px; background: #F1F3F5; border: 2px solid #DCE1E6; color: #5E6B78; }
-.card-antes .bola { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: #C9D1D9; color: #fff; }
-.card-antes .bola .ic { width: 50px; height: 50px; --traco: 2; }
-.card-antes .num { display: block; margin-top: auto; font: 800 92px/1 var(--fonte-titulo); letter-spacing: -.02em; color: #5E6B78; }
-.card-antes p { margin: 16px 0 0; font: 600 31px/1.25 var(--fonte-texto); color: #6B7A88; }
-.slide.ativo .card-antes.revelado { animation: aest-evento .8s cubic-bezier(.2,.8,.3,1) both; }
-
-/* PAULO 9 · Objetivos (SUS e SES); no 3º clique o fim comum das duas frases se acende */
-.objetivo-par { position: absolute; left: 100px; right: 100px; top: 290px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+/* PAULO · Objetivos (SUS e SES); no 3º clique o fim comum das duas frases se acende */
+.objetivo-par { position: absolute; left: 100px; right: 100px; top: 280px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .objetivo { padding: 46px 50px 50px; border-radius: 32px; background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; }
 .objetivo.laranja { background: linear-gradient(160deg, #FFFFFF 0%, #FFF3E4 100%); border-color: #FFDDB5; }
-.objetivo .rot-obj { display: inline-flex; align-items: center; gap: 14px; padding: 12px 24px 10px; border-radius: 999px; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff;
-  font: 800 24px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; }
-.objetivo.laranja .rot-obj { background: linear-gradient(150deg, #FFA53A, #FF6A00); }
-.objetivo .rot-obj .ic { width: 30px; height: 30px; --traco: 2.4; }
-.objetivo p { margin: 30px 0 0; font: 500 37px/1.38 var(--fonte-texto); color: var(--azul-profundo); }
+.objetivo h3 { margin: 0; font: 800 44px/1.05 var(--fonte-titulo); color: var(--azul-ses); }
+.objetivo.laranja h3 { color: #F07800; }
+.objetivo p { margin: 26px 0 0; font: 500 37px/1.38 var(--fonte-texto); color: var(--azul-profundo); }
 .objetivo mark { background: none; color: inherit; border-radius: 10px; padding: 0 4px; transition: background-color .6s ease, color .6s ease; }
-.slide[data-passo="3"] .objetivo mark { background: #FFD9A8; color: #8A3B00; font-weight: 700; }
-.estatico .objetivo mark { background: #FFD9A8; color: #8A3B00; font-weight: 700; }
-.slide.ativo .objetivo.revelado { animation: aest-evento .8s cubic-bezier(.2,.8,.3,1) both; }
+.slide[data-passo="3"] .objetivo mark, .estatico .objetivo mark { background: #FFE1B8; color: #8A3B00; font-weight: 700; }
+.slide.ativo .objetivo.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
 
-/* PAULO 10 · duas frases empilhadas */
-.fala-longe .frase-tela { transform: none; width: 1500px; }
-.fala-longe .linha-1 { top: 300px; }
-.fala-longe .linha-2 { top: 520px; }
-
-/* PAULO 11 · 96% (tela laranja) */
-.fala-orgulho .heroi { position: absolute; left: 100px; top: 150px; margin: 0; font: 800 340px/.9 var(--fonte-titulo); letter-spacing: -.04em; text-shadow: 0 18px 40px rgba(120,40,0,.25); }
-.fala-orgulho .heroi .num { font-weight: 800; }
-.fala-orgulho .heroi-txt { position: absolute; left: 112px; top: 520px; width: 1500px; margin: 0; font: 400 60px/1.15 var(--fonte-texto); }
-.fala-orgulho .heroi-txt strong { font-weight: 800; color: #0D2B5E; }
-
-/* PAULO 12–13 · O SUS de hoje: antes (cinza) × hoje (azul), uma linha por clique; barras crescem e números contam */
-.evol { position: absolute; left: 100px; right: 100px; top: 250px; display: grid; gap: 18px; }
-.ev-linha { display: grid; grid-template-columns: 96px 560px 1fr; column-gap: 30px; align-items: center; height: 118px; padding: 0 34px 0 20px; border-radius: 28px;
+/* PAULO · O SUS de hoje: antes (cinza) × hoje (azul), uma linha por clique; barras crescem e números contam */
+.evol { position: absolute; left: 100px; right: 100px; top: 250px; display: grid; gap: 16px; }
+.ev-linha { display: grid; grid-template-columns: 96px 590px 1fr; column-gap: 30px; align-items: center; height: 122px; padding: 0 34px 0 20px; border-radius: 28px;
   background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; }
-.evol.quatro .ev-linha { height: 138px; }
+.evol.quatro .ev-linha { height: 146px; }
 .ev-linha .bola { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(150deg, #0AA0E6, #0C6BAA); color: #fff; }
 .ev-linha .bola .ic { width: 44px; height: 44px; --traco: 2; }
-.ev-nome b { display: block; font: 700 33px/1.08 var(--fonte-titulo); color: var(--azul-profundo); }
-.ev-nome .chip-ent { display: inline-block; margin-top: 10px; padding: 7px 16px 5px; border-radius: 999px; background: linear-gradient(150deg, #FFA53A, #FF6A00); color: #fff;
-  font: 800 19px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; }
-.ev-nome small { display: inline-block; margin: 10px 0 0 12px; font: 600 20px/1 var(--fonte-texto); color: #7A8794; }
+.ev-nome b { display: block; font: 700 34px/1.08 var(--fonte-titulo); color: var(--azul-profundo); }
+.ev-nome span { display: block; margin-top: 8px; font: 600 23px/1.2 var(--fonte-texto); color: #6B7A88; }
+.ev-nome span strong { color: #F07800; font-weight: 800; }
 .ev-graf { display: grid; gap: 10px; }
-.ev-barra { display: grid; grid-template-columns: 1fr 230px; align-items: center; gap: 20px; }
-.ev-barra .tr { height: 24px; border-radius: 999px; background: rgba(13,43,94,.06); }
-.ev-barra .tr i { display: block; height: 100%; width: var(--p); min-width: 8px; border-radius: 999px; background: #C9D1D9; transform-origin: left center; }
+.ev-barra { position: relative; display: grid; grid-template-columns: 1fr 230px; align-items: center; gap: 20px; }
+.ev-barra .tr { height: 22px; border-radius: 999px; background: rgba(13,43,94,.05); }
+.ev-barra .tr i { display: block; height: 100%; width: var(--p); min-width: 8px; border-radius: 999px; background: #CDD5DD; transform-origin: left center; }
 .ev-barra.hoje .tr { height: 34px; }
 .ev-barra.hoje .tr i { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
 .ev-barra .v { font: 700 28px/1 var(--fonte-titulo); color: #8995A1; white-space: nowrap; }
-.ev-barra.hoje .v { font: 800 44px/1 var(--fonte-titulo); color: var(--azul-ses); }
-.ev-barra { position: relative; }
-.ev-barra .selo-ev { position: absolute; right: -6px; top: -30px; padding: 6px 12px 4px; border-radius: 999px; background: #E9F8EE; color: #1E8A3C; font: 800 20px/1 var(--fonte-titulo); }
+.ev-barra.hoje .v { font: 800 46px/1 var(--fonte-titulo); color: var(--azul-ses); }
+.ev-barra .selo-ev { position: absolute; right: 0; top: 50%; translate: 0 -50%; padding: 6px 12px 4px; border-radius: 999px; background: #FFF1DF; color: #E06A00; font: 800 21px/1 var(--fonte-titulo); }
 .ev-graf.texto .ev-barra { grid-template-columns: 1fr; }
 .ev-graf.texto .ev-barra.antes .v { font: 600 28px/1 var(--fonte-texto); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: rgba(137,149,161,.6); }
 .ev-graf.texto .ev-barra.hoje .v .num { font: inherit; }
-.ev-leg { position: absolute; left: 100px; bottom: 70px; margin: 0; display: flex; align-items: center; gap: 12px; font: 600 22px/1 var(--fonte-texto); color: #6B7A88; }
-.ev-leg i { display: inline-block; width: 34px; height: 14px; border-radius: 999px; background: #C9D1D9; margin-left: 14px; }
+.ev-leg { position: absolute; right: 100px; top: 196px; margin: 0; display: flex; align-items: center; gap: 12px; font: 600 22px/1 var(--fonte-texto); color: #6B7A88; }
+.ev-leg i { display: inline-block; width: 34px; height: 14px; border-radius: 999px; background: #CDD5DD; margin-left: 14px; }
 .ev-leg i.hoje { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
-.slide.ativo .ev-linha.revelado { animation: aest-evento .7s cubic-bezier(.2,.8,.3,1) both; }
+.slide.ativo .ev-linha.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
 .slide.ativo .ev-linha.revelado .ev-barra .tr i { animation: aest-crescer-x 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: .35s; }
 .slide.ativo .ev-linha.revelado .ev-barra.hoje .tr i { animation-delay: .8s; }
-.slide.ativo .ev-linha.revelado .selo-ev { animation: aest-evento-zoom .6s ease both 1.8s; }
+.slide.ativo .ev-linha.revelado .selo-ev { animation: fala-entra .5s ease both 1.8s; }
 
-/* PAULO 14 · A SES ficou mais... (uma palavra por clique) */
-.fala-cultura .sobre-frase { top: 150px; }
-.palavras { position: absolute; left: 124px; top: 230px; margin: 0; padding: 0; list-style: none; font: 800 132px/1.08 var(--fonte-titulo); letter-spacing: -.02em; text-shadow: 0 12px 30px rgba(5,40,100,.25); }
-.palavras .p { display: inline-block; }
-.palavras .realce { color: #FFB347; }
-.slide.ativo .palavras li.revelado .p { animation: aest-evento .8s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(.1s + var(--k) * 160ms); }
+/* PAULO · A SES ficou mais... (uma linha por clique) */
+.fl-lista { margin: 12px 0 0; padding: 0; list-style: none; }
+.fl-lista li { display: block; font-size: 112px; line-height: 1.12; }
+.slide.fp.ativo .fl-lista li.revelado { animation: fala-entra .7s cubic-bezier(.2,.75,.25,1) both; }
+.slide.fp.ativo .fl-lista li.revelado .chave { animation: fala-tinta .9s cubic-bezier(.6,0,.3,1) both .35s; }
 
-/* PAULO 15 · Foram vocês / Hoje é dia de comemorar (com confete) */
-.fala-voces .frase-tela { transform: none; width: 1500px; }
-.fala-voces .voces { top: 260px; font-size: 200px; }
-.fala-voces .comemorar { top: 560px; font-size: 96px; }
+/* PAULO · Hoje é dia de comemorar (confete azul e laranja) */
 .confete { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.confete i { position: absolute; top: -40px; width: 18px; height: 30px; border-radius: 4px; background: #fff; opacity: 0; }
-.confete i:nth-child(3n) { background: #0D6AB1; } .confete i:nth-child(3n+1) { background: #FFE2A8; }
-.confete i:nth-child(4n) { width: 22px; height: 22px; border-radius: 50%; }
-.slide.ativo .confete.revelado i { animation: fala-confete 3.2s cubic-bezier(.3,.6,.5,1) both; }
+.confete i { position: absolute; top: -40px; width: 16px; height: 28px; border-radius: 4px; background: #FF8900; opacity: 0; }
+.confete i:nth-child(3n) { background: #0AA0E6; } .confete i:nth-child(3n+1) { background: #0C6BAA; }
+.confete i:nth-child(4n) { width: 20px; height: 20px; border-radius: 50%; background: #FFB347; }
+.slide.ativo .confete.revelado i { animation: fala-confete 3.4s cubic-bezier(.3,.6,.5,1) both; }
 .confete i:nth-child(1) { left: 4%; animation-delay: .00s !important; } .confete i:nth-child(2) { left: 10%; animation-delay: .25s !important; }
 .confete i:nth-child(3) { left: 16%; animation-delay: .10s !important; } .confete i:nth-child(4) { left: 22%; animation-delay: .40s !important; }
 .confete i:nth-child(5) { left: 28%; animation-delay: .05s !important; } .confete i:nth-child(6) { left: 34%; animation-delay: .30s !important; }
@@ -3968,36 +3955,35 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 @keyframes fala-confete { 0% { opacity: 0; transform: translateY(0) rotate(0); } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(1150px) rotate(540deg); } }
 .estatico .confete, .editando .confete { display: none; }
 
-/* PAULO 16 · E o Brasil em 2026? */
-.fala-brasil .pergunta-2026 { top: 200px; transform: none; width: 1500px; }
-.fala-brasil .virou { position: absolute; left: 130px; right: 130px; bottom: 120px; margin: 0; text-align: center; font: 500 58px/1.15 var(--fonte-texto); }
-.fala-brasil .virou strong { font-weight: 800; color: #FFB347; }
+/* PAULO · Placar com bandeiras (Brasil × Noruega) */
+.placar { display: grid; grid-template-columns: auto auto auto auto auto; align-items: center; column-gap: 46px; margin-top: 46px; }
+.placar .time { display: grid; justify-items: center; gap: 14px; font: 800 40px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; color: var(--azul-profundo); }
+.placar .bandeira { width: 170px; height: 170px; border-radius: 50%; overflow: hidden; border: 6px solid #fff; outline: 3px solid #D6EAF7; }
+.placar .bandeira svg { display: block; width: 100%; height: 100%; }
+.placar .gols { font: 800 190px/1 var(--fonte-titulo); background: var(--grad-titulo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .04em; }
+.placar .gols.deles { background: var(--grad-laranja); -webkit-background-clip: text; background-clip: text; }
+.placar .x { font: 400 90px/1 var(--fonte-titulo); color: #B4C0CC; }
+.slide.ativo .placar.revelado .bandeira { animation: fala-gira .8s cubic-bezier(.3,1.4,.5,1) both .1s; }
+@keyframes fala-gira { from { transform: scale(.4) rotate(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* PAULO 17 · Hexa! */
-.fala-hexa .sobre-frase { top: 220px; }
-.hexa { position: absolute; left: 124px; top: 300px; }
-.hexa-txt { margin: 0; font: 800 330px/1 var(--fonte-titulo); letter-spacing: -.03em; color: #FFD34D; text-shadow: 0 18px 40px rgba(5,40,100,.35); }
-.slide.ativo .hexa.revelado .hexa-txt { animation: aest-evento-zoom .9s cubic-bezier(.3,1.4,.5,1) both; }
-.estrelas { display: flex; gap: 22px; margin: 10px 0 0 10px; }
-.estrelas .ic { width: 74px; height: 74px; color: #FFD34D; fill: #FFD34D; --traco: 1.5; }
+/* PAULO · Hexa! (cinco estrelas cheias e a sexta tracejada, piscando) */
+.hexa { display: grid; justify-items: center; }
+.hexa .fl-num { font-size: 320px; }
+.estrelas { display: flex; gap: 26px; margin-top: 18px; }
+.estrelas .ic { width: 80px; height: 80px; color: #FF8900; --traco: 1.6; }
 .estrelas .ic svg { fill: currentColor; }
-.estrelas .ic.novo { color: #fff; }
-.estrelas .ic.novo svg { fill: none; }
-.slide.ativo .hexa.revelado .estrelas .ic { animation: aest-evento-zoom .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(.6s + var(--k) * 120ms); }
+.estrelas .ic.nova { color: #0AA0E6; }
+.estrelas .ic.nova svg { fill: none; stroke-dasharray: 4 4; }
+.slide.ativo .hexa.revelado .estrelas .ic { animation: fala-entra .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(.5s + var(--k) * 120ms); }
+.slide.ativo .hexa.revelado .estrelas .ic.nova { animation: fala-entra .45s cubic-bezier(.3,1.6,.5,1) both 1.1s, fala-pisca 1.6s ease-in-out 1.8s infinite; }
+@keyframes fala-pisca { 50% { opacity: .35; transform: scale(1.12); } }
 
-/* PAULO 18 · Cápsula do tempo */
-.fala-capsula .frase-tela { width: 820px; }
-.capsula { position: absolute; left: 1040px; top: 230px; width: 640px; padding: 40px; border-radius: 36px; background: rgba(255,255,255,.96); color: var(--azul-profundo); }
-.capsula .qr-vaga { display: grid; place-items: center; align-content: center; gap: 16px; height: 400px; border: 4px dashed #9CC8E6; border-radius: 24px; color: #5E8FB5; text-align: center; }
-.capsula .qr-vaga .ic { width: 120px; height: 120px; --traco: 1.4; }
-.capsula .qr-vaga small { font: 700 26px/1.2 var(--fonte-titulo); }
-.capsula p { margin: 26px 0 0; font: 500 28px/1.3 var(--fonte-texto); }
-.capsula p strong { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font: 800 36px/1 var(--fonte-titulo); color: var(--azul-ses); }
-.capsula p .ic { width: 34px; height: 34px; color: #FF8900; }
-.capsula p strong .ic { color: #FF8900; }
-
-/* PAULO 19 · Fecho */
-.fala-fecho .sobre-frase { top: 140px; }
-.fala-fecho .frase-tela { top: 220px; transform: none; font-size: 150px; line-height: 1.0; }
-.fala-fecho .fecho-sub { position: absolute; left: 130px; bottom: 140px; width: 1100px; margin: 0; font: 400 46px/1.2 var(--fonte-texto); }
-.fala-fecho .fecho-sub strong { font-weight: 800; color: #FFB347; }
+/* PAULO · Cápsula do tempo */
+.fl-lado { position: absolute; left: 130px; width: 860px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.capsula { position: absolute; left: 1060px; top: 210px; width: 600px; padding: 36px; border-radius: 36px; background: linear-gradient(160deg, #FFFFFF 0%, #EEF7FD 100%); border: 2px solid #D6EAF7; }
+.capsula .qr-vaga { display: grid; place-items: center; align-content: center; gap: 16px; height: 380px; border: 4px dashed #9CC8E6; border-radius: 24px; color: #5E8FB5; text-align: center; }
+.capsula .qr-vaga .ic { width: 110px; height: 110px; --traco: 1.4; }
+.capsula .qr-vaga small { font: 700 26px/1.2 var(--fonte-texto); }
+.capsula h3 { margin: 28px 0 0; display: flex; align-items: center; gap: 12px; font: 800 38px/1 var(--fonte-titulo); color: #F07800; }
+.capsula h3 .ic { width: 38px; height: 38px; }
+.capsula p { margin: 10px 0 0; font: 500 28px/1.3 var(--fonte-texto); color: var(--azul-profundo); }
