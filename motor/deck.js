@@ -5,6 +5,75 @@
   const doc = document.documentElement;
   const deck = document.querySelector(".deck");
   if (!deck) return;
+
+  /* Painel 15:3 (LED único do Minascentro): <main class="deck" data-painel="4b">. O deck continua escrito em 5:3;
+     ao abrir, cada slide vira um quadro 15:3 = slide à esquerda, campo branco com o logo do evento no meio e uma
+     cópia do slide à direita (sem som e sem clique). Slide só de vídeo (.slide.video) fica sozinho, no centro, em
+     altura cheia; a apresentação embutida fica no meio. Sem data-painel, nada muda (plano B: o deck 5:3 como está).
+     O logo do meio vem de <img class="painel-logo" src=(logo) alt="" hidden> fora do <main> (assim o construir.mjs embute).
+     Mini logos e molduras dos quadros saem pelo CSS (.painel-4b). */
+  // ?5x3 na URL abre o deck como sempre foi (plano B), mesmo com data-painel
+  if (new URLSearchParams(location.search).has("5x3")) deck.removeAttribute("data-painel");
+  if (deck.dataset.painel === "4b") {
+    deck.dataset.proporcaoOriginal = deck.dataset.proporcao || "";
+    deck.dataset.proporcao = "15:3";
+    const logo = document.querySelector("img.painel-logo")?.getAttribute("src") || "";
+    /* Campo do logo por slide: data-ala="cor marinho" (classes de .ala; o logo fica branco) e/ou
+       <img class="painel-arte" src=(fundo) hidden> dentro do slide (imagem de fundo do campo, logo branco).
+       data-ala-logo="#89320a" pinta o logo dessa cor. Sem nada: campo branco com o logo colorido. */
+    const campo = (pos, s) => {
+      // Copia o <img> inteiro: no empacotado, imagem repetida vira classe ref-N (o src é um GIF vazio)
+      const arte = s.querySelector(":scope > img.painel-arte")?.cloneNode();
+      if (arte) { arte.removeAttribute("hidden"); arte.classList.remove("painel-arte"); }
+      const tipo = s.dataset.ala || (arte ? "arte" : "logo-branco");
+      const fundo = arte ? arte.outerHTML : "";
+      const cor = s.dataset.alaLogo;
+      // Pinta via filtro SVG da própria página (mask-image falha em file:// por regra de origem)
+      let tinta = "";
+      if (cor) {
+        const id = "tinta-" + cor.replace(/[^\w]/g, "");
+        if (!document.getElementById(id)) document.body.insertAdjacentHTML("beforeend",
+          `<svg width="0" height="0" style="position:absolute" aria-hidden="true" data-gerado-painel><filter id="${id}" color-interpolation-filters="sRGB"><feFlood flood-color="${cor}"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>`);
+        tinta = ` style="filter:url(#${id}); opacity:1"`;
+      }
+      const marca = `<img class="logo-ala completo" src="${logo}" alt=""${tinta}>`;
+      return `<div class="ala ${tipo}${arte && !/\barte\b/.test(tipo) ? " arte" : ""} ${pos}" data-gerado-painel>${fundo}${marca}</div>`;
+    };
+    const COPIAR = ["data-topico", "data-nivel", "data-bloco", "data-transicao"];
+    let par = 0;
+    deck.querySelectorAll(":scope > .slide").forEach((s) => {
+      const q = document.createElement("section");
+      q.className = "slide painel-4b";
+      COPIAR.forEach((a) => s.hasAttribute(a) && q.setAttribute(a, s.getAttribute(a)));
+      q._quadro = s;
+      s.before(q);
+      s.dataset.quadro = "orig";
+      if (s.matches(".video")) { q.classList.add("painel-video"); s.classList.add("t-video"); q.append(s); return; }
+      // data-painel-pos="so-logo": o painel inteiro branco, só com o logo colorido no meio (o slide fica escondido)
+      if (s.dataset.painelPos === "so-logo") { s.classList.add("t1", "painel-oculto"); q.append(s); q.insertAdjacentHTML("beforeend", campo("t2", s)); return; }
+      // data-painel-pos="centro": o slide sozinho no meio e os campos dos lados (ex.: a capa)
+      if (s.matches(".embutido") || s.dataset.painelPos === "centro") { s.classList.add("t2"); q.insertAdjacentHTML("beforeend", campo("t1", s)); q.append(s); q.insertAdjacentHTML("beforeend", campo("t3", s)); return; }
+      // o que precisa andar junto nas duas cópias ganha um par
+      s.querySelectorAll(".rodizio").forEach((r) => (r.dataset.par = ++par));
+      s.querySelectorAll(".cronometro:not([data-grupo])").forEach((c) => (c.dataset.grupo = "painel-" + ++par));
+      const c = s.cloneNode(true);
+      c.dataset.quadro = "copia";
+      c.setAttribute("aria-hidden", "true");
+      c.inert = true;
+      c.querySelectorAll("audio").forEach((a) => a.remove());
+      c.querySelectorAll("video").forEach((v) => { v.muted = true; v.setAttribute("muted", ""); v.removeAttribute("data-ao-fim"); });
+      c.querySelectorAll("iframe").forEach((f) => f.remove());
+      s.classList.add("t1");
+      c.classList.add("t3");
+      q.append(s);
+      q.insertAdjacentHTML("beforeend", campo("t2", s));
+      q.append(c);
+    });
+  }
+  const painel = deck.dataset.painel === "4b";
+  /* O slide de navegação que contém um elemento (no painel, o quadro 15:3; fora dele, o próprio slide) */
+  const topo = (el) => el.closest(".deck > .slide");
+
   const slides = Array.from(deck.querySelectorAll(":scope > .slide"));
   const params = new URLSearchParams(location.search);
   if (params.has("estatico")) document.body.classList.add("estatico");
@@ -98,9 +167,10 @@
      Dentro de cada grupo, a ordem de entrada (--i) recomeça do zero. [data-esmaece="N"] esmaece no avanço N. */
   slides.forEach((s) => {
     const grupos = {};
+    const quadros = [...s.querySelectorAll(".slide")];
     s.querySelectorAll("[data-clique]").forEach((el) => {
       const n = parseInt(el.dataset.clique, 10) || 1;
-      (grupos[n] ??= []).push(el);
+      (grupos[n + "|" + quadros.indexOf(el.closest(".slide"))] ??= []).push(el); // cada cópia do painel conta do zero
     });
     Object.values(grupos).forEach((els) => {
       let i = 0;
@@ -125,7 +195,12 @@
 
   /* Ordem de entrada: cada [data-anim] recebe --i na ordem do documento, salvo se já tiver */
   slides.forEach((s) => {
-    s.querySelectorAll("[data-anim]").forEach((el, i) => {
+    // Quadros 5:3 dentro de um slide 15:3 (.slide .slide): a contagem recomeça em cada quadro,
+    // para as cópias do mesmo slide entrarem juntas
+    const cont = new Map();
+    s.querySelectorAll("[data-anim]").forEach((el) => {
+      const q = el.closest(".slide"), i = cont.get(q) || 0;
+      cont.set(q, i + 1);
       if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", i);
     });
   });
@@ -167,34 +242,41 @@
 
   /* Rodízio: <div class="rodizio" data-intervalo="12"> com filhos .painel.
      Troca sozinho enquanto o slide está ativo; para no modo edição. ?painel=N fixa um painel (conferência). */
-  const rodizios = Array.from(deck.querySelectorAll(".rodizio")).map((el) => {
-    const paineis = Array.from(el.querySelectorAll(":scope > .painel"));
+  // No painel 15:3, o rodízio da cópia (mesmo data-par) anda junto com o original
+  const rodizios = Array.from(deck.querySelectorAll(".rodizio:not([data-quadro=copia] .rodizio)")).map((el) => {
+    const copia = el.dataset.par ? deck.querySelector(`[data-quadro=copia] .rodizio[data-par="${el.dataset.par}"]`) : null;
     const seg = parseFloat(el.dataset.intervalo) || 12;
-    const slide = el.closest(".slide");
-    const barra = document.createElement("div");
-    barra.className = "rodizio-barra";
-    barra.dataset.gerado = "";
-    barra.innerHTML = "<i></i>";
-    barra.style.setProperty("--dur", seg + "s");
-    const cont = document.createElement("div");
-    cont.className = "rodizio-cont";
-    cont.dataset.gerado = "";
-    slide.append(barra, cont);
-    paineis.forEach((p) => p.querySelectorAll(".num-card, .lista li, .foto").forEach((c, i) => c.style.setProperty("--i", i)));
-    return { el, paineis, seg, slide, fill: barra.firstElementChild, cont, idx: -1, timer: null };
+    const partes = [el, copia].filter(Boolean).map((r) => {
+      const barra = document.createElement("div");
+      barra.className = "rodizio-barra";
+      barra.dataset.gerado = "";
+      barra.innerHTML = "<i></i>";
+      barra.style.setProperty("--dur", seg + "s");
+      const cont = document.createElement("div");
+      cont.className = "rodizio-cont";
+      cont.dataset.gerado = "";
+      r.closest(".slide").append(barra, cont);
+      const paineis = Array.from(r.querySelectorAll(":scope > .painel"));
+      paineis.forEach((p) => p.querySelectorAll(".num-card, .lista li, .foto").forEach((c, i) => c.style.setProperty("--i", i)));
+      return { paineis, fill: barra.firstElementChild, cont };
+    });
+    return { el, paineis: partes[0].paineis, partes, seg, slide: topo(el), idx: -1, timer: null };
   });
   function mostrarPainel(r, i, animar) {
     i = (i + r.paineis.length) % r.paineis.length;
-    if (r.idx >= 0) finalizarContadores(r.paineis[r.idx]);
-    r.paineis.forEach((p, k) => p.classList.toggle("ativo", k === i));
+    const antes = r.idx;
     r.idx = i;
-    r.cont.textContent = `${i + 1} / ${r.paineis.length}`;
-    r.fill.classList.remove("correndo");
-    if (animar) {
-      void r.fill.offsetWidth;
-      r.fill.classList.add("correndo");
-      r.paineis[i].querySelectorAll("[data-contar]").forEach(contar);
-    } else finalizarContadores(r.paineis[i]);
+    r.partes.forEach((pt) => {
+      if (antes >= 0) finalizarContadores(pt.paineis[antes]);
+      pt.paineis.forEach((p, k) => p.classList.toggle("ativo", k === i));
+      pt.cont.textContent = `${i + 1} / ${pt.paineis.length}`;
+      pt.fill.classList.remove("correndo");
+      if (animar) {
+        void pt.fill.offsetWidth;
+        pt.fill.classList.add("correndo");
+        pt.paineis[i].querySelectorAll("[data-contar]").forEach(contar);
+      } else finalizarContadores(pt.paineis[i]);
+    });
   }
   function rodar(r, ligado) {
     clearInterval(r.timer);
@@ -217,7 +299,7 @@
     if (!tempo) { tempo = document.createElement("span"); tempo.className = "tempo"; el.appendChild(tempo); }
     const g = el.dataset.grupo;
     if (g && gruposCrono.has(g)) { const c = gruposCrono.get(g); c.els.push(el); c.tempos.push(tempo); pintarCrono(c); return null; }
-    const c = { el, els: [el], tempo, tempos: [tempo], total, resta: total * 1000, fim: 0, timer: null, chave: "aest-crono:" + location.pathname + ":" + (g || el.closest(".slide") && slides.indexOf(el.closest(".slide"))) };
+    const c = { el, els: [el], tempo, tempos: [tempo], total, resta: total * 1000, fim: 0, timer: null, chave: "aest-crono:" + location.pathname + ":" + (g || topo(el) && slides.indexOf(topo(el))) };
     if (g) gruposCrono.set(g, c);
     pintarCrono(c);
     return c;
@@ -288,7 +370,10 @@
   }
   function trocar(n) {
     if (atual >= 0) { finalizarContadores(slides[atual]); sairSons(slides[atual]); sairEmbutido(slides[atual]); }
-    slides.forEach((s, i) => s.classList.toggle("ativo", i === n));
+    slides.forEach((s, i) => {
+      s.classList.toggle("ativo", i === n);
+      s.querySelectorAll(".slide").forEach((q) => q.classList.toggle("ativo", i === n)); // quadros do painel 15:3
+    });
     atual = n;
     // Slide com cliques começa no passo 0; no modo estático, completo. ?passo=K força o passo K (conferência)
     if (slides[n].dataset.cliques) {
@@ -311,7 +396,7 @@
     entrarEmbutido(slides[n]);
     // <button class="cronometro" data-iniciar>: começa sozinho na primeira vez que o slide aparece
     cronos.forEach((c) => {
-      const entra = c.auto ? c.els.some((el) => el.closest(".slide") === slides[n]) : c.els.some((el) => el.closest(".slide") === slides[n] && "iniciar" in el.dataset);
+      const entra = c.auto ? c.els.some((el) => topo(el) === slides[n]) : c.els.some((el) => topo(el) === slides[n] && "iniciar" in el.dataset);
       if (entra && !c.iniciado && !estatico) {
         c.iniciado = true;
         if (!c.timer) alternarCrono(c);
@@ -404,6 +489,20 @@
     if (editando) alternarEdicao();
     finalizarContadores(deck);
     const clone = doc.cloneNode(true);
+    if (painel) { // o arquivo salvo volta a ser o deck 5:3; o painel é montado de novo ao abrir
+      clone.querySelectorAll(".deck > .slide.painel-4b").forEach((q) => {
+        const o = q.querySelector(':scope > [data-quadro="orig"]');
+        o.classList.remove("t1", "t2", "t-video", "painel-oculto", "ativo");
+        o.removeAttribute("data-quadro");
+        q.replaceWith(o);
+      });
+      const d = clone.querySelector(".deck");
+      d.dataset.proporcaoOriginal ? (d.dataset.proporcao = d.dataset.proporcaoOriginal) : d.removeAttribute("data-proporcao");
+      d.removeAttribute("data-proporcao-original");
+      clone.querySelectorAll("[data-par]").forEach((el) => el.removeAttribute("data-par"));
+      clone.querySelectorAll("body > svg[data-gerado-painel]").forEach((el) => el.remove());
+      clone.querySelectorAll('.cronometro[data-grupo^="painel-"]').forEach((el) => el.removeAttribute("data-grupo"));
+    }
     clone.querySelectorAll("[data-gerado]").forEach((el) => el.remove());
     clone.querySelectorAll(".slide, .painel").forEach((s) => s.classList.remove("ativo"));
     clone.querySelectorAll(".cronometro").forEach((c) => c.classList.remove("alerta", "fim", "pausado"));
@@ -472,17 +571,18 @@
       case "r": case "R": { const c = cronoAtivo(); if (!c) return; zerarCrono(c); break; }
       // J e L: volta e avança 10 s no vídeo do slide (para pular um trecho ou repetir sem sair do slide)
       case "j": case "J": case "l": case "L": {
-        const v = slides[atual].querySelector("video");
-        if (!v) return;
+        const vs = slides[atual].querySelectorAll("video");
+        if (!vs.length) return;
         const d = /l/i.test(e.key) ? 10 : -10;
-        try { v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 0.3, v.currentTime + d)); } catch (_) {}
+        vs.forEach((v) => { try { v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 0.3, v.currentTime + d)); } catch (_) {} });
         contador.textContent = `vídeo ${d > 0 ? "+" : "−"}10 s`; ctr.classList.add("visivel");
         break;
       }
       case "k": case "K": {
-        const v = slides[atual].querySelector("video");
-        if (!v) return;
-        v.paused ? v.play().catch(() => {}) : v.pause();
+        const vs = [...slides[atual].querySelectorAll("video")];
+        if (!vs.length) return;
+        const tocar = vs[0].paused;
+        vs.forEach((v) => (tocar ? v.play().catch(() => {}) : v.pause()));
         break;
       }
       default: return;
@@ -563,7 +663,7 @@
   }
   function alternarMudo() {
     mudo = !mudo;
-    deck.querySelectorAll("audio, video").forEach((m) => (m.muted = mudo));
+    deck.querySelectorAll("audio, video").forEach((m) => (m.muted = mudo || !!m.closest("[data-quadro=copia]")));
     contador.textContent = mudo ? "som desligado (M)" : `${atual + 1} / ${slides.length}`;
     ctr.classList.add("visivel");
   }
@@ -572,14 +672,15 @@
   /* Apresentação embutida: <section class="slide embutido"><iframe src=(outra apresentação)></iframe></section>.
      Ao entrar, o deck passa o comando para ela ({aest:'inicio'}); ela devolve {aest:'proximo'} no fim e
      {aest:'anterior'} no começo. Ao sair, a página embutida é recarregada (para os sons e volta ao início). */
+  const IFRAME = ":scope > iframe, :scope > .embutido > iframe"; // no painel 15:3 a embutida fica num quadro
   function entrarEmbutido(slide) {
-    const f = slide.querySelector(":scope > iframe");
+    const f = slide.querySelector(IFRAME);
     if (!f) return;
     const comecar = () => { f.focus(); f.contentWindow?.postMessage({ aest: "inicio" }, "*"); };
     if (f._pronto) setTimeout(comecar, 60); else f.addEventListener("load", () => { f._pronto = true; if (slides[atual] === slide) comecar(); }, { once: true });
   }
   function sairEmbutido(slide) {
-    const f = slide.querySelector(":scope > iframe");
+    const f = slide.querySelector(IFRAME);
     if (!f) return;
     f._pronto = false;
     f.addEventListener("load", () => (f._pronto = true), { once: true });
@@ -589,7 +690,7 @@
   deck.querySelectorAll(".slide.embutido > iframe").forEach((f) => f.addEventListener("load", () => (f._pronto = true), { once: true }));
   let tBordaIframe = 0;
   addEventListener("message", (e) => {
-    const f = slides[atual]?.querySelector(":scope > iframe");
+    const f = slides[atual]?.querySelector(IFRAME);
     if (!f || e.source !== f.contentWindow || !e.data || !e.data.aest) return;
     if (e.data.aest === "proximo") { window.focus(); ir(atual + 1); }
     else if (e.data.aest === "ir" && e.data.n >= 1) { window.focus(); ir(e.data.n - 1); }
@@ -612,6 +713,7 @@
   };
   function tituloTopico(s) {
     if (s.dataset.topico) return [s.dataset.topico, +(s.dataset.nivel || 1)];
+    s = s._quadro || s; // painel 15:3: o título vem do slide 5:3 original
     if (s.matches(".pendente")) return [txt(s.querySelector("h2")), 1];
     if (s.matches(".capa-tv")) return ["Casos de Regional · " + txt(s.querySelector(".etiqueta-papel strong, .apresentador strong")), 1];
     if (s.matches(".embutido")) return [s.querySelector("iframe")?.title || "Apresentação", 1];

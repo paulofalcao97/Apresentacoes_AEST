@@ -11,7 +11,8 @@
 <body>
 <!-- LED do Minascentro: 2 painéis com a mesma imagem, 1680×1008 px cada (5:3) -->
 <img class="marca-espera" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026" hidden>
-<main class="deck" data-proporcao="5:3" data-tema="evento">
+<img class="painel-logo" src="../../marca/logos/encontro-ses-2026.webp" alt="" hidden>
+<main class="deck" data-proporcao="5:3" data-painel="4b" data-tema="evento">
 
   <!-- Começaremos em breve · arte da pág. 1 do Canva "Fundos evento" (DAHcne1Q6qw). Fica na tela durante o welcome coffee -->
   <section data-bloco="Abertura" class="slide fundo-tela" data-topico="Começaremos em breve">
@@ -19,7 +20,7 @@
   </section>
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · fica na tela durante a abertura de Fábio e Poli -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -28,7 +29,7 @@
   <!-- ================= SUBASS ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -41,7 +42,7 @@
 
   <!-- SUBASS · "BBB do Acesso" (Renan). Apresentação feita pela SUBASS em HTML, embutida como está (ajustada só ao LED 5:3).
        Ver assets/subass-bbb/LEIA-ME.md. No fim dela, o passador segue para o próximo slide do deck. -->
-  <section class="slide embutido">
+  <section class="slide embutido" data-ala="bbb">
     <iframe src="assets/subass-bbb/index.html" title="BBB do Acesso · SUBASS" allow="autoplay; fullscreen"></iframe>
   </section>
 
@@ -649,6 +650,7 @@
 
   <!-- Sorteio · 3 CDL + 3 CDL + 2 BH · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/christmas-tree-farm-taylor-swift.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -658,7 +660,7 @@
   <!-- ================= SUBGF ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -1367,7 +1369,7 @@
        "levante a mão quem respondeu à pesquisa este ano." [Pausa. Olhe a plateia.] "Então esta história também é de vocês. E ela tem começo, meio,
        uma reviravolta e um capítulo que ainda não foi escrito."
        Cena: 1.254 conta enquanto 1.254 pontos (38 × 33, um por pessoa) se acendem linha a linha. -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -1793,6 +1795,7 @@
 
   <!-- Sorteio · 6 CDL masculinos + 6 CDL femininos + 10 BH · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/jingle-bell-rock-bobby-helms.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -1802,12 +1805,13 @@
   <!-- ================= ENCERRAMENTO E SORTEIO FINAL ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · Fábio e Poli -->
-  <section data-bloco="Encerramento" class="slide fundo-tela">
+  <section data-bloco="Encerramento" class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
   <!-- Sorteio final · arte dourada da pág. 4 do Canva "Fundos evento" (Última chance!) -->
   <section class="slide sorteio dourado" data-topico="Sorteio final">
+    <img class="painel-arte" src="assets/fundos/sorteio-dourado-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/all-i-want-for-christmas-mariah-carey.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/sorteio-dourado.jpg" alt="Hora do Sorteio · Última chance!">
     <img class="logos-sorteio" src="assets/fundos/sorteio-dourado-logos.png" alt="">

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" preserveAspectRatio="none">
+<!-- Ala à ESQUERDA de um slide .m-canto.azul no painel 15:3. Na emenda (x = 1800) bate com a borda do slide:
+     branco de y = 0 a 875 e faixa azul abaixo. O branco recua numa língua e a onda toma a ala inteira.
+     Desenho próprio (AEST, 07/12/2026). -->
+<style>@media (prefers-reduced-motion: no-preference) {
+  .r1 { animation: r1 16s ease-in-out infinite alternate; } .r2 { animation: r2 21s ease-in-out infinite alternate; } .r3 { animation: r3 13s ease-in-out infinite alternate; }
+}
+@keyframes r1 { to { transform: translate(-70px, 40px); } } @keyframes r2 { to { transform: translate(60px, -30px); } } @keyframes r3 { to { transform: translate(-40px, -25px); } }</style>
+<defs>
+  <radialGradient id="luz" cx="1800" cy="1000" r="1500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0098E0"/><stop offset=".45" stop-color="#0B6DB4"/><stop offset="1" stop-color="#132F66"/></radialGradient>
+</defs>
+<rect width="1800" height="1080" fill="url(#luz)"/>
+<g transform="rotate(180 900 540)">
+  <path class="r2" d="M640,-40 C880,260 1300,210 1860,560 L1860,760 C1300,420 880,440 520,-40 Z" fill="#0A2A63" opacity=".5"/>
+  <path class="r1" d="M260,1120 C620,720 900,940 1220,520 C1420,260 1640,200 1860,250 L1860,430 C1640,390 1440,560 1280,760 C1020,1080 820,1000 680,1120 Z" fill="#0BA6EC" opacity=".38"/>
+  <path class="r3" d="M420,1120 C860,880 1300,1080 1860,860 L1860,1120 Z" fill="#fff" opacity=".07"/>
+  <path class="r3" d="M980,-40 C1180,120 1500,130 1860,40 L1860,-40 Z" fill="#fff" opacity=".08"/>
+</g>
+<path d="M1800,875 C1630,840 1480,740 1430,600 C1380,460 1400,240 1500,0 L1800,0 Z" fill="#E4F3FC"/>
+<path d="M1800,875 C1660,790 1540,720 1500,600 C1450,460 1470,240 1570,0 L1800,0 Z" fill="#fff"/>
+</svg>

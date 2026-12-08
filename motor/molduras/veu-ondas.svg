@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" preserveAspectRatio="none">
+<!-- Véu de ondas translúcidas (branco e escuro) para pôr sobre um campo de cor (.ala.cor no painel 15:3).
+     Serve para qualquer cor; as faixas se movem devagar. Desenho próprio (AEST, 07/12/2026). -->
+<style>@media (prefers-reduced-motion: no-preference) {
+  .a { animation: a 17s ease-in-out infinite alternate; } .b { animation: b 23s ease-in-out infinite alternate; }
+  .c { animation: c 13s ease-in-out infinite alternate; } .d { animation: d 19s ease-in-out infinite alternate; }
+}
+@keyframes a { to { transform: translate(-80px, 40px); } } @keyframes b { to { transform: translate(70px, -35px); } }
+@keyframes c { to { transform: translate(-50px, -30px); } } @keyframes d { to { transform: translate(60px, 30px); } }</style>
+<path class="b" d="M-100,260 C300,120 620,420 980,300 C1320,190 1540,40 1900,120 L1900,330 C1540,250 1320,420 980,520 C620,620 300,330 -100,470 Z" fill="#000" opacity=".14"/>
+<path class="a" d="M-100,760 C260,620 560,860 900,760 C1240,660 1500,520 1900,600 L1900,760 C1500,700 1260,860 920,940 C580,1020 260,820 -100,960 Z" fill="#fff" opacity=".10"/>
+<path class="c" d="M-100,-60 C200,120 520,60 820,-60 Z" fill="#fff" opacity=".08"/>
+<path class="d" d="M700,1140 C1000,960 1400,1040 1900,880 L1900,1140 Z" fill="#000" opacity=".12"/>
+<path class="c" d="M-100,560 C400,480 700,640 1100,560 C1400,500 1650,420 1900,440 L1900,480 C1650,470 1400,540 1100,610 C700,700 400,540 -100,610 Z" fill="#fff" opacity=".09"/>
+</svg>

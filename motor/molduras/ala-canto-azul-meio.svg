@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" preserveAspectRatio="none">
+<!-- Terço do MEIO entre duas cópias de um slide .m-canto.azul (painel 15:3): à esquerda bate com a borda direita
+     do slide (faixa azul de 0 a 164, branco abaixo); à direita, com a borda esquerda (branco até 875, faixa abaixo).
+     Os dois brancos recuam e a onda toma o centro, onde fica o logo. Desenho próprio (AEST, 07/12/2026). -->
+<style>@media (prefers-reduced-motion: no-preference) {
+  .r1 { animation: r1 16s ease-in-out infinite alternate; } .r2 { animation: r2 21s ease-in-out infinite alternate; } .r3 { animation: r3 13s ease-in-out infinite alternate; }
+}
+@keyframes r1 { to { transform: translate(-70px, 40px); } } @keyframes r2 { to { transform: translate(60px, -30px); } } @keyframes r3 { to { transform: translate(-40px, -25px); } }</style>
+<defs>
+  <radialGradient id="a" cx="0" cy="60" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0098E0"/><stop offset="1" stop-color="#0098E0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="b" cx="1800" cy="1000" r="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0098E0"/><stop offset="1" stop-color="#0098E0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1800" height="1080" fill="#14336C"/>
+<rect width="1800" height="1080" fill="url(#a)"/>
+<rect width="1800" height="1080" fill="url(#b)"/>
+<path class="r1" d="M-40,1000 C400,700 700,980 1000,640 C1240,370 1500,300 1840,180 L1840,330 C1500,440 1300,560 1080,780 C760,1100 440,860 -40,1120 Z" fill="#0BA6EC" opacity=".32"/>
+<path class="r2" d="M-40,330 C400,420 700,180 1000,320 C1300,460 1500,760 1840,820 L1840,980 C1500,900 1260,640 980,500 C700,360 400,560 -40,480 Z" fill="#0A2A63" opacity=".45"/>
+<path d="M0,164 C170,196 290,280 340,420 C390,560 370,820 280,1080 L0,1080 Z" fill="#E4F3FC"/>
+<path d="M0,164 C140,214 240,290 290,420 C340,560 320,820 220,1080 L0,1080 Z" fill="#fff"/>
+<path d="M1800,875 C1630,840 1480,740 1440,600 C1400,450 1420,220 1520,0 L1800,0 Z" fill="#E4F3FC"/>
+<path d="M1800,875 C1660,790 1540,720 1500,600 C1460,450 1480,220 1580,0 L1800,0 Z" fill="#fff"/>
+</svg>

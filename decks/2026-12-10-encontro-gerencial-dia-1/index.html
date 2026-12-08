@@ -11,7 +11,8 @@
 <body>
 <!-- LED do Minascentro: 2 painéis com a mesma imagem, 1680×1008 px cada (5:3) -->
 <img class="marca-espera" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026" hidden>
-<main class="deck" data-proporcao="5:3" data-tema="evento">
+<img class="painel-logo" src="../../marca/logos/encontro-ses-2026.webp" alt="" hidden>
+<main class="deck" data-proporcao="5:3" data-painel="4b" data-tema="evento">
 
   <!-- Começaremos em breve · arte da pág. 1 do Canva "Fundos evento" (DAHcne1Q6qw). Fica na tela durante o welcome coffee -->
   <section data-bloco="Abertura" class="slide fundo-tela" data-topico="Começaremos em breve">
@@ -19,7 +20,7 @@
   </section>
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · fica na tela durante a abertura de Fábio e Poli -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -33,7 +34,7 @@
   <!-- ================= SUBRAS ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -826,6 +827,7 @@
 
   <!-- Sorteio · 3 CDL masculinos + 3 CDL femininos + 2 BH · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/rockin-around-brenda-lee.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -1788,6 +1790,7 @@
 
   <!-- Sorteio · 3 CDL masculinos + 3 CDL femininos + 5 BH · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/jingle-bell-rock-bobby-helms.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -1797,7 +1800,7 @@
   <!-- ================= ATI ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -2320,7 +2323,7 @@
   <!-- ================= ASCOM ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -2511,6 +2514,7 @@
 
   <!-- Sorteio · 5 CDL masculinos + 5 CDL femininos · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/underneath-the-tree-kelly-clarkson.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -2520,7 +2524,7 @@
   <!-- ================= SUBVS ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -3399,7 +3403,7 @@
   <!-- ================= SUBR ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · transição -->
-  <section class="slide fundo-tela">
+  <section class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -3416,14 +3420,16 @@
      (fundo amarelo enviado pelo Paulo) e um trecho de 4 s da música (data-inicio/data-fim no <audio class="som">). -->
 
   <!-- Casos de Regional · Capa: a mesma do Canva. A música de abertura toca ao entrar (M tira o som). -->
-  <section class="slide capa-casos" data-transicao="cortina" data-topico="Casos de Regional · Luiz Rocha">
+  <section class="slide capa-casos" data-ala-logo="#89320a" data-transicao="cortina" data-topico="Casos de Regional · Luiz Rocha">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-volume=".9" data-entrada=".6" data-saida="1"></audio>
     <img class="fundo-casos" src="assets/subr-casos/capa-canva.jpg" alt="Casos de Regional, com Luiz Rocha">
   </section>
 
 
   <!-- Casos de Regional · Bloco 1: Atenção especializada -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <!-- Bloco 1 sem o som da abertura: a música já tocou na capa (revisão de 04/12) -->
     <figure class="polaroide" data-anim="zoom" style="left:750px; top:70px; width:494px; height:376px; --r:-2deg"><span class="num">1</span><img src="assets/subr-casos/b1-ceae-diamantina.jpg" alt="CEAE · Diamantina" style="height:300px"><figcaption>CEAE · Diamantina</figcaption></figure>
@@ -3435,7 +3441,8 @@
 
 
   <!-- Casos de Regional · Bloco 2: Regionalização e novos serviços -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <figure class="polaroide" data-anim="zoom" style="left:750px; top:200px; width:494px; height:428px; --r:-2deg"><span class="num">1</span><img src="assets/subr-casos/b2-ponte-nova.jpg" alt="Hospital Arnaldo Gavazza · Ponte Nova" style="height:352px"><figcaption>Hospital Arnaldo Gavazza · Ponte Nova</figcaption></figure>
@@ -3452,7 +3459,8 @@
 
 
   <!-- Casos de Regional · Bloco 3: Implantação do SAMU regional e da CORE -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <figure class="polaroide" data-anim="zoom" style="left:750px; top:70px; width:494px; height:376px; --r:-2deg"><span class="num">1</span><img src="assets/subr-casos/b3-samu-uberlandia.jpg" alt="CISTRI SAMU · Uberlândia" style="height:300px"><figcaption>CISTRI SAMU · Uberlândia</figcaption></figure>
@@ -3464,7 +3472,8 @@
 
 
   <!-- Casos de Regional · Bloco 4: Rede Alyne -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <figure class="polaroide" data-anim="zoom" style="left:750px; top:200px; width:494px; height:428px; --r:-2deg"><span class="num">1</span><img src="assets/subr-casos/b4-hmgv.jpg" alt="Hospital Municipal de Governador Valadares" style="height:352px"><figcaption>Hospital Municipal de Governador Valadares</figcaption></figure>
@@ -3481,7 +3490,8 @@
 
 
   <!-- Casos de Regional · Bloco 5: Vacinação e atenção primária -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <figure class="polaroide" data-anim="zoom" style="left:750px; top:200px; width:494px; height:428px; --r:-2deg"><span class="num">1</span><img src="assets/subr-casos/b5-ubs-bela-vista.jpg" alt="UBS · São Sebastião da Bela Vista" style="height:352px"><figcaption>UBS · São Sebastião da Bela Vista</figcaption></figure>
@@ -3498,7 +3508,8 @@
 
 
   <!-- Casos de Regional · Bloco 6: Hospitais regionais -->
-  <section class="slide casos" data-transicao="cortina">
+  <section class="slide casos" data-ala="arte tarja" data-ala-logo="#89320a" data-transicao="cortina">
+    <img class="painel-arte" src="assets/subr-casos/fundo-ala.jpg" alt="" hidden>
     <img class="fundo-casos" src="assets/subr-casos/estudio-amplo.jpg" alt="">
     <audio class="som" src="assets/subr-casos/abertura.mp3" data-inicio="0" data-fim="4" data-volume=".8" data-entrada=".2" data-saida="1"></audio>
     <figure class="polaroide duas-linhas" data-anim="zoom" style="left:740px; top:70px; width:334px; height:296px; --r:-1.5deg"><span class="num">1</span><img src="assets/subr-casos/b6-lafaiete.jpg" alt="Hospital Regional de Conselheiro Lafaiete" style="height:206px"><figcaption>Hospital Regional de Conselheiro Lafaiete</figcaption></figure>
@@ -3715,6 +3726,7 @@
 
   <!-- Sorteio · 10 Saudali + 10 Porto Alegre + 10 BH · arte da pág. 3 do Canva "Fundos evento" -->
   <section class="slide sorteio" data-topico="Hora do Sorteio">
+    <img class="painel-arte" src="assets/fundos/sorteio-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/christmas-tree-farm-taylor-swift.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/hora-do-sorteio.jpg" alt="Hora do Sorteio">
     <img class="logos-sorteio" src="assets/fundos/hora-do-sorteio-logos.png" alt="">
@@ -3724,7 +3736,7 @@
   <!-- ================= ENCERRAMENTO DO DIA ================= -->
 
   <!-- Logo do evento · pág. 2 do Canva "Fundos evento" · Paulo, Fábio e Poli -->
-  <section data-bloco="Encerramento" class="slide fundo-tela">
+  <section data-bloco="Encerramento" class="slide fundo-tela" data-painel-pos="so-logo">
     <img src="assets/fundos/logo-evento.jpg" alt="Encontro Gerencial de Resultados 2026">
   </section>
 
@@ -3732,6 +3744,7 @@
   <!-- ================= ENCERRAMENTO DO DIA ================= -->
   <!-- Sorteio final · arte dourada da pág. 4 do Canva "Fundos evento" (Última chance!), igual ao fim do dia 2 -->
   <section class="slide sorteio dourado" data-topico="Sorteio final">
+    <img class="painel-arte" src="assets/fundos/sorteio-dourado-ala.jpg" alt="" hidden>
     <audio class="som" src="assets/musica-sorteio/all-i-want-for-christmas-mariah-carey.mp3" data-volume=".8" data-entrada="1" data-saida="1.5"></audio>
     <img class="fundo-sorteio" src="assets/fundos/sorteio-dourado.jpg" alt="Hora do Sorteio · Última chance!">
     <img class="logos-sorteio" src="assets/fundos/sorteio-dourado-logos.png" alt="">

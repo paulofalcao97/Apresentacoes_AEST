@@ -1016,13 +1016,11 @@ kbd {
 .legenda-depo b { display: block; font: 700 32px/1.1 var(--fonte-titulo); }
 .legenda-depo span { display: block; margin-top: 6px; font-size: 20px; line-height: 1.3; opacity: .92; }
 
-/* Hora do Sorteio: arte do Canva recomposta no quadro (dados/fundos/recompor.mjs do dia 1); zoom lento e brilhos
-   piscando enquanto o slide está na tela. As logos ficam numa camada à parte (.logos-sorteio), fora do zoom,
-   para não chegarem perto da borda */
+/* Hora do Sorteio: arte do Canva recomposta no quadro (dados/fundos/recompor.mjs do dia 1); brilhos piscando
+   enquanto o slide está na tela (sem zoom: tirado no painel 15:3). As logos ficam numa camada à parte (.logos-sorteio) */
 .slide.sorteio { background: #0B2F8F; overflow: hidden; }
 .slide.sorteio .fundo-sorteio { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
 .slide.sorteio .logos-sorteio { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-.slide.sorteio.ativo .fundo-sorteio { animation: aest-sorteio-zoom 14s ease-in-out infinite alternate; }
 .slide.sorteio .brilhos i { position: absolute; width: 26px; height: 26px; opacity: 0;
   background: radial-gradient(circle, #fff 0 12%, rgba(255,255,255,.75) 18%, transparent 60%); filter: drop-shadow(0 0 8px #fff); }
 .slide.sorteio .brilhos i::before, .slide.sorteio .brilhos i::after { content: ""; position: absolute; left: 50%; top: -14px; bottom: -14px; width: 2px; margin-left: -1px;
@@ -1041,7 +1039,6 @@ kbd {
 .slide.sorteio .brilhos i:nth-child(10) { left: 72%; top: 9%;  animation-delay: .9s; transform: scale(1.2); }
 .slide.sorteio .brilhos i:nth-child(11) { left: 52%; top: 56%; animation-delay: 2.5s; transform: scale(.7); }
 .slide.sorteio .brilhos i:nth-child(12) { left: 94%; top: 80%; animation-delay: .3s; }
-@keyframes aest-sorteio-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes aest-brilho { 0%, 100% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: .9; } }
 .estatico .slide.sorteio .fundo-sorteio, .editando .slide.sorteio .fundo-sorteio, .estatico .slide.sorteio .brilhos i, .editando .slide.sorteio .brilhos i { animation: none; }
 @media (prefers-reduced-motion: reduce) { .slide.sorteio .fundo-sorteio, .slide.sorteio .brilhos i { animation: none !important; } }
@@ -3710,3 +3707,128 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .conexoes-pso .fio { stroke: #B9D6EE; stroke-linecap: round; }
 .papel-objetivo { box-shadow: none; border: 2px solid #F3E6CF; }
 .empilhadas .lin-e:last-child { margin-bottom: 0; }
+
+/* ======================================================================
+   Painel 15:3 (LED de 5400×1080 = três quadros 5:3 lado a lado). Exemplo vivo: decks/2026-12-07-testes-15-3.
+   O deck usa data-proporcao="15:3". Dentro de cada slide 15:3 vão quadros 5:3, que são slides comuns
+   (um .slide dentro do outro: o motor ativa os quadros junto com o slide de fora), e alas nas sobras.
+   - Quadro: .t1 / .t2 / .t3 (esquerda, meio, direita); .largo = slide redesenhado em 9:3 (3240 px) no meio.
+   - Ala: .ala + posição (.t1/.t2/.t3, ou .b-esq/.b-dir = bordas de 1080 px ao lado do .largo) + tipo:
+     .canto-esq / .canto-dir / .canto-meio (continuação da moldura de canto azul), .desfoque (a mesma imagem do slide,
+     espelhada e desfocada), .escura (vídeo: preto → azul, com o logo do evento), .arte (imagem inteira, ex.: logo do evento),
+     .capa-meio (degradê e ondas brancas da capa). .foco escurece ou tinge a borda de fora, para puxar o olho para o meio.
+   ====================================================================== */
+.slide .slide { inset: auto; left: 0; top: 0; width: 1800px; height: 1080px; }
+.slide .slide.t2 { left: 1800px; }
+.slide .slide.t3 { left: 3600px; }
+.slide .slide.largo { left: 1080px; width: 3240px; isolation: isolate; }
+.ala { position: absolute; top: 0; height: 1080px; width: 1800px; overflow: hidden; background: var(--fundo); }
+.ala.t1 { left: 0; } .ala.t2 { left: 1800px; } .ala.t3 { left: 3600px; }
+.ala.b-esq { left: 0; width: 1080px; } .ala.b-dir { left: 4320px; width: 1080px; }
+
+/* continuação da moldura de canto azul: o branco do slide recua e a onda toma a ala inteira (SVG esticado na ala) */
+.ala.canto-dir { background: #14336C url(molduras/ala-canto-azul-dir.svg) 0 0 / 100% 100% no-repeat; --lx: 64%; }
+.ala.canto-esq { background: #14336C url(molduras/ala-canto-azul-esq.svg) 0 0 / 100% 100% no-repeat; --lx: 36%; }
+.ala.canto-meio { background: #14336C url(molduras/ala-canto-azul-meio.svg) 0 0 / 100% 100% no-repeat; }
+.ala.b-esq.canto-esq { --lx: 30%; } .ala.b-dir.canto-dir { --lx: 70%; }
+
+/* .cor: sem onda; um campo com as cores principais do slide, com luz atrás do logo.
+   Cores: .azul (moldura de canto azul e capa), .laranja (Casos de Regional), .sorteio (glitter azul), .escura (vídeo) */
+.ala.cor { --c1: #0A8BD6; --c2: #132F66; background: url(molduras/veu-ondas.svg) 0 0 / 100% 100% no-repeat, radial-gradient(ellipse 75% 85% at var(--lx, 50%) 50%, var(--c1) 0%, var(--c2) 100%); }
+/* Slide branco sem a onda de canto: a moldura passa a ser o campo de cor das alas */
+.slide .slide.sem-moldura.m-canto { background: var(--fundo); }
+.slide .slide.sem-moldura.m-canto::before, .slide .slide.sem-moldura.m-canto::after { display: none; }
+.ala.cor.laranja { --c1: #F08A1C; --c2: #9A3C05; }
+.ala.cor.sorteio { --c1: #2A66E0; --c2: #0A2470; }
+.ala.cor.escura { --c1: #14336C; --c2: #03070F; }
+
+/* logo do evento no centro de cada ala: branco sobre fundo escuro (--lx = centro da área de cor) */
+.ala .logo-ala { position: absolute; left: var(--lx, 50%); top: 50%; height: var(--lh, 230px); translate: -50% -50%; z-index: 1;
+  filter: brightness(0) invert(1); opacity: .95; }
+.ala.b-esq .logo-ala, .ala.b-dir .logo-ala { --lh: 190px; }
+
+.ala.desfoque { background: #0B2F6F; }
+.ala.desfoque > img:not(.logo-ala) { position: absolute; left: -60px; top: -60px; width: calc(100% + 120px); height: calc(100% + 120px);
+  object-fit: cover; transform: scaleX(-1) scale(var(--zoom, 1)); transform-origin: var(--origem, 50% 50%);
+  filter: blur(26px) brightness(.8) saturate(1.08); }
+/* --zoom e --origem na ala: amplia um trecho sem texto da imagem (ex.: só o glitter do sorteio) */
+.ala.desfoque::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.ala.desfoque.t1::after, .ala.desfoque.b-esq::after { background: linear-gradient(to left, rgba(5,20,50,0) 25%, rgba(5,20,50,.45)); }
+.ala.desfoque.t3::after, .ala.desfoque.b-dir::after { background: linear-gradient(to right, rgba(5,20,50,0) 25%, rgba(5,20,50,.45)); }
+.ala.desfoque.foco.t1::after, .ala.desfoque.foco.b-esq::after { background: linear-gradient(to left, rgba(5,20,50,.1), rgba(5,20,50,.75)); }
+.ala.desfoque.foco.t3::after, .ala.desfoque.foco.b-dir::after { background: linear-gradient(to right, rgba(5,20,50,.1), rgba(5,20,50,.75)); }
+
+.ala.escura { background: linear-gradient(to right, #000 0%, #0A2A63 100%); }
+.ala.escura.t1, .ala.escura.b-esq { background: linear-gradient(to left, #000 0%, #0A2A63 100%); }
+.ala.escura.t2 { background: radial-gradient(ellipse at center, #0A2A63 0%, #000 75%); }
+
+.ala.arte > img:not(.logo-ala) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ala.capa-meio { background: linear-gradient(100deg, #0B3F8A 0%, #0B6FC0 55%, #12A4E6 100%); }
+.ala.capa-meio svg, .ala.capa-borda svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ala.capa-borda.b-esq { background: linear-gradient(to left, #12A4E6 0%, #0B4A9A 100%); }
+.ala.capa-borda.b-dir { background: linear-gradient(to right, #0B3E8C 0%, #071F4F 100%); }
+
+/* Capa panorâmica: degradê, ondas brancas nas pontas e o logo do evento em branco no centro (vale em 15:3 e no .largo) */
+.slide.capa-pan { background: linear-gradient(100deg, #12A9EC 0%, #0B7ACB 38%, #0B4A9A 72%, #0A3477 100%); overflow: hidden; }
+.capa-pan > svg.ondas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capa-pan .logo-capa { position: absolute; left: 50%; top: 50%; height: 540px; translate: -50% -52%; filter: brightness(0) invert(1); }
+.capa-pan .logo-rodape { position: absolute; right: 110px; bottom: 70px; height: 90px; filter: brightness(0) invert(1); }
+
+/* Moldura de canto no .largo: o canto de cima fica na ponta direita e o de baixo na ponta esquerda,
+   com o mesmo recorte do 5:3 (a arte perde 60 px de cada lado), para encostar nas alas */
+.slide .slide.largo.m-canto { background: var(--fundo); }
+.slide .slide.largo.m-canto::before, .slide .slide.largo.m-canto::after { content: ""; position: absolute; width: 1800px; height: 540px; z-index: -1; pointer-events: none; }
+.slide .slide.largo.m-canto::before { right: 0; top: 0; background: url(molduras/fundo-canto-laranja.webp) -60px 0 / 1920px 1080px no-repeat; }
+.slide .slide.largo.m-canto::after { left: 0; bottom: 0; background: url(molduras/fundo-canto-laranja.webp) -60px -540px / 1920px 1080px no-repeat; }
+.slide .slide.largo.m-canto.azul::before { background-image: url(molduras/fundo-canto-azul.webp); }
+.slide .slide.largo.m-canto.azul::after { background-image: url(molduras/fundo-canto-azul.webp); }
+
+/* Divisórias e abertura do deck de testes */
+.slide.cenario { background: linear-gradient(100deg, #0A3477 0%, #0B4A9A 55%, #0B7ACB 100%); color: #fff; }
+.slide.cenario::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, transparent 1799px, rgba(255,255,255,.28) 1799px, rgba(255,255,255,.28) 1801px, transparent 1801px, transparent 3599px, rgba(255,255,255,.28) 3599px, rgba(255,255,255,.28) 3601px, transparent 3601px); }
+.cenario .fantasma { position: absolute; left: 170px; top: 120px; margin: 0; font: 800 760px/1 var(--fonte-titulo); color: rgba(255,255,255,.12); }
+.cenario h2 { position: absolute; left: 760px; top: 250px; right: 200px; margin: 0; font: 700 132px/1.05 var(--fonte-titulo); }
+.cenario .sub { position: absolute; left: 765px; top: 440px; width: 3700px; margin: 0; font: 400 56px/1.35 var(--fonte-texto); color: #D4EAF8; }
+.cenario .guia { position: absolute; bottom: 70px; margin: 0; font: 700 30px/1 var(--fonte-titulo); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.cenario .guia.g1 { left: 70px; } .cenario .guia.g2 { left: 1870px; } .cenario .guia.g3 { left: 3670px; }
+.cenario .lista-cen { position: absolute; left: 765px; top: 640px; right: 200px; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 40px; margin: 0; padding: 0; list-style: none; }
+.cenario .lista-cen li { padding: 30px 34px; border-radius: 24px; background: rgba(255,255,255,.1); font: 400 34px/1.3 var(--fonte-texto); color: #E3F1FB; }
+.cenario .lista-cen b { display: block; margin-bottom: 10px; font: 700 44px/1.1 var(--fonte-titulo); color: #fff; }
+.cenario .fantasma.duplo { font-size: 400px; top: 300px; left: 120px; }
+
+/* Painel 15:3 · campos de cor extras e logo completo (Encontro + SES) */
+.ala.cor.verde { --c1: #5DB12F; --c2: #145A2A; }
+.ala.cor.marinho { --c1: #2166B8; --c2: #071A3D; }
+.ala.cor.clara { --c1: #FFFFFF; --c2: #B9DDF4; background-blend-mode: screen, normal; } /* só as ondas claras do véu: as escuras sujavam o campo */
+.ala.cor.clara .logo-ala { filter: none; }
+.ala .logo-ala.completo { --lh: 620px; }
+.ala.logo-branco { background: #fff; } /* campo branco com o logo colorido, como na arte do evento */
+.ala.logo-branco .logo-ala { filter: none; }
+
+/* ---------- Painel 15:3 montado pelo motor (<main class="deck" data-painel="4b">) ----------
+   Slide à esquerda (.t1), campo branco com o logo do evento no meio (.ala.logo-branco.t2) e a cópia à direita (.t3).
+   O logo grande do meio substitui as mini logos dos slides; as molduras de projeto (canto e rodapé) saem. */
+.slide.painel-4b { background: #fff; }
+.painel-4b .slide .logos img, .painel-4b .slide > .logo-evento,
+.painel-4b .slide .logo-evento-topo, .painel-4b .slide .logos-sorteio { display: none !important; }
+.painel-4b .slide.m-canto, .painel-4b .slide.m-rodape { background: var(--fundo); }
+.painel-4b .slide.m-rodape::before { display: none; }
+/* Slide só de vídeo: sozinho no centro, em altura cheia (16:9 = 1920 px), com o painel preto em volta */
+.slide.painel-4b.painel-video { background: #000; }
+.slide .slide.t-video { left: calc((var(--w) - 1920px) / 2); width: 1920px; }
+/* Campo sem logo (ex.: lados da capa centralizada no painel) */
+.ala.sem-logo .logo-ala { display: none; }
+/* Campo da apresentação BBB da SUBASS: azul liso */
+.ala.bbb { background: #06172e; } /* mesma cor das faixas finas do BBB (subass-bbb: html,body), viram uma moldura só */
+/* Slide escondido no painel (data-painel-pos="so-logo"): continua na navegação, mas não aparece */
+.slide .slide.painel-oculto { visibility: hidden; }
+/* Campo dos slides de estúdio do Casos de Regional (data-ala="arte tarja"): a tarja atravessa o campo e sobe junto
+   com a dos slides; as pontas têm a cor das pontas da tarja vizinha */
+.ala.tarja::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; z-index: 2;
+  background: linear-gradient(90deg, #C04F06 0%, #E8650A 24%, #F08A1C 50%, #E8650A 76%, #B84A06 100%);
+  border-top: 6px solid #FFD27A; box-shadow: 0 -12px 30px rgba(80,25,0,.35); }
+.ala.tarja .logo-ala.completo { top: 40.7%; --lh: 560px; } /* centro da área acima da tarja */
+.slide.painel-4b.ativo > .ala.tarja::after { animation: aest-tarja .7s cubic-bezier(.2,.7,.2,1) both 2.9s; }
+.estatico .ala.tarja::after, .editando .ala.tarja::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ala.tarja::after { animation: none !important; } }
