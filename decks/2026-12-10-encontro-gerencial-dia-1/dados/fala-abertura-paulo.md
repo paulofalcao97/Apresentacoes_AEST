@@ -1,7 +1,7 @@
 # Fala de abertura do Paulo: roteiro por tela
 
 Dia 1 do Encontro Gerencial (10/12/2026), logo depois da abertura do Fábio e da Poli e antes da Palestra Magna. Cerca de 5 min, com 52 s de vídeo.
-Versão 4 (08/12/2026): quatro entregas (sem a resolubilidade), Hospitais Regionais pelo nome, "Isso é o trabalho de todos nós!" e cápsula do tempo desenhada. Slides no `index.html` do deck: blocos "PAULO 1" a "PAULO 23" (slides 3 a 25), com a fala nos comentários.
+Versão 4 (08/12/2026): quatro entregas (sem a resolubilidade), Hospitais Regionais pelo nome, "Isso é o trabalho de todos nós!" e cápsula do tempo desenhada. Slides no `index.html` do deck: blocos "PAULO 1" a "PAULO 23" (slides 3 a 26), com a fala nos comentários.
 
 **Como ler:** ▶ marca um clique dentro da mesma tela. Os trechos entre colchetes são orientações e não são falados.
 
@@ -22,9 +22,9 @@ Agora, outra pergunta. Quem aqui lembra como estava a SES naquele mesmo dezembro
 
 **[7 · E o SUS em 2022?] · 4 cliques**
 E lá fora, para o cidadão, não estava muito diferente.
-▶ Só metade dos mineiros podia chamar o SAMU.
-▶ Tinha cinco hospitais regionais parados, esperando para abrir.
-▶ Uma criança em cada 88 não chegava ao primeiro aniversário.
+▶ Metade dos mineiros não podia chamar o SAMU 192.
+▶ Eram cinco hospitais regionais para concluir.
+▶ Nenhuma das 19 vacinas tinha mais de 80% de cobertura.
 ▶ E para pegar remédio, a pessoa enfrentava fila na farmácia.
 
 **[8 · Tornar real o SUS ideal]**
@@ -40,7 +40,7 @@ E a gente escreveu, com todas as letras, onde queria chegar.
 Parecia longe. ▶ E, sendo bem honesto, a gente ainda não chegou lá. *[Pausa curta.]*
 
 **[11 · Mas quando a gente olha para trás...] · 1 clique**
-Mas quando a gente olha para trás... ▶ dá orgulho.
+Mas quando a gente olha para trás... ▶ dá orgulho do tanto que a gente avançou.
 
 **[12 · 96%]**
 Hoje, 96% de vocês reconhecem a importância do trabalho que fazem na SES. *[Deixe o número 2 s na tela.]* E com razão. Olha o que esse trabalho fez.
@@ -54,7 +54,7 @@ Em 2022, 87% dos mineiros eram cobertos pela Atenção Primária. A gente financ
 O SAMU atendia apenas metade da população. A gente implantou o SAMU em todas as regiões. ▶ Hoje, todo mineiro pode chamar o SAMU, nos 853 municípios.
 
 **[15 · Hospitais Regionais] · 1 clique**
-Tinha cinco hospitais regionais parados. ▶ Hoje, três estão prontos: Teófilo Otoni, Divinópolis e Sete Lagoas. E Governador Valadares e Conselheiro Lafaiete estão quase lá.
+Eram cinco hospitais regionais para concluir. ▶ Hoje, três estão prontos: Teófilo Otoni, Divinópolis e Sete Lagoas. E Governador Valadares e Conselheiro Lafaiete estão quase lá.
 
 **[16 · Farmácia Digital] · 1 clique**
 Para pegar remédio, a pessoa enfrentava fila. A gente criou a Farmácia Digital. ▶ Hoje o cidadão pode pedir o remédio sem sair de casa. Já são quase 1.200 pedidos, de 104 municípios.
@@ -66,8 +66,11 @@ E isso aparece onde mais importa: na vida das pessoas.
 ▶ A mortalidade infantil também caiu. *[Caiu pouco e segue acima da meta: não se demore.]*
 ▶ E quem precisa de internação, com o CORE, espera metade do tempo.
 
+**[17b · A gente mudou o jeito de trabalhar]**
+E o melhor de tudo isso é que, mais do que apenas entregar, a gente mudou o jeito de trabalhar.
+
 **[18 · A SES ficou mais...] · 4 cliques**
-Mas o mais bonito nem cabe num gráfico. Mais do que entregar, a gente mudou o jeito de trabalhar. A SES ficou...
+A SES ficou...
 ▶ mais eficiente: o que levava semanas para chegar a quem decide hoje chega na mesma semana.
 ▶ Mais humana: a gente passou a cuidar também de quem cuida.
 ▶ Mais colaborativa: as áreas pararam de trabalhar cada uma no seu canto.
