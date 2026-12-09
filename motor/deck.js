@@ -25,8 +25,8 @@
       // Copia o <img> inteiro: no empacotado, imagem repetida vira classe ref-N (o src é um GIF vazio)
       const arte = s.querySelector(":scope > img.painel-arte")?.cloneNode();
       if (arte) { arte.removeAttribute("hidden"); arte.classList.remove("painel-arte"); }
-      // Telas de onda (.fundo-tela: Começaremos em breve, Palestra Magna, Medalhas, livro…): campo azul com ondas e logo branco
-      const tipo = s.dataset.ala || (arte ? "arte" : s.matches(".fundo-tela") && pos === "t2" && !s.dataset.painelPos ? "onda" : "logo-branco");
+      // Telas de fundo único (.tela-grad): o campo do meio fica transparente sobre o degradê do painel, com a logo branca
+      const tipo = s.dataset.ala || (arte ? "arte" : s.matches(".tela-grad") ? "grad" : "logo-branco");
       const fundo = arte ? arte.outerHTML : "";
       const cor = s.dataset.alaLogo;
       // Pinta via filtro SVG da própria página (mask-image falha em file:// por regra de origem)
@@ -63,6 +63,7 @@
       // o que precisa andar junto nas duas cópias ganha um par
       s.querySelectorAll(".rodizio").forEach((r) => (r.dataset.par = ++par));
       s.querySelectorAll(".cronometro:not([data-grupo])").forEach((c) => (c.dataset.grupo = "painel-" + ++par));
+      if (s.matches(".tela-grad")) q.classList.add("grad-15x3"); // o degradê atravessa os três quadros
       const c = s.cloneNode(true);
       c.dataset.quadro = "copia";
       c.setAttribute("aria-hidden", "true");

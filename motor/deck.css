@@ -303,11 +303,12 @@ kbd {
 .capa.projeto.azul .marcador { color: var(--azul-ses); border-color: var(--azul-ses); }
 .capa .quem { margin: 38px 0 0 4px; font-size: 36px; color: var(--cinza-texto); }
 .capa .quem strong { color: var(--azul-profundo); font-weight: 800; }
-/* Nome do gerente na capa de projeto, abaixo do título: fio em degradê e nome em League Spartan (pedido de 09/12/2026) */
-.capa .gerente { display: flex; align-items: center; gap: 24px; margin: 44px 0 0 6px; }
-.capa .gerente::before { content: ""; flex: none; width: 86px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #FFB347, #FF6A00); }
-.capa.projeto.azul .gerente::before { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
-.capa .gerente b { font: 700 50px/1.1 var(--fonte-titulo); letter-spacing: -.005em; color: var(--azul-profundo); }
+/* Nome do gerente (ou da liderança) abaixo do título da capa, alinhado ao texto e um degrau abaixo dele (pedido de 09/12/2026).
+   .gerente.branco: versão branca para fundo azul (ex.: abertura da Pesquisa de Satisfação). */
+.gerente b { font: 600 50px/1.1 var(--fonte-titulo); letter-spacing: .005em; color: var(--azul-profundo); }
+.capa .gerente { margin: 30px 0 0 4px; }
+.capa .gerente + .sub { margin-top: 18px; } /* capas das subsecretarias: título → nome → frase */
+.gerente.branco b { color: #fff; font-size: 36px; }
 .selo-hex { position: absolute; right: 250px; top: 50%; width: 300px; height: 300px; margin-top: -150px; }
 .selo-hex svg.hex { position: absolute; inset: 0; width: 100%; height: 100%; }
 .selo-hex .ic { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; color: #fff; --traco: 1.7; }
@@ -1129,6 +1130,40 @@ kbd {
 /* Telas cheias do evento (Começaremos/Voltaremos em breve, logo do evento), já geradas no tamanho do quadro */
 .slide.fundo-tela { background: #0B4F9E; overflow: hidden; }
 .slide.fundo-tela > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Telas de espera com fundo único (.tela-grad), pedido de 09/12/2026 ----------
+   Começaremos/Voltaremos em breve (.tg-breve), Palestra Magna (.tg-palestra), Entrega das medalhas (.tg-medalhas) e
+   o livro (.jornada). Sem ondas: degradê com os azuis da marca e tudo em branco por cima. No painel 15:3 o degradê
+   atravessa os três quadros (.grad-15x3, posto pelo motor) e o meio fica só com a logo branca (.ala.grad). */
+.slide.tela-grad { background: linear-gradient(118deg, #0AA0E6 0%, #0B7CCB 36%, #0B54A3 72%, #0A3477 100%); color: #fff; overflow: hidden; }
+.slide.painel-4b.grad-15x3 { background:
+  radial-gradient(ellipse 30% 85% at 50% 50%, rgba(18,170,240,.45), rgba(18,170,240,0) 70%),
+  linear-gradient(90deg, #0A2F6B 0%, #0B57A8 22%, #0A86D2 50%, #0B57A8 78%, #0A2F6B 100%); }
+.painel-4b.grad-15x3 > .slide.tela-grad { background: transparent; }
+.ala.grad { background: transparent; }
+.tela-grad .logos { position: absolute; right: 64px; bottom: 44px; gap: 30px; }
+.tela-grad .logos img { height: 72px; filter: brightness(0) invert(1); }
+.tela-grad .tg-arte { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tela-grad .tg-leve { display: block; font: 300 70px/1 var(--fonte-texto); color: #fff; }
+.tela-grad .tg-forte { display: block; font: 700 212px/.85 var(--fonte-titulo); letter-spacing: -.025em; color: #fff; }
+.tela-grad .tg-forte.nunito { font: 900 179px/1 var(--fonte-texto); letter-spacing: 0; }
+.tela-grad .tg-areia { fill: #0B4A9A; fill-opacity: .55; }
+.tg-breve .tg-breve-txt { position: absolute; left: 120px; top: 404px; width: 720px; display: grid; justify-items: center; }
+.tg-breve .tg-breve-txt .tg-leve { margin: 0 0 -6px 92px; }
+.tg-breve .tg-linha { display: flex; align-items: flex-start; gap: 26px; justify-self: start; }
+.tg-breve .tg-linha .tg-forte { padding-top: 22px; }
+.tg-breve .tg-baloes { width: 262px; height: 205px; margin-top: 34px; }
+.tg-medalhas .tg-medalha-txt { position: absolute; left: 104px; top: 448px; }
+.tg-medalhas .tg-medalha-txt .tg-leve { font-size: 58px; margin-left: 158px; }
+.tg-palestra .tg-palestra-txt { position: absolute; left: 120px; top: 380px; }
+.tg-palestra .tg-palestra-txt .tg-leve { margin-left: 8px; }
+.tg-palestra .tg-foto { position: absolute; left: 960px; top: 150px; width: 640px; margin: 0; rotate: -2deg; }
+.tg-palestra .tg-foto img { display: block; width: 640px; height: 602px; object-fit: cover; border: 14px solid #fff; border-radius: 28px; }
+.tg-palestra .tg-foto figcaption { margin-top: 26px; font: 400 42px/1.1 var(--fonte-texto); color: #fff; }
+.slide.tela-grad.jornada .j-leve { color: #fff; }
+.slide.tela-grad.jornada .j-forte { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.slide.tela-grad.jornada .jornada-qr img { border-color: #fff; }
+.slide.tela-grad.jornada .jornada-qr span { color: #fff; }
 
 .slide.sorteio.dourado { background: #8F6A08; }
 .slide.sorteio.dourado .enquadra { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 16 / 9; transform: translateY(-50%); overflow: hidden; }
@@ -3815,7 +3850,6 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .ala.logo-branco { background: #fff; } /* campo branco com o logo colorido, como na arte do evento */
 .ala.logo-branco .logo-ala { filter: none; }
 .ala.palco { background: radial-gradient(ellipse 55% 70% at 50% 45%, rgba(10,160,230,.28), rgba(10,160,230,0) 70%), linear-gradient(90deg, #134F88 0%, #0F3D6E 50%, #0B2B52 100%); } /* mesmo fundo do .palco-ia (AlexSUS), logo branco */
-.ala.onda { background: #0B6FB8 url(molduras/ala-onda-meio.svg) 0 0 / 100% 100% no-repeat; } /* telas de onda (.fundo-tela): logo branco */
 
 /* ---------- Painel 15:3 montado pelo motor (<main class="deck" data-painel="4b">) ----------
    Slide à esquerda (.t1), campo branco com o logo do evento no meio (.ala.logo-branco.t2) e a cópia à direita (.t3).

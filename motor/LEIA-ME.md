@@ -338,7 +338,7 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.colunas-foto.limpa` (+ `.icone-foto`, `b.txt`) | Colunas com foto em versão enxuta: número, uma frase e um detalhe no pé; `.icone-foto` substitui a foto que falta. |
 | `audio.som[data-abaixar]` | A música baixa para `data-abaixar-para` (padrão .45) depois de `data-abaixar` segundos no mesmo slide. `data-saida` controla o fade ao sair. |
 | `audio.som[data-segue]` | Se o slide anterior já toca o mesmo arquivo, a música continua sem parar na troca (ex.: capa → bloco 1 do Casos de Regional). Vindo de outro slide, começa normalmente. |
-| Painel 15:3 · campo do meio | `.fundo-tela` (telas de onda: Começaremos em breve, Palestra Magna, Medalhas, livro) ganha o campo `.ala.onda` com a logo branca; `data-ala="palco"` repete o fundo do `.palco-ia`. |
+| `.slide.tela-grad` | Tela de espera com fundo único (degradê azul) e tudo branco: `.tg-breve`, `.tg-palestra`, `.tg-medalhas`, `.jornada`. No painel 15:3 o degradê atravessa os três quadros e o meio fica só com a logo branca. `data-ala="palco"` repete no meio o fundo do `.palco-ia`. |
 | `.raias.tempo` (`--t` nos nós, `--t`/`--dur` + `pathLength="1"` nas setas) | Fluxo em raias contado no tempo: os nós surgem e as setas **se desenham** na ordem do processo, com a ponta aparecendo no fim de cada traço. No modo estático tudo aparece pronto. HPP (dia 1). |
 | `[data-anim="do-mapa"]` (`--dx`, `--dy`, `--t`) | Card que sai encolhido de um ponto do mapa e vai para o lugar. HPP · Resultados. |
 | `.num-card.plano`, `.num-card.eixo`, `.num-card.por-rede` | Card sem sombra; card de eixo (ícone, título e frase); card de rede (rótulo da rede em cima, número grande). |
