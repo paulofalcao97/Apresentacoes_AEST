@@ -25,7 +25,8 @@
       // Copia o <img> inteiro: no empacotado, imagem repetida vira classe ref-N (o src é um GIF vazio)
       const arte = s.querySelector(":scope > img.painel-arte")?.cloneNode();
       if (arte) { arte.removeAttribute("hidden"); arte.classList.remove("painel-arte"); }
-      const tipo = s.dataset.ala || (arte ? "arte" : "logo-branco");
+      // Telas de onda (.fundo-tela: Começaremos em breve, Palestra Magna, Medalhas, livro…): campo azul com ondas e logo branco
+      const tipo = s.dataset.ala || (arte ? "arte" : s.matches(".fundo-tela") && pos === "t2" && !s.dataset.painelPos ? "onda" : "logo-branco");
       const fundo = arte ? arte.outerHTML : "";
       const cor = s.dataset.alaLogo;
       // Pinta via filtro SVG da própria página (mask-image falha em file:// por regra de origem)
@@ -189,6 +190,8 @@
   });
   function mostrarPasso(s, k, completo) {
     s.dataset.passo = k;
+    // Painel 15:3: os quadros de dentro (original e cópia) também recebem o passo, para o CSS .x[data-passo] valer lá (ex.: caminhão das Etapas)
+    s.querySelectorAll(":scope > .slide").forEach((q) => (q.dataset.passo = k));
     s.querySelectorAll("[data-clique]").forEach((el) => {
       const antes = el.classList.contains("revelado");
       el.classList.toggle("revelado", (parseInt(el.dataset.clique, 10) || 1) <= k);
@@ -205,8 +208,9 @@
     s.querySelectorAll(".logo-vira-video").forEach((lv) => {
       const v = lv.querySelector("video:not(.lv-loop)");
       if (!v) return;
-      clearTimeout(lv._t);
+      clearTimeout(lv._t); clearTimeout(lv._r);
       const on = lv.classList.contains("revelado");
+      lv.parentElement?.classList.toggle("lv-revelado", on); // some com a logo do campo (painel 15:3)
       const fim = () => { const ir = () => { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch (_) {} }; v.readyState >= 1 ? ir() : v.addEventListener("loadedmetadata", ir, { once: true }); };
       // <video class="lv-loop" loop muted>: trecho curto que continua quando o vídeo acaba (ex.: brilhos em volta da esfera).
       // Fica parado no primeiro quadro por baixo e só aparece e toca no fim, sem busca dentro do vídeo (não trava).
@@ -215,7 +219,7 @@
       const loop = () => { if (!lp || !lv.classList.contains("revelado") || !v.closest(".slide.ativo") || editando) return; lv.classList.add("em-loop"); lp.play?.().catch(() => {}); };
       if (lp && !v._loop) { v._loop = true; v.addEventListener("ended", loop); }
       pararLoop();
-      lv.classList.remove("tocando");
+      lv.classList.remove("tocando", "rodando");
       if (!on) { v.pause(); lv.classList.remove("no-fim"); try { v.currentTime = 0; } catch (_) {} return; }
       if (completo && lp && !reduzido && !editando && !document.body.classList.contains("estatico") && s.classList.contains("ativo")) {
         v.pause(); lv.classList.add("no-fim"); fim(); loop(); return;
@@ -226,7 +230,14 @@
       lv.classList.remove("no-fim");
       try { v.currentTime = 0; } catch (_) {}
       lv.classList.add("tocando");
-      lv._t = setTimeout(() => { v.muted = mudo; v.play?.().catch(() => {}); }, (parseFloat(lv.dataset.atraso) || 1.3) * 1000);
+      // O vídeo só aparece quando começa a tocar de verdade (evento "playing"); se o navegador demorar, aparece mesmo assim em 0,8 s
+      const rodar = () => { clearTimeout(lv._r); if (lv.classList.contains("tocando")) lv.classList.add("rodando"); };
+      lv._t = setTimeout(() => {
+        v.muted = mudo;
+        v.addEventListener("playing", rodar, { once: true });
+        lv._r = setTimeout(rodar, 800);
+        v.play?.().catch(rodar);
+      }, (parseFloat(lv.dataset.atraso) || 1.25) * 1000);
     });
   }
 
@@ -406,7 +417,8 @@
     trocar(n);
   }
   function trocar(n) {
-    if (atual >= 0) { finalizarContadores(slides[atual]); sairSons(slides[atual]); sairEmbutido(slides[atual]); }
+    const seguem = sonsQueSeguem(atual >= 0 ? slides[atual] : null, slides[n]);
+    if (atual >= 0) { finalizarContadores(slides[atual]); sairSons(slides[atual], seguem); sairEmbutido(slides[atual]); }
     slides.forEach((s, i) => {
       s.classList.toggle("ativo", i === n);
       s.querySelectorAll(".slide").forEach((q) => q.classList.toggle("ativo", i === n)); // quadros do painel 15:3
@@ -671,9 +683,23 @@
     };
     a._rampa = requestAnimationFrame(passo);
   }
+  /* <audio class="som" data-segue>: se o slide anterior já toca o mesmo arquivo, a música continua sem parar
+     (não recomeça nem some na troca de slide). Chegando de outro lugar, toca normalmente. */
+  var herdados; // var: trocar() pode rodar antes desta linha
+  function sonsQueSeguem(de, para) {
+    const seguem = [];
+    para.querySelectorAll("audio.som").forEach((d) => {
+      d._herdado = false;
+      if (!de || !("segue" in d.dataset)) return;
+      const tocando = [...de.querySelectorAll("audio.som"), ...(herdados || [])].find((a) => !a.paused && !a._saindo && a.getAttribute("src") === d.getAttribute("src"));
+      if (tocando) { seguem.push(tocando); d._herdado = true; }
+    });
+    return seguem;
+  }
   function entrarSons(slide) {
     if (editando || document.body.classList.contains("estatico")) return;
     slide.querySelectorAll("audio.som").forEach((a) => {
+      if (a._herdado) return;
       const d = a.dataset, vol = d.volume ? parseFloat(d.volume) : 1;
       const ini = parseFloat(d.inicio) || 0, fim = parseFloat(d.fim) || 0, saida = parseFloat(d.saida || ".6");
       a.loop = "loop" in d;
@@ -691,8 +717,10 @@
       }, 60);
     });
   }
-  function sairSons(slide) {
-    slide.querySelectorAll("audio.som").forEach((a) => {
+  function sairSons(slide, seguem = []) {
+    const saem = [...slide.querySelectorAll("audio.som"), ...(herdados || [])].filter((a) => !seguem.includes(a));
+    herdados = seguem;
+    saem.forEach((a) => {
       clearInterval(a._vigia); clearTimeout(a._abaixa);
       if (a.paused) return;
       rampa(a, 0, parseFloat(a.dataset.saida || ".6"), () => a.pause());

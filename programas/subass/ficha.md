@@ -27,3 +27,6 @@ Os números das entregas são os do arquivo deles; não foram conferidos com out
 - Paulo pediu os slides da Farmácia Aqui Pertim e do SUS Escolha mais parecidos com os da gerente (Canva DAHbS8yyJEo): cartões "vidro" claros com ícone saindo do canto, cruzinhas azul-claras, pódio, mão segurando o celular (recorte da pág. 44).
 - Capa da Farmácia sem o nome da gerente e sem a animação das mãos (ficou ruim). Desafios da Farmácia com **Santa Casa de BH**, **Sistema de Compras Expressas (Sicx)** e **Farmácia Digital** em negrito azul.
 - Números inalterados.
+
+## Dia 1 · fala do Paulo (09/12/2026)
+- Entrega "Farmácia Digital" na abertura: antes, fila na farmácia (sem número); desde maio/2026; hoje 1.199 pedidos de 104 municípios (até 25/11/2026).

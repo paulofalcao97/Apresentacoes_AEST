@@ -31,3 +31,6 @@
 - "+5 Resoluções" e "+60 reuniões" agora com "+" (pedido do Paulo, antes "mais de").
 - Equipe da CORE: 253 na equipe assistencial (4 + 40 + 195 + 14) e 47 na técnica e de apoio (1 + 28 + 1 + 1 + 2 + 6 + 8) = 300. Subtotais calculados a partir dos números da gerente.
 - Espera: barras antes × depois (mediana 2h50 → 1h22; média 15h26 → 12h03), com −52% e −15% (óbitos em fila) em destaque.
+
+## Dia 1 · fala do Paulo (09/12/2026)
+- Entrega "CORE Saúde MG" na abertura: mediana da espera para internação 2h50 → 1h22 (−52%); "o que fizemos": CORE Saúde MG, implantação da Central de Operações para Regulação Estadual.

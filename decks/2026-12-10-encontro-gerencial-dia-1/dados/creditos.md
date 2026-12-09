@@ -53,3 +53,5 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 - Telas de entregas (slides 15 a 19) reaproveitam fotos que já estavam no deck: `subras/aps-ubs-2.jpg`, `subr-casos/b5-ubs-bela-vista.jpg`, `subr-casos/b3-samu-uberlandia.jpg`, `subr-casos/b6-teofilo-otoni.jpg`, `regionais/teofilo-otoni-1.jpg` e `projetos/opera-cirurgia.jpg` (origens nas seções acima).
 - `assets/fala/farmacia-dispensacao.jpg` e `assets/fala/farmacia-mao-celular.webp`: copiadas do deck do dia 2 (`assets/subass/`), material da SUBASS para a Farmácia Digital.
 - Vídeos `assets/videos/copa-2022/`: cortes da transmissão de Brasil × Croácia (Copa de 2022) cedidos pela ASCOM.
+- `assets/fala/core-sala.jpg` e `assets/fala/farmacia-lancamento.jpg`: copiadas do deck do dia 2 (`assets/regulacao/core-sala-1.jpg` e `assets/subass/farmacia-lancamento.jpg`), material da Regulação e da SUBASS.
+- `assets/fundos/qr-livro-jornada.png` (QR do livro "Jornada rumo ao SUS ideal") e `assets/fala/qr-capsula.png` (QR da cápsula do tempo): enviados pelo Paulo em 09/12/2026.

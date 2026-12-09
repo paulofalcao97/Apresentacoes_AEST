@@ -59,12 +59,11 @@ Eram cinco hospitais regionais para concluir. ▶ Hoje, três estão prontos: Te
 **[16 · Vacinação] · 1 clique**
 Em 2021, nenhuma das 19 vacinas do calendário tinha mais de 80% de cobertura. A gente investiu mais de 500 milhões e colocou 252 vacimóveis na rua. ▶ Hoje, 17 das 19 vacinas passaram de 80%.
 
-**[17 · E isso aparece na vida das pessoas] · 4 cliques**
-E isso aparece onde mais importa: na vida das pessoas.
-▶ Remédio: hoje dá pra pedir o remédio pelo celular, sem sair de casa. Já são quase 1.200 pedidos, de 104 municípios.
-▶ Mortalidade materna: 30% menor.
-▶ A mortalidade infantil também caiu. *[Caiu pouco e segue acima da meta: não se demore.]*
-▶ E quem precisa de internação, com o CORE, espera metade do tempo.
+**[16b · CORE Saúde MG] · 1 clique**
+Quem precisava de internação esperava, na mediana, 2 horas e 50 minutos. A gente implantou a CORE Saúde MG, a Central de Operações para Regulação Estadual. ▶ Hoje, a espera caiu pela metade: 1 hora e 22 minutos.
+
+**[16c · Farmácia Digital] · 1 clique**
+E para pegar remédio, a pessoa enfrentava fila na farmácia. Em maio, a gente lançou a Farmácia Digital. ▶ Hoje dá pra pedir o remédio pelo celular, sem sair de casa: já são quase 1.200 pedidos, de 104 municípios.
 
 **[17b · A gente mudou o jeito de trabalhar]**
 E o melhor de tudo isso é que, mais do que apenas entregar, a gente mudou o jeito de trabalhar.
@@ -117,7 +116,8 @@ Fontes: repositório da Avaliação do PE (`anexos-pes/sus-02` a `sus-08`, capí
 ## Pendências
 
 - Corte do pênalti fecha em 9:25,8, que é uma estimativa para "o sonho do hexa está adiado": conferir no ensaio e ajustar se precisar.
-- QR code do Forms da cápsula do tempo (tela 23). Abertura: 2030 (Paulo, 09/12/2026).
+- ~~QR code do Forms da cápsula do tempo~~: recebido e posto em 09/12/2026 (`assets/fala/qr-capsula.png`). Abertura: 2030.
 - Os números da PSO são apresentados de novo no dia 2: avisar a equipe da PSO.
 
 - 09/12/2026: Vacinação passou a ser a entrega 4 (+R$ 500 mi investidos, 252 vacimóveis, 0 → 17 de 19 vacinas) e a Farmácia Digital foi para os resultados (0 → 1.199 pedidos).
+- 09/12/2026 (tarde): o slide de resultados (17) saiu; CORE e Farmácia Digital viraram entregas no mesmo desenho (antes → o que fizemos → hoje). Mortalidade materna e infantil saíram da fala.

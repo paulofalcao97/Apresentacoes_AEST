@@ -303,6 +303,11 @@ kbd {
 .capa.projeto.azul .marcador { color: var(--azul-ses); border-color: var(--azul-ses); }
 .capa .quem { margin: 38px 0 0 4px; font-size: 36px; color: var(--cinza-texto); }
 .capa .quem strong { color: var(--azul-profundo); font-weight: 800; }
+/* Nome do gerente na capa de projeto, abaixo do título: fio em degradê e nome em League Spartan (pedido de 09/12/2026) */
+.capa .gerente { display: flex; align-items: center; gap: 24px; margin: 44px 0 0 6px; }
+.capa .gerente::before { content: ""; flex: none; width: 86px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #FFB347, #FF6A00); }
+.capa.projeto.azul .gerente::before { background: linear-gradient(90deg, #0AA0E6, #0C6BAA); }
+.capa .gerente b { font: 700 50px/1.1 var(--fonte-titulo); letter-spacing: -.005em; color: var(--azul-profundo); }
 .selo-hex { position: absolute; right: 250px; top: 50%; width: 300px; height: 300px; margin-top: -150px; }
 .selo-hex svg.hex { position: absolute; inset: 0; width: 100%; height: 100%; }
 .selo-hex .ic { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; color: #fff; --traco: 1.7; }
@@ -2460,6 +2465,10 @@ kbd {
 .slide.jornada .j-forte { font-size: 150px; font-weight: 800; letter-spacing: -7.5px; margin-top: -2px;
   background: linear-gradient(90deg, #0E8DCE, #1678B4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .slide.jornada .jornada-livro { position: absolute; inset: 0; pointer-events: none; }
+/* QR code do livro, abaixo do título (QR enviado pelo Paulo em 09/12/2026) */
+.slide.jornada .jornada-qr { position: absolute; left: 118px; top: 720px; display: flex; align-items: center; gap: 26px; }
+.slide.jornada .jornada-qr img { width: 230px; height: 230px; padding: 14px; border-radius: 22px; background: #fff; border: 3px solid #CFE6F7; }
+.slide.jornada .jornada-qr span { font: 700 30px/1.2 var(--fonte-texto); color: #1A8CC6; }
 .slide.jornada .jornada-livro img { position: absolute; left: 1028.6px; top: -183.9px; width: 1064.6px; transform-origin: 0 0; transform: rotate(15.3deg); filter: drop-shadow(0 30px 40px rgba(6,40,90,.35)); }
 .slide.jornada.ativo .jornada-livro[data-anim] { animation-delay: 650ms; animation-duration: 1s; }
 
@@ -3805,6 +3814,8 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .ala .logo-ala.completo { --lh: 620px; }
 .ala.logo-branco { background: #fff; } /* campo branco com o logo colorido, como na arte do evento */
 .ala.logo-branco .logo-ala { filter: none; }
+.ala.palco { background: radial-gradient(ellipse 55% 70% at 50% 45%, rgba(10,160,230,.28), rgba(10,160,230,0) 70%), linear-gradient(90deg, #134F88 0%, #0F3D6E 50%, #0B2B52 100%); } /* mesmo fundo do .palco-ia (AlexSUS), logo branco */
+.ala.onda { background: #0B6FB8 url(molduras/ala-onda-meio.svg) 0 0 / 100% 100% no-repeat; } /* telas de onda (.fundo-tela): logo branco */
 
 /* ---------- Painel 15:3 montado pelo motor (<main class="deck" data-painel="4b">) ----------
    Slide à esquerda (.t1), campo branco com o logo do evento no meio (.ala.logo-branco.t2) e a cópia à direita (.t3).
@@ -3827,20 +3838,25 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
    <img class="lv-logo"> (a logo recortada) e <video>. No clique, a logo do campo some, a recortada vai do lugar dela
    no campo (--dx, --dy, --s) até onde o vídeo começa (--fx, --fy, --fw) e o vídeo entra por cima e toca. Medidas no painel 5400×1080. */
 .logo-vira-video { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.logo-vira-video .lv-logo { position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); opacity: 0; transform-origin: 50% 50%; }
+.logo-vira-video .lv-logo { position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+.logo-vira-video video { will-change: opacity; }
 .logo-vira-video video { position: absolute; left: var(--vx, 1740px); top: 0; width: 1920px; height: 1080px; opacity: 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.slide.painel-4b:has(> .logo-vira-video.revelado) .logo-ala { opacity: 0; transition: opacity .5s ease; }
-.logo-vira-video.tocando .lv-logo { animation: aest-lv-logo 1.9s both; }
-.logo-vira-video.tocando video:not(.lv-loop) { animation: aest-lv-video .45s ease 1.25s both; }
-.logo-vira-video.no-fim video:not(.lv-loop), .logo-vira-video.em-loop video.lv-loop { opacity: 1; }
+.slide.painel-4b.lv-revelado .logo-ala { opacity: 0; transition: opacity .5s ease; } /* classe posta pelo JS (o :has() pesava no deck inteiro) */
+/* Sequência (sem tempos fixos para o vídeo): .tocando = a logo recortada aparece por cima da do campo e voa até onde
+   o vídeo começa (1,25 s) e fica lá parada; .rodando = o JS só liga quando o vídeo de fato começou a tocar (evento
+   "playing"): o vídeo aparece por cima e a logo recortada some, em cruz. Assim não há buraco nem quadro congelado. */
+.logo-vira-video.tocando .lv-logo { animation: aest-lv-logo 1.25s both; }
+.logo-vira-video.rodando video:not(.lv-loop) { opacity: 1; transition: opacity .3s ease; } /* só entra com transição; ao voltar, some na hora */
+.logo-vira-video.tocando.rodando .lv-logo { animation: aest-lv-sai .45s ease .08s both; }
+.logo-vira-video.no-fim video:not(.lv-loop), .logo-vira-video.em-loop video.lv-loop { opacity: 1; transition: none; }
 .logo-vira-video.em-loop video.lv-loop { animation: none; }
 @keyframes aest-lv-logo {
-  0% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(var(--s)); animation-timing-function: cubic-bezier(.65,0,.35,1); }
-  68% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)); }
+  12% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(var(--s)); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes aest-lv-video { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aest-lv-sai { from { opacity: 1; } to { opacity: 0; } }
 /* Campo dos slides de estúdio do Casos de Regional (data-ala="arte tarja"): a tarja atravessa o campo e sobe junto
    com a dos slides; as pontas têm a cor das pontas da tarja vizinha */
 .ala.tarja::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; z-index: 2;
