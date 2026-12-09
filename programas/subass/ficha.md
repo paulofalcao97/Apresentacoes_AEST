@@ -30,3 +30,6 @@ Os números das entregas são os do arquivo deles; não foram conferidos com out
 
 ## Dia 1 · fala do Paulo (09/12/2026)
 - Entrega "Farmácia Digital" na abertura: antes, fila na farmácia (sem número); desde maio/2026; hoje 1.199 pedidos de 104 municípios (até 25/11/2026).
+
+## Atualização de 09/12/2026 (pedido da área, via Paulo)
+- Farmácia Digital no deck do dia 2: 1.268 solicitações, 108 municípios; BH 545, Uberlândia 138, Contagem 123. Dados até 04/12/2026. O dia 1 (fala do Paulo) também passou para 1.268 pedidos de 108 municípios. O mapa por região do dia 2 ficou sem os números (eram os de 25/11).

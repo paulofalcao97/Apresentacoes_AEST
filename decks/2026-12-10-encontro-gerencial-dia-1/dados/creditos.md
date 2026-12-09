@@ -56,3 +56,4 @@ Os retratos dos quatro coordenadores (`jonathan-souza.jpg`, `mario-barra.jpg`, `
 - `assets/fala/core-sala.jpg` e `assets/fala/farmacia-lancamento.jpg`: copiadas do deck do dia 2 (`assets/regulacao/core-sala-1.jpg` e `assets/subass/farmacia-lancamento.jpg`), material da Regulação e da SUBASS.
 - `assets/fundos/qr-livro-jornada.png` (QR do livro "Jornada rumo ao SUS ideal") e `assets/fala/qr-capsula.png` (QR da cápsula do tempo): enviados pelo Paulo em 09/12/2026.
 - `assets/fundos/margareth-dalcolmo.jpg`: foto recortada (e desentortada) da arte da Palestra Magna (`palestra-magna.jpg`, Canva "Fundos evento"), para a tela de fundo único de 09/12/2026.
+- `assets/subr-casos/vinheta-casos.mp3`: vinheta do Casos de Regional (30 s), enviada pelo Paulo em 09/12/2026.

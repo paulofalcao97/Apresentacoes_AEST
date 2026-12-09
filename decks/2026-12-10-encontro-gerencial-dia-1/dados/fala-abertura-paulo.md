@@ -63,7 +63,7 @@ Em 2021, nenhuma das 19 vacinas do calendário tinha mais de 80% de cobertura. A
 Quem precisava de internação esperava, na mediana, 2 horas e 50 minutos. A gente implantou a CORE Saúde MG, a Central de Operações para Regulação Estadual. ▶ Hoje, a espera caiu pela metade: 1 hora e 22 minutos.
 
 **[16c · Farmácia Digital] · 1 clique**
-E para pegar remédio, a pessoa enfrentava fila na farmácia. Em maio, a gente lançou a Farmácia Digital. ▶ Hoje dá pra pedir o remédio pelo celular, sem sair de casa: já são quase 1.200 pedidos, de 104 municípios.
+E para pegar remédio, a pessoa enfrentava fila na farmácia. Em maio, a gente lançou a Farmácia Digital. ▶ Hoje dá pra pedir o remédio pelo celular, sem sair de casa: já são mais de 1.200 pedidos, de 108 municípios.
 
 **[17b · A gente mudou o jeito de trabalhar]**
 E o melhor de tudo isso é que, mais do que apenas entregar, a gente mudou o jeito de trabalhar.
@@ -111,7 +111,7 @@ Fontes: repositório da Avaliação do PE (`anexos-pes/sus-02` a `sus-08`, capí
 | Vacinação | nenhuma das 19 na meta (2021) | 17 de 19 acima de 80% (2025) | |
 | Resolubilidade (saiu da fala na v4) | macros com resolubilidade ideal ou boa: 53,8% | 75% | Valora Minas: hospitais com resolubilidade baixa ou crítica de 38,5% para 6,3%. Não usar a microrregional (caiu) |
 | Espera para internação (CORE), mediana | 2h50 | 1h22 (−52%) | Mesmo dado da Regulação no dia 2. Troca a média que o Paulo passou (15h50 → 13h01); no dia 2 a média é 15h26 → 12h03 |
-| Farmácia Digital | fila na farmácia (sem número) | 1.199 pedidos de 104 municípios (dados até 25/11/2026) | Mesmo número do deck do dia 2; troca os 920 de 91 municípios (até outubro) |
+| Farmácia Digital | fila na farmácia (sem número) | 1.268 pedidos de 108 municípios (dados até 04/12/2026) | Mesmo número do deck do dia 2; troca os 920 de 91 municípios (até outubro) |
 
 ## Pendências
 
@@ -121,3 +121,4 @@ Fontes: repositório da Avaliação do PE (`anexos-pes/sus-02` a `sus-08`, capí
 
 - 09/12/2026: Vacinação passou a ser a entrega 4 (+R$ 500 mi investidos, 252 vacimóveis, 0 → 17 de 19 vacinas) e a Farmácia Digital foi para os resultados (0 → 1.199 pedidos).
 - 09/12/2026 (tarde): o slide de resultados (17) saiu; CORE e Farmácia Digital viraram entregas no mesmo desenho (antes → o que fizemos → hoje). Mortalidade materna e infantil saíram da fala.
+- 09/12/2026 (fim do dia): Farmácia Digital atualizada para 1.268 pedidos de 108 municípios (dados até 04/12/2026), igual ao dia 2.

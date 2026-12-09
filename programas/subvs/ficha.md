@@ -54,3 +54,6 @@ Asteriscos do Canva = dados parciais (confirmado pelo Paulo em 01/12/2026).
 - A medalha do recorde saiu (o Paulo não gostou); ficou a frase "Recorde de doses aplicadas no período" com um troféu.
 - Os Zés encostados agora mostram a seringa inteira, ao lado do card.
 - Animação: testamos gestos maiores com pulinhos, e o Paulo achou estranho. Ficou **sutil** (respira, pisca, gesto pequeno). O Zé dos microfones ficou sem as pernas (somem atrás dos microfones). O Zé do obrigado agradece aplausos: varre a plateia com a mão aberta e faz duas reverências curtas.
+
+## 09/12/2026
+- Saíram do deck os três slides de vídeo que não chegaram: Montes Claros e Ministério da Saúde (Arboviroses) e Uberlândia (Vacinação).

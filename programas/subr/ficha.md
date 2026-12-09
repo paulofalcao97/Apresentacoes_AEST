@@ -42,7 +42,7 @@ Conceito da área: paródia de programa de TV. Remodelado na identidade do event
 | vídeo | Imagens aéreas de hospital regional | | |
 | 6 | Hospitais regionais | "O melhor é meu e eu posso provar!" | HR Conselheiro Lafaiete, Divinópolis, Governador Valadares, Sete Lagoas, Teófilo Otoni |
 
-Música de abertura (2min14) toca na capa (`assets/subr-casos/abertura.mp3`); K pausa.
+Vinheta (30 s, enviada pelo Paulo em 09/12/2026) toca na capa e segue sem parar no bloco 1; abre de novo cada bloco, sem corte (`assets/subr-casos/vinheta-casos.mp3`). Substitui a música de abertura de 2min14. K pausa.
 
 ### MIS (dia 1 desde a reestruturação do roteiro; ajustes de 03/12/2026)
 - Slide 2 abre o card com **"11 de 16"** e mini mapa de MG com as 11 macros de divisa em azul. Fonte da divisão em macros: planilha de regionalização SES-MG/SUBR, versão 2026 (`dados-base/regioes-saude/oficial/`).
