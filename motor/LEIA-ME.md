@@ -453,3 +453,9 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.placar` (`.bandeira` com SVG próprio, `.gols.deles`) | Placar com bandeiras em círculo, nas cores da marca. |
 | `.hexa` + `.estrelas` (`.nova`) | "Hexa!" com cinco estrelas cheias e a sexta tracejada, piscando. |
 | `.confete` | Confete azul e laranja que cai uma vez (com `data-clique`). |
+
+### P.E. no Território e Obrigado padrão (Encontro Gerencial 2026)
+- `<section class="slide pe-territorio">`: abre cada participação regional. Título em League Spartan à esquerda (`.pe-texto`, com `.pe-sub` = URS + projeto) e o mapa de MG à direita (`<div class="mapa-mg pe-mapa">`), com as 16 macros entrando de oeste para leste.
+- `.mapa-mg` vazio recebe uma cópia do `<template id="mapa-mg">` que fica no topo do deck (fora do `<main>`); a cópia some ao salvar.
+- `<section class="slide obrigado-padrao">` com `.op-centro` (ícone, "Obrigado!", `.op-sub`): fecha cada fala e dá tempo para o próximo apresentador.
+- `.etiqueta-pe`: rótulo "P.E. no Território" sem pill, em azul, no título dos slides regionais.

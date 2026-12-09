@@ -14,6 +14,15 @@
      Mini logos e molduras dos quadros saem pelo CSS (.painel-4b). */
   // ?5x3 na URL abre o deck como sempre foi (plano B), mesmo com data-painel
   if (new URLSearchParams(location.search).has("5x3")) deck.removeAttribute("data-painel");
+  /* Mapa de MG: <div class="mapa-mg"> recebe uma cópia do <template id="mapa-mg"> (antes do painel, para ir também à cópia t3).
+     A cópia leva data-gerado: some ao salvar, e o template continua no arquivo. */
+  const tplMapa = document.getElementById("mapa-mg");
+  if (tplMapa) deck.querySelectorAll(".mapa-mg:empty").forEach((m) => {
+    const svg = tplMapa.content.firstElementChild.cloneNode(true);
+    svg.setAttribute("data-gerado", "");
+    m.append(svg);
+  });
+
   if (deck.dataset.painel === "4b") {
     deck.dataset.proporcaoOriginal = deck.dataset.proporcao || "";
     deck.dataset.proporcao = "15:3";

@@ -4160,3 +4160,36 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .fl-lado .fl-apoio.cap-txt { margin-top: 34px; text-align: left; font-size: 38px; }
 .fl-lado .cap-rot { margin: 0 0 18px; display: flex; align-items: center; gap: 12px; font: 800 30px/1 var(--fonte-titulo); letter-spacing: .14em; text-transform: uppercase; color: #F07800; }
 .fl-lado .cap-rot .ic { width: 36px; height: 36px; }
+
+/* ===================== P.E. no Território e Obrigado padrão (Encontro Gerencial 2026) =====================
+   Fundo branco, elementos em azul, texto em League Spartan. O mapa vem do <template id="mapa-mg"> (ver deck.js). */
+.slide.pe-territorio, .slide.obrigado-padrao { background: #fff; }
+.pe-texto { position: absolute; left: 150px; top: 0; bottom: 0; width: 830px; display: flex; flex-direction: column; justify-content: center; }
+.pe-traco { display: block; width: 120px; height: 10px; border-radius: 5px; background: var(--azul-ses); margin: 0 0 44px 4px; }
+.pe-texto h1 { margin: 0; font: 800 112px/.98 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-profundo); }
+.pe-texto h1 span { display: block; color: var(--azul-claro); }
+.pe-sub { margin: 46px 0 0 4px; font: 500 40px/1.25 var(--fonte-titulo); color: var(--azul-profundo); }
+.pe-sub strong { display: block; font-weight: 800; }
+.pe-sub span { display: block; margin-top: 6px; color: var(--azul-ses); }
+.pe-mapa { position: absolute; right: 150px; top: 50%; width: 700px; aspect-ratio: 400 / 328; transform: translateY(-50%); }
+.mapa-mg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mapa-mg path { fill: var(--azul-ses); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.mapa-mg path:nth-child(4n+1) { fill: var(--azul-profundo); }
+.mapa-mg path:nth-child(4n+2) { fill: var(--azul-claro); }
+.mapa-mg path:nth-child(4n+3) { fill: var(--azul-titulo); }
+/* As macros entram de oeste para leste (--m vem do template) */
+.slide.ativo .pe-mapa path { animation: pe-macro .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--m, 0) * 70ms + 500ms); transform-box: fill-box; transform-origin: center; }
+@keyframes pe-macro { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.estatico .pe-mapa path, .editando .pe-mapa path { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .pe-mapa path { animation: none !important; } }
+
+/* Etiqueta das participações regionais: sem pill, texto azul */
+.etiqueta-pe { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 800 27px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--azul-ses); }
+.etiqueta-pe .ic { width: 30px; height: 30px; --traco: 2.4; }
+
+.op-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.op-ic { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: var(--azul-ses); color: #fff; margin-bottom: 40px; }
+.op-ic .ic { width: 78px; height: 78px; --traco: 2; }
+.op-centro h1 { margin: 0; font: 800 220px/.9 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-profundo); }
+.op-sub { margin: 40px 0 0; font: 500 44px/1.25 var(--fonte-titulo); color: var(--azul-ses); }
+.op-sub strong { font-weight: 800; color: var(--azul-profundo); }
