@@ -4193,3 +4193,13 @@ svg.cn-seta path { fill: none; stroke: #FF8900; stroke-width: 7; stroke-linecap:
 .op-centro h1 { margin: 0; font: 800 220px/.9 var(--fonte-titulo); letter-spacing: -.01em; color: var(--azul-profundo); }
 .op-sub { margin: 40px 0 0; font: 500 44px/1.25 var(--fonte-titulo); color: var(--azul-ses); }
 .op-sub strong { font-weight: 800; color: var(--azul-profundo); }
+
+/* ===================== Modo negativo (baixa visão) =====================
+   ?negativo, data-negativo no <html> ou tecla N. O deck inteiro inverte a luminosidade (hue-rotate devolve
+   azul a azul e laranja a laranja); fotos, vídeos e embutidos invertem de novo e ficam com as cores naturais. */
+html.negativo, html.negativo body { background: #000; }
+html.negativo .deck { filter: invert(1) hue-rotate(180deg); }
+/* Telas que já são escuras (degradê, sorteio, vídeo, telas do evento) voltam ao original */
+html.negativo .deck .slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) { filter: invert(1) hue-rotate(180deg); }
+html.negativo .deck :is(video, iframe, img:not([src$=".svg"]):not(.logo-ses):not(.logo-evento):not(.logo-ala):not(.logo-tarja):not(.logo-vinheta)):not(.slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) *),
+html.negativo .deck .foto img:not(.slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) *) { filter: invert(1) hue-rotate(180deg); }

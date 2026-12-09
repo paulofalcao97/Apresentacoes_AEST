@@ -12,6 +12,13 @@
      altura cheia; a apresentação embutida fica no meio. Sem data-painel, nada muda (plano B: o deck 5:3 como está).
      O logo do meio vem de <img class="painel-logo" src=(logo) alt="" hidden> fora do <main> (assim o construir.mjs embute).
      Mini logos e molduras dos quadros saem pelo CSS (.painel-4b). */
+  /* Modo negativo (baixa visão): ?negativo na URL, data-negativo no <html> ou a tecla N.
+     Inverte a luminosidade e mantém os matizes; fotos e vídeos voltam às cores naturais (CSS .negativo). */
+  if (new URLSearchParams(location.search).has("negativo") || doc.hasAttribute("data-negativo")) doc.classList.add("negativo");
+  addEventListener("keydown", (e) => {
+    if ((e.key === "n" || e.key === "N") && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector(".editando, [contenteditable=true]:focus"))
+      doc.classList.toggle("negativo");
+  });
   // ?5x3 na URL abre o deck como sempre foi (plano B), mesmo com data-painel
   if (new URLSearchParams(location.search).has("5x3")) deck.removeAttribute("data-painel");
   /* Mapa de MG: <div class="mapa-mg"> recebe uma cópia do <template id="mapa-mg"> (antes do painel, para ir também à cópia t3).
