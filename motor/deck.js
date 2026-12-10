@@ -115,14 +115,16 @@
   /* Recorte 5:3 do painel (?recorte ou data-recorte="5x3" no <main>): o painel 15:3 é montado igual, mas a tela
      mostra só o quadro principal de cada slide (1800×1080): o slide da esquerda; nos de só logo e nos centralizados,
      o meio; nos vídeos, o vídeo. Serve para testar o LED com a logo no meio e o deck repetido dos lados. */
-  const recorte = painel && (params.has("recorte") || deck.dataset.recorte === "5x3");
+  // ?recorte=meio (ou data-recorte="meio"): mostra sempre o campo do meio (a logo de cada slide, com as cores do 15:3)
+  const recorte = painel && (params.has("recorte") || !!deck.dataset.recorte);
+  const meio = (params.get("recorte") || deck.dataset.recorte) === "meio";
   const WV = recorte ? 1800 : W;
   if (recorte) {
     deck.classList.add("recorte-5x3");
     deck.style.width = WV + "px";
     slides.forEach((q) => {
       if (q.matches(".painel-video")) q.classList.add("r-video");
-      else if (q.querySelector(":scope > .painel-oculto, :scope > .slide.t2")) q.classList.add("r-meio");
+      else if (meio || q.querySelector(":scope > .painel-oculto, :scope > .slide.t2")) q.classList.add("r-meio");
     });
     pagina.textContent = `@page { size: ${WV}px ${H}px; margin: 0; }`;
   }
