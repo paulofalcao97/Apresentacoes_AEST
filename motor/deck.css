@@ -4203,3 +4203,9 @@ html.negativo .deck { filter: invert(1) hue-rotate(180deg); }
 html.negativo .deck .slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) { filter: invert(1) hue-rotate(180deg); }
 html.negativo .deck :is(video, iframe, img:not([src$=".svg"]):not(.logo-ses):not(.logo-evento):not(.logo-ala):not(.logo-tarja):not(.logo-vinheta)):not(.slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) *),
 html.negativo .deck .foto img:not(.slide:is(.tela-grad, .sorteio, .video, .tela-evento, .casos) *) { filter: invert(1) hue-rotate(180deg); }
+
+/* Recorte 5:3 do painel (?recorte): a janela de 1800 px mostra o quadro principal de cada slide do painel 15:3 */
+.deck.recorte-5x3 { overflow: hidden; }
+.deck.recorte-5x3 > .slide { right: auto; width: var(--w); }
+.deck.recorte-5x3 > .slide.r-meio { left: -1800px; }
+.deck.recorte-5x3 > .slide.r-video { left: calc((1800px - var(--w)) / 2); }
