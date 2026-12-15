@@ -126,10 +126,13 @@ if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
   const saida = path.join(dist, nome + ".html");
   fs.writeFileSync(saida, html);
   console.log(`Arquivo único: ${path.relative(RAIZ, saida)} (${mb(tamanho)})`);
+  console.log(`\n>>> LEVAR NO PENDRIVE / ENVIAR: só este arquivo\n    ${saida}\n    Abra no Chrome ou Edge; não precisa de internet nem do repositório.`);
 } else {
   const pasta = path.join(dist, nome);
   fs.mkdirSync(pasta, { recursive: true });
   fs.writeFileSync(path.join(pasta, "index.html"), html);
+  fs.writeFileSync(path.join(pasta, "LEIA-ME.txt"),
+    "Apresentação " + nome + "\r\n\r\nPara apresentar: copie ESTA PASTA INTEIRA (ou descompacte o .zip) para o computador e abra o index.html no Chrome ou no Edge.\r\nNão separe o index.html das outras pastas: os vídeos e sons ficam ao lado dele.\r\nNão precisa de internet nem do repositório.\r\nTeclas: setas avançam/voltam, F tela cheia, E edita o texto.\r\n");
   for (const [arq, rel] of copiar) {
     const destino = path.join(pasta, rel);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
@@ -142,4 +145,5 @@ if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
   const r = spawnSync(tar, ["-a", "-c", "-f", nome + ".zip", nome], { cwd: dist, stdio: "inherit" });
   const motivo = forcarPasta ? "--pasta" : temVideo ? "tem vídeo" : `passou de ${LIMITE_MB} MB`;
   console.log(`Pasta (${motivo}): ${path.relative(RAIZ, pasta)}` + (r.status === 0 ? ` + ${path.relative(RAIZ, zip)} (${mb(fs.statSync(zip).size)})` : " (falhou ao zipar)"));
+  console.log(`\n>>> LEVAR NO PENDRIVE / ENVIAR: a pasta inteira abaixo (ou o .zip dela)\n    ${pasta}\n    ${zip}\n    Abra o index.html de dentro dela no Chrome ou Edge. NÃO leve decks/${nome}/ (é o código-fonte e não funciona sem o repositório).`);
 }

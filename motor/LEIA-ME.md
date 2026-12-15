@@ -20,6 +20,8 @@ node motor/construir.mjs decks/AAAA-MM-DD-tema
 
 O padrão é um arquivo único em `dist/<nome>.html`. Vira pasta + `.zip` se houver vídeo, se passar de 25 MB, ou com `--pasta`.
 
+**O que levar ou enviar (a regra de ouro):** só o que está em `dist/`. Nunca a pasta `decks/<deck>/` (é o código-fonte e quebra fora do repositório) nem o repositório inteiro. Deck comum = **um arquivo `.html`**. Deck com vídeo ou som = **a pasta `dist/<deck>/` inteira** (ou o `.zip`), com o `index.html` dentro dela. O script imprime o caminho certo no fim e a pasta traz um `LEIA-ME.txt`.
+
 Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim do endereço.
 
 ## Esqueleto do deck
@@ -459,3 +461,15 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 - `.mapa-mg` vazio recebe uma cópia do `<template id="mapa-mg">` que fica no topo do deck (fora do `<main>`); a cópia some ao salvar.
 - `<section class="slide obrigado-padrao">` com `.op-centro` (ícone, "Obrigado!", `.op-sub`): fecha cada fala e dá tempo para o próximo apresentador.
 - `.etiqueta-pe`: rótulo "P.E. no Território" sem pill, em azul, no título dos slides regionais.
+
+### P.E 2027-2030: oficina de construção (15/12/2026)
+(exemplo vivo: `decks/2026-12-17-pe-2027-2030-construcao/`, gerado por `dados/gerar.py`)
+
+| Classe | Uso |
+|---|---|
+| `.gantt` (`.g-meses`, `.g-corpo`, `.g-camada`, `.g-lin` com `--k`, `.g-nome`, `.g-barra` com `--a`/`--b` em %, `.forte`, `.com`) | Calendário em barras: cada barra cresce da esquerda, uma linha por vez. `.g-faixa` (feriado em hachura; `.rag` = mês pesado em laranja) e `.g-marco` (linha tracejada com data; `.evento` em laranja). As porcentagens saem da janela de datas (ver `dados/gerar.py`). |
+| `.kanban-pe` (`.kb-col`, `.com`, `h4`, `.kb-card`) | Quadro de acompanhamento: uma coluna por etapa, cards de entregável. |
+| `.agenda-pe` (`.ag`, `.forte`, `.n`, `.tempo`) | Roteiro de oficina em quatro cartões com tempo em pílula. |
+| `.blocos.etapa-blocos` | Etapa em três blocos: o que acontece, entregáveis e "em aberto" (laranja). |
+| `.blocos.mm-blocos` + `.bloco.aberto-tracejado` | Manter × corrigir, com um terceiro bloco tracejado para a equipe completar. |
+| `.destaque.escopo-data`, `.lista-ic.escopo-lista`, `.numeros.pe-2023`, `.fluxo.e7-fluxo`, `.fluxo.com-fluxo` (`.data-com`), `.tabela.riscos-pe`, `.lista-ic.perguntas-pe`, `.op-ic` | Ajustes de tamanho e posição dos componentes existentes para esse deck. |

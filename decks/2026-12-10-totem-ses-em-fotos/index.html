@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Totem · SES em Fotos (344×1034)</title>
+<!-- Arte para o totem de LED do Encontro Gerencial 2026: 344×1034 px.
+     Exporta com: chrome --headless --screenshot --window-size=344,1034 -->
+<style>
+@font-face { font-family: "League Spartan"; font-weight: 100 900; src: url(../../marca/fontes/league-spartan/league-spartan-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "League Spartan"; font-weight: 100 900; src: url(../../marca/fontes/league-spartan/league-spartan-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; src: url(../../marca/fontes/nunito/nunito-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; src: url(../../marca/fontes/nunito/nunito-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+
+html, body { margin: 0; padding: 0; }
+body { width: 344px; height: 1034px; overflow: hidden; }
+.totem {
+  position: relative; width: 344px; height: 1034px; overflow: hidden;
+  background:
+    radial-gradient(120% 55% at 40% 42%, rgba(10,170,215,.55), transparent 70%),
+    linear-gradient(165deg, #009EE9 0%, #0A86CC 38%, #0C6BAA 70%, #173F7E 100%);
+  font-family: "Nunito", system-ui, sans-serif; color: #fff;
+}
+.onda { position: absolute; left: 0; width: 344px; pointer-events: none; }
+.onda.topo { top: 0; }
+.onda.base { bottom: 0; }
+
+.logo-evento {
+  position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+  width: 236px; filter: brightness(0) invert(1);
+}
+.titulo {
+  position: absolute; top: 240px; left: 0; right: 0; text-align: center;
+  font-family: "League Spartan", sans-serif; line-height: .9; letter-spacing: -.5px;
+}
+.titulo small { display: block; font-weight: 500; font-size: 27px; letter-spacing: 3px; text-transform: uppercase; opacity: .92; margin-bottom: 6px; }
+.titulo b { display: block; font-weight: 800; font-size: 74px; }
+.qr {
+  position: absolute; top: 412px; left: 50%; transform: translateX(-50%);
+  width: 266px; height: 266px; padding: 14px; box-sizing: border-box;
+  background: #fff; border-radius: 22px;
+  outline: 4px solid rgba(255,255,255,.35); outline-offset: 7px;
+}
+.qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.chamada {
+  position: absolute; top: 722px; left: 26px; right: 26px; text-align: center;
+  font-size: 21px; line-height: 1.25; font-weight: 600;
+}
+.chamada strong { font-weight: 900; }
+.logo-ses { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); width: 150px; }
+</style>
+</head>
+<body>
+<div class="totem">
+  <!-- onda clara no topo, como nas telas do evento -->
+  <svg class="onda topo" viewBox="0 0 344 200" height="200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M150 0 C190 40 230 46 270 34 C300 26 325 24 344 30 L344 0 Z" fill="#E4F4FC"/>
+    <path d="M200 0 C232 30 262 42 300 40 C318 39 332 42 344 48 L344 30 C322 22 296 26 270 34 C238 44 214 26 200 0 Z" fill="#fff"/>
+    <path d="M90 0 C120 22 160 30 200 0 Z" fill="#fff" opacity=".18"/>
+  </svg>
+  <img class="logo-evento" src="../../marca/logos/encontro-gerencial-2026.png" alt="Encontro Gerencial de Resultados 2026">
+
+  <div class="titulo"><b>SES em<br>Fotos</b></div>
+
+  <div class="qr"><img src="assets/qr-ses-em-fotos.png" alt="QR Code SES em Fotos"></div>
+
+  <p class="chamada">Aponte a câmera do celular<br>e <strong>confira as fotos</strong></p>
+
+  <!-- onda branca na base, com o logo da SES em cor -->
+  <svg class="onda base" viewBox="0 0 344 190" height="190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 C80 -6 170 10 240 44 C290 68 320 70 344 62 L344 190 L0 190 Z" fill="#E4F4FC"/>
+    <path d="M0 56 C70 26 150 40 230 72 C285 94 318 92 344 84 L344 190 L0 190 Z" fill="#fff"/>
+    <path d="M0 30 C80 -6 170 10 240 44 C200 30 120 14 0 46 Z" fill="#fff" opacity=".25"/>
+  </svg>
+  <img class="logo-ses" src="../../marca/logos/ses-2023-2026.png" alt="SES-MG 2023-2026">
+</div>
+</body>
+</html>
