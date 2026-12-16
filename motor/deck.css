@@ -4315,3 +4315,17 @@ html.negativo .deck .foto img:not(.slide:is(.tela-grad, .sorteio, .video, .tela-
 .grade.c3.premissas-pe { top: 300px; }
 .grade.c3.premissas-pe .item { min-height: 0; padding: 30px 30px; }
 .faixa.faixa-premissas { bottom: 110px; }
+/* Revisão do Paulo (16/12): etapas com faixa "Como foi no P.E 2023-2026?" e dois blocos simétricos */
+.como-2023 { position: absolute; left: 110px; right: 110px; top: 300px; height: 92px; display: flex; align-items: center; gap: 26px; padding: 0 30px 0 0; border-radius: 18px; background: #FFF3E6; overflow: hidden; }
+.como-2023 .c23-rot { flex: none; align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 0 28px; background: linear-gradient(135deg, #FFA53A, #FF6A00); color: #fff; font: 700 25px/1.1 var(--fonte-titulo); }
+.como-2023 .c23-rot .ic { width: 34px; height: 34px; --traco: 2.2; }
+.como-2023 .c23-txt { font-size: 25px; line-height: 1.3; color: #7A4A12; }
+.blocos.etapa-blocos { top: 430px; bottom: 140px; grid-template-columns: 1fr 1fr; gap: 40px; }
+.blocos.etapa-blocos .bloco { padding: 30px 40px 26px; }
+.blocos.etapa-blocos .bloco ul { font-size: 31px; } .blocos.etapa-blocos .bloco li { margin-bottom: 20px; }
+.como-2023 .c23-txt { font-size: 26px; }
+.fluxo.e7-fluxo { top: 440px; height: 380px; }
+.gantt .g-faixa.lanc { background: rgba(255,106,0,.12); border-top: 6px solid #FF6A00; }
+.gantt .g-faixa.lanc span { bottom: auto; top: 10px; color: #FF6A00; }
+/* Correção geral (16/12): o sumário fechado deixava a sombra vazar na borda esquerda de todos os slides */
+.sumario:not(.aberto) { box-shadow: none; }
