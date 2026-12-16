@@ -21,7 +21,7 @@ Fotos e vídeos dos slides da SUBR e da SUBVS foram extraídos dos próprios Can
 ## Vídeos da SUBGF trocados pelas versões novas (04/12/2026)
 
 - `assets/videos/subgf-01-core.mp4`: "As Bases do Cuidado - CORE MG" (4 min 18 s), enviado pelo Paulo, substitui o CORE anterior (4 min 21 s). Reencodado em H.264 1080p (de 98 MB para 35 MB).
-- `assets/videos/subgf-02-hospitais-regionais.mp4`: "Hospitais Regionais ULTIMA VERSAO" (3 min 56 s, o anterior tinha 4 min 27 s), enviado pelo Paulo, original em HEVC 1080p com 212 MB. Reencodado em H.264 1080p (56 MB). A capa `.jpg` foi refeita com um quadro da versão nova.
+- `assets/videos/subgf-02-hospitais-regionais.mp4`: "SUBGF Hospitais Regionais v.final" (3 min 56 s), enviado pelo Paulo em 11/12/2026, original em HEVC 4K com 416 MB. Mesmas imagens da versão anterior ("Hospitais Regionais ULTIMA VERSAO"), com a trilha remixada: volume médio cerca de 6 dB mais baixo e final do áudio diferente. Reencodado em H.264 1080p (CRF 20, teto de 3 Mbit/s; 83 MB). Capa `.jpg` com o quadro de 3 s.
 
 ## SAMU, Teófilo Otoni e músicas (04/12/2026)
 

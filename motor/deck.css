@@ -4329,3 +4329,8 @@ html.negativo .deck .foto img:not(.slide:is(.tela-grad, .sorteio, .video, .tela-
 .gantt .g-faixa.lanc span { bottom: auto; top: 10px; color: #FF6A00; }
 /* Correção geral (16/12): o sumário fechado deixava a sombra vazar na borda esquerda de todos os slides */
 .sumario:not(.aberto) { box-shadow: none; }
+/* Recorte 5:3 do painel (?recorte): a janela de 1800 px mostra o quadro principal de cada slide do painel 15:3 */
+.deck.recorte-5x3 { overflow: hidden; }
+.deck.recorte-5x3 > .slide { right: auto; width: var(--w); }
+.deck.recorte-5x3 > .slide.r-meio { left: -1800px; }
+.deck.recorte-5x3 > .slide.r-video { left: calc((1800px - var(--w)) / 2); }

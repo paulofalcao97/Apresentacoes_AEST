@@ -133,6 +133,12 @@ if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
   fs.writeFileSync(path.join(pasta, "index.html"), html);
   fs.writeFileSync(path.join(pasta, "LEIA-ME.txt"),
     "Apresentação " + nome + "\r\n\r\nPara apresentar: copie ESTA PASTA INTEIRA (ou descompacte o .zip) para o computador e abra o index.html no Chrome ou no Edge.\r\nNão separe o index.html das outras pastas: os vídeos e sons ficam ao lado dele.\r\nNão precisa de internet nem do repositório.\r\nTeclas: setas avançam/voltam, F tela cheia, E edita o texto.\r\n");
+  // Deck de painel 15:3: gera também o recorte 5:3 (só o quadro principal), index-5x3.html, ao lado do index.html.
+  const tagDeck = (fs.readFileSync(fonte, "utf8").match(/<main class="deck"[^>]*>/) || [""])[0];
+  if (/data-painel=/.test(tagDeck) && !/data-recorte=/.test(tagDeck)) {
+    fs.writeFileSync(path.join(pasta, "index-5x3.html"), html.replace(tagDeck, tagDeck.replace(/>$/, ' data-recorte="5x3">')));
+    console.log("Recorte 5:3: index-5x3.html");
+  }
   for (const [arq, rel] of copiar) {
     const destino = path.join(pasta, rel);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
