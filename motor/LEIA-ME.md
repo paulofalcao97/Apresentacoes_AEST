@@ -18,9 +18,9 @@ Código compartilhado por todas as apresentações. O primeiro uso foi o deck `d
 node motor/construir.mjs decks/AAAA-MM-DD-tema
 ```
 
-O padrão é um arquivo único em `dist/<nome>.html`. Vira pasta + `.zip` se houver vídeo, se passar de 25 MB, ou com `--pasta`.
+**O padrão é sempre um arquivo HTML único e autocontido** em `dist/<nome>.html` (CSS, JS, fontes, imagens, ícones, e também vídeos e sons, que vão embutidos). Passou de 25 MB: avisa, mas continua único. Pasta + `.zip` só em três casos: `--pasta` na linha de comando, `<meta name="aest-entrega" content="pasta">` no `<head>` do deck (eventos com muita mídia pesada; os dois dias do Encontro Gerencial têm), ou apresentação embutida em `<iframe>`. `--unico` força arquivo único mesmo com a meta.
 
-**O que levar ou enviar (a regra de ouro):** só o que está em `dist/`. Nunca a pasta `decks/<deck>/` (é o código-fonte e quebra fora do repositório) nem o repositório inteiro. Deck comum = **um arquivo `.html`**. Deck com vídeo ou som = **a pasta `dist/<deck>/` inteira** (ou o `.zip`), com o `index.html` dentro dela. O script imprime o caminho certo no fim e a pasta traz um `LEIA-ME.txt`.
+**O que levar ou enviar (a regra de ouro):** só o que está em `dist/`. Nunca a pasta `decks/<deck>/` (é o código-fonte e quebra fora do repositório) nem o repositório inteiro. Deck comum (quase todos, mesmo com um vídeo ou som leve) = **um arquivo `.html`**. Só evento pesado, com a meta de pasta = **a pasta `dist/<deck>/` inteira** (ou o `.zip`), com o `index.html` dentro dela. O script imprime o caminho certo no fim e a pasta traz um `LEIA-ME.txt`.
 
 Para conferir um slide sem animação: abra o arquivo com `?estatico#N` no fim do endereço.
 
@@ -474,3 +474,13 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.blocos.etapa-blocos` | Etapa em três blocos: o que acontece, entregáveis e "em aberto" (laranja). |
 | `.blocos.mm-blocos` + `.bloco.aberto-tracejado` | Manter × corrigir, com um terceiro bloco tracejado para a equipe completar. |
 | `.destaque.escopo-data`, `.lista-ic.escopo-lista`, `.numeros.pe-2023`, `.fluxo.e7-fluxo`, `.fluxo.com-fluxo` (`.data-com`), `.tabela.riscos-pe`, `.lista-ic.perguntas-pe`, `.op-ic` | Ajustes de tamanho e posição dos componentes existentes para esse deck. |
+
+### P.E 2027-2030: despacho com a alta gestão (18/12/2026)
+(exemplo vivo: `decks/2026-12-18-despacho-pe-galbraith/`, gerado por `dados/gerar.py`)
+
+| Classe | Uso |
+|---|---|
+| `.estrela-g` (`svg` com `.eg-penta` e `.eg-estrela`, `.eg-no` com `--x`/`--y`, `.dir`/`.esq`, `.forte`, `.eg-rot`) | Estrela de Galbraith: pentágono claro, estrela que se desenha ao entrar e cinco nós com rótulo ao lado. As coordenadas dos nós saem do `gerar.py` (centro e raio). |
+| `.fluxo-org` (`.fo-card`, `.cor`, `.tracejado`, `.fo-data`, `.fo-seta`, `.fo-par` + `.fo-pilula`) | Fluxo em grade com uma coluna de dois cards em paralelo; card tracejado = etapa que não é da AEST. |
+| `.destaque.concurso-dest` + `.lista-ic.concurso-lista` | Frase em card azul à esquerda e argumentos com ícone à direita. |
+| `.gantt.ano-2027`, `.gantt.compacto` | Gantt do ano inteiro (rótulo do marco embaixo) e gantt com linhas mais baixas para caber uma faixa. |

@@ -33,7 +33,7 @@ Leia este arquivo inteiro antes de qualquer pedido de apresentação.
 3. **Roteiro.** Proponha a sequência de slides (título e mensagem de cada um) e espere o ok.
 4. **Montagem.** Crie `decks/AAAA-MM-DD-tema/` com `index.html`, `assets/` e `dados/`. Use os componentes do `motor/` (catálogo em `motor/LEIA-ME.md`) e os tokens de `marca/`. Componente novo entra no `motor/deck.css`, não no deck.
 5. **Verificação visual.** Rode `node motor/construir.mjs decks/<deck>`, renderize cada slide com Chrome headless (`?estatico#N`) e confira transbordamento, contraste, alinhamento e números contra a fonte.
-6. **Empacotamento.** Gere `dist/`: arquivo único por padrão; pasta `.zip` se houver vídeo ou se passar de ~25 MB. Ao entregar, diga ao Paulo **qual caminho exato levar** (o `.html` ou a pasta de `dist/`); nunca a pasta-fonte do deck nem o repositório.
+6. **Empacotamento.** Gere `dist/`. **Regra: todo deck sai como UM HTML autocontido** (vídeo e som leves também embutidos); é o que vale em ~99% dos casos. Pasta + `.zip` é exceção, só para evento com mídia pesada, e precisa ser pedida (`--pasta` ou `<meta name="aest-entrega" content="pasta">` no deck). Nunca monte deck novo já esperando pasta; se a mídia deixar o HTML grande, comprima antes e pergunte ao Paulo. Ao entregar, diga ao Paulo **qual caminho exato levar** (o `.html` ou a pasta de `dist/`); nunca a pasta-fonte do deck nem o repositório.
 7. **Aprendizado.** Atualize `programas/<programa>/ficha.md` com o que foi usado (números com data e fonte, mensagens, mídias). Se surgir padrão visual novo e aprovado, proponha incluí-lo em `marca/manual.md`.
 
 ## Decks publicados para acompanhamento

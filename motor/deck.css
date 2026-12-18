@@ -4334,3 +4334,99 @@ html.negativo .deck .foto img:not(.slide:is(.tela-grad, .sorteio, .video, .tela-
 .deck.recorte-5x3 > .slide { right: auto; width: var(--w); }
 .deck.recorte-5x3 > .slide.r-meio { left: -1800px; }
 .deck.recorte-5x3 > .slide.r-video { left: calc((1800px - var(--w)) / 2); }
+
+/* ---------- P.E 2027-2030: despacho com a alta gestão (18/12/2026) ---------- */
+/* Estrela de Galbraith: SVG no quadro 1920×1080; cada nó em --x/--y (centro da bola) */
+.estrela-g { position: absolute; inset: 0; pointer-events: none; }
+.estrela-g > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.estrela-g .eg-penta { fill: #F1F8FD; stroke: #C9E3F4; stroke-width: 4; stroke-linejoin: round; }
+.estrela-g .eg-estrela { fill: rgba(10,160,230,.10); stroke: url(#eg-grad); stroke-width: 8; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.slide.ativo .estrela-g .eg-estrela { animation: eg-desenhar 1.6s cubic-bezier(.45,.05,.3,1) .3s both; }
+.slide.ativo .estrela-g .eg-penta { animation: aest-entrar-zoom .8s ease .2s both; transform-origin: 960px 615px; }
+@keyframes eg-desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.estatico .estrela-g polygon, .editando .estrela-g polygon { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .estrela-g polygon { animation: none !important; } }
+.estrela-g .eg-centro { position: absolute; left: calc(var(--x) - 120px); top: calc(var(--y) - 20px); width: 240px; text-align: center; font: 700 24px/1 var(--fonte-titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--azul-profundo); }
+.estrela-g .eg-no { position: absolute; left: calc(var(--x) - 60px); top: calc(var(--y) - 60px); width: 120px; height: 120px; }
+.estrela-g .eg-no .bola { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; border: 6px solid #fff; }
+.estrela-g .eg-no.forte .bola { background: linear-gradient(135deg, #FFA53A, #FF6A00); }
+.estrela-g .eg-no .bola .ic { width: 54px; height: 54px; --traco: 2; }
+.estrela-g .eg-rot { position: absolute; top: 50%; transform: translateY(-50%); width: 430px; }
+.estrela-g .eg-no.dir .eg-rot { left: 146px; }
+.estrela-g .eg-no.esq .eg-rot { right: 146px; text-align: right; }
+.estrela-g .eg-rot h3 { margin: 0 0 6px; font: 700 38px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.estrela-g .eg-no.forte .eg-rot h3 { color: #FF6A00; }
+.estrela-g .eg-rot p { margin: 0; font-size: 26px; line-height: 1.3; color: var(--cinza-texto); }
+/* Estratégia primeiro: fluxo com estrutura e processos em paralelo */
+.fluxo-org { position: absolute; left: 110px; right: 110px; top: 360px; height: 430px; display: grid; grid-template-columns: 1.05fr 56px 1fr 56px 1fr 56px 1fr; align-items: stretch; }
+.fluxo-org .fo-seta { align-self: center; justify-self: center; width: 52px; height: 52px; color: #FF8900; }
+.fluxo-org .fo-seta .ic { width: 52px; height: 52px; --traco: 2.6; }
+.fo-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid #D6EAF7; border-radius: 20px; padding: 26px 26px 24px; }
+.fo-card.cor { background: linear-gradient(160deg, #0AA0E6, #0C6BAA); border: 0; color: #fff; }
+.fo-card.tracejado { background: #F7FBFE; border: 3px dashed #8CC8EC; box-shadow: none; }
+.fo-card .bola { width: 70px; height: 70px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--azul-ses); color: #fff; margin-bottom: 16px; }
+.fo-card.cor .bola { background: rgba(255,255,255,.22); }
+.fo-card .bola .ic { width: 36px; height: 36px; }
+.fo-card h3 { margin: 0 0 10px; font: 700 34px/1.05 var(--fonte-titulo); color: var(--azul-profundo); }
+.fo-card.cor h3 { color: #fff; }
+.fo-card p { margin: 0; font-size: 26px; line-height: 1.3; color: var(--cinza-texto); }
+.fo-card.cor p { color: rgba(255,255,255,.94); }
+.fo-card .fo-data { margin-top: auto; align-self: flex-start; font: 700 22px/1 var(--fonte-titulo); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #FF8900; border-radius: 999px; padding: 10px 16px 8px; }
+.fo-par { position: relative; display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+.fo-par .fo-card { flex-direction: row; flex-wrap: wrap; align-content: center; column-gap: 16px; padding: 18px 22px; }
+.fo-par .fo-card .bola { width: 58px; height: 58px; margin: 0; }
+.fo-par .fo-card .bola .ic { width: 30px; height: 30px; }
+.fo-par .fo-card h3 { align-self: center; margin: 0; font-size: 32px; }
+.fo-par .fo-card p { flex-basis: 100%; margin-top: 10px; font-size: 24px; }
+.fo-pilula { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font: 700 19px/1 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #FF8900; border-radius: 999px; padding: 8px 14px 6px; }
+.faixa.faixa-org { bottom: 130px; }
+/* Concurso */
+.destaque.concurso-dest { left: 110px; top: 330px; width: 640px; height: 520px; border-radius: 28px; padding: 56px 56px; background: linear-gradient(160deg, #0AA0E6, #0C6BAA); display: flex; flex-direction: column; justify-content: center; }
+.destaque.concurso-dest .dest-ic { width: 88px; height: 88px; color: #fff; margin-bottom: 26px; --traco: 1.8; }
+.destaque.concurso-dest .rot { align-self: flex-start; color: #fff; background: rgba(255,255,255,.2); }
+.destaque.concurso-dest .frase-c { margin: 8px 0 0; font: 700 46px/1.15 var(--fonte-titulo); color: #fff; }
+.lista-ic.concurso-lista { left: 830px; right: 120px; top: 350px; gap: 50px; font-size: 32px; }
+.lista-ic.concurso-lista li { grid-template-columns: 76px 1fr; }
+.lista-ic.concurso-lista .bola { width: 76px; height: 76px; }
+.lista-ic.concurso-lista .bola .ic { width: 38px; height: 38px; }
+.lista-ic.concurso-lista strong { color: var(--azul-profundo); }
+/* Gantt do ano e gantt compacto */
+.gantt.ano-2027 { top: 330px; --rot: 330px; }
+.gantt.ano-2027 .g-lin { height: 74px; }
+.gantt.ano-2027 .g-barra { height: 46px; top: 14px; }
+.gantt.ano-2027 .g-meses span { font-size: 20px; }
+.gantt.ano-2027 .g-barra.com b { font-size: 21px; }
+.gantt.ano-2027 .g-barra b { font-size: 21px; }
+.gantt.ano-2027 .g-marco.evento span { bottom: auto; top: -28px; }
+.gantt.compacto .g-lin { height: 56px; }
+.gantt.compacto .g-barra { top: 9px; height: 38px; }
+.faixa.faixa-gestao { bottom: 96px; font-size: 26px; padding: 16px 30px; }
+/* Perguntas */
+.lista-ic.perguntas-poli { top: 320px; gap: 54px 70px; font-size: 33px; }
+.fluxo-org > .fo-card:not(.cor) { justify-content: center; }
+.gantt.ano-2027 .g-marco.evento span { top: auto; bottom: -34px; transform: translateX(-50%); padding: 0; }
+.gantt.compacto { top: 270px; }
+.faixa.faixa-gestao { bottom: 118px; }
+.lista-ic.perguntas-poli { gap: 60px 70px; }
+.faixa.faixa-premissas-poli { bottom: 150px; }
+.gantt.nomes-longos { --rot: 410px; top: 300px; }
+.gantt.nomes-longos .g-nome { font-size: 26px; }
+.gantt.nomes-longos .g-lin { height: 62px; }
+.capa h1.capa-pe { font-size: 104px; }
+.capa .sub.capa-processo { margin-top: 26px; font: 700 52px/1.1 var(--fonte-titulo); color: #FF8900; }
+.capa .sub.capa-processo + .sub { margin-top: 22px; }
+.gantt.ano-2027 { top: 290px; }
+/* Revisão do Paulo (18/12): Gantt do ano ocupando o slide, rótulos dentro das barras */
+.gantt.ano-2027 { top: 300px; left: 110px; right: 110px; --rot: 400px; }
+.gantt.ano-2027 .g-meses { height: 50px; }
+.gantt.ano-2027 .g-meses span { font-size: 24px; line-height: 50px; }
+.gantt.ano-2027 .g-lin { height: 118px; }
+.gantt.ano-2027 .g-lin:first-of-type { margin-top: 20px; }
+.gantt.ano-2027 .g-nome { font-size: 38px; }
+.gantt.ano-2027 .g-barra { top: 24px; height: 70px; border-radius: 14px; }
+.gantt.ano-2027 .g-barra b { left: 24px; right: 16px; font: 700 26px/1 var(--fonte-titulo); color: #fff; overflow: hidden; text-overflow: ellipsis; }
+.gantt.ano-2027 .g-corpo { padding-bottom: 20px; }
+.gantt.ano-2027 .g-marco.evento span { bottom: -40px; font-size: 22px; }
+.gantt.ano-2027 { top: 250px; }
+.gantt.ano-2027 .g-lin { height: 128px; }
+.gantt.ano-2027 .g-barra { top: 28px; }

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /* Constrói um deck: gera assets/icones.js e empacota em dist/.
    Uso: node motor/construir.mjs decks/AAAA-MM-DD-tema [--pasta | --unico]
-  - --unico: embute também os vídeos (só para vídeos leves; arquivo para enviar).
-   - Padrão: arquivo único (CSS, JS, fontes, imagens e ícones embutidos).
-   - Vira pasta + .zip quando há vídeo, quando o arquivo único passa de 25 MB, ou com --pasta. */
+   - PADRÃO: um arquivo HTML único e autocontido (CSS, JS, fontes, imagens, ícones, vídeos e sons embutidos).
+   - Pasta + .zip só quando você pede: --pasta, ou o deck declara <meta name="aest-entrega" content="pasta">
+     (eventos com muita mídia pesada), ou tem apresentação embutida em <iframe> (precisa de arquivo à parte).
+   - --unico: força arquivo único mesmo se o deck declarar pasta.
+   - Arquivo único acima de 25 MB: avisa, mas não troca de formato sozinho. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,11 +46,14 @@ console.log(`Ícones: ${usados.length}`);
 
 /* 2. Empacotamento */
 const ehLocal = (u) => u && !/^(data:|https?:|\/\/|#|mailto:)/i.test(u) && !u.includes("${"); // ${...} é modelo dentro do JS do motor
-const temVideo = [...html.matchAll(/<(?:video|audio|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()))
+const temMidia = [...html.matchAll(/<(?:video|audio|source)\b[^>]*\bsrc="([^"]+)"/g)].some((m) => VIDEO.has(path.extname(m[1]).toLowerCase()))
   || /<iframe\b[^>]*\bsrc="(?!https?:|data:)[^"]+"/.test(html); // apresentação embutida (.slide.embutido) vai como arquivo
 
-const unico = process.argv.includes("--unico"); // vídeo pequeno vai embutido, para mandar um arquivo só
-const modoPasta = forcarPasta || (temVideo && !unico);
+const forcarUnico = process.argv.includes("--unico");
+const metaPasta = /<meta\s+name=["']aest-entrega["']\s+content=["']pasta["']/i.test(html);
+const temIframe = /<iframe\b[^>]*\bsrc="(?!https?:|data:)[^"]+"/.test(html);
+const modoPasta = temIframe || (!forcarUnico && (forcarPasta || metaPasta));
+const unico = !modoPasta; // no arquivo único, vídeo e som também vão embutidos
 const copiar = []; // arquivos que vão como arquivo no modo pasta
 
 function dataUri(arq) {
@@ -122,10 +127,11 @@ fs.mkdirSync(dist, { recursive: true });
 const mb = (n) => (n / 1048576).toFixed(1) + " MB";
 const tamanho = Buffer.byteLength(html);
 
-if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
+if (!modoPasta) {
   const saida = path.join(dist, nome + ".html");
   fs.writeFileSync(saida, html);
   console.log(`Arquivo único: ${path.relative(RAIZ, saida)} (${mb(tamanho)})`);
+  if (tamanho > LIMITE_MB * 1048576) console.warn(`AVISO: passou de ${LIMITE_MB} MB (${temMidia ? "vídeo/som embutido pesa ~33% a mais" : "imagens grandes?"}). Funciona, mas abre devagar e é ruim para e-mail. Comprima a mídia ou, se for evento pesado, use --pasta.`);
   console.log(`\n>>> LEVAR NO PENDRIVE / ENVIAR: só este arquivo\n    ${saida}\n    Abra no Chrome ou Edge; não precisa de internet nem do repositório.`);
 } else {
   const pasta = path.join(dist, nome);
@@ -149,7 +155,7 @@ if (!modoPasta && tamanho <= LIMITE_MB * 1048576) {
   const tarWin = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
   const tar = process.platform === "win32" && fs.existsSync(tarWin) ? tarWin : "tar";
   const r = spawnSync(tar, ["-a", "-c", "-f", nome + ".zip", nome], { cwd: dist, stdio: "inherit" });
-  const motivo = forcarPasta ? "--pasta" : temVideo ? "tem vídeo" : `passou de ${LIMITE_MB} MB`;
+  const motivo = temIframe ? "apresentação embutida em iframe" : forcarPasta ? "--pasta" : "deck declara entrega em pasta";
   console.log(`Pasta (${motivo}): ${path.relative(RAIZ, pasta)}` + (r.status === 0 ? ` + ${path.relative(RAIZ, zip)} (${mb(fs.statSync(zip).size)})` : " (falhou ao zipar)"));
   console.log(`\n>>> LEVAR NO PENDRIVE / ENVIAR: a pasta inteira abaixo (ou o .zip dela)\n    ${pasta}\n    ${zip}\n    Abra o index.html de dentro dela no Chrome ou Edge. NÃO leve decks/${nome}/ (é o código-fonte e não funciona sem o repositório).`);
 }
