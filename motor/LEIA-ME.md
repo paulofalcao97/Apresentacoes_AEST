@@ -484,3 +484,22 @@ Números (`data-contar`) dentro de elementos com `data-clique` contam quando sã
 | `.fluxo-org` (`.fo-card`, `.cor`, `.tracejado`, `.fo-data`, `.fo-seta`, `.fo-par` + `.fo-pilula`) | Fluxo em grade com uma coluna de dois cards em paralelo; card tracejado = etapa que não é da AEST. |
 | `.destaque.concurso-dest` + `.lista-ic.concurso-lista` | Frase em card azul à esquerda e argumentos com ícone à direita. |
 | `.gantt.ano-2027`, `.gantt.compacto` | Gantt do ano inteiro (rótulo do marco embaixo) e gantt com linhas mais baixas para caber uma faixa. |
+
+### Governança dos projetos · benchmarking SEPLAG (21/12/2026)
+(exemplo vivo: `decks/2026-12-21-governanca-projetos-seplag/`)
+
+| Classe | Uso |
+|---|---|
+| `.gv-cal` (`.gv-cab`, `.gv-sem`, `.gv-dia`, `.gv-ev` com `.fantasma`/`.cancelado` + `.gv-carimbo`/`.chegou`, `.gv-figs` + `svg.gv-boneco.eu/.gab`) + `.gv-agendas` + `.gv-contador` (na `section.gv-tres`) | Calendário de semanas × dias úteis com a mecânica do pitch do Inova: cada evento entra num clique (`data-clique`); no último, as agendas somem e entra o contador "3 semanas". |
+| `.gv-vaivem` (`.gv-polo`, `.cor`; `.gv-setas` > `.gv-seta.ida`/`.volta`) | Dois polos com seta de ida (azul) e de volta (laranja), cada uma com rótulo. |
+| `.escada.gv-atores` + `.gv-transversal` (`.gv-liga`) | Escada de três degraus e, embaixo, faixa laranja tracejada que atravessa todos (ator transversal), ligada a cada degrau. |
+| `.gv-dimensoes` (`.gv-dim`, `.cor`, `.n`) | Três dimensões do assunto em cartões com número-fantasma (antes das divisórias). |
+| `.gv-mes4` (`.gv-s4`, `.gv-seta4`, `.gv-reuniao`) | Quatro semanas lado a lado e seta para o evento do mês. |
+| `.gv-semana` (`.gv-col`, `.dupla`, `.gv-dias`) + `.gv-retorno` | Colunas por dia com pílula laranja; a última com dois itens; seta tracejada de retorno embaixo, com rótulo. |
+| `.gv-mes` (`.gv-formato`, `.cor`, `.gv-alterna`) | Dois formatos que se alternam, com ícone de troca no meio. |
+| `.gv-ritmos` (`.gv-r.ano/.mes/.semana`) | Caixas aninhadas (ano › mês › semana), cada uma com rótulo, frase e detalhe. |
+| `.gv-funil` (`.gv-camada.c1/.c2/.c3`, `.num`, `.rot`) + `.gv-modelos` (`.gv-mod`) | Funil de verdade: camadas em trapézio que se estreitam, número contando e rótulo dentro; cartões ao lado. |
+| `.gv-bagunca` (`.gv-arq` com `left/top/--r`, `.canva`; `.gv-cade`) | Arquivos e telas espalhados e tortos ("antes"), com pílula laranja de alerta. |
+| `.gv-telas` (`.gv-tela`, `.cor`) | Grade 3 × 2 de telas do sistema, com a pílula da rotina que cada uma atende. |
+| `.gv-perguntas` (`.gv-p`, `.cor`, `.n`) | Três perguntas em cartões com número-fantasma. |
+| `.faixa.gv-faixa` | Faixa laranja sem sombra, mais alta que a padrão. |
